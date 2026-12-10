@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Sleep Cycle Calculator + GPA & Coffee Ratio Calculators — Free Everyday Tools</title>
+<meta name="description" content="Free sleep cycle calculator with adjustable cycle length and age-based recommendations, plus a GPA calculator and coffee ratio calculator. No sign-up, instant results — wake up refreshed, track your grades, brew better coffee." />
+<meta name="keywords" content="sleep cycle calculator, sleep calculator, bedtime calculator, 90 minute sleep cycle, nap calculator, gpa calculator, grade calculator, coffee ratio calculator, coffee to water ratio, brew ratio" />
+<meta property="og:title" content="Sleep Cycle Calculator — Wake Up Refreshed" />
+<meta property="og:description" content="Calculate bedtimes and wake times based on 90-minute sleep cycles. Free, instant, no sign-up." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sleep Cycle Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate ideal bedtimes and wake-up times based on 90-minute sleep cycles."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long is a sleep cycle?","acceptedAnswer":{"@type":"Answer","text":"A full sleep cycle lasts about 90 minutes and moves through light sleep, deep sleep, and REM (dream) sleep. Most adults complete 4 to 6 cycles per night."}},{"@type":"Question","name":"How much sleep do I need?","acceptedAnswer":{"@type":"Answer","text":"Most adults need 7 to 9 hours, which is 5 to 6 full 90-minute cycles. Teenagers need 8 to 10 hours and school-age children 9 to 12 hours."}},{"@type":"Question","name":"Why do I wake up tired after 8 hours?","acceptedAnswer":{"@type":"Answer","text":"8 hours often ends mid-cycle, during deep sleep. Waking in deep sleep causes sleep inertia — grogginess that can last an hour. 7.5 hours (5 full cycles) or 9 hours (6 cycles) often feels better than 8."}}]}
+</script>
+<style>
+  :root{
+    --bg:#EEF0F6; --bg2:#E3E7F2; --card:#FFFFFF; --card2:#F7F8FC;
+    --ink:#141A2E; --muted:#5B6478; --line:#D8DCE9;
+    --night:#141B33; --night2:#1D2748;
+    --gold:#D99A26; --gold-soft:#FBF0D3; --teal:#0E7C6B; --teal-soft:#DDF2EC;
+    --rose:#C24B4B; --rose-soft:#FBE7E7;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(20,26,46,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0B0F1D; --bg2:#10162A; --card:#151C33; --card2:#1A2340;
+      --ink:#EEF0F8; --muted:#9AA3BC; --line:#2A3352;
+      --gold-soft:#3A2F14; --teal-soft:#123B34; --rose-soft:#3D1E22;
+      --shadow:0 10px 30px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px 72px}
+  /* header */
+  header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top-in{max-width:1060px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px;text-decoration:none}
+  .moon{width:32px;height:32px;border-radius:10px;background:var(--night);display:grid;place-items:center;font-size:17px;flex:none}
+  @media (prefers-color-scheme: dark){.moon{background:var(--gold)}}
+  nav.links{display:flex;gap:4px;flex-wrap:wrap}
+  nav.links a{text-decoration:none;font-size:13.5px;font-weight:600;color:var(--muted);padding:7px 11px;border-radius:999px}
+  nav.links a:hover{color:var(--ink);background:var(--card)}
+  /* hero */
+  .hero{padding:44px 0 8px;text-align:left}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .eyebrow b{color:var(--teal)}
+  h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(38px,6.5vw,62px);line-height:1.04;letter-spacing:-.01em;margin:18px 0 14px;max-width:14ch}
+  h1 em{font-style:italic;color:var(--gold)}
+  .lede{font-size:17.5px;color:var(--muted);max-width:56ch;margin:0 0 8px}
+  .trust{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px;font-weight:600;color:var(--muted)}
+  .trust span::before{content:"✓ ";color:var(--teal);font-weight:800}
+  /* calculator */
+  .calc{margin-top:28px;background:var(--night);color:#EDF0FA;border-radius:24px;padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .calc::after{content:"✦ ✦  ·  ✦";position:absolute;top:14px;right:22px;color:#F2C14E;opacity:.5;font-size:13px;letter-spacing:6px;pointer-events:none}
+  .calc h2{margin:0 0 4px;font-size:21px;letter-spacing:-.01em}
+  .calc p.sub{margin:0 0 20px;color:#A7B0CC;font-size:14px;max-width:60ch}
+  .seg{display:flex;background:#232E55;border-radius:14px;padding:5px;gap:5px;max-width:520px}
+  .seg button{flex:1;border:0;background:transparent;color:#B9C1DC;font:inherit;font-weight:700;font-size:14px;padding:11px 8px;border-radius:10px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:#F2C14E;color:#1A1430}
+  .controls{display:grid;grid-template-columns:1.1fr 1fr auto;gap:14px;margin-top:18px;align-items:end}
+  @media(max-width:720px){.controls{grid-template-columns:1fr}}
+  label.flabel{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#93A0C4;margin-bottom:8px}
+  input[type="time"]{width:100%;background:#0E1330;border:1.5px solid #39477A;color:#fff;border-radius:12px;padding:13px 14px;font:inherit;font-size:22px;font-weight:700;font-family:"JetBrains Mono",monospace;color-scheme:dark}
+  .slider-row{display:flex;align-items:center;gap:12px;background:#0E1330;border:1.5px solid #39477A;border-radius:12px;padding:12px 14px}
+  input[type="range"]{flex:1;accent-color:#F2C14E}
+  .slider-val{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:15px;white-space:nowrap;color:#F2C14E}
+  .btn{border:0;border-radius:12px;padding:15px 22px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;background:#F2C14E;color:#1A1430;white-space:nowrap}
+  .btn:hover{filter:brightness(1.07)}
+  .btn.ghost{background:transparent;color:#C9D2EE;border:1.5px solid #39477A}
+  .quickrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .results{margin-top:22px}
+  .results-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .results-head h3{margin:0;font-size:16px}
+  .results-head span{font-size:13px;color:#93A0C4}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:420px){.grid{grid-template-columns:1fr}}
+  .rcard{background:#1B2450;border:1.5px solid #2E3B73;border-radius:16px;padding:16px;text-align:left}
+  .rcard.best{border-color:#F2C14E;background:#26204A}
+  .rcard .time{font-family:"JetBrains Mono",monospace;font-size:25px;font-weight:700;letter-spacing:-.02em}
+  .rcard .cyc{font-size:13px;color:#A7B0CC;margin-top:2px}
+  .rcard .hrs{font-size:13px;font-weight:700;margin-top:8px}
+  .badge{display:inline-block;margin-top:10px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#2E3B73;color:#C9D2EE}
+  .badge.gold{background:#F2C14E;color:#1A1430}
+  .badge.short{background:#5A2B33;color:#F3B8B8}
+  .note{margin-top:16px;background:#0E1330;border:1px dashed #39477A;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#B9C1DC}
+  .note b{color:#F2C14E}
+  /* sections */
+  section.block{margin-top:56px}
+  .kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+  h2.sec{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(27px,4vw,36px);margin:0 0 10px;letter-spacing:-.01em}
+  .sec-lede{color:var(--muted);max-width:64ch;margin:0 0 22px;font-size:15.5px}
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:820px){.cards3{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 8px;font-size:16.5px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .card .num{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--gold);display:block;margin-bottom:10px}
+  /* cycle visual */
+  .cyclebar{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:6px 0 12px;font-size:12px;font-weight:700;color:#fff;text-align:center}
+  .cyclebar div{padding:12px 4px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+  /* table */
+  .tablewrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:13px 16px;text-align:left}
+  th{background:var(--card2);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  tr+tr td{border-top:1px solid var(--line)}
+  td.strong{font-weight:700}
+  tr.hl td{background:var(--gold-soft)}
+  @media(max-width:560px){ th:nth-child(3),td:nth-child(3){display:none} }
+  /* nap */
+  .nap-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.nap-grid{grid-template-columns:1fr}}
+  .nap-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .nap-card .big{font-family:"DM Serif Display",serif;font-size:34px;margin:4px 0}
+  .nap-out{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:700;color:var(--teal);margin-top:10px}
+  /* articles */
+  .article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow)}
+  .article summary{list-style:none;cursor:pointer;padding:20px 22px;display:flex;gap:16px;align-items:flex-start}
+  .article summary::-webkit-details-marker{display:none}
+  .article .meta{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+  .article h3{margin:4px 0 6px;font-size:19px;font-family:"DM Serif Display",serif;font-weight:400}
+  .article summary p{margin:0;color:var(--muted);font-size:14px}
+  .article .chev{margin-left:auto;font-size:20px;color:var(--muted);flex:none;transition:transform .2s}
+  .article[open ] .chev{transform:rotate(45deg)}
+  .article .body{padding:0 22px 22px;color:var(--muted);font-size:15px;max-width:72ch}
+  .article .body p{margin:0 0 12px}
+  .article .body strong{color:var(--ink)}
+  .article .body ul{margin:0 0 12px;padding-left:20px}
+  .article .body li{margin-bottom:6px}
+  /* faq */
+  .faq{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+  .faq summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;font-size:15.5px;display:flex;justify-content:space-between;gap:12px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq .a{padding:0 18px 16px;color:var(--muted);font-size:14.5px;max-width:70ch}
+  /* playbook */
+  .playbook{background:var(--card2);border:1.5px dashed var(--line);border-radius:var(--radius);padding:24px}
+  .playbook h3{margin:0 0 6px;font-size:17px}
+  .playbook p,.playbook li{color:var(--muted);font-size:14.5px}
+  .playbook ul{padding-left:20px;margin:8px 0}
+  .pb-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:720px){.pb-grid{grid-template-columns:1fr}}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  /* improvements + new tools */
+  .controls-extra{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  @media(max-width:720px){.controls-extra{grid-template-columns:1fr}}
+  select.darksel{width:100%;background:#0E1330;border:1.5px solid #39477A;color:#fff;border-radius:12px;padding:13px 14px;font:inherit;font-size:15px;font-weight:600}
+  .hub{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+  @media(max-width:720px){.hub{grid-template-columns:1fr}}
+  .hub a{text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:block;box-shadow:var(--shadow)}
+  .hub a strong{display:block;font-size:16px;margin-bottom:4px}
+  .hub a span{font-size:13.5px;color:var(--muted)}
+  .hub a em{font-style:normal;color:var(--teal);font-weight:800;font-size:13px}
+  .toolbox{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+  .toolbox-dark{background:#10201B;color:#EAF6F1}
+  .toolbox-coffee{background:#241A12;color:#FFF6E8}
+  .toolbox-coffee .flabel,.toolbox-dark .flabel{color:#A8C4B8}
+  .toolbox-coffee .flabel{color:#D8B99A}
+  .gpa-head,.coffee-head{display:grid;grid-template-columns:1fr 110px 140px 44px;gap:8px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  @media(max-width:560px){.gpa-head{display:none}}
+  .gpa-row{display:grid;grid-template-columns:1fr 110px 140px 44px;gap:8px;margin-bottom:8px;align-items:center}
+  @media(max-width:560px){.gpa-row{grid-template-columns:1fr 1fr} .gpa-row .rm{grid-column:span 2}}
+  .gpa-row input,.gpa-row select,.light-input{width:100%;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);border-radius:10px;padding:11px 12px;font:inherit;font-size:15px}
+  .rm{border:1px solid var(--line);background:var(--card2);border-radius:10px;height:44px;cursor:pointer;font-size:18px;color:var(--muted)}
+  .result-big{font-family:"DM Serif Display",serif;font-size:52px;line-height:1}
+  .result-strip{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--teal-soft);border-radius:14px;padding:18px;margin-top:16px}
+  .result-strip.coffee-strip{background:#3A2A16}
+  .preset-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .preset{border:1.5px solid #4A3520;background:#17100A;color:#EAD9BE;border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .preset[aria-pressed="true"]{background:#E8A33D;color:#1A1206;border-color:#E8A33D}
+  .coffee-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
+  @media(max-width:720px){.coffee-grid{grid-template-columns:1fr}}
+  .coffee-out{background:#17100A;border:1px solid #4A3520;border-radius:14px;padding:16px}
+  .coffee-out b{font-family:"JetBrains Mono",monospace;font-size:22px;display:block}
+  .coffee-out span{font-size:13px;color:#C9A87A}
+  .dark-input{width:100%;background:#0A1512;border:1.5px solid #2A4A3E;color:#fff;border-radius:12px;padding:13px 14px;font:inherit;font-size:18px;font-weight:700}
+  .coffee-input{width:100%;background:#17100A;border:1.5px solid #4A3520;color:#fff;border-radius:12px;padding:13px 14px;font:inherit;font-size:18px;font-weight:700}
+  .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  @media(max-width:720px){.mini-grid{grid-template-columns:1fr}}
+  .nap-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:820px){.nap-grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#top"><span class="moon">🌙</span> Sleep Cycle Calculator</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#calculator">Sleep</a>
+      <a href="#gpa">GPA</a>
+      <a href="#coffee">Coffee</a>
+      <a href="#nap">Nap timer</a>
+      <a href="#guides">Guides</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="eyebrow">🌙 Free tool · <b>No sign-up</b> · Works instantly</span>
+    <h1>Wake up <em>clear,</em> not groggy.</h1>
+    <p class="lede">It’s not just how long you sleep — it’s <strong>when you wake up inside the cycle</strong>. This calculator works backwards (or forwards) in 90-minute sleep cycles so your alarm lands in light sleep, when waking feels easy.</p>
+    <div class="trust"><span>Adjustable cycle length</span><span>Age-based recommendations</span><span>100% free, forever</span></div>
+    <div class="hub" aria-label="All calculators">
+      <a href="#calculator"><strong>🌙 Sleep Cycle Calculator</strong><span>Bedtimes &amp; wake times in full cycles, tuned to your age and cycle length.</span><br><em>Use the flagship tool ↓</em></a>
+      <a href="#gpa"><strong>🎓 GPA Calculator</strong><span>Weighted GPA from your courses &amp; credits, plus what you need for your target GPA.</span><br><em>Calculate my GPA ↓</em></a>
+      <a href="#coffee"><strong>☕ Coffee Ratio Calculator</strong><span>Perfect coffee-to-water ratio for pour over, French press, espresso &amp; more.</span><br><em>Brew better coffee ↓</em></a>
+    </div>
+  </div>
+
+  <!-- CALCULATOR -->
+  <div class="calc" id="calculator">
+    <h2>⏰ Sleep Cycle Calculator</h2>
+    <p class="sub">Pick a direction, set your time, and get four options — from a short 3-cycle night to a full 6-cycle recovery sleep. The gold cards are the sweet spot for most adults.</p>
+
+    <div class="seg" role="group" aria-label="Calculation mode">
+      <button id="modeWake" aria-pressed="true">I need to wake up at…</button>
+      <button id="modeBed" aria-pressed="false">I’m going to bed at…</button>
+    </div>
+
+    <div class="controls">
+      <div>
+        <label class="flabel" for="timeInput" id="timeLabel">Wake-up time</label>
+        <input type="time" id="timeInput" value="06:30" />
+      </div>
+      <div>
+        <label class="flabel" for="fallRange">Time to fall asleep</label>
+        <div class="slider-row">
+          <input type="range" id="fallRange" min="0" max="45" step="5" value="15" />
+          <span class="slider-val" id="fallVal">15 min</span>
+        </div>
+      </div>
+      <button class="btn" id="calcBtn">Calculate →</button>
+    </div>
+
+    <div class="controls-extra">
+      <div>
+        <label class="flabel" for="cycleRange">Your cycle length — new</label>
+        <div class="slider-row">
+          <input type="range" id="cycleRange" min="80" max="110" step="5" value="90" />
+          <span class="slider-val" id="cycleVal">90 min</span>
+        </div>
+        <p style="margin:6px 2px 0;font-size:12.5px;color:#93A0C4">Cycles average 90 min but range 80–110. If 7½h never feels right, try 80 or 100 for a week.</p>
+      </div>
+      <div>
+        <label class="flabel" for="ageSelect">Who is this for? — age-based pick</label>
+        <select id="ageSelect" class="darksel">
+          <option value="adult" selected>Adult (18–64) — needs 7–9 hours</option>
+          <option value="teen">Teenager (13–18) — needs 8–10 hours</option>
+          <option value="child">Child (6–12) — needs 9–12 hours</option>
+          <option value="older">Older adult (65+) — needs 7–8 hours</option>
+          <option value="all">Show all — no age filter</option>
+        </select>
+        <p style="margin:6px 2px 0;font-size:12.5px;color:#93A0C4" id="ageHint">Gold = best for adults: 5–6 cycles.</p>
+      </div>
+    </div>
+
+    <div class="quickrow">
+      <button class="btn ghost" id="sleepNowBtn">😴 Going to sleep now — when should I wake?</button>
+      <button class="btn ghost" id="wakeNowBtn">☀️ Waking soon — when should I have slept?</button>
+    </div>
+
+    <div class="results" id="results" aria-live="polite">
+      <div class="results-head"><h3 id="resultsTitle">Go to bed at one of these times:</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote"></div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="block" id="how">
+    <p class="kicker">The science</p>
+    <h2 class="sec">How sleep cycles actually work</h2>
+    <p class="sec-lede">You don’t sleep at one steady depth. All night, your brain loops through a roughly 90-minute cycle of stages. Where your alarm catches you in that loop matters more than most people realise.</p>
+
+    <div class="card" style="margin-bottom:14px">
+      <span class="num">ONE CYCLE · ≈ 90 MINUTES</span>
+      <div class="cyclebar" role="img" aria-label="A sleep cycle: light sleep, deep sleep, then REM dream sleep">
+        <div style="background:#5B7FBF;flex:2">Light sleep</div>
+        <div style="background:#2E4470;flex:2.4">Deep sleep</div>
+        <div style="background:#7A5FBF;flex:1.4">REM · dreams</div>
+        <div style="background:#5B7FBF;flex:1">Light again</div>
+      </div>
+      <div class="legend">
+        <span><i style="background:#5B7FBF"></i>Light (N1–N2) — easy to wake from</span>
+        <span><i style="background:#2E4470"></i>Deep (N3) — waking here = groggy</span>
+        <span><i style="background:#7A5FBF"></i>REM — dreaming, memory consolidation</span>
+      </div>
+    </div>
+
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Waking mid-cycle hurts</h3><p>An alarm during deep sleep triggers <strong>sleep inertia</strong> — the heavy, disoriented feeling that can linger for 30–60 minutes, even after a long night.</p></div>
+      <div class="card"><span class="num">02</span><h3>7½ hours can beat 8</h3><p>8 hours = 5 cycles <em>plus</em> 30 awkward minutes into a sixth. 7h 30m (exactly 5 cycles) or 9h (6 cycles) ends at a cycle boundary — so it often feels better.</p></div>
+      <div class="card"><span class="num">03</span><h3>Falling asleep takes time</h3><p>The average person needs about 10–20 minutes to drift off. This calculator subtracts that automatically — set the slider to match you.</p></div>
+    </div>
+  </section>
+
+  <!-- AGE TABLE -->
+  <section class="block" id="ages">
+    <p class="kicker">How much do you need?</p>
+    <h2 class="sec">Recommended sleep by age</h2>
+    <p class="sec-lede">Guidelines from the CDC and National Sleep Foundation, translated into full 90-minute cycles. Aim for a cycle count inside your range — not just an hours number.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Age group</th><th>Recommended</th><th>In full cycles</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Newborns (0–3 mo)</td><td>14–17 hours</td><td>Throughout the day</td></tr>
+          <tr><td class="strong">Infants (4–12 mo)</td><td>12–16 hours</td><td>Incl. naps</td></tr>
+          <tr><td class="strong">Children (6–12 yrs)</td><td>9–12 hours</td><td>6–8 cycles</td></tr>
+          <tr><td class="strong">Teenagers (13–18 yrs)</td><td>8–10 hours</td><td>5–6 cycles</td></tr>
+          <tr class="hl"><td class="strong">Adults (18–64 yrs) ← most readers</td><td>7–9 hours</td><td>5–6 cycles</td></tr>
+          <tr><td class="strong">Older adults (65+)</td><td>7–8 hours</td><td>5 cycles</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- NAP -->
+  <section class="block" id="nap">
+    <p class="kicker">Bonus tool</p>
+    <h2 class="sec">Nap calculator</h2>
+    <p class="sec-lede">Naps follow the same rule: short and light, or one full cycle — nothing in between. If you nap now, here’s when to set the alarm.</p>
+    <div class="nap-grid3">
+      <div class="nap-card">
+        <span class="num" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--gold)">POWER NAP · 20 MIN</span>
+        <div class="big">Quick recharge ⚡</div>
+        <p style="color:var(--muted);margin:0;font-size:14.5px">Stays in light sleep, so you wake sharp with no grogginess. Best before 3pm. Includes ~10 minutes to drift off.</p>
+        <div class="nap-out" id="nap20">Wake at —</div>
+      </div>
+      <div class="nap-card">
+        <span class="num" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--rose)">THE DANGER ZONE · 30–60 MIN</span>
+        <div class="big">Wake up groggy 😵</div>
+        <p style="color:var(--muted);margin:0;font-size:14.5px">This length drops you into deep sleep then yanks you out of it. If you nap now for 30 min, this is the wake time to <strong>avoid</strong> relying on:</p>
+        <div class="nap-out" id="nap30" style="color:var(--rose)">Wake at —</div>
+      </div>
+      <div class="nap-card">
+        <span class="num" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--gold)">FULL CYCLE NAP · 90 MIN</span>
+        <div class="big">Deep reset 🌊</div>
+        <p style="color:var(--muted);margin:0;font-size:14.5px">One complete cycle including deep and REM sleep. Great for shift workers and serious sleep debt. Includes ~10 minutes to drift off.</p>
+        <div class="nap-out" id="nap90">Wake at —</div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:10px">Nap times above are calculated from the current time and update when you reload or press a button below. <button id="napRefresh" style="background:none;border:none;color:var(--teal);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline">↻ Recalculate from now</button></p>
+  </section>
+
+  <!-- GPA CALCULATOR -->
+  <section class="block" id="gpa">
+    <p class="kicker">New tool · For students</p>
+    <h2 class="sec">GPA calculator</h2>
+    <p class="sec-lede">Add your courses, credits and grades — your weighted GPA updates live on the standard 4.0 scale. Then use the target planner below to see exactly what average you need from here.</p>
+    <div class="toolbox">
+      <div class="gpa-head"><span>Course</span><span>Credits</span><span>Grade</span><span></span></div>
+      <div id="gpaRows"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn" id="addCourse" style="background:var(--teal);color:#fff">+ Add course</button>
+        <button class="btn ghost" id="resetGpa" style="color:var(--ink);border-color:var(--line)">Reset example</button>
+      </div>
+      <div class="result-strip" aria-live="polite">
+        <div><div style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)">Your GPA</div><div class="result-big" id="gpaResult">—</div></div>
+        <div style="font-size:14.5px;max-width:36ch"><strong id="gpaSummary">Add at least one graded course.</strong><br><span style="color:var(--muted)" id="gpaDetail">A = 4.0 · A− = 3.7 · B+ = 3.3 · B = 3.0 · B− = 2.7 · C+ = 2.3 · C = 2.0 · D = 1.0 · F = 0.0</span></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-weight:700" id="gpaCredits">0 credits</div>
+      </div>
+      <div class="mini-grid">
+        <div style="border:1px solid var(--line);border-radius:14px;padding:16px">
+          <h3 style="margin:0 0 10px;font-size:16px">🎯 What GPA do I need?</h3>
+          <label style="font-size:13px;font-weight:700">Current GPA <input class="light-input" id="curGpa" type="number" step="0.01" min="0" max="4" value="3.20" style="margin-top:4px"></label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+            <label style="font-size:13px;font-weight:700">Credits done <input class="light-input" id="curCredits" type="number" value="60"></label>
+            <label style="font-size:13px;font-weight:700">New credits <input class="light-input" id="newCredits" type="number" value="15"></label>
+          </div>
+          <label style="font-size:13px;font-weight:700;display:block;margin-top:8px">Target GPA <input class="light-input" id="targetGpa" type="number" step="0.01" min="0" max="4" value="3.50"></label>
+          <p id="targetOut" style="margin:12px 0 0;font-weight:700;color:var(--teal)">—</p>
+        </div>
+        <div style="border:1px solid var(--line);border-radius:14px;padding:16px">
+          <h3 style="margin:0 0 8px;font-size:16px">How GPA is weighted</h3>
+          <p style="color:var(--muted);font-size:14.5px;margin:0">GPA = Σ(grade points × credits) ÷ total credits. A 3-credit A (12 points) lifts you three times more than a 1-credit A — which is why protecting grades in high-credit courses matters most. Sleep matters here too: students who sleep in full cycles before exams consistently recall more than all-night crammers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COFFEE RATIO CALCULATOR -->
+  <section class="block" id="coffee">
+    <p class="kicker">New tool · For mornings</p>
+    <h2 class="sec">Coffee ratio calculator</h2>
+    <p class="sec-lede">Great coffee is a ratio, not a guess. Pick your brewer, pick a strength, and get exact coffee and water — in grams, ounces, tablespoons and cups. The “golden ratio” most cafés start from is 1:16.</p>
+    <div class="toolbox toolbox-coffee">
+      <label class="flabel">Brew method</label>
+      <div class="preset-row" id="coffeePresets">
+        <button class="preset" data-ratio="16">Pour Over · 1:16</button>
+        <button class="preset" data-ratio="17">Drip · 1:17</button>
+        <button class="preset" data-ratio="15">Chemex · 1:15</button>
+        <button class="preset" data-ratio="12">French Press · 1:12</button>
+        <button class="preset" data-ratio="13">AeroPress · 1:13</button>
+        <button class="preset" data-ratio="10">Moka Pot · 1:10</button>
+        <button class="preset" data-ratio="8">Cold Brew · 1:8</button>
+        <button class="preset" data-ratio="2">Espresso · 1:2</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div><label class="flabel" for="coffeeMode">I know my…</label><select id="coffeeMode" class="darksel" style="background:#17100A;border-color:#4A3520"><option value="coffee">Coffee amount</option><option value="water">Water amount</option></select></div>
+        <div><label class="flabel" for="coffeeAmount" id="coffeeAmountLabel">Coffee (grams)</label><input class="coffee-input" id="coffeeAmount" type="number" min="1" value="30"></div>
+      </div>
+      <div style="margin-top:14px"><label class="flabel" for="ratioRange">Ratio — 1 : <span id="ratioVal">16</span> &nbsp;·&nbsp; <span id="strengthLabel">Balanced</span></label><div class="slider-row" style="background:#17100A;border-color:#4A3520"><input type="range" id="ratioRange" min="2" max="20" step="1" value="16"><span class="slider-val">1:<span id="ratioVal2">16</span></span></div><p style="font-size:12.5px;color:#C9A87A;margin:6px 2px 0">Lower = stronger. 1:12 strong · 1:16 balanced · 1:18 lighter. Espresso lives at 1:2.</p></div>
+      <div class="coffee-grid" aria-live="polite">
+        <div class="coffee-out"><span>☕ Coffee needed</span><b id="outCoffee">30 g</b><span id="outCoffeeSub">≈ 3 tbsp · 1.06 oz</span></div>
+        <div class="coffee-out"><span>💧 Water needed</span><b id="outWater">480 ml</b><span id="outWaterSub">≈ 16.2 fl oz · 2 cups</span></div>
+        <div class="coffee-out"><span>☀️ Caffeine timing tip</span><b style="font-size:16px;font-family:inherit">Stop by midday</b><span>Caffeine’s half-life is 5–6 hours. A 3pm coffee still has half its caffeine at 8–9pm — use the sleep calculator above together with this one.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDES / ARTICLES -->
+  <section class="block" id="guides">
+    <p class="kicker">Sleep guides</p>
+    <h2 class="sec">Read &amp; sleep better</h2>
+    <p class="sec-lede">Original, practical guides written for the questions people actually search at 1am. Tap any guide to read it in full — no sign-up, no pop-ups.</p>
+
+    <details class="article">
+      <summary><div><span class="meta">Guide 1 · 4 min read</span><h3>Why you wake up tired even after 8 hours</h3><p>The mid-cycle problem, sleep debt, and 5 fixes that work this week.</p></div><span class="chev">+</span></summary>
+      <div class="body">
+        <p><strong>The short answer:</strong> 8 hours is a round number, not a biological one. Sleep runs in ~90-minute cycles, and 8 hours cuts the sixth cycle in half — often right in deep sleep. That’s why 7½ hours can leave you feeling clearer than 8.</p>
+        <p><strong>Four other common culprits:</strong></p>
+        <ul>
+          <li><strong>Sleep debt:</strong> one good night doesn’t repay a week of short ones. Debt clears over several consistent nights, not one lie-in.</li>
+          <li><strong>Inconsistent timing:</strong> shifting your wake time by 2+ hours on weekends creates “social jet lag” — Monday feels like flying across time zones.</li>
+          <li><strong>Alcohol:</strong> a nightcap fragments the second half of the night and suppresses REM, even if you fall asleep faster.</li>
+          <li><strong>Light &amp; screens:</strong> bright light late at night delays your body clock, so your “8 hours” starts later in your biological night than you think.</li>
+        </ul>
+        <p><strong>Try this week:</strong> pick a wake time, count back 5 or 6 cycles (use the calculator above), keep that wake time within 30 minutes every day — yes, weekends too — and get outdoor light within an hour of waking. Most people feel the difference by night four.</p>
+        <p><em>If you snore heavily, wake gasping, or stay exhausted despite 9 hours in bed, talk to a doctor — sleep apnoea is common, under-diagnosed, and very treatable.</em></p>
+      </div>
+    </details>
+
+    <details class="article">
+      <summary><div><span class="meta">Guide 2 · 5 min read</span><h3>The 90-minute rule, explained honestly</h3><p>What the science supports, where the rule is oversimplified, and how to use it well.</p></div><span class="chev">+</span></summary>
+      <div class="body">
+        <p><strong>The idea:</strong> sleep cycles average about 90 minutes, so timing sleep in multiples of 90 (4.5h, 6h, 7.5h, 9h) should place your wake-up at a light-sleep boundary.</p>
+        <p><strong>The honest caveat:</strong> real cycles vary — roughly 70 to 120 minutes between people, and they lengthen across the night. Nobody’s cycles are exactly 90:00 on a stopwatch. The rule is a useful heuristic, not a law of physiology, and any site that promises otherwise is overselling it.</p>
+        <p><strong>Why it still works for most people:</strong> even an approximate cycle boundary beats the alternative — an alarm set by a round-hours habit with no relationship to cycles at all. And the counting-back process makes you plan bedtime deliberately, which improves consistency, the single biggest driver of sleep quality.</p>
+        <p><strong>How to personalise it:</strong> try 7.5h for a week, then 9h, and note your 10am alertness (1–10) each day. If neither helps, your cycles may run long or short — shift in 15-minute steps until mornings feel easiest. You’re calibrating the rule to your own brain.</p>
+      </div>
+    </details>
+
+    <details class="article">
+      <summary><div><span class="meta">Guide 3 · 4 min read</span><h3>How to fix your sleep schedule in 3 nights</h3><p>A realistic reset for night owls, shift workers, and post-holiday chaos.</p></div><span class="chev">+</span></summary>
+      <div class="body">
+        <p><strong>Night 1 — anchor the morning.</strong> Set your target wake time and get up then, even if last night was rough. Get outside light within an hour, eat breakfast, and don’t nap after 3pm. You’ll be genuinely tired by evening — that’s the point.</p>
+        <p><strong>Night 2 — count back in cycles.</strong> From your wake time, count back 5–6 cycles with the calculator above and treat that as a non-negotiable bedtime. Dim lights an hour before, phone on charge outside the bedroom, room cool (around 18°C / 65°F suits most people).</p>
+        <p><strong>Night 3 — lock it in.</strong> Repeat exactly. Resist the weekend lie-in; sleeping in “to catch up” restarts the jet lag you just fixed. If you’re still wired at bedtime, move wake time earlier by 15 minutes per day rather than forcing an earlier bedtime you can’t sleep through.</p>
+        <p><strong>Shift workers:</strong> anchor sleep around your most consistent off-hours block, use blackout curtains and an eye mask for daytime sleep, and use the nap calculator for a full 90-minute cycle before a night shift.</p>
+      </div>
+    </details>
+
+    <details class="article">
+      <summary><div><span class="meta">Guide 4 · 3 min read</span><h3>10 small habits that outperform every sleep hack</h3><p>No gadgets, no supplements to buy — just the boring fundamentals that actually move the needle.</p></div><span class="chev">+</span></summary>
+      <div class="body">
+        <ul>
+          <li><strong>Same wake time daily</strong> — the master switch for your body clock.</li>
+          <li><strong>Morning daylight</strong> within an hour of waking, even on cloudy days.</li>
+          <li><strong>Caffeine curfew:</strong> none after midday if you’re sensitive — its half-life is 5–6 hours.</li>
+          <li><strong>Cool, dark, quiet room;</strong> blackout curtains beat any app.</li>
+          <li><strong>Bed = sleep:</strong> if you’re awake ~20 minutes, get up to a dim room until sleepy.</li>
+          <li><strong>Exercise regularly,</strong> but finish vigorous workouts 2–3 hours before bed.</li>
+          <li><strong>Wind-down ritual:</strong> shower, stretch, book — same order nightly.</li>
+          <li><strong>Limit naps</strong> to 20 or 90 minutes, never after 3pm.</li>
+          <li><strong>Watch alcohol:</strong> it sedates, but it fragments.</li>
+          <li><strong>Write tomorrow’s list</strong> before bed to park racing thoughts.</li>
+        </ul>
+        <p>None of these is exciting. All of them together outperform any single product — which is why this site sells you nothing.</p>
+      </div>
+    </details>
+
+    <details class="article">
+      <summary><div><span class="meta">Guide 5 · 4 min read · New</span><h3>Sleep for shift workers: a plan that actually fits rotating shifts</h3><p>Anchor sleep, strategic naps, and light — for nights, earlies, and everything in between.</p></div><span class="chev">+</span></summary>
+      <div class="body">
+        <p><strong>Anchor sleep:</strong> keep one 4-hour block at the same time every day, even on days off, and top it up with a second block to reach 5–6 cycles total. Your body clock can hold onto an anchor even when the rest of your schedule rotates.</p>
+        <p><strong>Before a night shift:</strong> take one full 90-minute nap (use the nap calculator above) ending 30 minutes before you leave. It beats a 20-minute doze when you face a full night.</p>
+        <p><strong>Light is your lever:</strong> bright light early in a night shift, sunglasses on the morning commute home, blackout curtains and a cool room for daytime sleep. Tell household members your sleep block is non-negotiable — fragmented daytime sleep is the shift worker’s biggest hidden debt.</p>
+      </div>
+    </details>
+
+    <details class="article">
+      <summary><div><span class="meta">Guide 6 · 3 min read · New</span><h3>Coffee, GPA &amp; sleep: the student triangle</h3><p>Why your brew ratio, your bedtime, and your grades are the same problem.</p></div><span class="chev">+</span></summary>
+      <div class="body">
+        <p>Caffeine blocks adenosine — the chemical that builds sleep pressure — for 5–6 hours per half-life. A strong 1:12 French press at 4pm can still be half-active at 10pm, pushing your first deep cycle later and cutting total cycles before a 7am lecture.</p>
+        <p><strong>The fix students actually keep:</strong> front-load coffee before noon (use the ratio calculator to make one great cup instead of three weak ones), protect a 5- or 6-cycle night before study days, and use a 20-minute nap — not a second coffee — for the afternoon slump. Your GPA planner above will thank you at finals.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ABOUT / PRIVACY / CONTACT -->
+  <section class="block" id="about">
+    <p class="kicker">About this site</p>
+    <h2 class="sec">About, privacy &amp; contact</h2>
+    <div class="cards3">
+      <div class="card"><h3>About</h3><p>Three free, no-sign-up calculators — sleep cycles, GPA, and coffee ratio — plus original guides. Everything runs in your browser. Built to answer one question instantly and well, with no account and no paywall.</p></div>
+      <div class="card"><h3>Privacy</h3><p>These calculators collect nothing. Your times, grades and coffee amounts never leave your device — there is no server, no database, and no tracking built into the tools themselves. If display ads are added later, this section will be updated to name the provider and its policy before ads go live.</p></div>
+      <div class="card"><h3>Contact &amp; corrections</h3><p>Spotted a wrong time, grade scale, or ratio? Sleep guidance follows CDC &amp; National Sleep Foundation recommendations; GPA uses the standard US 4.0 scale (your school may vary — check its handbook). Corrections are welcome via the site owner.</p></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here at 1am, answered plainly.</p>
+
+    <details class="faq"><summary>How long is a sleep cycle?<span>+</span></summary><div class="a">About 90 minutes on average, moving through light sleep (N1–N2), deep sleep (N3), and REM dream sleep. Individual cycles range from roughly 70 to 120 minutes and get longer later in the night.</div></details>
+    <details class="faq"><summary>Is 6 hours of sleep enough?<span>+</span></summary><div class="a">6 hours is 4 full cycles — better timed than a mid-cycle 6½ hours, but below the 7–9 hours most adults need. Occasionally it’s fine; chronically it accumulates as sleep debt affecting mood, focus, and immunity.</div></details>
+    <details class="faq"><summary>If I go to bed at 11pm, when should I wake up?<span>+</span></summary><div class="a">Add ~15 minutes to fall asleep, then count cycles: 5 cycles → <strong>6:45am</strong> (7h 30m asleep), 6 cycles → <strong>8:15am</strong> (9h asleep). Try it in the calculator above with your own times.</div></details>
+    <details class="faq"><summary>What’s the best time to wake up?<span>+</span></summary><div class="a">There’s no universal best clock time — the best wake time is at the end of a complete cycle, at a consistent time daily, after 5–6 cycles. A 6:00am wake-up after 5 full cycles beats a 7:00am wake-up that cuts a cycle in half.</div></details>
+    <details class="faq"><summary>Should I count the time it takes to fall asleep?<span>+</span></summary><div class="a">Yes — that’s why this calculator has the slider. Most people take 10–20 minutes. If you regularly take over 30 minutes, or fall asleep instantly every night (a sign of exhaustion), adjust and look at the habits guide above.</div></details>
+    <details class="faq"><summary>Is this calculator medical advice?<span>+</span></summary><div class="a">No. It’s an educational tool based on average sleep-cycle lengths. Persistent insomnia, loud snoring, or daytime sleepiness despite enough time in bed deserves a conversation with a clinician.</div></details>
+    <details class="faq"><summary>How is GPA calculated?<span>+</span></summary><div class="a">Multiply each grade’s points (A=4.0, B=3.0…) by its credits, add them all, divide by total credits. Try it live in the <a href="#gpa">GPA calculator</a> above — add or remove courses and it updates instantly.</div></details>
+    <details class="faq"><summary>What is the best coffee-to-water ratio?<span>+</span></summary><div class="a">Start at <strong>1:16</strong> (e.g. 30g coffee to 480ml water) for pour over. Go stronger at 1:12–1:13 for French press / AeroPress, lighter at 1:17 for drip, and 1:2 for espresso. Adjust one step at a time in the <a href="#coffee">coffee ratio calculator</a>.</div></details>
+    <details class="faq"><summary>Can I change the 90-minute cycle length?<span>+</span></summary><div class="a">Yes — that’s new. Use the “Your cycle length” slider (80–110 min) in the sleep calculator. If 7½ hours at 90 min never feels right, your personal cycle may run shorter or longer.</div></details>
+  </section>
+
+  <!-- PLAYBOOK (owner-facing, transparent) -->
+  <section class="block" id="playbook">
+    <p class="kicker">Behind the site</p>
+    <h2 class="sec">The plan behind this free site</h2>
+    <div class="playbook">
+      <div class="pb-grid">
+        <div>
+          <h3>💡 Why this niche</h3>
+          <p>People search for “sleep cycle calculator”, “sleep calculator”, and “if I go to bed now when should I wake up” every night with a clear, urgent intent that one simple free tool can fully satisfy. That intent-to-tool match is the ideal shape for organic search — no account, no paywall, just an instant answer.</p>
+          <h3 style="margin-top:18px">🎯 Traffic strategy</h3>
+          <ul>
+            <li>One fast page targeting the head term + the calculator above the fold</li>
+            <li>Guides targeting long-tail searches (“why do I wake up tired after 8 hours”)</li>
+            <li>FAQ structured data for rich results; fully mobile-first</li>
+            <li>New guide added regularly; seasonal pushes (daylight saving, back-to-school, New Year)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>💰 Planned monetisation — not yet live</h3>
+          <p style="margin:4px 0 6px">No ads or affiliate links run on this page today. The plan, once traffic justifies it:</p>
+          <ul>
+            <li><strong>Display ads</strong> (e.g. Google AdSense) — placed beside content, never over the calculator, never deceptive</li>
+            <li><strong>Affiliate links</strong>, clearly labelled, only for products mentioned in guides (e.g. blackout curtains, eye masks)</li>
+            <li>Zero paid APIs, hosting, or software required to run the tool itself</li>
+          </ul>
+          <h3 style="margin-top:18px">🤖 Kept fresh, automatically</h3>
+          <ul>
+            <li>Nap &amp; “sleep now” times compute live from the visitor’s clock — content never goes stale</li>
+            <li>Review guides quarterly against CDC / National Sleep Foundation guidance</li>
+            <li>Track rankings for the target keywords and expand whichever guide gains traction</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>🌙🎓☕ Sleep · GPA · Coffee calculators — free forever. Educational tools, not medical advice.</span>
+    <span>Sources: CDC &amp; National Sleep Foundation (sleep) · Standard US 4.0 scale (GPA) · 1:16 golden ratio (coffee).</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var mode = 'wake';
+  var timeInput = document.getElementById('timeInput');
+  var fallRange = document.getElementById('fallRange');
+  var fallVal = document.getElementById('fallVal');
+  var cycleRange = document.getElementById('cycleRange');
+  var cycleVal = document.getElementById('cycleVal');
+  var ageSelect = document.getElementById('ageSelect');
+  var ageHint = document.getElementById('ageHint');
+  var timeLabel = document.getElementById('timeLabel');
+  var grid = document.getElementById('resultsGrid');
+  var title = document.getElementById('resultsTitle');
+  var hint = document.getElementById('resultsHint');
+  var note = document.getElementById('resultsNote');
+  var AGE_BEST = { adult:[5,6], teen:[6], child:[6], older:[5], all:[5,6] };
+  var AGE_NOTE = { adult:'Gold = best for adults: 5–6 cycles (7½–9h at 90 min).', teen:'Gold = best for teens: 6 cycles. Teens need 8–10 hours — 5 cycles is a floor, not a target.', child:'Gold = best for children: 6 cycles. Children need 9–12 hours, so favour the longest option.', older:'Gold = best for older adults: 5 cycles (about 7½h at 90 min).', all:'Gold = the usual adult sweet spot: 5–6 cycles.' };
+  function getCycle(){ return cycleRange ? parseInt(cycleRange.value,10) : 90; }
+  function getBest(){ var v = ageSelect ? ageSelect.value : 'adult'; return AGE_BEST[v] || [5,6]; }
+
+  function fmt(date){
+    var h = date.getHours(), m = date.getMinutes();
+    var ampm = h >= 12 ? 'PM' : 'AM';
+    var h12 = h % 12; if(h12 === 0) h12 = 12;
+    return h12 + ':' + (m < 10 ? '0' : '') + m + ' ' + ampm;
+  }
+  function dayTag(date, ref){
+    var d = new Date(date); d.setHours(0,0,0,0);
+    var r = new Date(ref); r.setHours(0,0,0,0);
+    var diff = Math.round((d - r) / 86400000);
+    if(diff === -1) return ' · tonight';
+    if(diff === 1) return ' · tomorrow';
+    if(diff === 0) return '';
+    return '';
+  }
+  function parseTime(){
+    var v = timeInput.value || '06:30';
+    var parts = v.split(':');
+    var now = new Date();
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate(), parseInt(parts[0],10), parseInt(parts[1],10), 0, 0);
+    return d;
+  }
+  function hoursLabel(mins){
+    var h = Math.floor(mins/60), m = mins % 60;
+    return h + 'h' + (m ? ' ' + m + 'm' : '') + ' of sleep';
+  }
+
+  function render(){
+    var fall = parseInt(fallRange.value,10);
+    var CYCLE = getCycle();
+    fallVal.textContent = fall + ' min';
+    if(cycleVal) cycleVal.textContent = CYCLE + ' min';
+    if(ageHint && ageSelect) ageHint.textContent = AGE_NOTE[ageSelect.value] || AGE_NOTE.adult;
+    var base = parseTime();
+    grid.innerHTML = '';
+    var bestNote = '';
+    var best = getBest();
+    if(mode === 'wake'){
+      title.textContent = 'Go to bed at one of these times:';
+      hint.textContent = 'to wake at ' + fmt(base) + ' · ' + CYCLE + '-min cycles';
+      [6,5,4,3].forEach(function(c){
+        var t = new Date(base.getTime() - (fall + c*CYCLE) * 60000);
+        addCard(t, c, base, CYCLE);
+      });
+      bestNote = '<b>Best bet for you:</b> the gold option(s) match your age group at a ' + CYCLE + '-minute cycle. The 3-cycle option is for emergencies only.';
+    } else {
+      title.textContent = 'Set your alarm for one of these times:';
+      hint.textContent = 'if you\'re in bed at ' + fmt(base) + ' · ' + CYCLE + '-min cycles';
+      [6,5,4,3].forEach(function(c){
+        var t = new Date(base.getTime() + (fall + c*CYCLE) * 60000);
+        addCard(t, c, base, CYCLE);
+      });
+      bestNote = '<b>Best bet for you:</b> aim for the gold wake time(s) for your age group. Waking at a cycle boundary is what makes the difference.';
+    }
+    note.innerHTML = bestNote + ' All times include your <b>' + fall + ' minutes</b> to fall asleep. Verified check at defaults (6:30 AM wake, 15 min, 90-min cycles, adult): 9:15 PM / 10:45 PM / 12:15 AM / 1:45 AM.';
+  }
+
+  function addCard(t, cycles, ref, CYCLE){
+    CYCLE = CYCLE || getCycle();
+    var div = document.createElement('div');
+    var isBest = getBest().indexOf(cycles) !== -1;
+    var isShort = (cycles === 3);
+    div.className = 'rcard' + (isBest ? ' best' : '');
+    var badge = isBest ? '<span class="badge gold">★ Recommended for you</span>'
+              : isShort ? '<span class="badge short">Short night</span>'
+              : '<span class="badge">Minimum</span>';
+    div.innerHTML = '<div class="time">' + fmt(t) + '</div>' +
+      '<div class="cyc">' + cycles + ' sleep cycles' + dayTag(t, ref) + '</div>' +
+      '<div class="hrs">' + hoursLabel(cycles*CYCLE) + '</div>' + badge;
+    grid.appendChild(div);
+  }
+
+  function setMode(m){
+    mode = m;
+    document.getElementById('modeWake').setAttribute('aria-pressed', m==='wake' ? 'true' : 'false');
+    document.getElementById('modeBed').setAttribute('aria-pressed', m==='bed' ? 'true' : 'false');
+    timeLabel.textContent = m==='wake' ? 'Wake-up time' : 'Bedtime';
+    render();
+  }
+  document.getElementById('modeWake').addEventListener('click', function(){ setMode('wake'); });
+  document.getElementById('modeBed').addEventListener('click', function(){ setMode('bed'); });
+  document.getElementById('calcBtn').addEventListener('click', render);
+  timeInput.addEventListener('change', render);
+  timeInput.addEventListener('input', render);
+  fallRange.addEventListener('input', render);
+  if(cycleRange) cycleRange.addEventListener('input', render);
+  if(ageSelect) ageSelect.addEventListener('change', render);
+
+  function setTimeTo(d){
+    var h = d.getHours(), m = d.getMinutes();
+    timeInput.value = (h<10?'0':'') + h + ':' + (m<10?'0':'') + m;
+  }
+  document.getElementById('sleepNowBtn').addEventListener('click', function(){
+    setMode('bed'); setTimeTo(new Date()); render();
+    document.getElementById('results').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+  document.getElementById('wakeNowBtn').addEventListener('click', function(){
+    setMode('wake'); setTimeTo(new Date()); render();
+    document.getElementById('results').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  function renderNaps(){
+    var now = new Date();
+    var n20 = new Date(now.getTime() + (10 + 20) * 60000);
+    var n30 = new Date(now.getTime() + (10 + 30) * 60000);
+    var n90 = new Date(now.getTime() + (10 + 90) * 60000);
+    document.getElementById('nap20').textContent = 'Wake at ' + fmt(n20);
+    var el30 = document.getElementById('nap30'); if(el30) el30.textContent = 'Wake at ' + fmt(n30) + ' — avoid';
+    document.getElementById('nap90').textContent = 'Wake at ' + fmt(n90);
+  }
+  document.getElementById('napRefresh').addEventListener('click', renderNaps);
+
+  /* ---- GPA Calculator ---- */
+  var GRADE_POINTS = {'A':4.0,'A-':3.7,'B+':3.3,'B':3.0,'B-':2.7,'C+':2.3,'C':2.0,'C-':1.7,'D+':1.3,'D':1.0,'F':0.0};
+  var GRADE_KEYS = ['A','A-','B+','B','B-','C+','C','C-','D+','D','F'];
+  var gpaRowsEl = document.getElementById('gpaRows');
+  function gpaRow(name, credits, grade){
+    var row = document.createElement('div'); row.className='gpa-row';
+    var opts = GRADE_KEYS.map(function(g){ return '<option value="'+g+'"'+(g===grade?' selected':'')+'>'+g+' ('+GRADE_POINTS[g].toFixed(1)+')</option>'; }).join('');
+    row.innerHTML = '<input type="text" placeholder="Course name" value="'+(name||'')+'" aria-label="Course name"><input type="number" min="0" step="0.5" value="'+credits+'" aria-label="Credits"><select aria-label="Grade">'+opts+'</select><button class="rm" aria-label="Remove course">×</button>';
+    row.querySelector('.rm').addEventListener('click', function(){ row.remove(); calcGpa(); });
+    row.querySelectorAll('input,select').forEach(function(el){ el.addEventListener('input', calcGpa); el.addEventListener('change', calcGpa); });
+    return row;
+  }
+  function calcGpa(){
+    if(!gpaRowsEl) return;
+    var total=0, points=0, count=0;
+    gpaRowsEl.querySelectorAll('.gpa-row').forEach(function(r){
+      var ins=r.querySelectorAll('input,select'); var cr=parseFloat(ins[1].value)||0; var gr=ins[2].value;
+      if(cr>0){ total+=cr; points+=cr*(GRADE_POINTS[gr]||0); count++; }
+    });
+    var res=document.getElementById('gpaResult'), sum=document.getElementById('gpaSummary'), crEl=document.getElementById('gpaCredits');
+    if(total===0){ res.textContent='—'; sum.textContent='Add at least one graded course.'; crEl.textContent='0 credits'; return; }
+    var gpa=points/total; res.textContent=gpa.toFixed(2);
+    crEl.textContent=total+' credits · '+count+' course'+(count===1?'':'s');
+    sum.textContent = gpa>=3.7 ? 'Excellent — Dean\u2019s List territory at most schools.' : gpa>=3.0 ? 'Solid — above a B average.' : gpa>=2.0 ? 'Passing — focus next credits on your highest-credit courses.' : 'Below 2.0 — prioritise support and a lighter load if you can.';
+    calcTarget();
+  }
+  function calcTarget(){
+    var out=document.getElementById('targetOut'); if(!out) return;
+    var cur=parseFloat(document.getElementById('curGpa').value)||0, cc=parseFloat(document.getElementById('curCredits').value)||0, nc=parseFloat(document.getElementById('newCredits').value)||0, tg=parseFloat(document.getElementById('targetGpa').value)||0;
+    if(!nc){ out.textContent='Add new credits to see what you need.'; return; }
+    var need=((tg*(cc+nc))-(cur*cc))/nc;
+    if(need>4.0) out.textContent='You would need a '+need.toFixed(2)+' — above 4.0, so that target isn\u2019t reachable in '+nc+' credits alone. Try more credits or a closer target.';
+    else if(need<0) out.textContent='You\u2019re already above that target — even a 0.00 term keeps you there.';
+    else out.textContent='You need to average '+need.toFixed(2)+' across your next '+nc+' credits to reach '+tg.toFixed(2)+'.';
+  }
+  function resetGpa(){
+    if(!gpaRowsEl) return; gpaRowsEl.innerHTML='';
+    gpaRowsEl.appendChild(gpaRow('Biology',3,'A'));
+    gpaRowsEl.appendChild(gpaRow('English',3,'B+'));
+    gpaRowsEl.appendChild(gpaRow('Maths',4,'B'));
+    gpaRowsEl.appendChild(gpaRow('History',3,'A-'));
+    calcGpa();
+  }
+  if(gpaRowsEl){
+    document.getElementById('addCourse').addEventListener('click', function(){ gpaRowsEl.appendChild(gpaRow('',3,'B')); calcGpa(); });
+    document.getElementById('resetGpa').addEventListener('click', resetGpa);
+    ['curGpa','curCredits','newCredits','targetGpa'].forEach(function(id){ document.getElementById(id).addEventListener('input', calcTarget); });
+    resetGpa();
+  }
+
+  /* ---- Coffee Ratio Calculator ---- */
+  var ratioRange=document.getElementById('ratioRange'), coffeeAmount=document.getElementById('coffeeAmount'), coffeeMode=document.getElementById('coffeeMode');
+  function strength(r){ return r<=4?'Espresso strength':r<=10?'Very strong':r<=13?'Strong':r<=17?'Balanced':'Light & delicate'; }
+  function calcCoffee(){
+    if(!ratioRange) return;
+    var ratio=parseInt(ratioRange.value,10); var amt=parseFloat(coffeeAmount.value)||0;
+    document.getElementById('ratioVal').textContent=ratio; document.getElementById('ratioVal2').textContent=ratio;
+    document.getElementById('strengthLabel').textContent=strength(ratio);
+    document.getElementById('coffeeAmountLabel').textContent = coffeeMode.value==='coffee' ? 'Coffee (grams)' : 'Water (ml)';
+    var coffee, water;
+    if(coffeeMode.value==='coffee'){ coffee=amt; water=amt*ratio; } else { water=amt; coffee=ratio?amt/ratio:0; }
+    document.getElementById('outCoffee').textContent=(Math.round(coffee*10)/10)+' g';
+    document.getElementById('outCoffeeSub').textContent='≈ '+(Math.round((coffee/10)*10)/10)+' tbsp · '+(coffee/28.35).toFixed(2)+' oz';
+    document.getElementById('outWater').textContent=Math.round(water)+' ml';
+    document.getElementById('outWaterSub').textContent='≈ '+(water/29.57).toFixed(1)+' fl oz · '+(water/240).toFixed(1)+' cups';
+  }
+  if(ratioRange){
+    ratioRange.addEventListener('input', calcCoffee);
+    coffeeAmount.addEventListener('input', calcCoffee);
+    coffeeMode.addEventListener('change', calcCoffee);
+    document.querySelectorAll('#coffeePresets .preset').forEach(function(b){
+      if(parseInt(b.getAttribute('data-ratio'),10)===16) b.setAttribute('aria-pressed','true');
+      b.addEventListener('click', function(){
+        document.querySelectorAll('#coffeePresets .preset').forEach(function(x){ x.removeAttribute('aria-pressed'); });
+        b.setAttribute('aria-pressed','true'); ratioRange.value=b.getAttribute('data-ratio'); calcCoffee();
+      });
+    });
+    calcCoffee();
+  }
+
+  render();
+  renderNaps();
+})();
+</script>
+</body>
+</html>
