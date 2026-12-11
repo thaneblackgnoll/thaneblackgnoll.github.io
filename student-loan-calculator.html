@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- MileMoneyStudio calculator page — see BUILDER_SPEC.md for the build rules. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Student loan calculator | MileMoneyStudio</title>
+<meta name="description" content="Free student loan calculator: monthly payment, total interest and total paid on a fixed-rate student loan.">
+<meta property="og:title" content="Student loan calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free student loan calculator: monthly payment, total interest and total paid on a fixed-rate student loan.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/student-loan-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/student-loan-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Student loan calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free student loan calculator: monthly payment, total interest and total paid on a fixed-rate student loan.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Your student loan, <em>decoded</em></h1>
+    <p class="lede">Enter your loan balance, interest rate and repayment term to see your monthly payment and exactly how much interest you'll pay over the life of the loan.</p>
+    <div class="trust"><span>Standard amortisation formula</span><span>Federal &amp; private loans</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Student loan calculator</h2>
+    <p class="sub">Enter your loan balance, interest rate and repayment term to see your monthly payment and exactly how much interest you'll pay over the life of the loan.</p>
+<div class="controls" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field" style="margin-top:0"><label class="flabel" for="loan">Loan balance ($)</label><input class="input-dark input-mono" type="number" id="loan" value="30000" min="0" step="500"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="apr">Interest rate — APR (%)</label><input class="input-dark input-mono" type="number" id="apr" value="5.5" min="0" step="0.1"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="years">Repayment term (years)</label><input class="input-dark input-mono" type="number" id="years" value="10" min="1" max="30" step="1"></div>
+    </div>
+    <button class="btn" id="calcBtn" type="button" style="margin-top:16px">Calculate &rarr;</button>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Enter your numbers above — results update instantly.</div>
+    </div>
+    <p class="note" style="margin-top:14px">This calculator gives an estimate for planning. It is not financial advice — check the exact terms with your lender or adviser.</p>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">How the payment is worked out</p>
+    <h2 class="sec">How the student loan calculator works</h2>
+    <p class="sec-lede">A fixed-rate loan is repaid in equal monthly instalments. Each payment covers that month's interest first, and the rest reduces the balance.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>The amortisation formula</h3><p>Monthly payment M = P&middot;r(1+r)^n &divide; ((1+r)^n &minus; 1), where P is the balance, r the monthly rate (APR &divide; 12) and n the number of payments.</p></div><div class="card"><span class="num">02</span><h3>Interest first, then principal</h3><p>Early payments are mostly interest; as the balance falls, more of each payment goes to principal, so the loan pays off faster near the end.</p></div><div class="card"><span class="num">03</span><h3>Longer term, smaller payment — more interest</h3><p>Stretching a loan from 10 to 20 years cuts the monthly payment but roughly doubles the total interest, because you pay interest for twice as long.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">The numbers below were worked out by hand and checked — try them in the calculator above and you will get the same answers.</p>
+    <p><strong>$30,000</strong> borrowed at <strong>5.5% APR</strong> over <strong>10 years</strong> (120 monthly payments).</p>
+    <p>Monthly rate r = 0.055 &divide; 12 = 0.004583. Payment M = 30,000 &times; 0.004583 &times; (1.004583)<sup>120</sup> &divide; ((1.004583)<sup>120</sup> &minus; 1) = <strong>$325.58</strong>.</p>
+    <p>Total paid = $325.58 &times; 120 = <strong>$39,069.46</strong>, so total interest = $39,069.46 &minus; $30,000 = <strong>$9,069.46</strong>.</p>
+    <p class="formula">M = P&middot;r(1+r)<sup>n</sup> &divide; ((1+r)<sup>n</sup> &minus; 1)</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+<details class="faq"><summary>How much is the monthly payment on a $30,000 student loan?<span>+</span></summary><div class="a">At 5.5% APR over 10 years, $325.58 a month — $39,069.46 in total, of which $9,069.46 is interest. A longer term lowers the payment but raises the total interest.</div></details>
+    <details class="faq"><summary>Does paying extra actually help?<span>+</span></summary><div class="a">Yes — every extra dollar goes straight to principal, which cuts the interest charged in every following month and shortens the loan. Even $50 extra a month can save hundreds in interest on a typical loan.</div></details>
+    <details class="faq"><summary>Are federal and private student loans calculated the same way?<span>+</span></summary><div class="a">The payment maths is the same for any fixed-rate loan. What differs is the terms: federal loans offer fixed rates, deferment, and income-driven repayment; private loans vary by lender and may have variable rates.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Student loan calculator, free forever.</span>
+    <span>Sources: Standard loan amortisation formula; U.S. Department of Education (studentaid.gov) loan terms.</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  <!-- VERIFIED-EXAMPLE: $30,000 loan, 5.5% APR, 10-year term => monthly payment $325.58, total paid $39,069.46, total interest $9,069.46 -->
+  /* CALC-LOGIC-START */
+function calcStudentLoan(balance, aprPct, years){
+  var n = Math.round(years * 12);
+  var r = aprPct / 100 / 12;
+  var monthly = r === 0 ? balance / n : balance * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+  var total = monthly * n;
+  return {monthly: monthly, total: total, interest: total - balance, payments: n};
+}
+/* CALC-LOGIC-END */
+  function fmt$(n){ return '$' + n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function update(){
+    var v = function(id){ return parseFloat(document.getElementById(id).value); };
+    var bal=v('loan'), apr=v('apr'), yrs=v('years');
+    var grid = document.getElementById('resultsGrid'), note = document.getElementById('resultsNote');
+    if ([bal,apr,yrs].some(function(x){ return isNaN(x) || x < 0; }) || bal <= 0 || yrs <= 0){
+      grid.innerHTML = ''; note.textContent = 'Enter a loan balance above $0, an APR of 0% or more, and a term of at least 1 year.'; return;
+    }
+    var r = calcStudentLoan(bal, apr, yrs);
+    grid.innerHTML =
+      '<div class="rcard best"><span class="badge gold">Monthly payment</span><div class="big">' + fmt$(r.monthly) + '</div><p>fixed payment, ' + r.payments + ' payments</p></div>' +
+      '<div class="rcard"><span class="badge">Total interest</span><div class="big">' + fmt$(r.interest) + '</div><p>interest over the life of the loan</p></div>' +
+      '<div class="rcard"><span class="badge">Total paid</span><div class="big">' + fmt$(r.total) + '</div><p>principal + interest</p></div>';
+    note.textContent = 'Assumes a fixed rate, equal monthly payments and no extra payments, fees or deferment. Federal loans may offer income-driven plans with different payments.';
+  }
+  ['input','change'].forEach(function(ev){
+    document.querySelectorAll('#calculator input, #calculator select').forEach(function(el){ el.addEventListener(ev, update); });
+  });
+  document.getElementById('calcBtn').addEventListener('click', update);
+  update();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked the tool name and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher already in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Target Heart Rate Calculator | MileMoneyStudio</title>
+<meta name="description" content="Find your max heart rate and target training zones — fat-burn, cardio and peak — from your age and resting heart rate.">
+<meta property="og:title" content="Target Heart Rate Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Find your max heart rate and target training zones — fat-burn, cardio and peak — from your age and resting heart rate.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/target-heart-rate-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/target-heart-rate-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Target Heart Rate Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Find your max heart rate and target training zones — fat-burn, cardio and peak — from your age and resting heart rate.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Train at the <em>right</em> heart rate</h1>
+    <p class="lede">Enter your age and resting heart rate to find your maximum heart rate and the five training zones, so every workout hits the intensity you intended.</p>
+    <div class="trust"><span>220 − age max HR</span><span>Karvonen &amp; % of max zones</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Target Heart Rate Calculator</h2>
+    <p class="sub">Maximum heart rate and training zones from age and resting heart rate.</p>
+<div class="controls" style="display:grid;grid-template-columns:1fr 1fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0"><label class="flabel" for="age">Age (years)</label><input class="input-dark input-mono" type="number" id="age" value="40" min="10" max="100"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="resting">Resting heart rate (bpm)</label><input class="input-dark input-mono" type="number" id="resting" value="60" min="30" max="120"></div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your heart-rate zones</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"><!-- result cards go here, class="rcard" --></div>
+      <div class="note" id="resultsNote">Zones use % of maximum heart rate (220 − age). Karvonen uses heart-rate reserve: resting + % × (max − resting). These are estimates for healthy adults — not medical advice; talk to a doctor before starting intense exercise.</div>
+    </div>
+  </div>
+
+    <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The method</p>
+    <h2 class="sec">How target heart rate works</h2>
+    <p class="sec-lede">Your maximum heart rate falls with age, and training zones are slices of that maximum. The Karvonen method personalises them further using your resting rate.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Maximum heart rate</h3><p>The classic estimate is 220 − your age. At 40 that gives 180 bpm. It is a population average — individuals vary by about ±10 bpm.</p></div><div class="card"><span class="num">02</span><h3>Five training zones</h3><p>Zone 1 (50–60%) is easy recovery, Zone 2 (60–70%) is the fat-burn zone, Zone 3 (70–80%) is cardio, Zone 4 (80–90%) is hard, and Zone 5 (90–100%) is peak effort.</p></div><div class="card"><span class="num">03</span><h3>Karvonen, personalised</h3><p>Heart-rate reserve is max minus resting. Adding a percentage of that reserve to your resting rate gives a target tuned to your fitness — fitter people have a lower resting rate and a wider reserve.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">The example below was hand-computed and verified — try the same inputs in the calculator above and you will get the same answers.</p>
+    <div class="toolbox">
+    <p>Take a 40-year-old with a resting heart rate of 60 bpm.</p><p class="formula">Max HR = 220 − 40 = <b>180 bpm</b></p><p>Fat-burn zone (60–70% of max): 0.60 × 180 = <b>108 bpm</b> to 0.70 × 180 = <b>126 bpm</b>. Cardio zone (70–80%): <b>126–144 bpm</b>. Peak zone (90–100%): <b>162–180 bpm</b>.</p><p>Karvonen at 70%: 60 + 0.70 × (180 − 60) = 60 + 84 = <b>144 bpm</b>.</p>
+    </div>
+  </section>
+
+    <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>What is a good target heart rate?<span>+</span></summary><div class="a">For moderate exercise, aim for 50–70% of your maximum — 90–126 bpm at age 40. For vigorous exercise, 70–85% — 126–153 bpm. The calculator shows all five zones so you can pick the one that matches your goal.</div></details>
+    <details class="faq"><summary>Is 220 − age accurate?<span>+</span></summary><div class="a">It is a useful estimate, accurate to roughly ±10 bpm for most people. Newer formulas (e.g. 208 − 0.7 × age) give similar results — at 40, 208 − 28 = 180 bpm, the same as 220 − age.</div></details>
+    <details class="faq"><summary>What is the fat-burn zone?<span>+</span></summary><div class="a">60–70% of max heart rate (108–126 bpm at age 40). A higher share of calories burned there comes from fat, but higher-intensity work burns more calories overall, so total fat loss depends on total energy burned.</div></details>
+    </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Target Heart Rate Calculator calculator, free forever.</span>
+    <span>Sources: American Heart Association target heart-rate zones; Fox et al. (1971) 220 − age; Karvonen method.</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* Calculator logic is in the separate script before the closing body tag. */
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: Age 40, resting HR 60 bpm => max HR 180 bpm; fat-burn zone 108-126 bpm; cardio zone 126-144 bpm; peak zone 162-180 bpm; Karvonen 70% = 144 bpm -->
+/* CALC-LOGIC-START */
+function calcTargetHR(age, resting){
+  var maxHR = 220 - age;
+  var reserve = maxHR - resting;
+  function zone(lo, hi){ return {lo: Math.round(maxHR*lo/100), hi: Math.round(maxHR*hi/100)}; }
+  return {maxHR: maxHR, reserve: reserve,
+    z1: zone(50,60), z2: zone(60,70), z3: zone(70,80), z4: zone(80,90), z5: zone(90,100),
+    karvonen70: Math.round(resting + 0.70*reserve), karvonen50: Math.round(resting + 0.50*reserve), karvonen85: Math.round(resting + 0.85*reserve)};
+}
+/* CALC-LOGIC-END */
+(function(){
+function fmtZone(z){ return z.lo + "–" + z.hi + " bpm"; }
+  function update(){
+    var age = parseFloat(document.getElementById('age').value);
+    var resting = parseFloat(document.getElementById('resting').value);
+    var grid = document.getElementById('resultsGrid');
+    if(!(age>0) || !(resting>0) || age>110){ grid.innerHTML='<div class="rcard"><span>Enter an age and a resting heart rate to see your zones.</span></div>'; return; }
+    var r = calcTargetHR(age, resting);
+    grid.innerHTML =
+      '<div class="rcard best"><span>Maximum heart rate</span><b>'+r.maxHR+' bpm</b><span>220 − '+age+'</span></div>'
+      +'<div class="rcard"><span>Fat-burn zone (60–70%)</span><b>'+fmtZone(r.z2)+'</b><span>Zone 2</span></div>'
+      +'<div class="rcard"><span>Cardio zone (70–80%)</span><b>'+fmtZone(r.z3)+'</b><span>Zone 3</span></div>'
+      +'<div class="rcard"><span>Peak zone (90–100%)</span><b>'+fmtZone(r.z5)+'</b><span>Zone 5</span></div>'
+      +'<div class="rcard"><span>Karvonen 70% target</span><b>'+r.karvonen70+' bpm</b><span>resting + 70% of reserve</span></div>'
+      +'<div class="rcard"><span>All zones</span><b>Z1 '+fmtZone(r.z1)+'</b><span>Z4 '+fmtZone(r.z4)+'</span></div>';
+  }
+  document.getElementById('calcBtn').addEventListener('click', update);
+  document.getElementById('age').addEventListener('input', update);
+  document.getElementById('resting').addEventListener('input', update);
+  update();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

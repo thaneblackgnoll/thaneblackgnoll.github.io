@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Tire size calculator | MileMoneyStudio</title>
+<meta name="description" content="Tire size calculator: diameter, circumference, revs per mile and speedometer error from a tyre code. Free, instant, no sign-up.">
+<meta property="og:title" content="Tire size calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Tire size calculator: diameter, circumference, revs per mile and speedometer error from a tyre code. Free, instant, no sign-up.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/tire-size-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/tire-size-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Tire size calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Tire size calculator: diameter, circumference, revs per mile and speedometer error from a tyre code. Free, instant, no sign-up.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Will the new <em>tyres</em> fit — and lie to your speedo?</h1>
+    <p class="lede">Enter your current and new tyre codes and compare diameter, circumference, revs per mile and the speedometer error.</p>
+    <div class="trust"><span>Diameter and revs per mile</span><span>Speedometer error at any speed</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Tire size calculator</h2>
+    <p class="sub">Diameter, circumference, revs/mile and speedometer error from tyre codes.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:18px">
+<div class="field"><label class="flabel" for="fOW">Current tyre width (mm)</label><input class="input-dark input-mono" type="number" id="fOW" value="205" min="0" step="any"></div><div class="field"><label class="flabel" for="fOA">Current aspect ratio (%)</label><input class="input-dark input-mono" type="number" id="fOA" value="55" min="0" step="any"></div><div class="field"><label class="flabel" for="fOR">Current rim diameter (in)</label><input class="input-dark input-mono" type="number" id="fOR" value="16" min="0" step="any"></div><div class="field"><label class="flabel" for="fNW">New tyre width (mm)</label><input class="input-dark input-mono" type="number" id="fNW" value="225" min="0" step="any"></div><div class="field"><label class="flabel" for="fNA">New aspect ratio (%)</label><input class="input-dark input-mono" type="number" id="fNA" value="45" min="0" step="any"></div><div class="field"><label class="flabel" for="fNR">New rim diameter (in)</label><input class="input-dark input-mono" type="number" id="fNR" value="17" min="0" step="any"></div>    </div>
+    <div style="margin-top:16px"><button class="btn" id="calcBtn" type="button">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Old tyre vs new tyre</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Speedometer error is the percentage change in diameter. A larger tyre makes the speedometer read low — you travel faster than it shows. Keep the overall diameter within about 3% of stock.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">Reading a tyre code</p>
+    <h2 class="sec">How tyre size is calculated</h2>
+    <p class="sec-lede">A code like 205/55R16 is three numbers: width in mm, sidewall height as a percentage of the width, and rim diameter in inches.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Sidewall height</h3><p>Sidewall = width x aspect ratio. For 205/55, that is 205 x 0.55 = 112.75 mm of rubber above the rim — and the same again below it.</p></div><div class="card"><span class="num">02</span><h3>Overall diameter</h3><p>Diameter = 2 x sidewall + rim. For 205/55R16: 2 x 112.75 mm + 16 x 25.4 mm = 631.9 mm, or 24.88 inches. Circumference is pi x diameter.</p></div><div class="card"><span class="num">03</span><h3>Why the speedo changes</h3><p>The speedometer assumes a fixed number of wheel revolutions per mile. A bigger tyre covers more ground per revolution, so the car goes faster than the speedometer thinks — the error is the percentage change in diameter.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">205/55R16 to 225/45R17</h2>
+    <p class="sec-lede">Swapping from 205/55R16 to 225/45R17 — a common plus-one upgrade.</p>
+    <div class="formula"><p><b>Formula:</b> diameter = 2 × (width × aspect ratio) + rim × 25.4 mm; speedometer error = (new diameter / old diameter − 1) × 100.</p><p>Old: sidewall 205 × 0.55 = 112.75 mm; diameter 2 × 112.75 + 406.4 = 631.9 mm = <b>24.88 in</b>; circumference π × 24.88 = <b>78.16 in</b>; revs per mile 63,360 / 78.16 = <b>810.7</b>.</p><p>New: sidewall 225 × 0.45 = 101.25 mm; diameter 2 × 101.25 + 431.8 = 634.3 mm = <b>24.97 in</b>. Error = (24.97 / 24.88 − 1) × 100 = <b>+0.38%</b>; at 60 mph indicated the car is really doing <b>60.23 mph</b>.</p></div>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>What does 205/55R16 mean?<span>+</span></summary><div class="a">205 is the tyre width in millimetres, 55 is the sidewall height as a percentage of the width, R means radial construction, and 16 is the rim diameter in inches. A 205/55R16 is 24.88 inches across.</div></details>
+    <details class="faq"><summary>How much speedometer error is acceptable?<span>+</span></summary><div class="a">Stay within about 3% of the original diameter — most cars and tyre shops treat that as the safe limit. The example swap here is only +0.38%, which is negligible.</div></details>
+    <details class="faq"><summary>Do bigger tyres affect fuel economy?<span>+</span></summary><div class="a">Slightly. A wider tyre usually has more rolling resistance, and a larger diameter changes the effective gearing. The bigger effect is usually the width, not the diameter.</div></details>
+      </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Tire size calculator calculators, free forever.</span>
+    <span>Sources: Standard tyre-size geometry (sidewall = width x aspect ratio; diameter = 2 x sidewall + rim; 1 inch = 25.4 mm).</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  <!-- VERIFIED-EXAMPLE: 205/55R16 vs 225/45R17 => old diameter 24.88 in, circumference 78.16 in, 810.7 revs/mile; new diameter 24.97 in; speedometer error +0.38%; at 60 mph indicated actual 60.23 mph -->
+  /* CALC-LOGIC-START */
+function tireStats(widthMm, aspectPct, rimIn){
+  var sidewallMm = widthMm * aspectPct / 100;
+  var diaMm = 2 * sidewallMm + rimIn * 25.4;
+  var diaIn = diaMm / 25.4;
+  var circIn = Math.PI * diaIn;
+  var revsPerMile = 63360 / circIn;
+  return {sidewallMm: sidewallMm, diaIn: diaIn, circIn: circIn, revsPerMile: revsPerMile};
+}
+function calcTireSize(ow, oa, orim, nw, na, nrim){
+  var oldT = tireStats(ow, oa, orim);
+  var newT = tireStats(nw, na, nrim);
+  var errPct = (newT.diaIn / oldT.diaIn - 1) * 100;
+  var actualAt60 = 60 * newT.diaIn / oldT.diaIn;
+  return {oldT: oldT, newT: newT, errPct: errPct, actualAt60: actualAt60};
+}
+  /* CALC-LOGIC-END */
+  var ids = ['fOW','fOA','fOR','fNW','fNA','fNR'];
+  function num(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : NaN; }
+  function render(){
+    var vals = ids.map(num);
+    var grid = document.getElementById('resultsGrid');
+    var note = document.getElementById('resultsNote');
+    if(vals.some(function(v){ return !isFinite(v) || v <= 0; })){
+      grid.innerHTML = '<div class="rcard"><div class="time">—</div><div class="cyc">Enter both tyre codes</div></div>';
+      note.textContent = 'Width in mm, aspect ratio in %, rim diameter in inches — all must be positive numbers.';
+      return;
+    }
+    var r = calcTireSize(vals[0], vals[1], vals[2], vals[3], vals[4], vals[5]);
+    var sign = r.errPct >= 0 ? '+' : '';
+    grid.innerHTML =
+      '<div class="rcard best"><div class="time">' + sign + r.errPct.toFixed(2) + '%</div><div class="cyc">Speedometer error</div><div class="hrs">at 60 mph indicated, actual ' + r.actualAt60.toFixed(2) + ' mph</div></div>'
+      + '<div class="rcard"><div class="time">' + r.oldT.diaIn.toFixed(2) + ' in</div><div class="cyc">Current diameter</div><div class="hrs">' + r.oldT.circIn.toFixed(2) + ' in around · ' + r.oldT.revsPerMile.toFixed(1) + ' revs/mile</div></div>'
+      + '<div class="rcard"><div class="time">' + r.newT.diaIn.toFixed(2) + ' in</div><div class="cyc">New diameter</div><div class="hrs">' + r.newT.circIn.toFixed(2) + ' in around · ' + r.newT.revsPerMile.toFixed(1) + ' revs/mile</div></div>'
+      + '<div class="rcard"><div class="time">' + (r.newT.diaIn - r.oldT.diaIn).toFixed(2) + ' in</div><div class="cyc">Diameter change</div></div>';
+    note.textContent = 'Speedometer error is the percentage change in diameter. A larger tyre makes the speedometer read low — you travel faster than it shows. Keep the overall diameter within about 3% of stock.';
+  }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener('input', render); });
+  document.getElementById('calcBtn').addEventListener('click', render);
+  render();
+
+})();
+</script>
+  <script src="calculators.js"></script>
+  <script src="search.js"></script>
+</body>
+</html>

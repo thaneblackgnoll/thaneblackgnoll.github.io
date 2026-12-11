@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Test grade calculator | MileMoneyStudio</title>
+<meta name="description" content="Test grade calculator: your score as a percentage and letter grade from points earned and points possible. Free, instant, no sign-up.">
+<meta property="og:title" content="Test grade calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Test grade calculator: your score as a percentage and letter grade from points earned and points possible. Free, instant, no sign-up.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/test-grade-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/test-grade-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Test grade calculator","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Test grade calculator: your score as a percentage and letter grade from points earned and points possible. Free, instant, no sign-up.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>What <em>grade</em> did you get on the test?</h1>
+    <p class="lede">Enter the points you earned and the points possible, and get your percentage, your letter grade, and how many points you lost.</p>
+    <div class="trust"><span>Percentage and letter grade</span><span>Standard A–F scale</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Test grade calculator</h2>
+    <p class="sub">Your test score as a percentage and letter grade.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:18px">
+<div class="field"><label class="flabel" for="fEarned">Points earned</label><input class="input-dark input-mono" type="number" id="fEarned" value="42" min="0" step="any"></div><div class="field"><label class="flabel" for="fTotal">Points possible</label><input class="input-dark input-mono" type="number" id="fTotal" value="50" min="0" step="any"></div>    </div>
+    <div style="margin-top:16px"><button class="btn" id="calcBtn" type="button">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your test grade</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Letter grades use the standard scale: A 90% and up, B 80–89%, C 70–79%, D 60–69%, F below 60%. Some teachers curve or use plus/minus grades.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">Points into a grade</p>
+    <h2 class="sec">How a test grade is calculated</h2>
+    <p class="sec-lede">A test grade is a percentage: the points you earned divided by the points possible, times 100. The letter follows from the standard scale.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Percentage first</h3><p>Percentage = points earned / points possible x 100. 42 out of 50 is 42/50 x 100 = 84.0%. The total does not matter — 84 out of 100 is the same grade.</p></div><div class="card"><span class="num">02</span><h3>Then the letter</h3><p>The usual scale is A at 90% and up, B at 80–89%, C at 70–79%, D at 60–69%, and F below 60%. An 84.0% is a B.</p></div><div class="card"><span class="num">03</span><h3>Points lost tell the story</h3><p>8 points lost out of 50 is the same as 16 points out of 100. Looking at what you lost, question by question, is how you improve next time.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">42 out of 50</h2>
+    <p class="sec-lede">A test with 50 points possible, where you earned 42.</p>
+    <div class="formula"><p><b>Formula:</b> percentage = points earned / points possible × 100.</p><p>Percentage = 42 / 50 × 100 = <b>84.0%</b>. On the standard scale (A 90+, B 80+, C 70+, D 60+), 84.0% is a <b>B</b>. Points lost = 50 − 42 = <b>8</b>.</p></div>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>What grade is 42 out of 50?<span>+</span></summary><div class="a">84.0%, which is a B on the standard A–F scale. 42 / 50 x 100 = 84.0%, and B covers 80–89%.</div></details>
+    <details class="faq"><summary>What percentage is an A?<span>+</span></summary><div class="a">90% and up on the standard scale. For a 50-point test that means 45 points or more; for a 100-point test, 90 or more.</div></details>
+    <details class="faq"><summary>What is the difference between this and the final grade calculator?<span>+</span></summary><div class="a">This page grades one test: points earned out of points possible. The final grade calculator works out what you need on a final exam to reach a target course grade, using the final's weight in the course.</div></details>
+      </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Test grade calculator calculators, free forever.</span>
+    <span>Sources: Standard percentage and A-F letter-grade scale (A 90+, B 80+, C 70+, D 60+, F below 60).</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  <!-- VERIFIED-EXAMPLE: 42 points earned out of 50 possible => 84.0%, letter grade B, 8 points lost -->
+  /* CALC-LOGIC-START */
+function calcTestGrade(earned, total){
+  var pct = earned / total * 100;
+  var letter = pct >= 90 ? 'A' : pct >= 80 ? 'B' : pct >= 70 ? 'C' : pct >= 60 ? 'D' : 'F';
+  var lost = total - earned;
+  return {pct: pct, letter: letter, lost: lost};
+}
+  /* CALC-LOGIC-END */
+  function num(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : NaN; }
+  function render(){
+    var e = num('fEarned'), t = num('fTotal');
+    var grid = document.getElementById('resultsGrid');
+    var note = document.getElementById('resultsNote');
+    if(!isFinite(e) || !isFinite(t) || t <= 0 || e < 0 || e > t){
+      grid.innerHTML = '<div class="rcard"><div class="time">—</div><div class="cyc">Enter points earned and points possible</div></div>';
+      note.textContent = 'Points possible must be above zero, and points earned between 0 and the total.';
+      return;
+    }
+    var r = calcTestGrade(e, t);
+    grid.innerHTML =
+      '<div class="rcard best"><div class="time">' + r.pct.toFixed(1) + '%</div><div class="cyc">Your score</div><div class="hrs">letter grade ' + r.letter + '</div></div>'
+      + '<div class="rcard"><div class="time">' + r.letter + '</div><div class="cyc">Letter grade</div><div class="hrs">A 90+ · B 80+ · C 70+ · D 60+ · F below 60</div></div>'
+      + '<div class="rcard"><div class="time">' + r.lost + '</div><div class="cyc">Points lost</div><div class="hrs">out of ' + t + ' possible</div></div>';
+    note.textContent = 'Letter grades use the standard scale: A 90% and up, B 80–89%, C 70–79%, D 60–69%, F below 60%. Some teachers curve or use plus/minus grades.';
+  }
+  ['fEarned','fTotal'].forEach(function(id){ document.getElementById(id).addEventListener('input', render); });
+  document.getElementById('calcBtn').addEventListener('click', render);
+  render();
+
+})();
+</script>
+  <script src="calculators.js"></script>
+  <script src="search.js"></script>
+</body>
+</html>

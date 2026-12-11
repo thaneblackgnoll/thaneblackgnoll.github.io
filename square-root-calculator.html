@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is already in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Square root calculator | MileMoneyStudio</title>
+<meta name="description" content="Free square root calculator: find the square root of any number instantly, with the square and cube root shown too.">
+<meta property="og:title" content="Square root calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free square root calculator: find the square root of any number instantly, with the square and cube root shown too.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/square-root-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/square-root-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Square root calculator","applicationCategory":"CalculatorApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free square root calculator: find the square root of any number instantly, with the square and cube root shown too.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Square <em>root</em> calculator</h1>
+    <p class="lede">Enter any number and get its square root instantly — plus its square and cube root, so you can check your work in one place.</p>
+    <div class="trust"><span>Exact to 4 decimal places</span><span>Handles decimals and large numbers</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+  <div class="calc" id="calculator">
+    <h2>Square root calculator</h2>
+    <p class="sub">Find the square root of any number, instantly.</p>
+    <div class="controls" style="display:grid;grid-template-columns:1fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="inX">Number (x)</label>
+        <input class="input-dark input-mono" type="number" id="inX" value="144" step="any">
+      </div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Enter a number to see its square root.</div>
+    </div>
+    <p class="formula">√x = y &nbsp;where&nbsp; y × y = x</p>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How square roots work</h2>
+    <p class="sec-lede">A square root undoes squaring: the square root of x is the number that gives x when multiplied by itself.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Squaring and rooting cancel out</h3><p>If y = √x, then y × y = x. So √144 = 12 because 12 × 12 = 144.</p></div>
+      <div class="card"><span class="num">02</span><h3>Perfect squares are exact</h3><p>Numbers like 1, 4, 9, 16, 25, 144 have whole-number roots. Most other numbers give a decimal that goes on forever, so we round it.</p></div>
+      <div class="card"><span class="num">03</span><h3>No real root for negatives</h3><p>A negative number has no real square root, because a number times itself is never negative. (Its roots are imaginary, ±i√|x|.)</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: √144</h2>
+    <p class="sec-lede">The square root of 144, step by step.</p>
+    <p class="formula">√x = y where y × y = x &nbsp;·&nbsp; √144 = 12 because 12 × 12 = 144</p>
+    <p>Try 12 × 12: 12 × 10 = 120 and 12 × 2 = 24, so 12 × 12 = 144. That means <strong>√144 = 12 exactly</strong>. The calculator also shows 144² = 20,736 and ∛144 ≈ 5.2415.</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>What is the square root of 144?<span>+</span></summary><div class="a">12, exactly — because 12 × 12 = 144. It is a perfect square, so the answer is a whole number.</div></details>
+    <details class="faq"><summary>What is the square root of 2?<span>+</span></summary><div class="a">About 1.4142. It is irrational, so the decimal never ends or repeats; the calculator rounds it to 4 decimal places.</div></details>
+    <details class="faq"><summary>Can you take the square root of a negative number?<span>+</span></summary><div class="a">No — not among real numbers. The square of any real number is never negative, so the square root of a negative number has no real answer; it is the imaginary unit i. The calculator says so plainly instead of guessing.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Sleep · GPA · Coffee · Asphalt · Square root calculator calculators, free forever.</span>
+    <span>Sources: Standard arithmetic; square-root definition as taught in school mathematics..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  <!-- VERIFIED-EXAMPLE: sqrt(144) => 12 exactly; 144^2 = 20736; cube root of 144 = 5.2415 -->
+  /* CALC-LOGIC-START */
+  function calcSqrt(x){
+    if(!(x>=0)) return {error:'A negative number has no real square root. In complex numbers, sqrt(' + x + ') = ' + fmt(Math.sqrt(-x)) + 'i.'};
+    var r=Math.sqrt(x);
+    return {sqrt:r, square:x*x, cubeRoot:Math.cbrt(x), perfect:Math.abs(r-Math.round(r))<1e-9};
+  }
+  /* CALC-LOGIC-END */
+  function fmt(n,d){if(!isFinite(n))return '—';d=(d===undefined?4:d);var r=Number(n.toFixed(d));return String(r);}
+  function showErr(msg){var g=document.getElementById('resultsGrid');if(g)g.innerHTML='<div class="rcard"><span class="badge">Note</span><p>'+msg+'</p></div>';var n=document.getElementById('resultsNote');if(n)n.textContent=msg;}
+  function render(){
+    var x=parseFloat(document.getElementById('inX').value);
+    var g=document.getElementById('resultsGrid'), n=document.getElementById('resultsNote');
+    if(isNaN(x)){showErr('Enter a number first — for example 144.');return;}
+    var r=calcSqrt(x);
+    if(r.error){showErr(r.error);return;}
+    g.innerHTML='<div class="rcard best"><span class="badge gold">Square root</span><p class="result-big">√'+fmt(x,6)+' = '+fmt(r.sqrt)+'</p><p>'+(r.perfect?'Exact — a perfect square.':'Rounded to 4 decimal places.')+'</p></div>'
+      +'<div class="rcard"><span class="badge">Square</span><p class="result-big">'+fmt(x,6)+'² = '+fmt(r.square)+'</p><p>Check: the root squared gives back x.</p></div>'
+      +'<div class="rcard"><span class="badge">Cube root</span><p class="result-big">∛'+fmt(x,6)+' = '+fmt(r.cubeRoot)+'</p><p>The number that gives x when cubed.</p></div>';
+    n.textContent='√'+fmt(x,6)+' = '+fmt(r.sqrt)+' · '+fmt(x,6)+'² = '+fmt(r.square)+'.';
+  }
+  document.getElementById('calcBtn').addEventListener('click',render);
+  document.getElementById('inX').addEventListener('input',render); render();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

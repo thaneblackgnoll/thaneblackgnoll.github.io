@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Unit converter | MileMoneyStudio</title>
+<meta name="description" content="Convert length, weight and volume between metric and imperial units — kilometres to miles, kg to lb, litres to gallons and more.">
+<meta property="og:title" content="Unit converter | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Convert length, weight and volume between metric and imperial units — kilometres to miles, kg to lb, litres to gallons and more.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/unit-converter.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/unit-converter.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Unit converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert length, weight and volume between metric and imperial units — kilometres to miles, kg to lb, litres to gallons and more.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Convert any unit, <em>instantly</em></h1>
+    <p class="lede">One converter for length, weight and volume. Pick a category, enter a value, and get the exact conversion with the reverse rate beside it.</p>
+    <div class="trust"><span>Exact standard factors</span><span>Length · weight · volume</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Unit converter</h2>
+    <p class="sub">Length, weight or volume — metric to imperial and back.</p>
+    <div class="controls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px">
+<div class="field" style="margin-top:0"><label class="flabel" for="uCat">Category</label><select class="input-dark" id="uCat"><option value="length" selected>Length</option><option value="weight">Weight</option><option value="volume">Volume</option></select></div><div class="field" style="margin-top:0"><label class="flabel" for="uVal">Value</label><input class="input-dark input-mono" type="number" id="uVal" value="5" min="0" step="any" inputmode="decimal" ></div><div class="field" style="margin-top:0"><label class="flabel" for="uFrom">From unit</label><select class="input-dark" id="uFrom"></select></div><div class="field" style="margin-top:0"><label class="flabel" for="uTo">To unit</label><select class="input-dark" id="uTo"></select></div>
+    </div>
+    <div style="margin-top:16px"><button class="btn" id="calcBtn" type="button">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Converted value</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Pick a category first — the unit lists change to match it.</div>
+    </div>
+    <p class="formula">Formula: result = value × (from-unit in base units) ÷ (to-unit in base units). Base units are metres, kilograms and litres.</p>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">How conversions work</p>
+    <h2 class="sec">Multiply by a fixed factor</h2>
+    <p class="sec-lede">Every unit is defined against one base unit, so converting is a single multiplication — no tables to look up, no rounding until the end.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>One base unit each</h3><p>Length is measured in metres, weight in kilograms and volume in litres. Every other unit is an exact multiple of its base unit.</p></div>
+      <div class="card"><span class="num">02</span><h3>Exact, not approximate</h3><p>1 inch is exactly 2.54 cm and 1 pound is exactly 0.45359237 kg by international definition, so these conversions never drift.</p></div>
+      <div class="card"><span class="num">03</span><h3>Reverse for free</h3><p>The reverse rate is just 1 divided by the forward rate — 1 mile is 1.609344 km, so 1 km is 0.621371 miles.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="worked">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: 5 kilometres to miles</h2>
+    <p class="sec-lede">The page opens on this exact example — 5 km converts to 3.11 miles.</p>
+    <p class="formula">5 km × 0.621371 mi/km = 3.106855… mi ≈ <b>3.11 miles</b></p><p>Step 1: 1 kilometre is 0.621371 miles. Step 2: multiply 5 × 0.621371 = 3.106855…. Step 3: round to two decimals, 3.11 miles. The same factor works in reverse: 3.1069 miles × 1.609344 = 5.00 km. Two more checks from the same factors: 10 kg × 2.204623 = 22.05 lb, and 2 litres × 0.264172 = 0.53 US gallons.</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How many miles is 5 km?<span>+</span></summary><div class="a">5 kilometres is 3.11 miles (3.106855… exactly). Multiply kilometres by 0.621371 to get miles.</div></details>
+    <details class="faq"><summary>Is 1 lb exactly 0.45359237 kg?<span>+</span></summary><div class="a">Yes — the pound is defined internationally as exactly 0.45359237 kilograms, so the conversion is exact, not an approximation.</div></details>
+    <details class="faq"><summary>Are these US or UK gallons?<span>+</span></summary><div class="a">US gallons (1 US gal = 3.785411784 litres). A UK (imperial) gallon is larger, 4.54609 litres — if you need imperial gallons, multiply litres by 0.219969 instead.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Unit converter calculators, free forever.</span>
+    <span>Sources: NIST exact conversion factors (1 in = 2.54 cm; 1 lb = 0.45359237 kg)..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+<!-- VERIFIED-EXAMPLE: 5 kilometres => 3.1069 miles (3.11 mi rounded); 10 kg => 22.0462 lb; 2 litres => 0.5283 US gallons -->
+/* CALC-LOGIC-START */
+var UNIT_FACTORS = {
+  length: {'Millimetres (mm)':0.001,'Centimetres (cm)':0.01,'Metres (m)':1,'Kilometres (km)':1000,'Inches (in)':0.0254,'Feet (ft)':0.3048,'Yards (yd)':0.9144,'Miles (mi)':1609.344},
+  weight: {'Grams (g)':0.001,'Kilograms (kg)':1,'Ounces (oz)':0.028349523125,'Pounds (lb)':0.45359237,'Stone (st)':6.35029,'Tonnes (t)':1000},
+  volume: {'Millilitres (ml)':0.001,'Litres (l)':1,'Teaspoons (tsp)':0.00492892159375,'Tablespoons (tbsp)':0.01478676478125,'Fluid ounces (fl oz)':0.0295735295625,'Cups':0.2365882365,'Pints (pt)':0.473176473,'Quarts (qt)':0.946352946,'Gallons (gal)':3.785411784,'Cubic metres (m\u00b3)':1000}
+};
+var UNIT_BASE = {length:'m', weight:'kg', volume:'l'};
+function convertUnits(value, category, fromUnit, toUnit){
+  var f = UNIT_FACTORS[category];
+  if(!f || !(fromUnit in f) || !(toUnit in f) || !(value >= 0)) return null;
+  return value * f[fromUnit] / f[toUnit];
+}
+/* CALC-LOGIC-END */
+
+function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:NaN;}
+function fmt(n,d){if(d===undefined)d=2;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function card(label,value,sub,best){return '<div class="rcard'+(best?' best':'')+'"><span class="badge">'+label+'</span><div class="result-big">'+value+'</div>'+(sub?'<div class="note">'+sub+'</div>':'')+'</div>';}
+function showCards(html,note){document.getElementById('resultsGrid').innerHTML=html;var n=document.getElementById('resultsNote');if(n&&note!==undefined)n.textContent=note;}
+function bad(msg){showCards('<div class="rcard"><span class="badge">Enter a value</span><div class="note">'+msg+'</div></div>','Enter positive numbers to see your result.');}
+
+function fillUnits(){
+  var cat = document.getElementById('uCat').value;
+  var from = document.getElementById('uFrom'), to = document.getElementById('uTo');
+  var names = Object.keys(UNIT_FACTORS[cat]);
+  from.innerHTML = names.map(function(n){return '<option>'+n+'</option>';}).join('');
+  to.innerHTML = names.map(function(n){return '<option>'+n+'</option>';}).join('');
+  var d = {length:['Kilometres (km)','Miles (mi)'], weight:['Kilograms (kg)','Pounds (lb)'], volume:['Litres (l)','Gallons (gal)']}[cat];
+  from.value = d[0]; to.value = d[1];
+}
+function render89(){
+  var v = num('uVal'), cat = document.getElementById('uCat').value;
+  var from = document.getElementById('uFrom').value, to = document.getElementById('uTo').value;
+  if(!isFinite(v) || v < 0){ bad('Enter a value of 0 or more to convert.'); return; }
+  var out = convertUnits(v, cat, from, to);
+  var rev = convertUnits(1, cat, to, from);
+  var base = convertUnits(v, cat, from, UNIT_BASE[cat] === 'm' ? 'Metres (m)' : (UNIT_BASE[cat] === 'kg' ? 'Kilograms (kg)' : 'Litres (l)'));
+  showCards(
+    card('Result', fmt(out, 4) + ' ' + to.split(' ')[0].replace(/[()]/g,''), v + ' ' + from + ' = ' + fmt(out, 4) + ' ' + to, true) +
+    card('Reverse', '1 ' + to + ' = ' + fmt(rev, 4) + ' ' + from, 'Flip the conversion around.') +
+    card('In base units', fmt(base, 4) + ' ' + UNIT_BASE[cat], 'Length in metres, weight in kilograms, volume in litres.'),
+    'Exact conversion factors: 1 in = 2.54 cm, 1 lb = 0.45359237 kg, 1 gal (US) = 3.785411784 l.');
+}
+document.getElementById('uCat').addEventListener('change', function(){ fillUnits(); render89(); });
+['uVal','uFrom','uTo'].forEach(function(id){ document.getElementById(id).addEventListener('input', render89); document.getElementById(id).addEventListener('change', render89); });
+document.getElementById('calcBtn').addEventListener('click', render89);
+fillUnits(); render89();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked the tool name and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher already in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Standard Deviation Calculator | MileMoneyStudio</title>
+<meta name="description" content="Calculate sample and population standard deviation and variance for any list of numbers, with mean, sum and count.">
+<meta property="og:title" content="Standard Deviation Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Calculate sample and population standard deviation and variance for any list of numbers, with mean, sum and count.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/standard-deviation-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/standard-deviation-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Standard Deviation Calculator","applicationCategory":"MathApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate sample and population standard deviation and variance for any list of numbers, with mean, sum and count.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>How spread out <em>is</em> it?</h1>
+    <p class="lede">Paste a list of numbers to get the mean, sample and population standard deviation and variance, plus the count, sum, minimum and maximum.</p>
+    <div class="trust"><span>Sample &amp; population</span><span>Variance included</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Standard Deviation Calculator</h2>
+    <p class="sub">Sample/population standard deviation and variance.</p>
+<div class="controls" style="display:grid;grid-template-columns:1.6fr 1fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0"><label class="flabel" for="data">Numbers (comma or space separated)</label><input class="input-dark input-mono" type="text" id="data" value="2, 4, 4, 4, 5, 5, 7, 9"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="type">Type</label><select class="input-dark" id="type"><option value="sample" selected>Sample (÷ n−1)</option><option value="population">Population (÷ n)</option></select></div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Spread of your data</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"><!-- result cards go here, class="rcard" --></div>
+      <div class="note" id="resultsNote">Population standard deviation divides by n (use it when the list is the whole group). Sample standard deviation divides by n−1 (use it when the list is a sample drawn from a larger group) — it is slightly larger, correcting for the smaller sample.</div>
+    </div>
+  </div>
+
+    <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The definitions</p>
+    <h2 class="sec">How standard deviation works</h2>
+    <p class="sec-lede">Standard deviation is the typical distance of a data point from the mean. Variance is its square, and the mean is the starting point for both.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Find the mean</h3><p>Add the numbers and divide by how many there are. For 2, 4, 4, 4, 5, 5, 7, 9 the sum is 40 and the mean is 5.</p></div><div class="card"><span class="num">02</span><h3>Square the deviations</h3><p>Subtract the mean from each number and square the result: the squared deviations sum to 32 here. Their average is the variance.</p></div><div class="card"><span class="num">03</span><h3>Take the square root</h3><p>Population variance is 32 ÷ 8 = 4, so population SD is √4 = 2. Sample variance is 32 ÷ 7 ≈ 4.57, so sample SD is ≈ 2.14.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">The example below was hand-computed and verified — try the same inputs in the calculator above and you will get the same answers.</p>
+    <div class="toolbox">
+    <p>Data: 2, 4, 4, 4, 5, 5, 7, 9 (n = 8).</p><p class="formula">Mean = 40 ÷ 8 = <b>5.00</b>. Sum of squared deviations = 32.</p><p>Population variance = 32 ÷ 8 = <b>4.00</b>, population SD = <b>2.00</b>. Sample variance = 32 ÷ 7 = <b>4.57</b>, sample SD = <b>2.14</b>.</p>
+    </div>
+  </section>
+
+    <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>Sample or population — which do I pick?<span>+</span></summary><div class="a">Population if your list is the entire group you care about; sample if it is a subset drawn from a bigger group. For the example data, population SD is 2.00 and sample SD is 2.14.</div></details>
+    <details class="faq"><summary>What does a standard deviation of 2 mean?<span>+</span></summary><div class="a">Roughly, a typical value sits about 2 units from the mean of 5. In a bell-shaped distribution about 68% of values fall within one SD of the mean.</div></details>
+    <details class="faq"><summary>Why divide by n−1 for a sample?<span>+</span></summary><div class="a">Because a sample mean is fitted to the sample itself, the deviations underestimate the true spread. Dividing by n−1 (Bessel's correction) removes most of that bias.</div></details>
+    </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Standard Deviation Calculator calculator, free forever.</span>
+    <span>Sources: Standard statistical definitions: population variance = mean of squared deviations; sample variance divides by n−1.</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* Calculator logic is in the separate script before the closing body tag. */
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: Data 2, 4, 4, 4, 5, 5, 7, 9 => mean 5.00; population variance 4.00, population SD 2.00; sample variance 4.57, sample SD 2.14 -->
+/* CALC-LOGIC-START */
+function calcStdDev(values, sample){
+  var n = values.length;
+  var sum = values.reduce(function(a,b){ return a+b; }, 0);
+  var mean = sum / n;
+  var sq = values.reduce(function(a,x){ return a + Math.pow(x-mean, 2); }, 0);
+  var popVar = sq / n;
+  var sampVar = n > 1 ? sq / (n-1) : 0;
+  var variance = sample ? sampVar : popVar;
+  return {n: n, sum: sum, mean: mean, min: Math.min.apply(null, values), max: Math.max.apply(null, values),
+    popVar: popVar, popSD: Math.sqrt(popVar), sampVar: sampVar, sampSD: Math.sqrt(sampVar), variance: variance, sd: Math.sqrt(variance)};
+}
+/* CALC-LOGIC-END */
+(function(){
+function parseNums(s){ return s.split(/[ ,;\n]+/).map(function(t){ return parseFloat(t); }).filter(function(x){ return isFinite(x); }); }
+  function update(){
+    var vals = parseNums(document.getElementById('data').value);
+    var sample = document.getElementById('type').value === 'sample';
+    var grid = document.getElementById('resultsGrid');
+    if(vals.length < 1){ grid.innerHTML='<div class="rcard"><span>Enter at least one number.</span></div>'; return; }
+    if(sample && vals.length < 2){ grid.innerHTML='<div class="rcard"><span>Sample SD needs at least 2 numbers.</span></div>'; return; }
+    var r = calcStdDev(vals, sample);
+    grid.innerHTML =
+      '<div class="rcard best"><span>'+(sample?'Sample':'Population')+' SD</span><b>'+r.sd.toFixed(2)+'</b><span>'+(sample?'÷ (n−1)':'÷ n')+'</span></div>'
+      +'<div class="rcard"><span>'+(sample?'Sample':'Population')+' variance</span><b>'+r.variance.toFixed(2)+'</b><span>SD squared</span></div>'
+      +'<div class="rcard"><span>Mean</span><b>'+r.mean.toFixed(2)+'</b><span>sum '+r.sum+' ÷ '+r.n+'</span></div>'
+      +'<div class="rcard"><span>Population SD</span><b>'+r.popSD.toFixed(2)+'</b><span>variance '+r.popVar.toFixed(2)+'</span></div>'
+      +'<div class="rcard"><span>Sample SD</span><b>'+r.sampSD.toFixed(2)+'</b><span>variance '+r.sampVar.toFixed(2)+'</span></div>'
+      +'<div class="rcard"><span>Count / range</span><b>n = '+r.n+'</b><span>'+r.min+' to '+r.max+'</span></div>';
+  }
+  document.getElementById('calcBtn').addEventListener('click', update);
+  document.getElementById('data').addEventListener('input', update);
+  document.getElementById('type').addEventListener('change', update);
+  update();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

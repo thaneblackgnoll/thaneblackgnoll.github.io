@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is in the head below — do not remove it.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Weight Loss Calculator | MileMoneyStudio</title>
+<meta name="description" content="Free weight loss calculator: how long it takes to reach your target weight at a daily calorie deficit — with your weekly loss rate and target date.">
+<meta property="og:title" content="Weight Loss Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free weight loss calculator: how long it takes to reach your target weight at a daily calorie deficit — with your weekly loss rate and target date.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/weight-loss-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/weight-loss-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Weight Loss Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free weight loss calculator: how long it takes to reach your target weight at a daily calorie deficit — with your weekly loss rate and target date.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>When will you reach your <em>goal?</em></h1>
+    <p class="lede">A daily calorie deficit is a weekly weight loss, and a weekly loss is a date on the calendar. Enter your weights and deficit to see your timeline.</p>
+    <div class="trust"><span>Timeline to target</span><span>Weekly loss rate</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+  <div class="calc" id="calculator">
+    <h2>Weight Loss Calculator</h2>
+    <p class="sub">Enter your current and target weight and your daily deficit — your timeline updates instantly.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field"><label class="flabel" for="current">Current weight (kg)</label>
+        <input class="input-dark input-mono" type="number" id="current" value="90" step="0.1" min="0"></div>
+      <div class="field"><label class="flabel" for="target">Target weight (kg)</label>
+        <input class="input-dark input-mono" type="number" id="target" value="80" step="0.1" min="0"></div>
+      <div class="field"><label class="flabel" for="deficit">Daily calorie deficit (kcal)</label>
+        <input class="input-dark input-mono" type="number" id="deficit" value="500" step="10" min="0"></div>
+    </div>
+    <button class="btn" id="calcBtn" type="button" style="margin-top:18px">Calculate &rarr;</button>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">One pound of body fat stores about 3,500 kcal; one kilogram about 7,700 kcal. Days to goal = total calories to lose ÷ daily deficit. A deficit of 500 kcal/day is about 0.45 kg (1 lb) a week — a safe, sustainable pace. Estimates only; real loss slows as you get lighter.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How a calorie deficit becomes a timeline</h2>
+    <p class="sec-lede">Fat stores energy, so losing it is an energy-balance equation: total calories to lose, divided by the daily deficit.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Fat stores about 7,700 kcal per kilogram</h3><p>Losing 10 kg means burning about 77,000 kcal more than you eat. That is the size of the job; the deficit sets the speed.</p></div>
+      <div class="card"><span class="num">02</span><h3>Divide by your daily deficit</h3><p>At a 500 kcal daily deficit, 77,162 kcal takes 154.3 days — about 22 weeks. A bigger deficit is faster but harder to sustain.</p></div>
+      <div class="card"><span class="num">03</span><h3>Expect the pace to slow</h3><p>As you get lighter you burn fewer calories, so real weight loss slows over time. Recalculate every few weeks with your new weight.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">From 90 kg to 80 kg at a 500 kcal daily deficit.</p>
+    <div class="formula">Days = total kcal to lose ÷ daily deficit</div>
+    <div class="article">
+<p><strong>To lose:</strong> 90 − 80 = <strong>10 kg</strong> = 10 × 2.20462 = <strong>22.05 lb</strong>.</p><p><strong>Energy to lose:</strong> 22.05 lb × 3,500 kcal/lb = <strong>77,162 kcal</strong>.</p><p><strong>Days:</strong> 77,162 ÷ 500 = <strong>154.3 days</strong>, or <strong>22.0 weeks</strong>.</p><p><strong>Weekly loss:</strong> 500 × 7 ÷ 7,700 = <strong>0.45 kg per week</strong>.</p>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How long does it take to lose 10 kg at a 500-calorie deficit?<span>+</span></summary><div class="a">About 154.3 days — 22.0 weeks — at a steady 0.45 kg per week. That assumes the deficit stays constant; in practice loss slows as you get lighter.</div></details>
+    <details class="faq"><summary>Is a 500-calorie deficit safe?<span>+</span></summary><div class="a">For most adults, yes — it gives about 0.45 kg (1 lb) a week, the pace most health guidance recommends. Larger deficits should be discussed with a clinician.</div></details>
+    <details class="faq"><summary>Why does weight loss slow down over time?<span>+</span></summary><div class="a">A lighter body burns fewer calories, so the same food intake becomes a smaller deficit. Recalculate your target every few weeks as your weight changes.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Weight loss calculators, free forever.</span>
+    <span>Sources: 3,500 kcal per pound / 7,700 kcal per kilogram of body fat (standard energy-balance rule).</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* VERIFIED-EXAMPLE: current 90 kg, target 80 kg, deficit 500 kcal/day => lose 10 kg (22.05 lb); 77,162 kcal total; 154.3 days (22.0 weeks); 0.45 kg/week */
+  /* CALC-LOGIC-START */
+  function calcWeightLoss(currentKg, targetKg, deficitPerDay) {
+    var lossKg = currentKg - targetKg;
+    var lossLb = lossKg * 2.20462;
+    var totalKcal = lossLb * 3500;
+    var days = deficitPerDay > 0 ? totalKcal / deficitPerDay : 0;
+    return { lossKg: lossKg, lossLb: lossLb, totalKcal: totalKcal, days: days,
+      weeks: days / 7, kgPerWeek: deficitPerDay > 0 ? deficitPerDay * 7 / 7700 : 0 };
+  }
+  /* CALC-LOGIC-END */
+  function num(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : 0; }
+  function updateLoss() {
+    var r = calcWeightLoss(num('current'), num('target'), num('deficit'));
+    var targetDate = '';
+    if (r.days > 0 && r.lossKg > 0) {
+      var d = new Date(Date.now() + r.days * 86400000);
+      targetDate = d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    }
+    document.getElementById('resultsGrid').innerHTML =
+      '<div class="rcard best"><span class="badge gold">Time to target</span><div class="result-big">' + r.weeks.toFixed(1) + ' weeks</div><p>' + r.days.toFixed(1) + ' days' + (targetDate ? ' — around ' + targetDate : '') + '.</p></div>'
+      + '<div class="rcard"><span class="badge">Weight to lose</span><div class="result-big">' + r.lossKg.toFixed(1) + ' kg</div><p>' + r.lossLb.toFixed(2) + ' lb.</p></div>'
+      + '<div class="rcard"><span class="badge">Weekly loss</span><div class="result-big">' + r.kgPerWeek.toFixed(2) + ' kg / wk</div><p>About ' + (r.kgPerWeek * 2.20462).toFixed(2) + ' lb per week.</p></div>'
+      + '<div class="rcard"><span class="badge">Total deficit needed</span><div class="result-big">' + Math.round(r.totalKcal).toLocaleString('en-US') + ' kcal</div></div>';
+    document.getElementById('resultsHint').textContent = r.lossKg > 0 ? 'On track' : 'Target must be below current weight';
+    if (r.lossKg <= 0) document.getElementById('resultsNote').textContent = 'Enter a target weight below your current weight to see a timeline.';
+  }
+  ['current','target','deficit'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', updateLoss);
+  });
+  document.getElementById('calcBtn').addEventListener('click', updateLoss);
+  updateLoss();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

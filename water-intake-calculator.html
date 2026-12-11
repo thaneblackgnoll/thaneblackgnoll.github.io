@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is in the head below — do not remove it.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Water Intake Calculator | MileMoneyStudio</title>
+<meta name="description" content="Free water intake calculator: how much water to drink each day from your weight, activity level and climate — in litres, fluid ounces and cups.">
+<meta property="og:title" content="Water Intake Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free water intake calculator: how much water to drink each day from your weight, activity level and climate — in litres, fluid ounces and cups.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/water-intake-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/water-intake-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Water Intake Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free water intake calculator: how much water to drink each day from your weight, activity level and climate — in litres, fluid ounces and cups.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>How much water do you <em>need?</em></h1>
+    <p class="lede">Daily water needs scale with your body weight, then rise with activity and heat. Enter yours and get a daily target in litres, fluid ounces and cups.</p>
+    <div class="trust"><span>Weight-based target</span><span>Activity & climate adjusted</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+  <div class="calc" id="calculator">
+    <h2>Water Intake Calculator</h2>
+    <p class="sub">Enter your weight and conditions — your daily water target updates instantly.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field"><label class="flabel" for="weight">Body weight (kg)</label>
+        <input class="input-dark input-mono" type="number" id="weight" value="80" step="0.5" min="0"></div>
+      <div class="field"><label class="flabel" for="activity">Activity level</label>
+        <select class="input-dark" id="activity"><option value="sedentary">Sedentary (desk day)</option><option value="light">Lightly active</option><option value="moderate" selected>Moderately active</option><option value="active">Very active / training</option></select></div>
+      <div class="field"><label class="flabel" for="climate">Climate</label>
+        <select class="input-dark" id="climate"><option value="temperate">Temperate</option><option value="hot" selected>Hot</option><option value="humid">Hot & humid</option></select></div>
+    </div>
+    <button class="btn" id="calcBtn" type="button" style="margin-top:18px">Calculate &rarr;</button>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Base need is 35 ml per kilogram of body weight. Activity adds 0 / 250 / 500 / 750 ml; a hot climate adds 500 ml, hot and humid 750 ml. About 20% of daily water normally comes from food — this target is for drinks. General guidance, not medical advice.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How daily water needs are worked out</h2>
+    <p class="sec-lede">Start from body weight, then add for the two things that make you lose water faster: activity and heat.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Weight sets the base</h3><p>A common rule is 35 ml per kilogram of body weight a day. At 80 kg, that is 2,800 ml before any adjustments.</p></div>
+      <div class="card"><span class="num">02</span><h3>Activity adds sweat</h3><p>Light activity adds about 250 ml, moderate activity 500 ml, and hard training 750 ml or more on top of the base.</p></div>
+      <div class="card"><span class="num">03</span><h3>Heat adds more still</h3><p>A hot climate adds about 500 ml; hot and humid conditions add about 750 ml. Thirst, urine colour and how you feel are the real checks — drink more if you are sweating heavily.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">An 80 kg person, moderately active, in a hot climate.</p>
+    <div class="formula">Daily water = 35 ml × weight (kg) + activity + climate</div>
+    <div class="article">
+<p><strong>Base:</strong> 35 ml × 80 kg = <strong>2,800 ml</strong>.</p><p><strong>Activity (moderate):</strong> +500 ml. <strong>Climate (hot):</strong> +500 ml.</p><p><strong>Total:</strong> 2,800 + 500 + 500 = <strong>3,800 ml = 3.8 litres</strong>.</p><p>In US measures: 3,800 ÷ 29.5735 = <strong>128.5 fl oz</strong>, or 3,800 ÷ 236.588 = <strong>16.1 cups</strong> (8 fl oz cups).</p>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How much water should an 80 kg person drink a day?<span>+</span></summary><div class="a">About 3.8 litres (128.5 fl oz, 16.1 cups) if moderately active in a hot climate — 2,800 ml base, plus 500 ml for activity and 500 ml for heat.</div></details>
+    <details class="faq"><summary>Is the 8-glasses-a-day rule right?<span>+</span></summary><div class="a">Eight 8-ounce glasses is about 1.9 litres — a reasonable floor for a small sedentary person, but well under what a larger or active person needs. Weight, activity and climate matter more than a fixed glass count.</div></details>
+    <details class="faq"><summary>Can you drink too much water?<span>+</span></summary><div class="a">Yes, though it is rare. Drinking far beyond thirst over a short time can dilute blood sodium. Use thirst as your guide and do not force large volumes at once.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Water intake calculators, free forever.</span>
+    <span>Sources: 35 ml/kg/day baseline with activity and climate adjustments (standard hydration guidance).</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* VERIFIED-EXAMPLE: weight 80 kg, moderate activity, hot climate => base 35x80=2800 ml + 500 activity + 500 hot = 3,800 ml = 3.8 L = 128.5 fl oz = 16.1 cups */
+  /* CALC-LOGIC-START */
+  function calcWaterIntake(weightKg, activity, climate) {
+    var activityMl = { sedentary: 0, light: 250, moderate: 500, active: 750 }[activity] || 0;
+    var climateMl = { temperate: 0, hot: 500, humid: 750 }[climate] || 0;
+    var baseMl = 35 * weightKg;
+    var totalMl = baseMl + activityMl + climateMl;
+    return { baseMl: baseMl, activityMl: activityMl, climateMl: climateMl, totalMl: totalMl,
+      litres: totalMl / 1000, flOz: totalMl / 29.5735, cups: totalMl / 236.588 };
+  }
+  /* CALC-LOGIC-END */
+  function num(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : 0; }
+  function updateWater() {
+    var r = calcWaterIntake(num('weight'), document.getElementById('activity').value, document.getElementById('climate').value);
+    document.getElementById('resultsGrid').innerHTML =
+      '<div class="rcard best"><span class="badge gold">Daily water target</span><div class="result-big">' + r.litres.toFixed(1) + ' L</div><p>' + Math.round(r.totalMl).toLocaleString('en-US') + ' ml per day.</p></div>'
+      + '<div class="rcard"><span class="badge">Fluid ounces</span><div class="result-big">' + r.flOz.toFixed(1) + ' fl oz</div></div>'
+      + '<div class="rcard"><span class="badge">Cups (8 fl oz)</span><div class="result-big">' + r.cups.toFixed(1) + ' cups</div></div>'
+      + '<div class="rcard"><span class="badge">Base (35 ml/kg)</span><div class="result-big">' + Math.round(r.baseMl).toLocaleString('en-US') + ' ml</div><p>Plus ' + r.activityMl + ' ml activity, ' + r.climateMl + ' ml climate.</p></div>';
+    document.getElementById('resultsHint').textContent = 'Drinks target — food provides about 20% more';
+  }
+  ['weight','activity','climate'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', updateWater);
+    document.getElementById(id).addEventListener('change', updateWater);
+  });
+  document.getElementById('calcBtn').addEventListener('click', updateWater);
+  updateWater();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

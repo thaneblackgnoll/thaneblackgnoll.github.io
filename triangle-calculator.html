@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is already in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Triangle calculator | MileMoneyStudio</title>
+<meta name="description" content="Free triangle calculator: all sides, angles, area and perimeter from three sides (SSS) or two sides and the included angle (SAS).">
+<meta property="og:title" content="Triangle calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free triangle calculator: all sides, angles, area and perimeter from three sides (SSS) or two sides and the included angle (SAS).">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/triangle-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/triangle-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Triangle calculator","applicationCategory":"CalculatorApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free triangle calculator: all sides, angles, area and perimeter from three sides (SSS) or two sides and the included angle (SAS).","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Triangle <em>calculator</em></h1>
+    <p class="lede">Enter three sides, or two sides and the angle between them, and get every side, every angle, the area and the perimeter.</p>
+    <div class="trust"><span>SSS and SAS modes</span><span>Checks the triangle is possible</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+  <div class="calc" id="calculator">
+    <h2>Triangle calculator</h2>
+    <p class="sub">Sides, angles and area from partial data.</p>
+    <div class="controls" style="display:grid;grid-template-columns:1fr 1fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="inMode">Known data</label>
+        <select class="input-dark" id="inMode"><option value="sss">Three sides (SSS)</option><option value="sas">Two sides + included angle (SAS)</option></select>
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="inA">Side a</label>
+        <input class="input-dark input-mono" type="number" id="inA" value="3" step="any">
+      </div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="controls" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;align-items:end">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="inB">Side b</label>
+        <input class="input-dark input-mono" type="number" id="inB" value="4" step="any">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="inC">Side c / included angle C (°) in SAS mode</label>
+        <input class="input-dark input-mono" type="number" id="inC" value="5" step="any">
+      </div>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Enter three sides, or two sides and the angle between them.</div>
+    </div>
+    <p class="formula">Law of cosines: c² = a² + b² − 2ab·cos C &nbsp;·&nbsp; Area (Heron): √(s(s−a)(s−b)(s−c))</p>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How the triangle calculator works</h2>
+    <p class="sec-lede">Three sides fix a triangle completely. The angles come from the law of cosines, and the area from Heron's formula.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Law of cosines</h3><p>Each angle comes from the sides: cos A = (b² + c² − a²) ÷ (2bc). The three angles always add to 180°.</p></div>
+      <div class="card"><span class="num">02</span><h3>Heron's formula</h3><p>With semiperimeter s = (a + b + c) ÷ 2, area = √(s(s−a)(s−b)(s−c)). No height needed.</p></div>
+      <div class="card"><span class="num">03</span><h3>Not every trio works</h3><p>The longest side must be shorter than the other two added together, or no triangle exists. The calculator flags impossible sets.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: sides 3, 4 and 5</h2>
+    <p class="sec-lede">A right triangle, solved from its sides alone.</p>
+    <p class="formula">cos A = (b² + c² − a²) ÷ (2bc) &nbsp;·&nbsp; Area = √(s(s−a)(s−b)(s−c)), s = 6</p>
+    <p>Angles: A = arccos((16 + 25 − 9) ÷ 40) = <strong>36.87°</strong>, B = <strong>53.13°</strong>, C = <strong>90°</strong> — they add to 180°. Area = √(6 × 3 × 2 × 1) = √36 = <strong>6</strong>. Perimeter = <strong>12</strong>.</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>What are the angles of a 3-4-5 triangle?<span>+</span></summary><div class="a">36.87°, 53.13° and 90°. The angle opposite the longest side (5) is the right angle.</div></details>
+    <details class="faq"><summary>What is the area of a 3-4-5 triangle?<span>+</span></summary><div class="a">6 square units — from Heron's formula, √(6×3×2×1) = √36 = 6, which also matches ½ × 3 × 4.</div></details>
+    <details class="faq"><summary>Why does it say my triangle is impossible?<span>+</span></summary><div class="a">Because the three sides break the triangle inequality: the two shorter sides together must be longer than the longest side. If they are not, no triangle can close — the calculator says so instead of inventing angles.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Sleep · GPA · Coffee · Asphalt · Triangle calculator calculators, free forever.</span>
+    <span>Sources: Law of cosines; Heron's formula; triangle inequality..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  <!-- VERIFIED-EXAMPLE: sides 3, 4, 5 => angles 36.87, 53.13, 90 degrees; area = 6; perimeter = 12 -->
+  /* CALC-LOGIC-START */
+  function triangleFromSides(a,b,c){
+    if(!(a>0)||!(b>0)||!(c>0)) return {error:'All three sides must be positive numbers.'};
+    if(a+b<=c||a+c<=b||b+c<=a) return {error:'Impossible triangle: the longest side must be shorter than the other two added together.'};
+    var A=Math.acos((b*b+c*c-a*a)/(2*b*c))*180/Math.PI;
+    var B=Math.acos((a*a+c*c-b*b)/(2*a*c))*180/Math.PI;
+    var C=180-A-B;
+    var s=(a+b+c)/2;
+    var area=Math.sqrt(s*(s-a)*(s-b)*(s-c));
+    return {a:a,b:b,c:c,A:A,B:B,C:C,area:area,perimeter:a+b+c};
+  }
+  function triangleFromSAS(a,b,angleCdeg){
+    if(!(a>0)||!(b>0)) return {error:'Both sides must be positive numbers.'};
+    if(!(angleCdeg>0)||!(angleCdeg<180)) return {error:'The included angle must be between 0° and 180°.'};
+    var C=angleCdeg*Math.PI/180;
+    var c=Math.sqrt(a*a+b*b-2*a*b*Math.cos(C));
+    var res=triangleFromSides(a,b,c);
+    res.area=0.5*a*b*Math.sin(C);
+    return res;
+  }
+  /* CALC-LOGIC-END */
+  function fmt(n,d){if(!isFinite(n))return '—';d=(d===undefined?4:d);var r=Number(n.toFixed(d));return String(r);}
+  function showErr(msg){var g=document.getElementById('resultsGrid');if(g)g.innerHTML='<div class="rcard"><span class="badge">Note</span><p>'+msg+'</p></div>';var n=document.getElementById('resultsNote');if(n)n.textContent=msg;}
+  function render(){
+    var mode=document.getElementById('inMode').value;
+    var a=parseFloat(document.getElementById('inA').value);
+    var b=parseFloat(document.getElementById('inB').value);
+    var c=parseFloat(document.getElementById('inC').value);
+    var g=document.getElementById('resultsGrid'), n=document.getElementById('resultsNote');
+    if(isNaN(a)||isNaN(b)||isNaN(c)){showErr('Fill in all three fields — for example sides 3, 4 and 5.');return;}
+    var r=(mode==='sss')?triangleFromSides(a,b,c):triangleFromSAS(a,b,c);
+    if(r.error){showErr(r.error);return;}
+    g.innerHTML='<div class="rcard best"><span class="badge gold">Area</span><p class="result-big">'+fmt(r.area)+' sq units</p><p>Perimeter '+fmt(r.perimeter)+' units.</p></div>'
+      +'<div class="rcard"><span class="badge">Sides</span><p class="result-big">a '+fmt(r.a)+' · b '+fmt(r.b)+' · c '+fmt(r.c)+'</p><p>Side a is opposite angle A, and so on.</p></div>'
+      +'<div class="rcard"><span class="badge">Angles</span><p class="result-big">A '+fmt(r.A,2)+'° · B '+fmt(r.B,2)+'° · C '+fmt(r.C,2)+'°</p><p>Angles add to 180°.</p></div>';
+    n.textContent='Sides '+fmt(r.a)+', '+fmt(r.b)+', '+fmt(r.c)+' · angles '+fmt(r.A,2)+'°, '+fmt(r.B,2)+'°, '+fmt(r.C,2)+'° · area '+fmt(r.area)+'.';
+  }
+  document.getElementById('calcBtn').addEventListener('click',render);
+  ['inA','inB','inC','inMode'].forEach(function(id){document.getElementById(id).addEventListener('input',render);document.getElementById(id).addEventListener('change',render);}); render();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked with placeholders and the calculator block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher code is in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Tip calculator | MileMoneyStudio</title>
+<meta name="description" content="Free tip calculator: work out the tip, total bill and each person's share in seconds — split evenly or by custom shares.">
+<meta property="og:title" content="Tip calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free tip calculator: work out the tip, total bill and each person's share in seconds — split evenly or by custom shares.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/tip-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/tip-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Tip calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free tip calculator: work out the tip, total bill and each person's share in seconds — split evenly or by custom shares.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Tip, total and <em>split</em> — done</h1>
+    <p class="lede">Enter the bill, pick a tip percentage and the number of people. You get the tip, the total and what each person owes, instantly.</p>
+    <div class="trust"><span>US standard 15–20%</span><span>Splits the bill evenly</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+<div class="calc" id="calculator">
+    <h2>Tip calculator</h2>
+    <p class="sub">Tip amount, total bill and each person's share.</p>
+    <div class="controls" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field" style="margin-top:0"><label class="flabel" for="bill">Bill amount ($)</label><input class="input-dark input-mono" type="number" id="bill" value="80" min="0" step="any" inputmode="decimal"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="pct">Tip percentage (%)</label><div class="slider-row"><input type="range" id="pct" min="0" max="50" value="20" step="1"><span class="slider-val" id="pctVal">20%</span></div></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="people">Number of people</label><input class="input-dark input-mono" type="number" id="people" value="4" min="1" step="1" inputmode="numeric"></div>
+      <div class="field" style="margin-top:0;display:flex;align-items:end"><button class="btn" id="calcBtn" type="button">Calculate →</button></div>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your bill</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Tip is calculated on the bill amount you enter. US convention is 15–20% for table service.</div>
+    </div>
+  </div>
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How the tip is worked out</h2>
+    <p class="sec-lede">Tip = bill × tip percentage. Total = bill + tip. Each person's share = total ÷ number of people. That is all there is to it.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Pick a percentage</h3><p>In the US, 15–20% is standard for table service, 20% for great service. This calculator defaults to 20%.</p></div>
+      <div class="card"><span class="num">02</span><h3>Tip before tax</h3><p>Convention is to tip on the pre-tax bill. If your bill shows tax separately, enter the pre-tax amount for the standard result.</p></div>
+      <div class="card"><span class="num">03</span><h3>Splitting the bill</h3><p>The total is divided evenly. An $80 bill with a 20% tip is $96 in total — $24 each for four people.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: $80 bill, 20% tip, 4 people</h2>
+    <div class="formula"><p><strong>$80 bill, 20% tip, 4 people.</strong> Tip: 80 × 0.20 = <strong>$16.00</strong>. Total: 80 + 16 = <strong>$96.00</strong>. Each person: 96 ÷ 4 = <strong>$24.00</strong>.</p></div>
+  </section>
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How much should I tip?<span>+</span></summary><div class="a">In the US, 15–20% of the pre-tax bill is standard for table service, 20% for great service. On an $80 bill, 20% is a $16.00 tip and a $96.00 total.</div></details>
+    <details class="faq"><summary>Is the tip calculated before or after tax?<span>+</span></summary><div class="a">Convention is before tax. Enter the pre-tax bill amount and the result follows the standard.</div></details>
+    <details class="faq"><summary>How do I split the bill?<span>+</span></summary><div class="a">Divide the total by the number of people. $96.00 split four ways is $24.00 each — the calculator does it for you.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Tip calculator calculators, free forever.</span>
+    <span>Sources: US tipping convention (15–20% for table service)..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+<!-- VERIFIED-EXAMPLE: $80 bill, 20% tip, 4 people => tip $16.00, total $96.00, per person $24.00 -->
+  /* CALC-LOGIC-START */
+  function calcTip(bill, tipPct, people){
+    var tip = bill * tipPct / 100;
+    var total = bill + tip;
+    return { tip: tip, total: total, perPerson: total / people, tipPerPerson: tip / people };
+  }
+  /* CALC-LOGIC-END */
+  function money(n){ return '$' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function runTip(){
+    var g = function(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : NaN; };
+    var bill = g('bill'), pct = g('pct'), people = g('people');
+    var grid = document.getElementById('resultsGrid'), hint = document.getElementById('resultsHint');
+    document.getElementById('pctVal').textContent = (isFinite(pct) ? pct : 0) + '%';
+    if(!isFinite(bill) || !isFinite(pct) || !isFinite(people) || bill < 0 || pct < 0 || people < 1){ hint.textContent = 'Enter a bill of $0 or more and at least 1 person.'; grid.innerHTML = ''; return; }
+    var r = calcTip(bill, pct, Math.round(people));
+    hint.textContent = '';
+    grid.innerHTML = '<div class="rcard best"><span class="badge gold">Total bill</span><div class="result-big">' + money(r.total) + '</div><p>Bill plus tip.</p></div>'
+      + '<div class="rcard"><span class="badge">Tip</span><div class="result-big">' + money(r.tip) + '</div><p>' + pct + '% of ' + money(bill) + '.</p></div>'
+      + '<div class="rcard"><span class="badge">Per person</span><div class="result-big">' + money(r.perPerson) + '</div><p>Each of ' + Math.round(people) + ' people pays this.</p></div>';
+  }
+  ['bill','pct','people'].forEach(function(id){ document.getElementById(id).addEventListener('input', runTip); document.getElementById(id).addEventListener('change', runTip); });
+  document.getElementById('calcBtn').addEventListener('click', runTip);
+  runTip();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

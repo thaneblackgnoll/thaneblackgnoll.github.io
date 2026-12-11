@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Tile calculator | MileMoneyStudio</title>
+<meta name="description" content="How many tiles for a floor or wall? Enter the area, tile size and waste % — get tiles needed and boxes to buy, rounded up.">
+<meta property="og:title" content="Tile calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="How many tiles for a floor or wall? Enter the area, tile size and waste % — get tiles needed and boxes to buy, rounded up.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/tile-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/tile-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Tile calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"How many tiles for a floor or wall? Enter the area, tile size and waste % — get tiles needed and boxes to buy, rounded up.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>How many tiles do <em>you need?</em></h1>
+    <p class="lede">Enter the floor or wall size and your tile size, add a waste allowance for cuts, and get the tile count and the number of boxes to buy.</p>
+    <div class="trust"><span>Waste allowance included</span><span>Tiles & boxes, rounded up</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Tile calculator</h2>
+    <p class="sub">Tiles and boxes for a floor or wall, with waste.</p>
+    <div class="controls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px">
+<div class="field" style="margin-top:0"><label class="flabel" for="tLen">Length (ft)</label><input class="input-dark input-mono" type="number" id="tLen" value="10" min="0" step="any" inputmode="decimal" ></div><div class="field" style="margin-top:0"><label class="flabel" for="tWid">Width (ft)</label><input class="input-dark input-mono" type="number" id="tWid" value="12" min="0" step="any" inputmode="decimal" ></div><div class="field" style="margin-top:0"><label class="flabel" for="tTileL">Tile length (in)</label><input class="input-dark input-mono" type="number" id="tTileL" value="12" min="0" step="any" inputmode="decimal" ></div><div class="field" style="margin-top:0"><label class="flabel" for="tTileW">Tile width (in)</label><input class="input-dark input-mono" type="number" id="tTileW" value="12" min="0" step="any" inputmode="decimal" ></div><div class="field" style="margin-top:0"><label class="flabel" for="tWaste">Waste (%)</label><input class="input-dark input-mono" type="number" id="tWaste" value="10" min="0" step="any" inputmode="decimal" ></div><div class="field" style="margin-top:0"><label class="flabel" for="tBox">Tiles per box</label><input class="input-dark input-mono" type="number" id="tBox" value="10" min="0" step="any" inputmode="decimal" ></div>
+    </div>
+    <div style="margin-top:16px"><button class="btn" id="calcBtn" type="button">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Tiles needed</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Waste covers cuts, breakages and spares.</div>
+    </div>
+    <p class="formula">Formula: tiles = (length × width ÷ tile area) × (1 + waste%); boxes = tiles ÷ tiles per box, rounded up.</p>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">How tile counts work</p>
+    <h2 class="sec">Area divided by tile size</h2>
+    <p class="sec-lede">Tiles are counted by area: floor area divided by one tile’s area gives the bare count, then a waste percentage covers the cuts and breakages.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Tile area in square feet</h3><p>A 12 × 12 in tile is 144 sq in, which is exactly 1 sq ft. A 6 × 6 in tile covers a quarter of a square foot.</p></div>
+      <div class="card"><span class="num">02</span><h3>Waste is not optional</h3><p>Cuts at edges, broken tiles and a few spares for later repairs mean 10% extra for straight runs and 15% for diagonal layouts.</p></div>
+      <div class="card"><span class="num">03</span><h3>Boxes round up</h3><p>Tiles are sold by the box, so the count is rounded up to whole boxes — the leftover tiles are your spares.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="worked">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: a 10 × 12 ft floor, 12-inch tiles</h2>
+    <p class="sec-lede">The page opens on this exact example — a 10 × 12 ft floor with 12 × 12 in tiles and 10% waste needs 132 tiles.</p>
+    <p class="formula">Area = 10 × 12 = 120 sq ft; tiles = 120 ÷ 1 × 1.10 = 132; boxes = 132 ÷ 10 = 13.2 → <b>14 boxes</b></p><p>Step 1: floor area = 120 sq ft. Step 2: one 12 × 12 in tile is 1 sq ft, so 120 tiles bare. Step 3: add 10% waste: 120 × 1.10 = <b>132 tiles</b>. Step 4: at 10 tiles per box, 132 ÷ 10 = 13.2, rounded up to <b>14 boxes</b>.</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How many tiles do I need for a 10x10 room?<span>+</span></summary><div class="a">A 10 × 10 ft room is 100 sq ft. With 12 × 12 in tiles and 10% waste that is 110 tiles — 11 boxes of 10.</div></details>
+    <details class="faq"><summary>How much waste should I add for tile?<span>+</span></summary><div class="a">10% for a straight-lay floor, 15% for diagonal layouts or rooms with many cuts, and more for patterned or large-format tile.</div></details>
+    <details class="faq"><summary>Does this work for wall tile too?<span>+</span></summary><div class="a">Yes — enter the wall’s length and height instead of the floor’s length and width. The maths is the same.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Tile calculator calculators, free forever.</span>
+    <span>Sources: Standard trade practice: 10% waste for straight lay, 15% for diagonal; 144 sq in = 1 sq ft..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+<!-- VERIFIED-EXAMPLE: 10x12 ft floor, 12x12 in tiles, 10% waste, 10 tiles/box => 120 sq ft, 132 tiles, 14 boxes -->
+/* CALC-LOGIC-START */
+function calcTile(lenFt, widFt, tileLenIn, tileWidIn, wastePct, boxCount){
+  var area = lenFt * widFt;
+  var tileAreaSqFt = (tileLenIn * tileWidIn) / 144;
+  var tilesRaw = area / tileAreaSqFt;
+  var tiles = Math.ceil(tilesRaw * (1 + wastePct / 100));
+  return {area: area, tileAreaSqFt: tileAreaSqFt, tilesRaw: tilesRaw,
+    tiles: tiles, boxes: Math.ceil(tiles / boxCount)};
+}
+/* CALC-LOGIC-END */
+
+function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:NaN;}
+function fmt(n,d){if(d===undefined)d=2;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function card(label,value,sub,best){return '<div class="rcard'+(best?' best':'')+'"><span class="badge">'+label+'</span><div class="result-big">'+value+'</div>'+(sub?'<div class="note">'+sub+'</div>':'')+'</div>';}
+function showCards(html,note){document.getElementById('resultsGrid').innerHTML=html;var n=document.getElementById('resultsNote');if(n&&note!==undefined)n.textContent=note;}
+function bad(msg){showCards('<div class="rcard"><span class="badge">Enter a value</span><div class="note">'+msg+'</div></div>','Enter positive numbers to see your result.');}
+
+function render95(){
+  var L = num('tLen'), W = num('tWid'), tl = num('tTileL'), tw = num('tTileW'), waste = num('tWaste'), box = num('tBox');
+  if(![L,W,tl,tw,waste,box].every(isFinite) || L<=0 || W<=0 || tl<=0 || tw<=0 || box<=0 || waste<0){ bad('Enter the floor size, tile size, waste % and tiles per box.'); return; }
+  var r = calcTile(L, W, tl, tw, waste, box);
+  showCards(
+    card('Tiles to buy', r.tiles + ' tiles', fmt(r.tilesRaw, 1) + ' tiles bare, plus ' + waste + '% waste', true) +
+    card('Boxes', r.boxes + ' boxes', box + ' tiles per box — round up to whole boxes.') +
+    card('Floor area', fmt(r.area, 1) + ' sq ft', 'Each tile covers ' + fmt(r.tileAreaSqFt, 2) + ' sq ft (' + tl + '″ × ' + tw + '″).'),
+    '10% waste is the usual allowance for straight-lay floors; use 15% for diagonal layouts or rooms with lots of cuts.');
+}
+['tLen','tWid','tTileL','tTileW','tWaste','tBox'].forEach(function(id){ document.getElementById(id).addEventListener('input', render95); });
+document.getElementById('calcBtn').addEventListener('click', render95);
+render95();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

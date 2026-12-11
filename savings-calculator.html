@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked in the template and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Savings Calculator | MileMoneyStudio</title>
+<meta name="description" content="Savings calculator: see how your savings grow with regular deposits, or work out the monthly deposit needed to reach a goal.">
+<meta property="og:title" content="Savings Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Savings calculator: see how your savings grow with regular deposits, or work out the monthly deposit needed to reach a goal.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/savings-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/savings-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Savings Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Savings calculator: see how your savings grow with regular deposits, or work out the monthly deposit needed to reach a goal.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Watch your savings <em>grow</em></h1>
+    <p class="lede">See what a starting balance plus regular deposits becomes over time at a given interest rate — or flip to goal mode and find the monthly deposit that gets you to your target.</p>
+    <div class="trust"><span>Growth or goal mode</span><span>Compound interest, monthly</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Savings Calculator</h2>
+    <p class="sub">Growth with deposits — or the monthly amount to reach a goal.</p>
+    <div class="seg" role="group" aria-label="Mode" style="margin-top:18px">
+      <button type="button" id="modeGrow" aria-pressed="true">Grow my savings</button>
+      <button type="button" id="modeGoal" aria-pressed="false">Reach a goal</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="svStart">Starting balance ($)</label>
+        <input class="input-dark input-mono" type="number" id="svStart" value="5000" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0" id="svMonthlyWrap">
+        <label class="flabel" for="svMonthly">Monthly deposit ($)</label>
+        <input class="input-dark input-mono" type="number" id="svMonthly" value="200" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0;display:none" id="svGoalWrap">
+        <label class="flabel" for="svGoal">Savings goal ($)</label>
+        <input class="input-dark input-mono" type="number" id="svGoal" value="20000" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="svRate">Annual interest (%)</label>
+        <input class="input-dark input-mono" type="number" id="svRate" value="5" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="svYears">Years</label>
+        <input class="input-dark input-mono" type="number" id="svYears" value="10" min="0" step="any" inputmode="decimal">
+      </div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your savings</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Interest is compounded monthly. This is an estimate, not financial advice; real account rates change.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How savings grow</h2>
+    <p class="sec-lede">Savings grow two ways: the money you add, and the interest the bank pays on the balance. Interest is paid on interest too, so growth speeds up over time.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Compound interest</h3><p>Each month the balance earns interest, and next month that interest earns interest as well. At 5% compounded monthly, $5,000 plus $200 a month becomes $39,291.50 in 10 years.</p></div><div class="card"><span class="num">02</span><h3>Deposits do the heavy lifting early</h3><p>In that example you deposit $29,000 in total and interest adds $10,291.50. The longer the money sits, the bigger the interest share.</p></div><div class="card"><span class="num">03</span><h3>Working backwards to a goal</h3><p>Want $20,000 in 5 years at 4%? You need to deposit $301.66 a month (from $0). The goal mode works the same formula in reverse.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: $5,000 + $200/month at 5% for 10 years</h2>
+    <div class="formula">Monthly rate r = 0.05/12, n = 120 months. FV = $5,000 × (1+r)¹²⁰ + $200 × ((1+r)¹²⁰ − 1)/r = <b>$39,291.50</b>.</div>
+    <ol><li>Starting balance $5,000, monthly deposit $200, annual rate 5% compounded monthly, 10 years (120 months).</li><li>Monthly rate: 0.05 ÷ 12 = 0.0041667.</li><li>Starting balance grows to: $5,000 × (1.0041667)¹²⁰ = $8,235.05.</li><li>Deposits grow to: $200 × ((1.0041667)¹²⁰ − 1) / 0.0041667 = $31,056.46.</li><li>Total: $8,235.05 + $31,056.46 = <b>$39,291.50</b>.</li><li>You deposited $29,000, so interest earned is <b>$10,291.50</b>.</li></ol>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How much will $5,000 plus $200 a month be worth in 10 years at 5%?<span>+</span></summary><div class="a">$39,291.50. You deposit $29,000 in total and earn $10,291.50 in interest, compounded monthly.</div></details>
+    <details class="faq"><summary>How much do I need to save each month to reach $20,000 in 5 years?<span>+</span></summary><div class="a">At 4% interest, $301.66 a month from a $0 start. Use goal mode above with your own rate and timeline.</div></details>
+    <details class="faq"><summary>Does it matter if interest is compounded monthly or yearly?<span>+</span></summary><div class="a">A little: monthly compounding earns slightly more than yearly at the same rate, because interest starts earning interest sooner. This calculator compounds monthly, like most savings accounts.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Savings Calculator calculators, free forever.</span>
+    <span>Sources: Standard compound-interest formula A = P(1+r/n)^(nt) plus the annuity formula for regular deposits..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* VERIFIED-EXAMPLE: start $5,000, monthly deposit $200, rate 5% compounded monthly, 10 years => future value $39,291.50; total deposited $29,000; interest earned $10,291.50. Goal mode: $20,000 in 5 years at 4% => $301.66/month */
+<!-- VERIFIED-EXAMPLE: start $5,000, monthly deposit $200, rate 5% compounded monthly, 10 years => future value $39,291.50; total deposited $29,000; interest earned $10,291.50. Goal mode: $20,000 in 5 years at 4% => $301.66/month -->
+  /* CALC-LOGIC-START */
+  function calcSavingsGrowth(start, monthly, annualRatePct, years){
+    var r = annualRatePct / 100 / 12;
+    var n = years * 12;
+    var fvStart = start * Math.pow(1 + r, n);
+    var fvDep = r === 0 ? monthly * n : monthly * (Math.pow(1 + r, n) - 1) / r;
+    var total = fvStart + fvDep;
+    var deposited = start + monthly * n;
+    return {futureValue: total, fvStart: fvStart, fvDeposits: fvDep, deposited: deposited, interest: total - deposited};
+  }
+  function calcMonthlyForGoal(goal, start, annualRatePct, years){
+    var r = annualRatePct / 100 / 12;
+    var n = years * 12;
+    var fvStart = start * Math.pow(1 + r, n);
+    var needed = goal - fvStart;
+    if(needed <= 0){ return {monthly: 0, needed: needed}; }
+    var monthly = r === 0 ? needed / n : needed * r / (Math.pow(1 + r, n) - 1);
+    return {monthly: monthly, needed: needed};
+  }
+  /* CALC-LOGIC-END */
+
+function $(id){return document.getElementById(id);}
+function num(id,def){var v=parseFloat($(id).value);return isFinite(v)?v:def;}
+function money(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function money0(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function num2(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function card(label,value,sub,best){
+  var d=document.createElement('div');d.className='rcard'+(best?' best':'');
+  d.innerHTML='<span class="badge'+(best?' gold':'')+'">'+label+'</span><div class="time">'+value+'</div>'+(sub?'<div class="cyc">'+sub+'</div>':'');
+  return d;
+}
+function showCards(list){var g=$('resultsGrid');g.innerHTML='';list.forEach(function(c){g.appendChild(card(c[0],c[1],c[2],c[3]));});}
+function setNote(t){$('resultsNote').textContent=t;}
+
+  var mode = 'grow';
+  function setMode(m){
+    mode = m;
+    $('modeGrow').setAttribute('aria-pressed', m === 'grow' ? 'true' : 'false');
+    $('modeGoal').setAttribute('aria-pressed', m === 'goal' ? 'true' : 'false');
+    $('svMonthlyWrap').style.display = m === 'grow' ? '' : 'none';
+    $('svGoalWrap').style.display = m === 'goal' ? '' : 'none';
+    render();
+  }
+  function render(){
+    var start = num('svStart', 0), rate = num('svRate', 0), yrs = num('svYears', 0);
+    if(yrs <= 0){ setNote('Enter a number of years greater than zero.'); $('resultsGrid').innerHTML=''; $('resultsHint').textContent=''; return; }
+    if(rate < 0){ setNote('The interest rate cannot be negative.'); $('resultsGrid').innerHTML=''; return; }
+    if(mode === 'goal'){
+      var goal = num('svGoal', 0);
+      if(!(goal > 0)){ setNote('Enter a savings goal greater than zero.'); $('resultsGrid').innerHTML=''; $('resultsHint').textContent=''; return; }
+      var g = calcMonthlyForGoal(goal, start, rate, yrs);
+      showCards([
+        ['Deposit each month', money(g.monthly), 'to reach ' + money0(goal) + ' in ' + yrs + ' years', true],
+        ['Your goal', money0(goal), 'target balance'],
+        ['Starting balance grows to', money0(start * Math.pow(1 + rate / 100 / 12, yrs * 12)), 'without new deposits'],
+        ['Total you deposit', money0(g.monthly * yrs * 12), 'monthly deposits over ' + yrs + ' years']
+      ]);
+      $('resultsHint').textContent = 'goal mode: ' + money0(goal) + ' in ' + yrs + ' years at ' + rate + '%';
+    } else {
+      var monthly = num('svMonthly', 0);
+      var r = calcSavingsGrowth(start, monthly, rate, yrs);
+      showCards([
+        ['Future value', money(r.futureValue), 'after ' + yrs + ' years', true],
+        ['You deposit', money(r.deposited), 'starting balance + monthly deposits'],
+        ['Interest earned', money(r.interest), 'compound growth'],
+        ['Monthly deposit', money(monthly), 'per month']
+      ]);
+      $('resultsHint').textContent = money0(start) + ' + ' + money0(monthly) + '/mo at ' + rate + '% for ' + yrs + ' years';
+    }
+    setNote('Interest is compounded monthly. This is an estimate, not financial advice; real account rates change.');
+  }
+  $('modeGrow').addEventListener('click', function(){ setMode('grow'); });
+  $('modeGoal').addEventListener('click', function(){ setMode('goal'); });
+  ['svStart','svMonthly','svGoal','svRate','svYears'].forEach(function(id){ $(id).addEventListener('input', render); });
+  $('calcBtn').addEventListener('click', render);
+  render();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

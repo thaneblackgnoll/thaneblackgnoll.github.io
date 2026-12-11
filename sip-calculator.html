@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked SIP Calculator and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher (already in the head below).
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>SIP Calculator | MileMoneyStudio</title>
+<meta name="description" content="Free SIP calculator: future value of a monthly systematic investment plan at an assumed return, with total invested and estimated gains.">
+<meta property="og:title" content="SIP Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free SIP calculator: future value of a monthly systematic investment plan at an assumed return, with total invested and estimated gains.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/sip-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/sip-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SIP Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free SIP calculator: future value of a monthly systematic investment plan at an assumed return, with total invested and estimated gains.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>What could your monthly SIP <em>grow</em> to?</h1>
+    <p class="lede">Enter your monthly investment, an expected return and the number of years. See the future value, what you put in, and how much is growth.</p>
+    <div class="trust"><span>Annuity formula</span><span>Invested vs gains split</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>SIP Calculator</h2>
+    <p class="sub">The future value of a monthly systematic investment plan (SIP) at an assumed return.</p>
+    <div class="field">
+      <label class="flabel" for="monthly">Monthly investment ($)</label>
+      <input class="input-dark input-mono" type="number" id="monthly" value="500" step="1" min="1">
+    </div>    <div class="field">
+      <label class="flabel" for="rate">Expected return (% per year)</label>
+      <input class="input-dark input-mono" type="number" id="rate" value="12" step="0.1" min="0">
+    </div>    <div class="field">
+      <label class="flabel" for="years">Investment period (years)</label>
+      <input class="input-dark input-mono" type="number" id="years" value="10" step="1" min="1">
+    </div>    <div class="field"><button class="btn" id="calcBtn" type="button" style="width:100%">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Assumes a fixed annual return, compounded monthly. Real returns vary — this is an illustration, not a promise.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+<p class="kicker">How it works</p>
+<h2 class="sec">How a monthly SIP grows</h2>
+<p class="sec-lede">A systematic investment plan puts the same amount into a mutual fund every month. Each instalment then compounds for the rest of the period, so early instalments do the most work — that is why starting early beats investing more later.</p>
+<div class="cards3">
+<div class="card"><span class="num">01</span><h3>Every month compounds</h3><p>Each instalment earns returns from the month it goes in. The formula is the future value of an annuity, with each payment made at the start of the month.</p></div>
+<div class="card"><span class="num">02</span><h3>Time matters more than the rate</h3><p>Doubling the investment period grows the result far more than doubling the return, because compounding multiplies over every month.</p></div>
+<div class="card"><span class="num">03</span><h3>The return is only an assumption</h3><p>A SIP's actual return moves with the market. The calculator shows what a steady return would give — real funds will be higher in some years and lower in others.</p></div>
+</div>
+  </section>
+
+  <section class="block" id="example">
+<p class="kicker">Worked example</p>
+<h2 class="sec">$500 a month at 12% a year for 10 years</h2>
+<p class="sec-lede">The annuity formula, worked through.</p>
+<div class="formula"><p><b>Formula:</b> FV = P &times; (((1+i)<sup>n</sup> &minus; 1) / i) &times; (1+i), with i = 0.12/12 = 0.01 and n = 120 months</p><p>(1.01)<sup>120</sup> = 3.30039, so FV = 500 &times; ((3.30039 &minus; 1) / 0.01) &times; 1.01 = 500 &times; 232.339 = <b>$116,169.54</b></p><p>Total invested = $500 &times; 120 = <b>$60,000</b>; estimated gains = $116,169.54 &minus; $60,000 = <b>$56,169.54</b>.</p></div>
+  </section>
+
+  <section class="block" id="faq">
+<p class="kicker">Questions</p>
+<h2 class="sec">Frequently asked questions</h2>
+<p class="sec-lede">The searches that bring people here, answered plainly.</p>
+<details class="faq"><summary>What is the future value of a $500 monthly SIP at 12% for 10 years?<span>+</span></summary><div class="a">$116,169.54. You would have invested $60,000, so $56,169.54 of that is estimated growth.</div></details>
+<details class="faq"><summary>What is a SIP?<span>+</span></summary><div class="a">A systematic investment plan is a standing instruction to invest a fixed amount in a mutual fund every month. It is the standard way most Indian investors buy funds, and the maths is identical to any monthly investment plan anywhere.</div></details>
+<details class="faq"><summary>Is 12% a realistic return?<span>+</span></summary><div class="a">12% a year is a common illustration for Indian equity funds, but it is not guaranteed — equity returns vary a lot year to year. Try 8% or 10% in the calculator to see a more cautious picture.</div></details>
+</section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — SIP Calculator calculators, free forever.</span>
+    <span>Sources: Standard future-value-of-annuity formula (monthly compounding)..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: $500/month, 12% per year, 10 years => future value $116,169.54; invested $60,000; gains $56,169.54 -->
+/* CALC-LOGIC-START */
+function calcSIPFutureValue(monthly, annualRatePct, years){
+  var i = annualRatePct / 100 / 12;
+  var n = Math.round(years * 12);
+  if (i === 0) return monthly * n;
+  return monthly * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+}
+function calcSIP(monthly, annualRatePct, years){
+  var n = Math.round(years * 12);
+  var invested = monthly * n;
+  var fv = calcSIPFutureValue(monthly, annualRatePct, years);
+  return { futureValue: fv, invested: invested, gains: fv - invested, months: n };
+}
+/* CALC-LOGIC-END */
+
+(function(){
+  function num(id, fb){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : fb; }
+  function str(id){ return document.getElementById(id).value; }
+  function money(x){ return '$' + x.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function money0(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
+  function card(label, big, sub, best){
+    return '<div class="rcard' + (best ? ' best' : '') + '"><div class="time">' + big + '</div>'
+      + '<div class="cyc">' + label + '</div>' + (sub ? '<div class="hrs">' + sub + '</div>' : '') + '</div>';
+  }
+  function showError(msg){
+    document.getElementById('resultsGrid').innerHTML = '';
+    document.getElementById('resultsNote').innerHTML = msg;
+  }
+
+  function update(){
+    var monthly = num('monthly', 500), rate = num('rate', 12), years = num('years', 10);
+    if (!(monthly > 0 && years > 0 && years <= 60)) { showError('Enter a valid monthly amount and a duration of 1–60 years.'); return; }
+    if (rate < 0) { showError('Expected return cannot be negative.'); return; }
+    var r = calcSIP(monthly, rate, years);
+    document.getElementById('resultsGrid').innerHTML =
+      card('Future value', money(r.futureValue), 'after ' + years + ' years', true)
+      + card('Total invested', money0(r.invested), monthly.toLocaleString() + ' × ' + r.months + ' months', false)
+      + card('Estimated gains', money(r.gains), 'growth above what you put in', false)
+      + card('Monthly investment', money0(monthly), 'at ' + rate + '% expected return', false);
+    document.getElementById('resultsNote').innerHTML = 'Assumes a fixed ' + rate + '% annual return, compounded monthly, with each instalment invested at the start of the month. Real mutual-fund returns vary year to year — this is an illustration, not a promise. The maths is the same in any currency.';
+  }
+
+  var btn = document.getElementById('calcBtn');
+  if (btn) btn.addEventListener('click', update);
+  document.querySelectorAll('#calculator input, #calculator select').forEach(function(el){
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+  update();
+})();
+
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked  and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense code is in the head below — keep it on every page.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Scientific calculator | MileMoneyStudio</title>
+<meta name="description" content="Free scientific calculator online: trig in degrees or radians, logs, powers, roots, factorial, π and e. Type or tap — instant answers.">
+<meta property="og:title" content="Scientific calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free scientific calculator online: trig in degrees or radians, logs, powers, roots, factorial, π and e. Type or tap — instant answers.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/scientific-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/scientific-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Scientific calculator","applicationCategory":"CalculatorApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free scientific calculator online: trig in degrees or radians, logs, powers, roots, factorial, π and e. Type or tap — instant answers.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>A scientific calculator that <em>just works</em></h1>
+    <p class="lede">Trig, logs, powers, roots and factorial — in degrees or radians, with parentheses and a keyboard-friendly display. Everything runs in your browser; nothing is sent anywhere.</p>
+    <div class="trust"><span>Degrees &amp; radians</span><span>No sign-up, no downloads</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Scientific calculator</h2>
+    <p class="sub">Type an expression or tap the buttons. Press = to evaluate.</p>
+    <div class="field" style="margin-top:18px">
+      <label class="flabel" for="sciDisplay">Expression</label>
+      <input class="input-dark input-mono" type="text" id="sciDisplay" value="sin(30)" autocomplete="off" spellcheck="false" aria-label="Expression">
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:12px">
+      <button class="btn ghost" id="angleBtn" type="button" aria-pressed="true">Degrees</button>
+      <button class="btn ghost" id="clearBtn" type="button">Clear</button>
+      <button class="btn" id="calcBtn" type="button">= Calculate</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px"><button class="btn" type="button" data-k="sin(">sin</button><button class="btn" type="button" data-k="cos(">cos</button><button class="btn" type="button" data-k="tan(">tan</button><button class="btn" type="button" data-k="π">π</button><button class="btn" type="button" data-k="e">e</button><button class="btn" type="button" data-k="log(">log</button><button class="btn" type="button" data-k="ln(">ln</button><button class="btn" type="button" data-k="sqrt(">√</button><button class="btn" type="button" data-k="^2">x²</button><button class="btn" type="button" data-k="^">xʸ</button><button class="btn" type="button" data-k="7">7</button><button class="btn" type="button" data-k="8">8</button><button class="btn" type="button" data-k="9">9</button><button class="btn" type="button" data-k="/">÷</button><button class="btn" type="button" data-k="BACK">⌫</button><button class="btn" type="button" data-k="4">4</button><button class="btn" type="button" data-k="5">5</button><button class="btn" type="button" data-k="6">6</button><button class="btn" type="button" data-k="*">×</button><button class="btn" type="button" data-k="(">(</button><button class="btn" type="button" data-k="1">1</button><button class="btn" type="button" data-k="2">2</button><button class="btn" type="button" data-k="3">3</button><button class="btn" type="button" data-k="-">−</button><button class="btn" type="button" data-k=")">)</button><button class="btn" type="button" data-k="0">0</button><button class="btn" type="button" data-k=".">.</button><button class="btn" type="button" data-k="!">!</button><button class="btn" type="button" data-k="%">%</button><button class="btn" type="button" data-k="EVAL">=</button></div>
+    <div class="results" aria-live="polite"><div class="results-head"><h3>Result</h3><span id="resultsHint"></span></div><div class="grid" id="resultsGrid"></div><div class="note" id="resultsNote">Angles use the mode shown on the Degrees/Radians button. sin, cos and tan take degrees in degree mode.</div></div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+<section class="block" id="how">
+    <p class="kicker">How it works</p>
+    <h2 class="sec">How this calculator works</h2>
+    <p class="sec-lede">Three things to know before you trust the number.</p>
+    <div class="cards3"><div class="card"><span class="num">01</span><h3>Degrees or radians, your call</h3><p>Trig buttons follow the mode button above the keypad. In degree mode sin(30°) = 0.5; switch to radians and the same button reads sin(0.5236) instead.</p></div><div class="card"><span class="num">02</span><h3>Real maths, not a search box</h3><p>The expression is parsed token by token — only digits, operators, parentheses and named functions are allowed — then evaluated by a small recursive-descent parser. No raw eval() anywhere.</p></div><div class="card"><span class="num">03</span><h3>Factorials, powers and roots</h3><p>Use ! for factorials, ^ for powers, sqrt( ) for square roots, log( ) for base-10 logs and ln( ) for natural logs. π and e are built in as buttons.</p></div></div>
+  </section>
+
+<section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Try it: sin(30°) and friends</h2>
+    <p class="sec-lede">One example, worked through step by step, so you can check the maths yourself.</p>
+    <div class="formula">sin(30°) = 0.5 &nbsp;·&nbsp; 2^10 = 1,024 &nbsp;·&nbsp; log<sub>10</sub>(100) = 2 &nbsp;·&nbsp; √144 = 12 &nbsp;·&nbsp; 5! = 120.<br>Why: sin(30°) is one half by the standard 30–60–90 triangle; 2^10 means 2 multiplied by itself ten times; log<sub>10</sub>(100) asks “10 to what power is 100?” — 10² = 100; √144 = 12 because 12 × 12 = 144; and 5! = 5 × 4 × 3 × 2 × 1 = 120.</div>
+  </section>
+
+<section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>What is sin(30°)?<span>+</span></summary><div class="a">0.5 exactly. It comes from the 30–60–90 triangle: the side opposite 30° is half the hypotenuse. This page gives sin(30°) = 0.5 in degree mode.</div></details><details class="faq"><summary>How do I do powers and roots?<span>+</span></summary><div class="a">Type 2^10 for 2 to the power 10 (= 1,024) and sqrt(144) for the square root of 144 (= 12). x² squares the number before it.</div></details><details class="faq"><summary>Why does log(100) give 2?<span>+</span></summary><div class="a">log( ) is the base-10 logarithm: it asks “10 to what power gives this number?” Since 10² = 100, log(100) = 2. Use ln( ) for the natural log (base e).</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Scientific calculator calculators, free forever.</span>
+    <span>Sources: Standard mathematical definitions (trig, logarithms, factorial)..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* Calculator JS is in the script block before </body>. */
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: sin(30°) = 0.5; 2^10 = 1024; log10(100) = 2; sqrt(144) = 12; 5! = 120 -->
+/* CALC-LOGIC-START */
+function sciFactorial(n){ if(n<0 || n!==Math.floor(n) || n>170) return NaN; var r=1; for(var i=2;i<=n;i++) r*=i; return r; }
+function sciTokenize(expr){
+  var s = String(expr).replace(/\s+/g,"").replace(/π/g,"pi").replace(/÷/g,"/").replace(/×/g,"*").replace(/−/g,"-");
+  if(!/^[0-9+\-*/^().!%a-z]+$/.test(s)) return null;
+  var toks=[], i=0;
+  while(i<s.length){
+    var ch=s[i];
+    if(/[0-9.]/.test(ch)){ var m=/^[0-9]*\.?[0-9]+/.exec(s.slice(i)); if(!m) return null; toks.push({t:"num",v:parseFloat(m[0])}); i+=m[0].length; }
+    else if(/[a-z]/.test(ch)){ var w=/^[a-z]+/.exec(s.slice(i))[0]; if(["sin","cos","tan","asin","acos","atan","log","ln","sqrt","pi","e"].indexOf(w)<0) return null; toks.push({t:"fn",v:w}); i+=w.length; }
+    else if("+-*/^()!%".indexOf(ch)>=0){ toks.push({t:"op",v:ch}); i++; }
+    else return null;
+  }
+  return toks;
+}
+function sciParse(toks, deg){
+  var pos=0;
+  function peek(){ return toks[pos]; }
+  function expr(){ var v=term(); while(peek() && peek().t==="op" && (peek().v==="+"||peek().v==="-")){ var op=toks[pos++].v; var r=term(); v = op==="+"? v+r : v-r; } return v; }
+  function term(){ var v=pow(); while(peek() && peek().t==="op" && (peek().v==="*"||peek().v==="/"||peek().v==="%")){ var op=toks[pos++].v; var r=pow(); v = op==="*"? v*r : op==="/"? v/r : v%r; } return v; }
+  function pow(){ var v=unary(); if(peek() && peek().t==="op" && peek().v==="^"){ pos++; var e=pow(); v=Math.pow(v,e); } return v; }
+  function unary(){ if(peek() && peek().t==="op" && peek().v==="-"){ pos++; return -unary(); } if(peek() && peek().t==="op" && peek().v==="+"){ pos++; return unary(); } return postfix(); }
+  function postfix(){ var v=atom(); while(peek() && peek().t==="op" && peek().v==="!"){ pos++; v=sciFactorial(v); } return v; }
+  function atom(){
+    var tk=toks[pos++];
+    if(!tk) throw new Error("empty");
+    if(tk.t==="num") return tk.v;
+    if(tk.t==="fn"){
+      if(tk.v==="pi") return Math.PI;
+      if(tk.v==="e") return Math.E;
+      if(!peek() || peek().v!=="(") throw new Error("expected (");
+      pos++; var a=expr();
+      if(!peek() || peek().v!==")") throw new Error("expected )");
+      pos++;
+      var ang = deg ? a*Math.PI/180 : a;
+      if(tk.v==="sin") return Math.sin(ang);
+      if(tk.v==="cos") return Math.cos(ang);
+      if(tk.v==="tan") return Math.tan(ang);
+      if(tk.v==="asin") return deg ? Math.asin(a)*180/Math.PI : Math.asin(a);
+      if(tk.v==="acos") return deg ? Math.acos(a)*180/Math.PI : Math.acos(a);
+      if(tk.v==="atan") return deg ? Math.atan(a)*180/Math.PI : Math.atan(a);
+      if(tk.v==="log") return Math.log10(a);
+      if(tk.v==="ln") return Math.log(a);
+      if(tk.v==="sqrt") return Math.sqrt(a);
+    }
+    if(tk.t==="op" && tk.v==="("){ var v=expr(); if(!peek() || peek().v!==")") throw new Error("expected )"); pos++; return v; }
+    throw new Error("bad token");
+  }
+  var out=expr();
+  if(pos!==toks.length) throw new Error("trailing input");
+  return out;
+}
+function evaluateExpression(expr, deg){
+  var toks=sciTokenize(expr);
+  if(!toks) return {ok:false, error:"Only digits, operators, parentheses and sin/cos/tan/log/ln/sqrt/pi/e are allowed."};
+  try{ var v=sciParse(toks, deg); if(typeof v!=="number" || !isFinite(v)) return {ok:false, error:"That expression has no finite answer (check for division by zero or a domain error)."}; return {ok:true, value:v}; }
+  catch(e){ return {ok:false, error:"Could not evaluate that expression — check the parentheses and operators."}; }
+}
+/* CALC-LOGIC-END */
+var sciDeg = true;
+var disp = document.getElementById('sciDisplay');
+function sciShow(){
+  var r = evaluateExpression(disp.value, sciDeg);
+  var grid = document.getElementById('resultsGrid');
+  var note = document.getElementById('resultsNote');
+  if(r.ok){ grid.innerHTML = '<div class="rcard best"><span class="badge gold">Answer</span><strong>' + r.value.toLocaleString('en-US',{maximumFractionDigits:10}) + '</strong><span>for ' + disp.value + (sciDeg ? ' (degrees)' : ' (radians)') + '</span></div>'; note.textContent = 'Angles use the mode shown on the Degrees/Radians button.'; }
+  else { grid.innerHTML = ''; note.textContent = r.error; }
+}
+document.getElementById('calcBtn').addEventListener('click', sciShow);
+disp.addEventListener('keydown', function(ev){ if(ev.key === 'Enter'){ ev.preventDefault(); sciShow(); } });
+disp.addEventListener('input', sciShow);
+document.getElementById('angleBtn').addEventListener('click', function(){ sciDeg = !sciDeg; this.textContent = sciDeg ? 'Degrees' : 'Radians'; this.setAttribute('aria-pressed', String(sciDeg)); sciShow(); });
+document.getElementById('clearBtn').addEventListener('click', function(){ disp.value=''; disp.focus(); sciShow(); });
+document.querySelectorAll('#calculator [data-k]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var k = b.getAttribute('data-k');
+    if(k === 'EVAL'){ sciShow(); return; }
+    if(k === 'BACK'){ disp.value = disp.value.slice(0,-1); }
+    else { disp.value += k; }
+    disp.focus(); sciShow();
+  });
+});
+sciShow();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

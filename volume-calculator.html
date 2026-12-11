@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked Volume Calculator and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher (already in the head below).
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Volume Calculator | MileMoneyStudio</title>
+<meta name="description" content="Free volume calculator: box, cylinder, sphere, cone and pyramid volume in cubic metres, litres and cubic feet. Instant, no sign-up.">
+<meta property="og:title" content="Volume Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free volume calculator: box, cylinder, sphere, cone and pyramid volume in cubic metres, litres and cubic feet. Instant, no sign-up.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/volume-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/volume-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Volume Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free volume calculator: box, cylinder, sphere, cone and pyramid volume in cubic metres, litres and cubic feet. Instant, no sign-up.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>How much does that shape <em>hold?</em></h1>
+    <p class="lede">Pick a shape, enter its dimensions, and get the volume in cubic metres, litres and cubic feet. Boxes, cylinders, spheres, cones and pyramids.</p>
+    <div class="trust"><span>5 shapes</span><span>m³, litres & ft³</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Volume Calculator</h2>
+    <p class="sub">The volume of a box, cylinder, sphere, cone or pyramid — in cubic metres, litres and cubic feet.</p>
+    <div class="field">
+      <label class="flabel" for="shape">Shape</label>
+      <select class="input-dark" id="shape"><option value="box" selected>Box / rectangular prism</option><option value="cylinder">Cylinder</option><option value="sphere">Sphere</option><option value="cone">Cone</option><option value="pyramid">Pyramid (rectangular base)</option></select>
+    </div><div class="field" id="dim1Row"><label class="flabel" id="dim1Label" for="dim1">Length (m)</label><input class="input-dark input-mono" type="number" id="dim1" value="3" step="any" min="0"></div><div class="field" id="dim2Row"><label class="flabel" id="dim2Label" for="dim2">Width (m)</label><input class="input-dark input-mono" type="number" id="dim2" value="4" step="any" min="0"></div><div class="field" id="dim3Row"><label class="flabel" id="dim3Label" for="dim3">Height (m)</label><input class="input-dark input-mono" type="number" id="dim3" value="5" step="any" min="0"></div>    <div class="field"><button class="btn" id="calcBtn" type="button" style="width:100%">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">All dimensions in metres; volume in cubic metres, litres and cubic feet.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+<p class="kicker">How it works</p>
+<h2 class="sec">Volume is area times depth — with a twist for curves</h2>
+<p class="sec-lede">Every volume formula is the same idea: the area of a cross-section, stretched along a length. Boxes are the simple case; spheres and cones need π and a fraction because their cross-section changes.</p>
+<div class="cards3">
+<div class="card"><span class="num">01</span><h3>Box: multiply three sides</h3><p>Length × width × height. It is the only shape where all three dimensions are independent straight lengths.</p></div>
+<div class="card"><span class="num">02</span><h3>Cylinder and cone share a base</h3><p>Both use πr² for the circular base. A cylinder is base × height; a cone tapers to a point, so it holds exactly one third of its cylinder.</p></div>
+<div class="card"><span class="num">03</span><h3>Sphere: the (4/3)πr³ rule</h3><p>A sphere's volume grows with the cube of the radius — double the radius and the volume grows eight times.</p></div>
+</div>
+  </section>
+
+  <section class="block" id="example">
+<p class="kicker">Worked example</p>
+<h2 class="sec">A box 3 m × 4 m × 5 m</h2>
+<p class="sec-lede">The simplest volume there is.</p>
+<div class="formula"><p><b>Formula:</b> V = length &times; width &times; height</p><p>V = 3 &times; 4 &times; 5 = <b>60 m&sup3;</b></p><p>That is <b>60,000 litres</b> (1 m&sup3; = 1,000 L) and <b>2,118.88 ft&sup3;</b>.</p></div>
+  </section>
+
+  <section class="block" id="faq">
+<p class="kicker">Questions</p>
+<h2 class="sec">Frequently asked questions</h2>
+<p class="sec-lede">The searches that bring people here, answered plainly.</p>
+<details class="faq"><summary>What is the volume of a 3 × 4 × 5 m box?<span>+</span></summary><div class="a">60 cubic metres — 60,000 litres. Multiply the three sides: 3 × 4 × 5 = 60.</div></details>
+<details class="faq"><summary>How do I find the volume of a cylinder?<span>+</span></summary><div class="a">π × radius² × height. A cylinder of radius 2 m and height 5 m holds π × 4 × 5 = 62.83 m³.</div></details>
+<details class="faq"><summary>How many litres are in a cubic metre?<span>+</span></summary><div class="a">1,000. A cubic metre is a box 1 m on every side, and it holds exactly 1,000 litres of water — which weighs 1,000 kg.</div></details>
+</section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Volume Calculator calculators, free forever.</span>
+    <span>Sources: Standard geometry volume formulas..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: box 3 m x 4 m x 5 m => 60 m3 = 60,000 litres = 2,118.88 ft3 -->
+/* CALC-LOGIC-START */
+function calcVolume(shape, a, b, c){
+  if (shape === 'box') return a * b * c;
+  if (shape === 'cylinder') return Math.PI * a * a * b;
+  if (shape === 'sphere') return (4 / 3) * Math.PI * a * a * a;
+  if (shape === 'cone') return (1 / 3) * Math.PI * a * a * b;
+  if (shape === 'pyramid') return (a * b * c) / 3;
+  return NaN;
+}
+function volumeFormula(shape){
+  var f = {
+    box: 'V = length × width × height',
+    cylinder: 'V = π × r² × height',
+    sphere: 'V = (4/3) × π × r³',
+    cone: 'V = (1/3) × π × r² × height',
+    pyramid: 'V = (base length × base width × height) / 3'
+  };
+  return f[shape] || '';
+}
+/* CALC-LOGIC-END */
+
+(function(){
+  function num(id, fb){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : fb; }
+  function str(id){ return document.getElementById(id).value; }
+  function money(x){ return '$' + x.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function money0(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
+  function card(label, big, sub, best){
+    return '<div class="rcard' + (best ? ' best' : '') + '"><div class="time">' + big + '</div>'
+      + '<div class="cyc">' + label + '</div>' + (sub ? '<div class="hrs">' + sub + '</div>' : '') + '</div>';
+  }
+  function showError(msg){
+    document.getElementById('resultsGrid').innerHTML = '';
+    document.getElementById('resultsNote').innerHTML = msg;
+  }
+
+  var shapeFields = {
+    box: [['Length (m)', true], ['Width (m)', true], ['Height (m)', true]],
+    cylinder: [['Radius (m)', true], ['Height (m)', true], ['', false]],
+    sphere: [['Radius (m)', true], ['', false], ['', false]],
+    cone: [['Radius (m)', true], ['Height (m)', true], ['', false]],
+    pyramid: [['Base length (m)', true], ['Base width (m)', true], ['Height (m)', true]]
+  };
+  function update(){
+    var shape = str('shape'), a = num('dim1', 3), b = num('dim2', 4), c = num('dim3', 5);
+    var f = shapeFields[shape];
+    ['dim1','dim2','dim3'].forEach(function(id, i){
+      var row = document.getElementById(id + 'Row');
+      var lab = document.getElementById(id + 'Label');
+      if (row) row.style.display = f[i][1] ? '' : 'none';
+      if (lab) lab.textContent = f[i][0];
+    });
+    if (!(a > 0) || (f[1][1] && !(b > 0)) || (f[2][1] && !(c > 0))) { showError('Enter valid positive dimensions for the chosen shape.'); return; }
+    var v = calcVolume(shape, a, b, c);
+    document.getElementById('resultsGrid').innerHTML =
+      card('Volume', v.toFixed(2) + ' m³', volumeFormula(shape), true)
+      + card('In litres', Math.round(v * 1000).toLocaleString() + ' L', '1 m³ = 1,000 litres', false)
+      + card('In cubic feet', (v * 35.3147).toFixed(2) + ' ft³', '1 m³ = 35.3147 ft³', false)
+      + card('In cubic cm', Math.round(v * 1000000).toLocaleString() + ' cm³', '1 m³ = 1,000,000 cm³', false);
+    document.getElementById('resultsNote').innerHTML = 'All dimensions are in metres and the volume is in cubic metres. A sphere needs only a radius; a box needs all three sides. For a hollow shape (a tank, a pipe), use the inside dimensions.';
+  }
+
+  var btn = document.getElementById('calcBtn');
+  if (btn) btn.addEventListener('click', update);
+  document.querySelectorAll('#calculator input, #calculator select').forEach(function(el){
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+  update();
+})();
+
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked in the template and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Square Footage Calculator | MileMoneyStudio</title>
+<meta name="description" content="Square footage calculator: find the area of any room or floor in square feet, square yards and square metres from length and width.">
+<meta property="og:title" content="Square Footage Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Square footage calculator: find the area of any room or floor in square feet, square yards and square metres from length and width.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/square-footage-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/square-footage-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Square Footage Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Square footage calculator: find the area of any room or floor in square feet, square yards and square metres from length and width.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>How many <em>square feet</em> is that room?</h1>
+    <p class="lede">Enter the length and width and get the floor area instantly — in square feet, square yards and square metres — so you can order flooring, paint or carpet with confidence.</p>
+    <div class="trust"><span>Length × width, exactly</span><span>Sq ft, sq yd & sq m in one go</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Square Footage Calculator</h2>
+    <p class="sub">Area of a room or floor from its length and width.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="sqLen">Length (feet)</label>
+        <input class="input-dark input-mono" type="number" id="sqLen" value="12" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="sqWid">Width (feet)</label>
+        <input class="input-dark input-mono" type="number" id="sqWid" value="15" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="sqRooms">Identical rooms</label>
+        <input class="input-dark input-mono" type="number" id="sqRooms" value="1" min="1" step="1" inputmode="numeric">
+      </div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your area</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Area = length × width. One square yard is 9 square feet; one square foot is 0.092903 square metres.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How square footage works</h2>
+    <p class="sec-lede">Square footage is just the area of a rectangle: multiply how long a space is by how wide it is. Everything else is unit conversion.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Measure the longest sides</h3><p>Measure length and width in feet, wall to wall. For an L-shaped room, split it into two rectangles and add the areas together.</p></div><div class="card"><span class="num">02</span><h3>Multiply length × width</h3><p>A 12 ft by 15 ft room is 180 sq ft. Measure in inches and divide by 12 first, or enter feet with decimals (10 ft 6 in = 10.5 ft).</p></div><div class="card"><span class="num">03</span><h3>Convert for the order</h3><p>Flooring is often sold by the square yard (divide sq ft by 9) and tile by the box; add 5–10% extra for cuts and waste.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: a 12 ft × 15 ft bedroom</h2>
+    <div class="formula">Area = length × width = 12 ft × 15 ft = <b>180 sq ft</b>. Square yards = 180 ÷ 9 = 20 sq yd. Square metres = 180 × 0.092903 = 16.72 m².</div>
+    <ol><li>Length 12 ft, width 15 ft, one room.</li><li>Square feet: 12 × 15 = <b>180 sq ft</b>.</li><li>Square yards: 180 ÷ 9 = <b>20 sq yd</b> (9 sq ft per sq yd).</li><li>Square metres: 180 × 0.092903 = <b>16.72 m²</b>.</li><li>Ordering flooring? Add 10% waste: 180 × 1.10 = 198 sq ft to buy.</li></ol>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How do I calculate square footage?<span>+</span></summary><div class="a">Multiply length by width in feet. A room 12 ft long and 15 ft wide is 12 × 15 = 180 square feet. For odd shapes, split the space into rectangles, work out each one, and add them up.</div></details>
+    <details class="faq"><summary>How many square feet are in a square yard?<span>+</span></summary><div class="a">9. One square yard is a 3 ft × 3 ft square, so divide square feet by 9. Our example: 180 sq ft ÷ 9 = 20 sq yd.</div></details>
+    <details class="faq"><summary>How much extra flooring should I buy?<span>+</span></summary><div class="a">Add 5–10% to the measured area for cuts, waste and mistakes — more for diagonal layouts or patterned tile. On 180 sq ft, 10% extra means ordering 198 sq ft.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Square Footage Calculator calculators, free forever.</span>
+    <span>Sources: Standard area formula; NIST unit conversions (1 sq ft = 0.092903 m²)..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* VERIFIED-EXAMPLE: length 12 ft, width 15 ft, 1 room => 180 sq ft, 20 sq yd, 16.72 sq m */
+<!-- VERIFIED-EXAMPLE: length 12 ft, width 15 ft, 1 room => 180 sq ft, 20 sq yd, 16.72 sq m -->
+  /* CALC-LOGIC-START */
+  function calcSquareFootage(lenFt, widFt, rooms){
+    var per = lenFt * widFt;
+    var total = per * rooms;
+    return {perRoom: per, totalSqFt: total, totalSqYd: total / 9, totalSqM: total * 0.09290304, waste10: total * 1.10};
+  }
+  /* CALC-LOGIC-END */
+
+function $(id){return document.getElementById(id);}
+function num(id,def){var v=parseFloat($(id).value);return isFinite(v)?v:def;}
+function money(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function money0(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function num2(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function card(label,value,sub,best){
+  var d=document.createElement('div');d.className='rcard'+(best?' best':'');
+  d.innerHTML='<span class="badge'+(best?' gold':'')+'">'+label+'</span><div class="time">'+value+'</div>'+(sub?'<div class="cyc">'+sub+'</div>':'');
+  return d;
+}
+function showCards(list){var g=$('resultsGrid');g.innerHTML='';list.forEach(function(c){g.appendChild(card(c[0],c[1],c[2],c[3]));});}
+function setNote(t){$('resultsNote').textContent=t;}
+
+  function render(){
+    var len=num('sqLen',0), wid=num('sqWid',0), rooms=Math.max(1,Math.round(num('sqRooms',1)));
+    if(!(len>0)||!(wid>0)){setNote('Enter a length and width greater than zero to see the area.');$('resultsGrid').innerHTML='';$('resultsHint').textContent='';return;}
+    var r=calcSquareFootage(len,wid,rooms);
+    showCards([
+      ['Square feet', num2(r.totalSqFt)+' sq ft', rooms>1?('per room: '+num2(r.perRoom)+' sq ft'):'length × width', true],
+      ['Square yards', num2(r.totalSqYd)+' sq yd', 'sq ft ÷ 9'],
+      ['Square metres', num2(r.totalSqM)+' m²', 'sq ft × 0.092903'],
+      ['With 10% waste', num2(r.waste10)+' sq ft', 'what to order']
+    ]);
+    $('resultsHint').textContent=len+' ft × '+wid+' ft'+(rooms>1?' × '+rooms+' rooms':'');
+    setNote('Area = length × width. Add 5–10% for cuts and waste when ordering materials.');
+  }
+  ['sqLen','sqWid','sqRooms'].forEach(function(id){$(id).addEventListener('input',render);});
+  $('calcBtn').addEventListener('click',render);
+  render();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>
