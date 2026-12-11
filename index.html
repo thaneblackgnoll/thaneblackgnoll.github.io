@@ -164,8 +164,9 @@
   .controls-extra{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
   @media(max-width:720px){.controls-extra{grid-template-columns:1fr}}
   select.darksel{width:100%;background:#0E1330;border:1.5px solid #39477A;color:#fff;border-radius:12px;padding:13px 14px;font:inherit;font-size:15px;font-weight:600}
-  .hub{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
-  @media(max-width:720px){.hub{grid-template-columns:1fr}}
+  .hub{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+  @media(max-width:900px){.hub{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.hub{grid-template-columns:1fr}}
   .hub a{text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:block;box-shadow:var(--shadow)}
   .hub a strong{display:block;font-size:16px;margin-bottom:4px}
   .hub a span{font-size:13.5px;color:var(--muted)}
@@ -218,6 +219,7 @@
       <a href="#calculator">Sleep</a>
       <a href="#gpa">GPA</a>
       <a href="#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
       <a href="#nap">Nap timer</a>
       <a href="#guides">Guides</a>
       <a href="#faq">FAQ</a>
@@ -238,6 +240,7 @@
       <a href="#calculator"><strong>🌙 Sleep Cycle Calculator</strong><span>Bedtimes &amp; wake times in full cycles, tuned to your age and cycle length.</span><br><em>Use the flagship tool ↓</em></a>
       <a href="#gpa"><strong>🎓 GPA Calculator</strong><span>Weighted GPA from your courses &amp; credits, plus what you need for your target GPA.</span><br><em>Calculate my GPA ↓</em></a>
       <a href="#coffee"><strong>☕ Coffee Ratio Calculator</strong><span>Perfect coffee-to-water ratio for pour over, French press, espresso &amp; more.</span><br><em>Brew better coffee ↓</em></a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html"><strong>🛣️ Asphalt Calculator</strong><span>Work out how many tons of asphalt, the cost and truckloads for a driveway or lot.</span><br><em>Estimate my asphalt →</em></a>
     </div>
   </div>
 
@@ -402,7 +405,7 @@
             <label style="font-size:13px;font-weight:700">Credits done <input class="light-input" id="curCredits" type="number" value="60"></label>
             <label style="font-size:13px;font-weight:700">New credits <input class="light-input" id="newCredits" type="number" value="15"></label>
           </div>
-          <label style="font-size:13px;font-weight:700;display:block;margin-top:8px">Target GPA <input class="light-input" id="targetGpa" type="number" step="0.01" min="0" max="4" value="3.50"></label>
+          <label style="font-size:13px;font-weight:700;display:block;margin-top:8px">Target GPA <input class="light-input" id="targetGpa" type="number" step="0.01" min="0" max="4" value="3.30"></label>
           <p id="targetOut" style="margin:12px 0 0;font-weight:700;color:var(--teal)">—</p>
         </div>
         <div style="border:1px solid var(--line);border-radius:14px;padding:16px">
@@ -824,7 +827,7 @@
     document.getElementById('outCoffee').textContent=(Math.round(coffee*10)/10)+' g';
     document.getElementById('outCoffeeSub').textContent='≈ '+(Math.round((coffee/10)*10)/10)+' tbsp · '+(coffee/28.35).toFixed(2)+' oz';
     document.getElementById('outWater').textContent=Math.round(water)+' ml';
-    document.getElementById('outWaterSub').textContent='≈ '+(water/29.57).toFixed(1)+' fl oz · '+(water/240).toFixed(1)+' cups';
+    document.getElementById('outWaterSub').textContent='≈ '+(water/29.57).toFixed(1)+' fl oz · '+(Math.round((water/240)*10)/10)+' cups';
   }
   if(ratioRange){
     ratioRange.addEventListener('input', calcCoffee);
