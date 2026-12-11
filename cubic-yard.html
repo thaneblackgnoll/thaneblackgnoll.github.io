@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en" data-page="asphalt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Cubic Yard Calculator — Volume, Cost &amp; Truckloads | MileMoneyStudio</title>
+<meta name="description" content="Work out how many cubic yards of gravel, mulch, soil, sand or concrete you need from length, width and depth — with waste, cost, bags and truckloads.">
+<meta property="og:title" content="Cubic Yard Calculator — Volume, Cost &amp; Truckloads | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Work out how many cubic yards of gravel, mulch, soil, sand or concrete you need from length, width and depth — with waste, cost, bags and truckloads.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/cubic-yard.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/cubic-yard.html">
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Cubic Yard Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Work out how many cubic yards of gravel, mulch, soil, sand or concrete you need from length, width and depth, with waste, cost, bags and truckloads.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+<style>
+:root{
+  --bg:#EEF0F6;--bg-2:#E3E7F2;--card:#FFFFFF;--card-2:#F7F8FC;
+  --ink:#141A2E;--muted:#4E576E;--line:#D8DCE9;
+  --shadow:0 10px 30px rgba(20,26,46,.10);--shadow-sm:0 4px 14px rgba(20,26,46,.08);
+  --accent:#F5B301;--accent-text:#7A5800;--accent-ink:#3A2A00;--accent-soft:#FDF3D0;
+  --hero-bg:#22262B;--hero-bg-2:#31373F;--hero-ink:#F2F4F6;--hero-muted:#B9C1CA;
+  --hero-line:#4A525C;--hero-field:#171B1F;
+  --teal:#0E7C6B;--teal-soft:#DDF2EC;--teal-text:#0B5F53;
+  --bad:#B3261E;--bad-soft:#FBE7E7;
+  --radius:18px;--radius-sm:12px;--radius-lg:24px;--radius-pill:999px;
+  --font-sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-serif:"DM Serif Display",Georgia,serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#101215;--bg-2:#15181D;--card:#1A1E23;--card-2:#21262D;--ink:#F2F4F6;
+  --muted:#B4BCC6;--line:#333B44;--accent-text:#F5C542;--accent-soft:#2E2605;
+  --teal-soft:#123B34;--teal-text:#7FD8C4;--bad-soft:#3D1E22;
+  --shadow:0 10px 30px rgba(0,0,0,.4);--shadow-sm:0 4px 14px rgba(0,0,0,.3)}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
+textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+button,input,select,textarea{font:inherit;min-height:44px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 72px}
+.site-header{position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.site-header-inner{max-width:1060px;margin:0 auto;padding:10px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;
+  font-size:17px;text-decoration:none;min-height:44px}
+.brand-mark{width:32px;height:32px;border-radius:10px;flex:none;display:grid;place-items:center;
+  background:var(--hero-bg);color:var(--accent)}
+.brand-mark::before{content:"";width:16px;height:5px;border-radius:3px;background:currentColor}
+.site-nav{display:flex;gap:4px;flex-wrap:wrap}
+.site-nav a{text-decoration:none;font-size:13.5px;font-weight:600;color:var(--muted);
+  padding:7px 11px;border-radius:var(--radius-pill);white-space:nowrap;
+  display:inline-flex;align-items:center;min-height:44px}
+.site-nav a:hover{color:var(--ink);background:var(--card)}
+.site-nav a[aria-current="page"]{color:var(--ink);background:var(--card)}
+.hero{padding:44px 0 8px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius-pill);
+  padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.eyebrow b{color:var(--teal-text)}
+@media(max-width:560px){.eyebrow{display:inline-block;border-radius:16px;line-height:1.45}}
+h1{font-family:var(--font-serif);font-weight:400;font-size:clamp(38px,6.5vw,62px);
+  line-height:1.04;letter-spacing:-.01em;margin:18px 0 14px;max-width:15ch}
+h1 em{font-style:italic;color:var(--accent-text)}
+.lede{font-size:17.5px;color:var(--muted);max-width:58ch;margin:0 0 8px}
+.trust{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:16px;
+  font-size:13px;font-weight:600;color:var(--muted)}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust span::before{content:"";width:14px;height:4px;border-radius:2px;background:var(--accent);flex:none}
+.calc{margin-top:28px;background:var(--hero-bg);color:var(--hero-ink);
+  border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow)}
+.calc h2{margin:0 0 4px;font-size:21px;letter-spacing:-.01em}
+.calc p.sub{margin:0 0 20px;color:var(--hero-muted);font-size:14px;max-width:62ch}
+.seg-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.seg-row{grid-template-columns:1fr}}
+.seg-label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--hero-muted);margin-bottom:8px}
+.seg{display:flex;background:var(--hero-bg-2);border-radius:14px;padding:5px;gap:5px}
+.seg button{flex:1;border:0;background:transparent;color:#C7CED8;font-weight:700;
+  font-size:14px;padding:11px 6px;border-radius:10px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.presets .plabel{font-size:13px;font-weight:700;color:var(--hero-muted)}
+.chip{border:1.5px solid var(--hero-line);background:var(--hero-field);color:var(--hero-ink);
+  border-radius:var(--radius-pill);padding:8px 14px;cursor:pointer;font-size:.9rem;font-weight:600}
+.chip:hover{border-color:var(--accent)}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+@media(max-width:820px){.fields{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.fields{grid-template-columns:1fr}}
+.field{margin-top:14px;min-width:0}
+.field label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--hero-muted);margin-bottom:8px}
+.field .hint{color:var(--hero-muted);font-size:12.5px;margin:6px 2px 0}
+.input-dark{width:100%;background:var(--hero-field);border:1.5px solid var(--hero-line);
+  color:#fff;border-radius:var(--radius-sm);padding:13px 14px;font-size:18px;font-weight:700}
+.input-dark:focus{border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent);outline:none}
+.input-mono{font-family:var(--font-mono)}
+select.input-dark{font-size:15px;font-weight:600}
+.unitwrap{display:flex;align-items:stretch;background:var(--hero-field);
+  border:1.5px solid var(--hero-line);border-radius:var(--radius-sm);overflow:hidden}
+.unitwrap:focus-within{border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+.unitwrap input{flex:1;min-width:0;width:100%;border:0;background:transparent;color:#fff;
+  padding:13px 14px;font-size:18px;font-weight:700;outline:none;font-family:var(--font-mono)}
+.unitwrap .unit{display:flex;align-items:center;padding:0 12px;background:var(--hero-bg-2);
+  color:var(--hero-muted);font-size:.88rem;font-weight:700;border-left:1px solid var(--hero-line);white-space:nowrap}
+.slider-row{display:flex;align-items:center;gap:12px;background:var(--hero-field);
+  border:1.5px solid var(--hero-line);border-radius:var(--radius-sm);padding:8px 14px;min-height:54px}
+input[type="range"]{flex:1;accent-color:var(--accent);min-height:44px;min-width:0}
+.slider-val{font-family:var(--font-mono);font-weight:700;font-size:15px;white-space:nowrap;color:var(--accent)}
+.error{display:none;margin-top:16px;background:var(--bad-soft);border:1px solid var(--bad);
+  color:#F3B8B8;border-radius:11px;padding:10px 14px;font-weight:600}
+.error.show{display:block}
+.results{margin-top:24px}
+.result-hero{background:linear-gradient(160deg,var(--hero-bg-2),var(--hero-bg));
+  border:1.5px solid var(--accent);border-radius:16px;padding:20px}
+.result-hero .label{font-size:.85rem;letter-spacing:.07em;text-transform:uppercase;
+  color:#C8D0D8;font-weight:700}
+.result-hero .big{font-family:var(--font-mono);font-size:clamp(2.4rem,8vw,3.6rem);
+  font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:4px 0}
+.result-hero .big small{font-size:1.15rem;font-weight:700;color:var(--accent)}
+.result-hero .rnote{color:#D5DBE1;font-size:.95rem;margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+.rcard{background:var(--hero-bg-2);border:1.5px solid var(--hero-line);
+  border-radius:16px;padding:16px}
+.rcard .k{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--hero-muted)}
+.rcard .v{font-family:var(--font-mono);font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:4px}
+.rcard .v small{font-size:13px;color:var(--accent)}
+.rcard .d{font-size:13px;color:var(--hero-muted);margin-top:3px}
+.note{margin-top:16px;background:var(--hero-field);border:1px dashed var(--hero-line);
+  border-radius:var(--radius-sm);padding:12px 14px;font-size:13.5px;color:#C7CED8;overflow-wrap:anywhere}
+.note b{color:var(--accent)}
+.note code{font-family:var(--font-mono);font-size:.92em}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.btn{border:0;border-radius:var(--radius-sm);padding:13px 20px;font-weight:800;
+  font-size:15px;cursor:pointer;background:var(--accent);color:var(--accent-ink);
+  text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--hero-ink);border:1.5px solid var(--hero-line)}
+.btn.teal{background:var(--teal);color:#fff}
+.copy-status{font-size:13.5px;color:var(--hero-muted);font-weight:600}
+section.block{margin-top:56px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent-text);margin:0 0 8px}
+h2.sec{font-family:var(--font-serif);font-weight:400;font-size:clamp(27px,4vw,36px);
+  margin:0 0 10px;letter-spacing:-.01em}
+.sec-lede{color:var(--muted);max-width:64ch;margin:0 0 22px;font-size:15.5px}
+.prose{max-width:72ch;color:var(--muted);font-size:15.5px}
+.prose p{margin:0 0 14px}
+.prose strong{color:var(--ink)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.cards3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow-sm)}
+.card h3{margin:0 0 8px;font-size:16.5px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.card .num{font-family:var(--font-mono);font-size:12px;font-weight:700;
+  color:var(--accent-text);display:block;margin-bottom:10px}
+.tablewrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow-sm)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:13px 16px;text-align:left;vertical-align:top}
+th{background:var(--card-2);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+tr+tr td{border-top:1px solid var(--line)}
+td.strong{font-weight:700}
+tr.hl td{background:var(--accent-soft)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--font-mono)}
+@media(max-width:560px){th,td{padding:10px 12px;font-size:13.5px}}
+.callout{border-left:5px solid var(--accent);background:var(--card);
+  border-radius:0 13px 13px 0;padding:16px 18px;margin:20px 0;box-shadow:var(--shadow-sm);
+  color:var(--muted);font-size:15px;max-width:72ch}
+.callout p{margin:0}
+.callout strong{color:var(--ink)}
+.checklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.checklist{grid-template-columns:1fr}}
+.checklist li{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px 14px 44px;position:relative;color:var(--muted);font-size:14.5px;box-shadow:var(--shadow-sm)}
+.checklist li::before{content:"";position:absolute;left:16px;top:20px;width:14px;height:5px;
+  border-radius:3px;background:var(--accent)}
+.checklist strong{color:var(--ink);display:block;margin-bottom:2px}
+.faq{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;font-size:15.5px;
+  display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq .a{padding:0 18px 16px;color:var(--muted);font-size:14.5px;max-width:70ch}
+.toolbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:24px;box-shadow:var(--shadow-sm)}
+.suggest-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.suggest-form{grid-template-columns:1fr}}
+.suggest-form .full{grid-column:1/-1}
+.suggest-form label{font-size:13px;font-weight:700;display:block}
+.suggest-form select,.suggest-form input,.suggest-form textarea{width:100%;margin-top:6px;
+  border:1.5px solid var(--line);background:var(--card-2);color:var(--ink);
+  border-radius:10px;padding:11px 12px;font-size:15px}
+.suggest-form textarea{min-height:120px;resize:vertical}
+.suggest-form select:focus,.suggest-form input:focus,.suggest-form textarea:focus{
+  border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent);outline:none}
+.suggest-thanks{display:none;background:var(--teal-soft);border-radius:12px;padding:14px 16px;font-size:14.5px}
+.suggest-thanks.show{display:block}
+.more-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:820px){.more-tools{grid-template-columns:1fr}}
+.more-tools a{text-decoration:none;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:16px;display:block;box-shadow:var(--shadow-sm);min-height:44px}
+.more-tools a:hover{border-color:var(--accent)}
+.more-tools strong{display:block;font-size:16px;margin-bottom:4px}
+.more-tools span{font-size:13.5px;color:var(--muted)}
+.site-footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;
+  color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.site-footer a{color:var(--accent-text);font-weight:600;display:inline-flex;align-items:center;min-height:32px}
+@media print{.site-header nav,.actions,.presets{display:none}body{background:#fff}.card,.toolbox{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="https://thaneblackgnoll.github.io/">Home</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="https://thaneblackgnoll.github.io/tile.html">Tile Calculator</a>
+      <a href="#calculator" aria-current="page">Cubic Yard Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>How many <em>cubic yards</em> do you need?</h1>
+    <p class="lede">Gravel, mulch, topsoil, sand and concrete are sold by the cubic yard, but your project is measured in feet and inches. Enter the size and depth and get the order quantity, cost, bag equivalent and truckloads — before you call the supplier.</p>
+    <div class="trust"><span>Rectangle, circle and triangle</span><span>Imperial and metric</span><span>Waste allowance built in</span><span>100% free, forever</span></div>
+  </div>
+
+  <div class="calc" id="calculator">
+    <h2>Cubic Yard Calculator</h2>
+    <p class="sub">Measure the area, choose how deep the material will sit, and add a waste allowance for settling, spillage and uneven ground. Results update as you type.</p>
+
+    <div class="seg-row">
+      <div>
+        <span class="seg-label" id="shapeLabel">Shape of the area</span>
+        <div class="seg" role="group" aria-labelledby="shapeLabel">
+          <button type="button" data-shape="rectangle" aria-pressed="true">Rectangle</button>
+          <button type="button" data-shape="circle" aria-pressed="false">Circle</button>
+          <button type="button" data-shape="triangle" aria-pressed="false">Triangle</button>
+        </div>
+      </div>
+      <div>
+        <span class="seg-label" id="unitLabel">Units</span>
+        <div class="seg" role="group" aria-labelledby="unitLabel">
+          <button type="button" data-units="imperial" aria-pressed="true">Feet &amp; inches</button>
+          <button type="button" data-units="metric" aria-pressed="false">Metres &amp; cm</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="presets" aria-label="Example projects">
+      <span class="plabel">Try an example:</span>
+      <button class="chip" type="button" data-preset="patio">10 × 12 ft patio base, 4 in</button>
+      <button class="chip" type="button" data-preset="mulch">20 × 3 ft mulch bed, 3 in</button>
+      <button class="chip" type="button" data-preset="circle">12 ft circle, 6 in</button>
+      <button class="chip" type="button" data-preset="driveway">40 × 10 ft driveway, 4 in</button>
+    </div>
+
+    <div class="fields">
+      <div class="field">
+        <label for="dimA" id="dimALabel">Length</label>
+        <div class="unitwrap"><input id="dimA" type="number" inputmode="decimal" min="0" step="any" value="10"><span class="unit" id="dimAUnit">ft</span></div>
+      </div>
+      <div class="field" id="dimBField">
+        <label for="dimB" id="dimBLabel">Width</label>
+        <div class="unitwrap"><input id="dimB" type="number" inputmode="decimal" min="0" step="any" value="12"><span class="unit" id="dimBUnit">ft</span></div>
+      </div>
+      <div class="field">
+        <label for="depth">Depth</label>
+        <div class="unitwrap"><input id="depth" type="number" inputmode="decimal" min="0" step="any" value="4"><span class="unit" id="depthUnit">in</span></div>
+        <p class="hint">Depth after compacting, not the loose depth off the truck.</p>
+      </div>
+      <div class="field">
+        <label for="material">Material (for weight)</label>
+        <select class="input-dark" id="material">
+          <option value="1600" selected>Gravel / crushed stone</option>
+          <option value="300">Mulch / bark</option>
+          <option value="1300">Topsoil / fill dirt</option>
+          <option value="1600">Sand</option>
+          <option value="2400">Concrete</option>
+        </select>
+        <p class="hint">Weight uses a typical density for the material. Suppliers vary.</p>
+      </div>
+      <div class="field">
+        <label for="waste">Waste &amp; settling allowance</label>
+        <div class="slider-row">
+          <input type="range" id="waste" min="0" max="30" step="1" value="10" aria-label="Waste allowance percent">
+          <span class="slider-val" id="wasteVal">10%</span>
+        </div>
+        <p class="hint">10% suits most jobs. Use 15–20% on soft or uneven ground.</p>
+      </div>
+      <div class="field">
+        <label for="price">Price per cubic yard</label>
+        <div class="unitwrap"><input id="price" type="number" inputmode="decimal" min="0" step="any" value="50"><span class="unit">$ / yd³</span></div>
+        <p class="hint">Example price only — replace it with your local quote, delivery excluded.</p>
+      </div>
+      <div class="field">
+        <label for="truck">Truck capacity</label>
+        <div class="unitwrap"><input id="truck" type="number" inputmode="decimal" min="0" step="any" value="10"><span class="unit">yd³ / load</span></div>
+        <p class="hint">A large dump truck holds about 10–14 yd³; a small one about 5 yd³. Ask your supplier.</p>
+      </div>
+    </div>
+
+    <div class="error" id="calcError" role="alert"></div>
+
+    <div class="results" aria-live="polite">
+      <div class="result-hero">
+        <div class="label">Order this much (including waste)</div>
+        <div class="big"><span id="orderYd">1.63</span> <small>cubic yards</small></div>
+        <p class="rnote" id="orderNote">Exact volume 1.48 yd³, plus 10% for waste and settling. Most suppliers sell in half-yard steps, so ask for 2.0 yd³.</p>
+      </div>
+      <div class="grid">
+        <div class="rcard"><div class="k">Exact volume</div><div class="v"><span id="exactYd">1.48</span> <small>yd³</small></div><div class="d" id="exactDetail">40.0 ft³ · 1.13 m³</div></div>
+        <div class="rcard"><div class="k">Area covered</div><div class="v"><span id="areaOut">120</span> <small id="areaUnit">ft²</small></div><div class="d" id="areaDetail">11.1 m² at 4 in deep</div></div>
+        <div class="rcard"><div class="k">Estimated cost</div><div class="v">$<span id="costOut">81.48</span></div><div class="d" id="costDetail">1.63 yd³ at $50.00 per yd³, before delivery</div></div>
+        <div class="rcard"><div class="k">Truckloads</div><div class="v"><span id="loadsOut">1</span> <small>load</small></div><div class="d" id="loadsDetail">At 10 yd³ per truck</div></div>
+        <div class="rcard"><div class="k">Bag equivalent</div><div class="v"><span id="bagsOut">22</span> <small>bags</small></div><div class="d">2 ft³ bags, rounded up. Bulk is usually far cheaper above about 1 yd³.</div></div>
+        <div class="rcard"><div class="k">Approximate weight</div><div class="v"><span id="tonsOut">2.20</span> <small>US tons</small></div><div class="d" id="tonsDetail">About 2.00 tonnes for gravel at this volume</div></div>
+        <div class="rcard"><div class="k">Cubic feet</div><div class="v"><span id="ft3Out">44.0</span> <small>ft³</small></div><div class="d">Order quantity including waste. 27 ft³ = 1 yd³.</div></div>
+        <div class="rcard"><div class="k">Cubic metres</div><div class="v"><span id="m3Out">1.25</span> <small>m³</small></div><div class="d">Order quantity including waste. 1 yd³ = 0.765 m³.</div></div>
+      </div>
+      <div class="note" id="formulaNote"><b>Your formula:</b> <code>10 ft × 12 ft × (4 in ÷ 12) = 40.0 ft³ ÷ 27 = 1.48 yd³</code>, then × 1.10 for waste = <b>1.63 yd³</b> to order.</div>
+      <div class="actions">
+        <button class="btn ghost" type="button" id="copyBtn">Copy order summary</button>
+        <span class="copy-status" id="copyStatus" role="status"></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">A cubic yard is just area times depth</h2>
+    <p class="sec-lede">Every bulk material order comes down to the same three steps: find the area, multiply by the depth, then convert to cubic yards. The only trap is mixing feet and inches.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Measure the area</h3><p>Rectangle: length × width. Circle: π × radius² (radius is half the diameter). Triangle: base × height ÷ 2. Irregular shapes are easier split into rectangles and triangles and added together.</p></div>
+      <div class="card"><span class="num">02</span><h3>Convert depth to feet</h3><p>Depth is usually quoted in inches, but the area is in square feet. Divide inches by 12 first: 4 in is 0.333 ft, 6 in is 0.5 ft, 3 in is 0.25 ft. Skipping this step is the most common reason an order comes out twelve times too big.</p></div>
+      <div class="card"><span class="num">03</span><h3>Divide by 27</h3><p>Area × depth gives cubic feet. One cubic yard is 3 ft × 3 ft × 3 ft = 27 cubic feet, so divide by 27. Then add 10% or so for waste, settling and the low spots you did not measure.</p></div>
+    </div>
+    <div class="callout"><p><strong>Worked example.</strong> A 10 × 12 ft patio base at 4 in deep: 10 × 12 = 120 ft². Depth in feet is 4 ÷ 12 = 0.333 ft. Volume is 120 × 0.333 = 40 ft³. Divide by 27 and you get <strong>1.48 cubic yards</strong> exact — order about 1.63 yd³ with 10% waste, which most suppliers will round to 2.0 yd³. That is the calculator's default, so you can check it against your own numbers.</p></div>
+    <div class="prose">
+      <p><strong>Circle example.</strong> A round fire-pit pad or tree ring 12 ft across, filled 6 in deep: the radius is 6 ft, so the area is π × 6² = 113.1 ft². Times 0.5 ft of depth is 56.5 ft³, and 56.5 ÷ 27 = <strong>2.09 cubic yards</strong> before waste. Switch the calculator to Circle and try it — diameter 12 ft, depth 6 in.</p>
+      <p><strong>Triangle example.</strong> A corner bed with a 20 ft base and 10 ft height, mulched 3 in deep: area is 20 × 10 ÷ 2 = 100 ft², volume is 100 × 0.25 = 25 ft³, and 25 ÷ 27 = <strong>0.93 cubic yards</strong>. For an L-shaped or curved bed, break it into pieces like these, work out each one, and add the volumes together.</p>
+    </div>
+  </section>
+
+  <section class="block" id="coverage">
+    <p class="kicker">Coverage guide</p>
+    <h2 class="sec">How far does one cubic yard go?</h2>
+    <p class="sec-lede">One cubic yard spread evenly covers 324 square feet at 1 inch deep, and half that every time you double the depth. This table is the quickest sanity check on any quote.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Depth</th><th class="num">Coverage per yd³</th><th>Typical use</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">1 in</td><td class="num">324 ft²</td><td>Sand bedding under pavers, top-dressing a lawn</td></tr>
+          <tr><td class="strong">2 in</td><td class="num">162 ft²</td><td>Refreshing an existing mulch bed</td></tr>
+          <tr class="hl"><td class="strong">3 in</td><td class="num">108 ft²</td><td>New mulch bed, garden paths</td></tr>
+          <tr class="hl"><td class="strong">4 in</td><td class="num">81 ft²</td><td>Concrete slab, gravel driveway, patio base</td></tr>
+          <tr><td class="strong">6 in</td><td class="num">54 ft²</td><td>Driveway base on soft ground, raised-bed soil</td></tr>
+          <tr><td class="strong">12 in</td><td class="num">27 ft²</td><td>Filling a trench or a deep raised bed</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><p><strong>Depth is where orders go wrong.</strong> Going from 3 in to 4 in of mulch adds a third more material; going from 4 in to 6 in of gravel adds half again. Measure the depth you actually need after compaction — loose gravel and soil settle by roughly 10–20% once they are raked, watered and driven on, which is exactly what the waste allowance is for.</p></div>
+  </section>
+
+  <section class="block" id="depths">
+    <p class="kicker">Depth guide</p>
+    <h2 class="sec">How deep should it be?</h2>
+    <p class="sec-lede">Starting points for common projects. Local soil, frost depth and the material itself all move these numbers, so treat them as a first estimate and confirm with your supplier or contractor.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Project</th><th class="num">Typical depth</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Mulch bed</td><td class="num">2–3 in</td><td>Keep mulch a few inches away from trunks and stems.</td></tr>
+          <tr><td class="strong">Topsoil for a new lawn</td><td class="num">4–6 in</td><td>More where the subsoil is poor; level before seeding.</td></tr>
+          <tr><td class="strong">Gravel driveway</td><td class="num">4–6 in</td><td>Often two layers: coarse base, then a finer surface layer.</td></tr>
+          <tr><td class="strong">Paver patio base</td><td class="num">4–6 in</td><td>Compacted crushed stone, plus about 1 in of bedding sand.</td></tr>
+          <tr><td class="strong">Concrete slab</td><td class="num">4 in</td><td>Thicker at edges and under heavy loads; check local code.</td></tr>
+          <tr><td class="strong">Raised bed soil</td><td class="num">8–12 in</td><td>Depends on what you grow; roots need the depth.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" id="ordering">
+    <p class="kicker">Before you order</p>
+    <h2 class="sec">Ordering checklist</h2>
+    <p class="sec-lede">A cubic yard of gravel weighs roughly 1.35 US tons, so a small measuring error becomes a heavy, expensive pile. Run through these before you call.</p>
+    <ul class="checklist">
+      <li><strong>Measure twice, in two places</strong>Ground is rarely level. Measure length and width at both ends and use the larger figure, or average several depth checks.</li>
+      <li><strong>Add waste, then round up</strong>Allow 10% for settling and spillage, 15–20% on soft ground. Suppliers usually sell in half-yard or full-yard steps, so round up, not down.</li>
+      <li><strong>Ask what a "yard" means</strong>Some suppliers sell by volume, some by weight, and a heaped scoop is not a level yard. Confirm the unit and the minimum order.</li>
+      <li><strong>Check delivery access</strong>A loaded dump truck is wide, tall and heavy. Confirm gate width, overhead wires, soft driveways and where the pile can be dropped.</li>
+      <li><strong>Price delivery separately</strong>Material price per yard is only part of the bill. Delivery fees and minimum-load charges often decide between two quotes.</li>
+      <li><strong>Plan for the leftovers</strong>Half a yard of gravel is a big pile. Decide in advance where extra material goes, or whether a neighbour wants to split the load.</li>
+    </ul>
+    <div class="prose" style="margin-top:22px">
+      <p><strong>Bags or bulk?</strong> A standard 2 cubic foot bag means about 13–14 bags to a cubic yard, and bagged material typically costs several times the bulk price per yard. Bags make sense for small top-ups, tight access, or when you need material today. Once you are past roughly one cubic yard and a truck can reach the spot, bulk delivery is almost always cheaper — the calculator shows both so you can compare.</p>
+      <p><strong>Volume is not weight.</strong> A cubic yard of mulch weighs around 500 lb, while the same volume of gravel is about 2,700 lb and concrete about 4,050 lb. That matters for truck capacity, trailer limits and how many wheelbarrow trips you are signing up for. The weight estimate here uses typical densities; wet soil and stone weigh noticeably more than dry.</p>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How do I calculate cubic yards?<span>+</span></summary><div class="a">Multiply length × width × depth, with every measurement in feet, then divide by 27. Depth in inches must be divided by 12 first. Example: 10 ft × 12 ft × (4 ÷ 12) ft = 40 cubic feet, and 40 ÷ 27 = 1.48 cubic yards. For a circle, use π × radius² for the area instead of length × width.</div></details>
+    <details class="faq"><summary>How many cubic feet are in a cubic yard?<span>+</span></summary><div class="a">27. A cubic yard is 3 ft × 3 ft × 3 ft. That is also why a 2 cubic foot bag takes about 13–14 bags to equal one cubic yard.</div></details>
+    <details class="faq"><summary>How much area does a cubic yard cover?<span>+</span></summary><div class="a">At 1 inch deep, about 324 square feet. At 3 inches, about 108 square feet. At 4 inches, about 81 square feet. At 6 inches, about 54 square feet. Double the depth and you halve the coverage.</div></details>
+    <details class="faq"><summary>How much waste should I add?<span>+</span></summary><div class="a">10% is a sensible default for most jobs. Use 15–20% if the ground is uneven or soft, the material will be compacted, or running short would mean paying a second delivery fee. Running slightly over is usually cheaper than a second trip.</div></details>
+    <details class="faq"><summary>How many bags equal a cubic yard?<span>+</span></summary><div class="a">For common 2 cubic foot bags of mulch or soil, about 13.5 bags — so buy 14. Smaller 1.5 cubic foot bags take 18 to a yard. Check the volume printed on the bag, not the weight, because materials differ.</div></details>
+    <details class="faq"><summary>How much does a cubic yard weigh?<span>+</span></summary><div class="a">It depends entirely on the material. Roughly: mulch 500 lb, topsoil about 2,200 lb, gravel or sand about 2,700 lb, and concrete about 4,050 lb per cubic yard. Wet material weighs more. The calculator estimates weight from the material you select.</div></details>
+    <details class="faq"><summary>How many cubic yards fit in a dump truck?<span>+</span></summary><div class="a">A large dump truck typically holds 10–14 cubic yards by volume, a small one about 5. Weight limits often bite first with gravel and soil, so a truck may carry fewer yards of stone than of mulch. The truck capacity field is editable — put in your supplier's figure.</div></details>
+    <details class="faq"><summary>What is a cubic yard in cubic metres?<span>+</span></summary><div class="a">One cubic yard is about 0.765 cubic metres, and one cubic metre is about 1.31 cubic yards. Switch the calculator to metres and centimetres if your supplier works in metric; the results show both either way.</div></details>
+    <details class="faq"><summary>Why did my delivered pile look smaller than I ordered?<span>+</span></summary><div class="a">Loose material settles, and a cone-shaped pile is hard to judge by eye. Gravel and soil also compact once spread and watered. If the shortfall is large, ask the supplier how they measure — by level scoop, heaped scoop, or weight converted to volume.</div></details>
+  </section>
+
+  <section class="block" id="more">
+    <p class="kicker">More tools</p>
+    <h2 class="sec">Other MileMoneyStudio calculators</h2>
+    <p class="sec-lede">Planning a bigger project? These pair well with a cubic yard estimate.</p>
+    <div class="more-tools">
+      <a href="https://thaneblackgnoll.github.io/asphalt.html"><strong>Asphalt Calculator</strong><span>Tons, cost and truckloads for a driveway or parking pad.</span></a>
+      <a href="https://thaneblackgnoll.github.io/tile.html"><strong>Tile Calculator</strong><span>Tiles, boxes, grout and thinset for a room, with layout waste.</span></a>
+      <a href="https://thaneblackgnoll.github.io/"><strong>All calculators</strong><span>Sleep cycles, GPA, coffee ratios and the full tool list.</span></a>
+    </div>
+  </section>
+
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>MileMoneyStudio — <a href="https://thaneblackgnoll.github.io/">Sleep · GPA · Coffee · Asphalt · Tile · Cubic Yard</a> calculators, free forever.</span>
+    <span>Sources: standard volume conversions (27 ft³ = 1 yd³) and typical material densities; confirm prices and densities with your local supplier.</span>
+    <span>Last updated: December 11, 2026</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var shape = 'rectangle', units = 'imperial', lastSummary = '';
+  var $ = function(id){ return document.getElementById(id); };
+  var dimA=$('dimA'), dimB=$('dimB'), depth=$('depth'), waste=$('waste'),
+      price=$('price'), truck=$('truck'), material=$('material');
+
+  function fmt(n, d){ return n.toLocaleString('en-US',{minimumFractionDigits:d, maximumFractionDigits:d}); }
+  function trim(n){ return String(Math.round(n*100)/100); }
+
+  function labels(){
+    var imp = units==='imperial';
+    var lu = imp ? 'ft' : 'm';
+    $('dimAUnit').textContent = lu; $('dimBUnit').textContent = lu;
+    $('depthUnit').textContent = imp ? 'in' : 'cm';
+    $('dimALabel').textContent = shape==='circle' ? 'Diameter' : (shape==='triangle' ? 'Base' : 'Length');
+    $('dimBLabel').textContent = shape==='triangle' ? 'Height' : 'Width';
+    $('dimBField').hidden = shape==='circle';
+  }
+
+  function calc(){
+    var a=parseFloat(dimA.value), b=parseFloat(dimB.value), d=parseFloat(depth.value);
+    var w=parseFloat(waste.value), p=parseFloat(price.value), t=parseFloat(truck.value);
+    var density=parseFloat(material.value);
+    $('wasteVal').textContent = (isNaN(w)?0:w) + '%';
+    var err = $('calcError');
+    var bad = !(a>0) || !(d>0) || (shape!=='circle' && !(b>0)) || isNaN(w) || !(p>=0) || !(t>0);
+    if(bad){
+      err.textContent = 'Enter a size and depth above zero, a price of zero or more, and a truck capacity above zero.';
+      err.classList.add('show'); return;
+    }
+    err.classList.remove('show');
+
+    var imp = units==='imperial';
+    var aFt = imp ? a : a/0.3048;
+    var bFt = imp ? b : b/0.3048;
+    var dFt = imp ? d/12 : (d/100)/0.3048;
+    var areaFt2, formulaArea;
+    if(shape==='circle'){
+      areaFt2 = Math.PI * Math.pow(aFt/2, 2);
+      formulaArea = 'π × (' + trim(a) + ' ' + (imp?'ft':'m') + ' ÷ 2)²';
+    } else if(shape==='triangle'){
+      areaFt2 = aFt * bFt / 2;
+      formulaArea = trim(a) + ' × ' + trim(b) + ' ' + (imp?'ft':'m') + ' ÷ 2';
+    } else {
+      areaFt2 = aFt * bFt;
+      formulaArea = trim(a) + ' ' + (imp?'ft':'m') + ' × ' + trim(b) + ' ' + (imp?'ft':'m');
+    }
+    var ft3 = areaFt2 * dFt;
+    var yd3 = ft3 / 27;
+    var order = yd3 * (1 + w/100);
+    var orderFt3 = order * 27;
+    var m3 = order * 0.764554858;
+    var exactM3 = yd3 * 0.764554858;
+    var rounded = Math.ceil(order*2)/2;
+    var cost = order * p;
+    var loads = Math.max(1, Math.ceil(order / t));
+    var bags = Math.ceil(orderFt3 / 2);
+    var kg = m3 * density;
+    var tons = kg / 907.18474, tonnes = kg / 1000;
+    var matName = material.options[material.selectedIndex].text.toLowerCase();
+
+    $('orderYd').textContent = fmt(order,2);
+    $('orderNote').textContent = 'Exact volume ' + fmt(yd3,2) + ' yd³, plus ' + w + '% for waste and settling. ' +
+      (rounded > order ? 'Most suppliers sell in half-yard steps, so ask for ' + fmt(rounded,1) + ' yd³.' : 'That lands on a half-yard step already.');
+    $('exactYd').textContent = fmt(yd3,2);
+    $('exactDetail').textContent = fmt(ft3,1) + ' ft³ · ' + fmt(exactM3,2) + ' m³ before waste';
+    if(imp){
+      $('areaOut').textContent = fmt(areaFt2, areaFt2<100?1:0);
+      $('areaUnit').textContent = 'ft²';
+      $('areaDetail').textContent = fmt(areaFt2*0.09290304,1) + ' m² at ' + trim(d) + ' in deep';
+    } else {
+      $('areaOut').textContent = fmt(areaFt2*0.09290304,1);
+      $('areaUnit').textContent = 'm²';
+      $('areaDetail').textContent = fmt(areaFt2,0) + ' ft² at ' + trim(d) + ' cm deep';
+    }
+    $('costOut').textContent = fmt(cost,2);
+    $('costDetail').textContent = fmt(order,2) + ' yd³ at $' + fmt(p,2) + ' per yd³, before delivery';
+    $('loadsOut').textContent = loads;
+    $('loadsDetail').textContent = 'At ' + trim(t) + ' yd³ per truck' + (loads>1 ? ' — check the weight limit too' : '');
+    document.querySelector('#loadsOut + small').textContent = loads===1 ? 'load' : 'loads';
+    $('bagsOut').textContent = bags;
+    $('tonsOut').textContent = fmt(tons,2);
+    $('tonsDetail').textContent = 'About ' + fmt(tonnes,2) + ' tonnes for ' + matName + ' at this volume';
+    $('ft3Out').textContent = fmt(orderFt3,1);
+    $('m3Out').textContent = fmt(m3,2);
+
+    var depthPart = imp ? '(' + trim(d) + ' in ÷ 12)' : trim(d) + ' cm deep';
+    $('formulaNote').innerHTML = '<b>Your formula:</b> <code>' + formulaArea + ' × ' + depthPart +
+      ' = ' + fmt(ft3,1) + ' ft³ ÷ 27 = ' + fmt(yd3,2) + ' yd³</code>, then × ' + fmt(1+w/100,2) +
+      ' for waste = <b>' + fmt(order,2) + ' yd³</b> to order.';
+
+    lastSummary = 'Cubic yard order summary (MileMoneyStudio)\n' +
+      'Shape: ' + shape + ' · ' + formulaArea.replace(/π/g,'pi') + ' · depth ' + trim(d) + (imp?' in':' cm') + '\n' +
+      'Exact volume: ' + fmt(yd3,2) + ' yd3 (' + fmt(ft3,1) + ' ft3, ' + fmt(exactM3,2) + ' m3)\n' +
+      'Order with ' + w + '% waste: ' + fmt(order,2) + ' yd3 (ask for ' + fmt(rounded,1) + ' yd3)\n' +
+      'Estimated cost: $' + fmt(cost,2) + ' at $' + fmt(p,2) + '/yd3 before delivery\n' +
+      'Truckloads at ' + trim(t) + ' yd3: ' + loads + ' · Bag equivalent (2 ft3): ' + bags +
+      ' · Approx weight: ' + fmt(tons,2) + ' US tons';
+  }
+
+  document.querySelectorAll('[data-shape]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      shape = btn.getAttribute('data-shape');
+      document.querySelectorAll('[data-shape]').forEach(function(x){
+        x.setAttribute('aria-pressed', x===btn ? 'true' : 'false');
+      });
+      labels(); calc();
+    });
+  });
+  document.querySelectorAll('[data-units]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var next = btn.getAttribute('data-units');
+      if(next === units) return;
+      var a=parseFloat(dimA.value), b=parseFloat(dimB.value), d=parseFloat(depth.value);
+      if(next==='metric'){
+        if(a>0) dimA.value = trim(a*0.3048);
+        if(b>0) dimB.value = trim(b*0.3048);
+        if(d>0) depth.value = trim(d*2.54);
+      } else {
+        if(a>0) dimA.value = trim(a/0.3048);
+        if(b>0) dimB.value = trim(b/0.3048);
+        if(d>0) depth.value = trim(d/2.54);
+      }
+      units = next;
+      document.querySelectorAll('[data-units]').forEach(function(x){
+        x.setAttribute('aria-pressed', x===btn ? 'true' : 'false');
+      });
+      labels(); calc();
+    });
+  });
+  var presets = {
+    patio:   {shape:'rectangle', a:10, b:12, d:4},
+    mulch:   {shape:'rectangle', a:20, b:3,  d:3},
+    circle:  {shape:'circle',    a:12, b:12, d:6},
+    driveway:{shape:'rectangle', a:40, b:10, d:4}
+  };
+  document.querySelectorAll('[data-preset]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pr = presets[btn.getAttribute('data-preset')];
+      if(units !== 'imperial'){
+        units = 'imperial';
+        document.querySelectorAll('[data-units]').forEach(function(x){
+          x.setAttribute('aria-pressed', x.getAttribute('data-units')==='imperial' ? 'true' : 'false');
+        });
+      }
+      shape = pr.shape;
+      document.querySelectorAll('[data-shape]').forEach(function(x){
+        x.setAttribute('aria-pressed', x.getAttribute('data-shape')===shape ? 'true' : 'false');
+      });
+      dimA.value = pr.a; dimB.value = pr.b; depth.value = pr.d;
+      labels(); calc();
+    });
+  });
+  [dimA,dimB,depth,waste,price,truck,material].forEach(function(el){
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+
+  $('copyBtn').addEventListener('click', function(){
+    var status = $('copyStatus');
+    function done(){ status.textContent = 'Copied — paste it into a note or an email to your supplier.'; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastSummary).then(done, function(){ status.textContent = lastSummary; });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = lastSummary; document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ status.textContent = 'Copy was blocked by the browser.'; }
+      ta.remove();
+    }
+  });
+
+  labels(); calc();
+
+  var form = $('suggestForm');
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = $('suggestTopic').value;
+    var message = $('suggestMessage').value.trim();
+    var name = $('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    $('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject) +
+             '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+})();
+</script>
+</body>
+</html>
