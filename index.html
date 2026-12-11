@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page="sleep">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -26,197 +26,294 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long is a sleep cycle?","acceptedAnswer":{"@type":"Answer","text":"A full sleep cycle lasts about 90 minutes and moves through light sleep, deep sleep, and REM (dream) sleep. Most adults complete 4 to 6 cycles per night."}},{"@type":"Question","name":"How much sleep do I need?","acceptedAnswer":{"@type":"Answer","text":"Most adults need 7 to 9 hours, which is 5 to 6 full 90-minute cycles. Teenagers need 8 to 10 hours and school-age children 9 to 12 hours."}},{"@type":"Question","name":"Why do I wake up tired after 8 hours?","acceptedAnswer":{"@type":"Answer","text":"8 hours often ends mid-cycle, during deep sleep. Waking in deep sleep causes sleep inertia — grogginess that can last an hour. 7.5 hours (5 full cycles) or 9 hours (6 cycles) often feels better than 8."}}]}
 </script>
 <style>
+  /* MileMoneyStudio v1 — shared design system (from workspace/templates/milemoneystudio),
+     inlined so this page stays a single self-contained file. Per-tool tints:
+     sleep navy/gold, GPA subtle teal, coffee subtle brown — gold accent throughout. */
   :root{
-    --bg:#EEF0F6; --bg2:#E3E7F2; --card:#FFFFFF; --card2:#F7F8FC;
+    --bg:#EEF0F6; --bg-2:#E3E7F2;
+    --card:#FFFFFF; --card-2:#F7F8FC;
     --ink:#141A2E; --muted:#5B6478; --line:#D8DCE9;
-    --night:#141B33; --night2:#1D2748;
-    --gold:#D99A26; --gold-soft:#FBF0D3; --teal:#0E7C6B; --teal-soft:#DDF2EC;
-    --rose:#C24B4B; --rose-soft:#FBE7E7;
-    --radius:18px;
     --shadow:0 10px 30px rgba(20,26,46,.10);
+    --shadow-sm:0 4px 14px rgba(20,26,46,.08);
+    --accent:#D99A26;          /* bright amber: fills, borders, large type */
+    --accent-bright:#F2C14E;   /* amber on the dark panels */
+    --accent-text:#A66E00;     /* dark amber: small gold text on light bg (contrast-safe) */
+    --accent-ink:#1A1430;
+    --accent-soft:#FBF0D3;
+    --hero-bg:#141B33; --hero-bg-2:#1D2748;
+    --hero-ink:#EDF0FA; --hero-muted:#A7B0CC;
+    --hero-line:#39477A; --hero-field:#0E1330;
+    --teal:#0E7C6B; --teal-soft:#DDF2EC; --teal-text:#0B5F53;
+    --rose:#C24B4B; --rose-soft:#FBE7E7;
+    --radius:18px; --radius-sm:12px; --radius-lg:24px; --radius-pill:999px;
+    --font-sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --font-serif:"DM Serif Display",Georgia,serif;
+    --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#0B0F1D; --bg2:#10162A; --card:#151C33; --card2:#1A2340;
+      --bg:#0B0F1D; --bg-2:#10162A;
+      --card:#151C33; --card-2:#1A2340;
       --ink:#EEF0F8; --muted:#9AA3BC; --line:#2A3352;
-      --gold-soft:#3A2F14; --teal-soft:#123B34; --rose-soft:#3D1E22;
+      --accent-text:#E8B34B; --teal-text:#5FC9AE;
+      --accent-soft:#3A2F14; --teal-soft:#123B34; --rose-soft:#3D1E22;
       --shadow:0 10px 30px rgba(0,0,0,.4);
+      --shadow-sm:0 4px 14px rgba(0,0,0,.3);
     }
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
   a{color:inherit}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+  button,input,select,textarea{font:inherit;min-height:44px}
   .wrap{max-width:1060px;margin:0 auto;padding:0 20px 72px}
-  /* header */
-  header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .top-in{max-width:1060px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px;text-decoration:none}
-  .moon{width:32px;height:32px;border-radius:10px;background:var(--night);display:grid;place-items:center;font-size:17px;flex:none}
-  @media (prefers-color-scheme: dark){.moon{background:var(--gold)}}
-  nav.links{display:flex;gap:4px;flex-wrap:wrap}
-  nav.links a{text-decoration:none;font-size:13.5px;font-weight:600;color:var(--muted);padding:7px 11px;border-radius:999px}
-  nav.links a:hover{color:var(--ink);background:var(--card)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  /* header — sticky, blur, one pattern on every page */
+  .site-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .site-header-inner{max-width:1060px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px;text-decoration:none;min-height:44px}
+  .brand-mark{width:32px;height:32px;border-radius:10px;flex:none;display:grid;place-items:center;background:var(--hero-bg);color:var(--accent-bright);border:1px solid var(--line)}
+  .brand-mark::before{content:"";width:14px;height:14px;border-radius:50%;box-shadow:4px -3px 0 0 currentColor;transform:rotate(-20deg)}
+  .site-nav{display:flex;gap:4px;flex-wrap:wrap}
+  .site-nav a{text-decoration:none;font-size:13.5px;font-weight:600;color:var(--muted);padding:7px 11px;border-radius:var(--radius-pill);white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+  .site-nav a:hover{color:var(--ink);background:var(--card)}
+  @media(max-width:720px){.site-nav{width:100%}}
+
   /* hero */
-  .hero{padding:44px 0 8px;text-align:left}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--muted)}
-  .eyebrow b{color:var(--teal)}
-  h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(38px,6.5vw,62px);line-height:1.04;letter-spacing:-.01em;margin:18px 0 14px;max-width:14ch}
-  h1 em{font-style:italic;color:var(--gold)}
+  .hero{padding:44px 0 8px}
+  .eyebrow{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-pill);padding:6px 14px;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .eyebrow b{color:var(--teal-text)}
+  h1{font-family:var(--font-serif);font-weight:400;font-size:clamp(38px,6.5vw,62px);line-height:1.04;letter-spacing:-.01em;margin:18px 0 14px;max-width:14ch}
+  h1 em{font-style:italic;color:var(--accent-text)}
   .lede{font-size:17.5px;color:var(--muted);max-width:56ch;margin:0 0 8px}
   .trust{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px;font-weight:600;color:var(--muted)}
   .trust span::before{content:"✓ ";color:var(--teal);font-weight:800}
-  /* calculator */
-  .calc{margin-top:28px;background:var(--night);color:#EDF0FA;border-radius:24px;padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-  .calc::after{content:"✦ ✦  ·  ✦";position:absolute;top:14px;right:22px;color:#F2C14E;opacity:.5;font-size:13px;letter-spacing:6px;pointer-events:none}
-  .calc h2{margin:0 0 4px;font-size:21px;letter-spacing:-.01em}
-  .calc p.sub{margin:0 0 20px;color:#A7B0CC;font-size:14px;max-width:60ch}
-  .seg{display:flex;background:#232E55;border-radius:14px;padding:5px;gap:5px;max-width:520px}
-  .seg button{flex:1;border:0;background:transparent;color:#B9C1DC;font:inherit;font-weight:700;font-size:14px;padding:11px 8px;border-radius:10px;cursor:pointer}
-  .seg button[aria-pressed="true"]{background:#F2C14E;color:#1A1430}
+
+  /* tool hub cards */
+  .hub{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+  @media(max-width:900px){.hub{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.hub{grid-template-columns:1fr}}
+  .hub a{text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:block;box-shadow:var(--shadow-sm)}
+  .hub a:hover{border-color:var(--accent)}
+  .hub .tag{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);display:block;margin-bottom:8px}
+  .hub a strong{display:block;font-size:16px;margin-bottom:4px}
+  .hub a span.desc{font-size:13.5px;color:var(--muted);display:block}
+  .hub a em{font-style:normal;color:var(--teal-text);font-weight:800;font-size:13px;display:block;margin-top:10px}
+
+  /* calculator panel — one dark panel pattern, subtle per-tool tint */
+  .calc{margin-top:28px;background:var(--hero-bg);color:var(--hero-ink);border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .calc.tool-panel{margin-top:0}
+  .calc-gpa{background:linear-gradient(160deg,#16233B,#122620)}
+  .calc-coffee{background:linear-gradient(160deg,#1C1C31,#261B11)}
+  .calc h2{margin:0 0 4px;font-size:21px;letter-spacing:-.01em;color:var(--hero-ink)}
+  .calc p.sub{margin:0 0 20px;color:var(--hero-muted);font-size:14px;max-width:60ch}
+  .flabel{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .calc .flabel{color:#93A0C4}
+  .calc-gpa .flabel{color:#9FC4B4}
+  .calc-coffee .flabel{color:#D8B99A}
+  .hint{font-size:12.5px;margin:6px 2px 0;color:var(--hero-muted)}
+  .calc-gpa .hint{color:#9FC4B4}
+  .calc-coffee .hint{color:#C9A87A}
+
+  .seg{display:flex;background:var(--hero-bg-2);border-radius:14px;padding:5px;gap:5px;max-width:520px}
+  .seg button{flex:1;border:0;background:transparent;color:#B9C1DC;font-weight:700;font-size:14px;padding:11px 8px;border-radius:10px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--accent-bright);color:var(--accent-ink)}
   .controls{display:grid;grid-template-columns:1.1fr 1fr auto;gap:14px;margin-top:18px;align-items:end}
   @media(max-width:720px){.controls{grid-template-columns:1fr}}
-  label.flabel{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#93A0C4;margin-bottom:8px}
-  input[type="time"]{width:100%;background:#0E1330;border:1.5px solid #39477A;color:#fff;border-radius:12px;padding:13px 14px;font:inherit;font-size:22px;font-weight:700;font-family:"JetBrains Mono",monospace;color-scheme:dark}
-  .slider-row{display:flex;align-items:center;gap:12px;background:#0E1330;border:1.5px solid #39477A;border-radius:12px;padding:12px 14px}
-  input[type="range"]{flex:1;accent-color:#F2C14E}
-  .slider-val{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:15px;white-space:nowrap;color:#F2C14E}
-  .btn{border:0;border-radius:12px;padding:15px 22px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;background:#F2C14E;color:#1A1430;white-space:nowrap}
+  .controls-extra{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  @media(max-width:720px){.controls-extra{grid-template-columns:1fr}}
+  .input-dark{width:100%;background:var(--hero-field);border:1.5px solid var(--hero-line);color:#fff;border-radius:var(--radius-sm);padding:13px 14px;font-size:18px;font-weight:700}
+  .input-dark:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);outline:none}
+  .input-mono{font-family:var(--font-mono);font-size:22px;color-scheme:dark}
+  select.input-dark{font-size:15px;font-weight:600}
+  .calc-gpa .input-dark{background:#0C1A16;border-color:#2A4A3E}
+  .calc-coffee .input-dark{background:#17100A;border-color:#4A3520}
+  .slider-row{display:flex;align-items:center;gap:12px;background:var(--hero-field);border:1.5px solid var(--hero-line);border-radius:var(--radius-sm);padding:12px 14px;min-height:52px}
+  .calc-coffee .slider-row{background:#17100A;border-color:#4A3520}
+  input[type="range"]{flex:1;accent-color:var(--accent-bright);min-height:0}
+  .slider-val{font-family:var(--font-mono);font-weight:700;font-size:15px;white-space:nowrap;color:var(--accent-bright)}
+
+  /* buttons — one set, everywhere */
+  .btn{border:0;border-radius:var(--radius-sm);padding:15px 22px;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap;background:var(--accent);color:var(--accent-ink);text-decoration:none;display:inline-block;text-align:center}
+  .calc .btn{background:var(--accent-bright)}
   .btn:hover{filter:brightness(1.07)}
-  .btn.ghost{background:transparent;color:#C9D2EE;border:1.5px solid #39477A}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .calc .btn.ghost{background:transparent;color:#C9D2EE;border-color:var(--hero-line)}
+  .calc-gpa .btn.ghost{color:#CDE8DC;border-color:#2A4A3E}
+  .btn.teal,.calc .btn.teal{background:var(--teal);color:#fff}
   .quickrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  @media(max-width:560px){.quickrow .btn{white-space:normal;text-align:left}}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+  /* results */
   .results{margin-top:22px}
   .results-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-  .results-head h3{margin:0;font-size:16px}
-  .results-head span{font-size:13px;color:#93A0C4}
+  .results-head h3{margin:0;font-size:16px;color:var(--hero-ink)}
+  .results-head span{font-size:13px;color:var(--hero-muted)}
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
   @media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}
   @media(max-width:420px){.grid{grid-template-columns:1fr}}
   .rcard{background:#1B2450;border:1.5px solid #2E3B73;border-radius:16px;padding:16px;text-align:left}
-  .rcard.best{border-color:#F2C14E;background:#26204A}
-  .rcard .time{font-family:"JetBrains Mono",monospace;font-size:25px;font-weight:700;letter-spacing:-.02em}
-  .rcard .cyc{font-size:13px;color:#A7B0CC;margin-top:2px}
+  .rcard.best{border-color:var(--accent-bright);background:#26204A}
+  .rcard .time{font-family:var(--font-mono);font-size:25px;font-weight:700;letter-spacing:-.02em}
+  .rcard .cyc{font-size:13px;color:var(--hero-muted);margin-top:2px}
   .rcard .hrs{font-size:13px;font-weight:700;margin-top:8px}
-  .badge{display:inline-block;margin-top:10px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#2E3B73;color:#C9D2EE}
-  .badge.gold{background:#F2C14E;color:#1A1430}
+  .badge{display:inline-block;margin-top:10px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:var(--radius-pill);background:#2E3B73;color:#C9D2EE}
+  .badge.gold{background:var(--accent-bright);color:var(--accent-ink)}
   .badge.short{background:#5A2B33;color:#F3B8B8}
-  .note{margin-top:16px;background:#0E1330;border:1px dashed #39477A;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#B9C1DC}
-  .note b{color:#F2C14E}
+  .note{margin-top:16px;background:var(--hero-field);border:1px dashed var(--hero-line);border-radius:var(--radius-sm);padding:12px 14px;font-size:13.5px;color:#B9C1DC}
+  .note b{color:var(--accent-bright)}
+  .copy-row{margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .copy-feedback{font-size:13.5px;font-weight:700;color:#8FE3C8}
+
   /* sections */
   section.block{margin-top:56px}
-  .kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
-  h2.sec{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(27px,4vw,36px);margin:0 0 10px;letter-spacing:-.01em}
+  .kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text);margin:0 0 8px}
+  h2.sec{font-family:var(--font-serif);font-weight:400;font-size:clamp(27px,4vw,36px);margin:0 0 10px;letter-spacing:-.01em}
   .sec-lede{color:var(--muted);max-width:64ch;margin:0 0 22px;font-size:15.5px}
   .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   @media(max-width:820px){.cards3{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm)}
   .card h3{margin:0 0 8px;font-size:16.5px}
   .card p{margin:0;color:var(--muted);font-size:14.5px}
-  .card .num{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--gold);display:block;margin-bottom:10px}
+  .card .num,.nap-card .num{font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--accent-text);display:block;margin-bottom:10px}
+  .nap-card .num.rose{color:var(--rose)}
+
   /* cycle visual */
+  .cycle-card{margin-bottom:14px}
   .cyclebar{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:6px 0 12px;font-size:12px;font-weight:700;color:#fff;text-align:center}
   .cyclebar div{padding:12px 4px}
   .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
   .legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+
   /* table */
-  .tablewrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .tablewrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
   table{width:100%;border-collapse:collapse;font-size:14.5px}
   th,td{padding:13px 16px;text-align:left}
-  th{background:var(--card2);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  th{background:var(--card-2);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
   tr+tr td{border-top:1px solid var(--line)}
   td.strong{font-weight:700}
-  tr.hl td{background:var(--gold-soft)}
-  @media(max-width:560px){ th:nth-child(3),td:nth-child(3){display:none} }
+  tr.hl td{background:var(--accent-soft)}
+  @media(max-width:560px){th:nth-child(3),td:nth-child(3){display:none}}
+
   /* nap */
-  .nap-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  @media(max-width:720px){.nap-grid{grid-template-columns:1fr}}
-  .nap-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
-  .nap-card .big{font-family:"DM Serif Display",serif;font-size:34px;margin:4px 0}
-  .nap-out{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:700;color:var(--teal);margin-top:10px}
-  /* articles */
-  .article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow)}
-  .article summary{list-style:none;cursor:pointer;padding:20px 22px;display:flex;gap:16px;align-items:flex-start}
+  .nap-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:820px){.nap-grid3{grid-template-columns:1fr}}
+  .nap-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm)}
+  .nap-card .big{font-family:var(--font-serif);font-size:34px;margin:4px 0}
+  .nap-card p{color:var(--muted);margin:0;font-size:14.5px}
+  .nap-out{font-family:var(--font-mono);font-size:20px;font-weight:700;color:var(--teal-text);margin-top:10px}
+  .nap-out.rose{color:var(--rose)}
+  .nap-note{font-size:13px;color:var(--muted);margin-top:10px}
+  .nap-refresh{background:none;border:none;color:var(--teal-text);font-weight:700;cursor:pointer;text-decoration:underline;padding:10px 6px}
+
+  /* GPA tool (teal tint inside the shared dark panel) */
+  .gpa-head{display:grid;grid-template-columns:1fr 110px 140px 44px;gap:8px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#9FC4B4;margin-bottom:8px}
+  @media(max-width:560px){.gpa-head{display:none}}
+  .gpa-row{display:grid;grid-template-columns:1fr 110px 140px 44px;gap:8px;margin-bottom:8px;align-items:center}
+  @media(max-width:560px){.gpa-row{grid-template-columns:1fr 1fr} .gpa-row .rm{grid-column:span 2}}
+  .gpa-row input,.gpa-row select{width:100%;border:1.5px solid #2A4A3E;background:#0C1A16;color:#fff;border-radius:10px;padding:11px 12px;font-size:15px}
+  .gpa-row input:focus,.gpa-row select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);outline:none}
+  .rm{border:1px solid #2A4A3E;background:#0C1A16;border-radius:10px;height:44px;cursor:pointer;font-size:18px;color:#9FC4B4}
+  .result-strip{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#123B34;border:1px solid #2A4A3E;border-radius:14px;padding:18px;margin-top:16px}
+  .result-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8FE3C8}
+  .result-big{font-family:var(--font-serif);font-size:52px;line-height:1;color:var(--accent-bright)}
+  .result-summary{font-size:14.5px;max-width:36ch}
+  .result-detail{color:#B9CFC6}
+  .result-credits{font-family:var(--font-mono);font-weight:700}
+  .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  @media(max-width:720px){.mini-grid{grid-template-columns:1fr}}
+  .panel-card{border:1px solid #2A4A3E;border-radius:14px;padding:16px;background:rgba(0,0,0,.18)}
+  .panel-card h3{margin:0 0 10px;font-size:16px}
+  .panel-card p{color:#B9CFC6;font-size:14.5px;margin:0}
+  .mini-label{font-size:13px;font-weight:700;display:block}
+  .mini-label .input-dark{margin-top:4px;font-size:15px;padding:11px 12px}
+  .mini-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .mini-stack{margin-top:8px}
+  .target-out{margin:12px 0 0;font-weight:700;color:#8FE3C8}
+
+  /* coffee tool (brown tint inside the shared dark panel) */
+  .preset-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .preset{border:1.5px solid #4A3520;background:#17100A;color:#EAD9BE;border-radius:var(--radius-pill);padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
+  .preset:hover{border-color:var(--accent)}
+  .preset[aria-pressed="true"]{background:var(--accent-bright);color:var(--accent-ink);border-color:var(--accent-bright)}
+  .coffee-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.coffee-cols{grid-template-columns:1fr}}
+  .coffee-ratio{margin-top:14px}
+  .coffee-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
+  @media(max-width:720px){.coffee-grid{grid-template-columns:1fr}}
+  .coffee-out{background:#17100A;border:1px solid #4A3520;border-radius:14px;padding:16px}
+  .coffee-out b{font-family:var(--font-mono);font-size:22px;display:block;color:var(--accent-bright)}
+  .coffee-out b.plain{font-size:16px;font-family:var(--font-sans)}
+  .coffee-out span{font-size:13px;color:#C9A87A}
+  .coffee-out .out-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#D8B99A;display:block;margin-bottom:4px}
+
+  /* guides + FAQ */
+  .article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow-sm)}
+  .article summary{list-style:none;cursor:pointer;padding:20px 22px;display:flex;gap:16px;align-items:flex-start;min-height:44px}
   .article summary::-webkit-details-marker{display:none}
-  .article .meta{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
-  .article h3{margin:4px 0 6px;font-size:19px;font-family:"DM Serif Display",serif;font-weight:400}
+  .article .meta{font-size:12px;font-weight:700;color:var(--accent-text);letter-spacing:.08em;text-transform:uppercase}
+  .article h3{margin:4px 0 6px;font-size:19px;font-family:var(--font-serif);font-weight:400}
   .article summary p{margin:0;color:var(--muted);font-size:14px}
   .article .chev{margin-left:auto;font-size:20px;color:var(--muted);flex:none;transition:transform .2s}
-  .article[open ] .chev{transform:rotate(45deg)}
+  .article[open] .chev{transform:rotate(45deg)}
   .article .body{padding:0 22px 22px;color:var(--muted);font-size:15px;max-width:72ch}
   .article .body p{margin:0 0 12px}
   .article .body strong{color:var(--ink)}
   .article .body ul{margin:0 0 12px;padding-left:20px}
   .article .body li{margin-bottom:6px}
-  /* faq */
   .faq{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
-  .faq summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;font-size:15.5px;display:flex;justify-content:space-between;gap:12px}
+  .faq summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;font-size:15.5px;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px}
   .faq summary::-webkit-details-marker{display:none}
   .faq .a{padding:0 18px 16px;color:var(--muted);font-size:14.5px;max-width:70ch}
+
+  /* suggestion box — one layout on every page */
+  .toolbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-sm)}
+  .suggest-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.suggest-form{grid-template-columns:1fr}}
+  .suggest-form .full{grid-column:1/-1}
+  .suggest-form label{font-size:13px;font-weight:700;display:block}
+  .suggest-form .optional{color:var(--muted);font-weight:600}
+  .suggest-form select,.suggest-form input,.suggest-form textarea{width:100%;margin-top:6px;border:1.5px solid var(--line);background:var(--card-2);color:var(--ink);border-radius:10px;padding:11px 12px;font-size:15px}
+  .suggest-form textarea{min-height:120px;resize:vertical}
+  .suggest-form select:focus,.suggest-form input:focus,.suggest-form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);outline:none}
+  .suggest-thanks{display:none;background:var(--teal-soft);border-radius:12px;padding:14px 16px;font-size:14.5px}
+  .suggest-thanks.show{display:block}
+  .suggest-note{color:var(--muted);font-size:14.5px;margin:16px 0 0}
+
   /* playbook */
-  .playbook{background:var(--card2);border:1.5px dashed var(--line);border-radius:var(--radius);padding:24px}
+  .playbook{background:var(--card-2);border:1.5px dashed var(--line);border-radius:var(--radius);padding:24px}
   .playbook h3{margin:0 0 6px;font-size:17px}
+  .playbook h3.spaced{margin-top:18px}
   .playbook p,.playbook li{color:var(--muted);font-size:14.5px}
+  .playbook .tight{margin:4px 0 6px}
   .playbook ul{padding-left:20px;margin:8px 0}
   .pb-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
   @media(max-width:720px){.pb-grid{grid-template-columns:1fr}}
-  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  /* improvements + new tools */
-  .controls-extra{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-  @media(max-width:720px){.controls-extra{grid-template-columns:1fr}}
-  select.darksel{width:100%;background:#0E1330;border:1.5px solid #39477A;color:#fff;border-radius:12px;padding:13px 14px;font:inherit;font-size:15px;font-weight:600}
-  .hub{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
-  @media(max-width:900px){.hub{grid-template-columns:1fr 1fr}}
-  @media(max-width:560px){.hub{grid-template-columns:1fr}}
-  .hub a{text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:block;box-shadow:var(--shadow)}
-  .hub a strong{display:block;font-size:16px;margin-bottom:4px}
-  .hub a span{font-size:13.5px;color:var(--muted)}
-  .hub a em{font-style:normal;color:var(--teal);font-weight:800;font-size:13px}
-  .toolbox{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
-  .toolbox-dark{background:#10201B;color:#EAF6F1}
-  .toolbox-coffee{background:#241A12;color:#FFF6E8}
-  .toolbox-coffee .flabel,.toolbox-dark .flabel{color:#A8C4B8}
-  .toolbox-coffee .flabel{color:#D8B99A}
-  .gpa-head,.coffee-head{display:grid;grid-template-columns:1fr 110px 140px 44px;gap:8px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-  @media(max-width:560px){.gpa-head{display:none}}
-  .gpa-row{display:grid;grid-template-columns:1fr 110px 140px 44px;gap:8px;margin-bottom:8px;align-items:center}
-  @media(max-width:560px){.gpa-row{grid-template-columns:1fr 1fr} .gpa-row .rm{grid-column:span 2}}
-  .gpa-row input,.gpa-row select,.light-input{width:100%;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);border-radius:10px;padding:11px 12px;font:inherit;font-size:15px}
-  .rm{border:1px solid var(--line);background:var(--card2);border-radius:10px;height:44px;cursor:pointer;font-size:18px;color:var(--muted)}
-  .result-big{font-family:"DM Serif Display",serif;font-size:52px;line-height:1}
-  .result-strip{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--teal-soft);border-radius:14px;padding:18px;margin-top:16px}
-  .result-strip.coffee-strip{background:#3A2A16}
-  .preset-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-  .preset{border:1.5px solid #4A3520;background:#17100A;color:#EAD9BE;border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
-  .preset[aria-pressed="true"]{background:#E8A33D;color:#1A1206;border-color:#E8A33D}
-  .coffee-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
-  @media(max-width:720px){.coffee-grid{grid-template-columns:1fr}}
-  .coffee-out{background:#17100A;border:1px solid #4A3520;border-radius:14px;padding:16px}
-  .coffee-out b{font-family:"JetBrains Mono",monospace;font-size:22px;display:block}
-  .coffee-out span{font-size:13px;color:#C9A87A}
-  .dark-input{width:100%;background:#0A1512;border:1.5px solid #2A4A3E;color:#fff;border-radius:12px;padding:13px 14px;font:inherit;font-size:18px;font-weight:700}
-  .coffee-input{width:100%;background:#17100A;border:1.5px solid #4A3520;color:#fff;border-radius:12px;padding:13px 14px;font:inherit;font-size:18px;font-weight:700}
-  .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-  @media(max-width:720px){.mini-grid{grid-template-columns:1fr}}
-  .suggest-form{display:grid;gap:14px}
-  .suggest-form label{font-size:13px;font-weight:700;display:block}
-  .suggest-form select,.suggest-form input,.suggest-form textarea{width:100%;margin-top:6px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);border-radius:10px;padding:11px 12px;font:inherit;font-size:15px}
-  .suggest-form textarea{min-height:120px;resize:vertical}
-  .suggest-thanks{display:none;background:var(--teal-soft);border-radius:12px;padding:14px 16px;font-size:14.5px}
-  .suggest-thanks.show{display:block}
-  .copy-row{margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .copy-feedback{font-size:13.5px;font-weight:700;color:#8FE3C8}
-  @media(max-width:560px){.quickrow .btn{white-space:normal;text-align:left}}
-  .nap-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  @media(max-width:820px){.nap-grid3{grid-template-columns:1fr}}
+
+  /* footer — three spans, same on every page */
+  .site-footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .site-footer a{color:var(--accent-text);font-weight:600}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .article .chev{transition:none}
+  }
+  @media print{
+    .site-header nav{display:none}
+    body{background:#fff}
+    .card,.toolbox,.calc{box-shadow:none}
+  }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="top-in">
-    <a class="brand" href="#top"><span class="moon">🌙</span> MileMoneyStudio</a>
-    <nav class="links" aria-label="Sections">
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
       <a href="#calculator">Sleep</a>
       <a href="#gpa">GPA</a>
       <a href="#coffee">Coffee</a>
@@ -233,21 +330,21 @@
 
   <!-- HERO -->
   <div class="hero">
-    <span class="eyebrow">🌙 MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>Wake up <em>clear,</em> not groggy.</h1>
     <p class="lede">It’s not just how long you sleep — it’s <strong>when you wake up inside the cycle</strong>. This calculator works backwards (or forwards) in 90-minute sleep cycles so your alarm lands in light sleep, when waking feels easy.</p>
     <div class="trust"><span>Adjustable cycle length</span><span>Age-based recommendations</span><span>100% free, forever</span></div>
     <div class="hub" aria-label="All calculators">
-      <a href="#calculator"><strong>🌙 Sleep Cycle Calculator</strong><span>Bedtimes &amp; wake times in full cycles, tuned to your age and cycle length.</span><br><em>Use the flagship tool ↓</em></a>
-      <a href="#gpa"><strong>🎓 GPA Calculator</strong><span>Weighted GPA from your courses &amp; credits, plus what you need for your target GPA.</span><br><em>Calculate my GPA ↓</em></a>
-      <a href="#coffee"><strong>☕ Coffee Ratio Calculator</strong><span>Perfect coffee-to-water ratio for pour over, French press, espresso &amp; more.</span><br><em>Brew better coffee ↓</em></a>
-      <a href="https://thaneblackgnoll.github.io/asphalt.html"><strong>🛣️ Asphalt Calculator</strong><span>Work out how many tons of asphalt, the cost and truckloads for a driveway or lot.</span><br><em>Estimate my asphalt →</em></a>
+      <a href="#calculator"><span class="tag">01 · Sleep</span><strong>Sleep Cycle Calculator</strong><span class="desc">Bedtimes &amp; wake times in full cycles, tuned to your age and cycle length.</span><em>Use the flagship tool ↓</em></a>
+      <a href="#gpa"><span class="tag">02 · Grades</span><strong>GPA Calculator</strong><span class="desc">Weighted GPA from your courses &amp; credits, plus what you need for your target GPA.</span><em>Calculate my GPA ↓</em></a>
+      <a href="#coffee"><span class="tag">03 · Coffee</span><strong>Coffee Ratio Calculator</strong><span class="desc">Perfect coffee-to-water ratio for pour over, French press, espresso &amp; more.</span><em>Brew better coffee ↓</em></a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html"><span class="tag">04 · Driveway</span><strong>Asphalt Calculator</strong><span class="desc">Work out how many tons of asphalt, the cost and truckloads for a driveway or lot.</span><em>Estimate my asphalt →</em></a>
     </div>
   </div>
 
   <!-- CALCULATOR -->
   <div class="calc" id="calculator">
-    <h2>⏰ Sleep Cycle Calculator</h2>
+    <h2>Sleep Cycle Calculator</h2>
     <p class="sub">Pick a direction, set your time, and get four options — from a short 3-cycle night to a full 6-cycle recovery sleep. The gold cards are the sweet spot for most adults.</p>
 
     <div class="seg" role="group" aria-label="Calculation mode">
@@ -258,7 +355,7 @@
     <div class="controls">
       <div>
         <label class="flabel" for="timeInput" id="timeLabel">Wake-up time</label>
-        <input type="time" id="timeInput" value="06:30" />
+        <input class="input-dark input-mono" type="time" id="timeInput" value="06:30" />
       </div>
       <div>
         <label class="flabel" for="fallRange">Time to fall asleep</label>
@@ -277,24 +374,24 @@
           <input type="range" id="cycleRange" min="80" max="110" step="5" value="90" />
           <span class="slider-val" id="cycleVal">90 min</span>
         </div>
-        <p style="margin:6px 2px 0;font-size:12.5px;color:#93A0C4">Cycles average 90 min but range 80–110. If 7½h never feels right, try 80 or 100 for a week.</p>
+        <p class="hint">Cycles average 90 min but range 80–110. If 7½h never feels right, try 80 or 100 for a week.</p>
       </div>
       <div>
         <label class="flabel" for="ageSelect">Who is this for? — age-based pick</label>
-        <select id="ageSelect" class="darksel">
+        <select id="ageSelect" class="input-dark">
           <option value="adult" selected>Adult (18–64) — needs 7–9 hours</option>
           <option value="teen">Teenager (13–18) — needs 8–10 hours</option>
           <option value="child">Child (6–12) — needs 9–12 hours</option>
           <option value="older">Older adult (65+) — needs 7–8 hours</option>
           <option value="all">Show all — no age filter</option>
         </select>
-        <p style="margin:6px 2px 0;font-size:12.5px;color:#93A0C4" id="ageHint">Gold = best for adults: 5–6 cycles.</p>
+        <p class="hint" id="ageHint">Gold = best for adults: 5–6 cycles.</p>
       </div>
     </div>
 
     <div class="quickrow">
-      <button class="btn ghost" id="sleepNowBtn">😴 Going to sleep now — when should I wake?</button>
-      <button class="btn ghost" id="wakeNowBtn">☀️ Waking soon — when should I have slept?</button>
+      <button class="btn ghost" id="sleepNowBtn">Going to sleep now — when should I wake?</button>
+      <button class="btn ghost" id="wakeNowBtn">Waking soon — when should I have slept?</button>
     </div>
 
     <div class="results" id="results" aria-live="polite">
@@ -311,7 +408,7 @@
     <h2 class="sec">How sleep cycles actually work</h2>
     <p class="sec-lede">You don’t sleep at one steady depth. All night, your brain loops through a roughly 90-minute cycle of stages. Where your alarm catches you in that loop matters more than most people realise.</p>
 
-    <div class="card" style="margin-bottom:14px">
+    <div class="card cycle-card">
       <span class="num">ONE CYCLE · ≈ 90 MINUTES</span>
       <div class="cyclebar" role="img" aria-label="A sleep cycle: light sleep, deep sleep, then REM dream sleep">
         <div style="background:#5B7FBF;flex:2">Light sleep</div>
@@ -360,25 +457,25 @@
     <p class="sec-lede">Naps follow the same rule: short and light, or one full cycle — nothing in between. If you nap now, here’s when to set the alarm.</p>
     <div class="nap-grid3">
       <div class="nap-card">
-        <span class="num" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--gold)">POWER NAP · 20 MIN</span>
-        <div class="big">Quick recharge ⚡</div>
-        <p style="color:var(--muted);margin:0;font-size:14.5px">Stays in light sleep, so you wake sharp with no grogginess. Best before 3pm. Includes ~10 minutes to drift off.</p>
+        <span class="num">POWER NAP · 20 MIN</span>
+        <div class="big">Quick recharge</div>
+        <p>Stays in light sleep, so you wake sharp with no grogginess. Best before 3pm. Includes ~10 minutes to drift off.</p>
         <div class="nap-out" id="nap20">Wake at —</div>
       </div>
       <div class="nap-card">
-        <span class="num" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--rose)">THE DANGER ZONE · 30–60 MIN</span>
-        <div class="big">Wake up groggy 😵</div>
-        <p style="color:var(--muted);margin:0;font-size:14.5px">This length drops you into deep sleep then yanks you out of it. If you nap now for 30 min, this is the wake time to <strong>avoid</strong> relying on:</p>
-        <div class="nap-out" id="nap30" style="color:var(--rose)">Wake at —</div>
+        <span class="num rose">THE DANGER ZONE · 30–60 MIN</span>
+        <div class="big">Wake up groggy</div>
+        <p>This length drops you into deep sleep then yanks you out of it. If you nap now for 30 min, this is the wake time to <strong>avoid</strong> relying on:</p>
+        <div class="nap-out rose" id="nap30">Wake at —</div>
       </div>
       <div class="nap-card">
-        <span class="num" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--gold)">FULL CYCLE NAP · 90 MIN</span>
-        <div class="big">Deep reset 🌊</div>
-        <p style="color:var(--muted);margin:0;font-size:14.5px">One complete cycle including deep and REM sleep. Great for shift workers and serious sleep debt. Includes ~10 minutes to drift off.</p>
+        <span class="num">FULL CYCLE NAP · 90 MIN</span>
+        <div class="big">Deep reset</div>
+        <p>One complete cycle including deep and REM sleep. Great for shift workers and serious sleep debt. Includes ~10 minutes to drift off.</p>
         <div class="nap-out" id="nap90">Wake at —</div>
       </div>
     </div>
-    <p style="font-size:13px;color:var(--muted);margin-top:10px">Nap times above are calculated from the current time and update when you reload or press a button below. <button id="napRefresh" style="background:none;border:none;color:var(--teal);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline">↻ Recalculate from now</button></p>
+    <p class="nap-note">Nap times above are calculated from the current time and update when you reload or press a button below. <button id="napRefresh" class="nap-refresh" type="button">↻ Recalculate from now</button></p>
   </section>
 
   <!-- GPA CALCULATOR -->
@@ -386,32 +483,32 @@
     <p class="kicker">New tool · For students</p>
     <h2 class="sec">GPA calculator</h2>
     <p class="sec-lede">Add your courses, credits and grades — your weighted GPA updates live on the standard 4.0 scale. Then use the target planner below to see exactly what average you need from here.</p>
-    <div class="toolbox">
+    <div class="calc calc-gpa tool-panel">
       <div class="gpa-head"><span>Course</span><span>Credits</span><span>Grade</span><span></span></div>
       <div id="gpaRows"></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-        <button class="btn" id="addCourse" style="background:var(--teal);color:#fff">+ Add course</button>
-        <button class="btn ghost" id="resetGpa" style="color:var(--ink);border-color:var(--line)">Reset example</button>
+      <div class="btn-row">
+        <button class="btn teal" id="addCourse">+ Add course</button>
+        <button class="btn ghost" id="resetGpa">Reset example</button>
       </div>
       <div class="result-strip" aria-live="polite">
-        <div><div style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)">Your GPA</div><div class="result-big" id="gpaResult">—</div></div>
-        <div style="font-size:14.5px;max-width:36ch"><strong id="gpaSummary">Add at least one graded course.</strong><br><span style="color:var(--muted)" id="gpaDetail">A = 4.0 · A− = 3.7 · B+ = 3.3 · B = 3.0 · B− = 2.7 · C+ = 2.3 · C = 2.0 · D = 1.0 · F = 0.0</span></div>
-        <div style="font-family:'JetBrains Mono',monospace;font-weight:700" id="gpaCredits">0 credits</div>
+        <div><div class="result-label">Your GPA</div><div class="result-big" id="gpaResult">—</div></div>
+        <div class="result-summary"><strong id="gpaSummary">Add at least one graded course.</strong><br><span class="result-detail" id="gpaDetail">A = 4.0 · A− = 3.7 · B+ = 3.3 · B = 3.0 · B− = 2.7 · C+ = 2.3 · C = 2.0 · D = 1.0 · F = 0.0</span></div>
+        <div class="result-credits" id="gpaCredits">0 credits</div>
       </div>
       <div class="mini-grid">
-        <div style="border:1px solid var(--line);border-radius:14px;padding:16px">
-          <h3 style="margin:0 0 10px;font-size:16px">🎯 What GPA do I need?</h3>
-          <label style="font-size:13px;font-weight:700">Current GPA <input class="light-input" id="curGpa" type="number" step="0.01" min="0" max="4" value="3.20" style="margin-top:4px"></label>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
-            <label style="font-size:13px;font-weight:700">Credits done <input class="light-input" id="curCredits" type="number" value="60"></label>
-            <label style="font-size:13px;font-weight:700">New credits <input class="light-input" id="newCredits" type="number" value="15"></label>
+        <div class="panel-card">
+          <h3>What GPA do I need?</h3>
+          <label class="mini-label">Current GPA <input class="input-dark" id="curGpa" type="number" step="0.01" min="0" max="4" value="3.20"></label>
+          <div class="mini-cols">
+            <label class="mini-label">Credits done <input class="input-dark" id="curCredits" type="number" value="60"></label>
+            <label class="mini-label">New credits <input class="input-dark" id="newCredits" type="number" value="15"></label>
           </div>
-          <label style="font-size:13px;font-weight:700;display:block;margin-top:8px">Target GPA <input class="light-input" id="targetGpa" type="number" step="0.01" min="0" max="4" value="3.30"></label>
-          <p id="targetOut" style="margin:12px 0 0;font-weight:700;color:var(--teal)">—</p>
+          <label class="mini-label mini-stack">Target GPA <input class="input-dark" id="targetGpa" type="number" step="0.01" min="0" max="4" value="3.30"></label>
+          <p id="targetOut" class="target-out">—</p>
         </div>
-        <div style="border:1px solid var(--line);border-radius:14px;padding:16px">
-          <h3 style="margin:0 0 8px;font-size:16px">How GPA is weighted</h3>
-          <p style="color:var(--muted);font-size:14.5px;margin:0">GPA = Σ(grade points × credits) ÷ total credits. A 3-credit A (12 points) lifts you three times more than a 1-credit A — which is why protecting grades in high-credit courses matters most. Sleep matters here too: students who sleep in full cycles before exams consistently recall more than all-night crammers.</p>
+        <div class="panel-card">
+          <h3>How GPA is weighted</h3>
+          <p>GPA = Σ(grade points × credits) ÷ total credits. A 3-credit A (12 points) lifts you three times more than a 1-credit A — which is why protecting grades in high-credit courses matters most. Sleep matters here too: students who sleep in full cycles before exams consistently recall more than all-night crammers.</p>
         </div>
       </div>
     </div>
@@ -422,7 +519,7 @@
     <p class="kicker">New tool · For mornings</p>
     <h2 class="sec">Coffee ratio calculator</h2>
     <p class="sec-lede">Great coffee is a ratio, not a guess. Pick your brewer, pick a strength, and get exact coffee and water — in grams, ounces, tablespoons and cups. The “golden ratio” most cafés start from is 1:16.</p>
-    <div class="toolbox toolbox-coffee">
+    <div class="calc calc-coffee tool-panel">
       <label class="flabel">Brew method</label>
       <div class="preset-row" id="coffeePresets">
         <button class="preset" data-ratio="16">Pour Over · 1:16</button>
@@ -434,15 +531,15 @@
         <button class="preset" data-ratio="8">Cold Brew · 1:8</button>
         <button class="preset" data-ratio="2">Espresso · 1:2</button>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-        <div><label class="flabel" for="coffeeMode">I know my…</label><select id="coffeeMode" class="darksel" style="background:#17100A;border-color:#4A3520"><option value="coffee">Coffee amount</option><option value="water">Water amount</option></select></div>
-        <div><label class="flabel" for="coffeeAmount" id="coffeeAmountLabel">Coffee (grams)</label><input class="coffee-input" id="coffeeAmount" type="number" min="1" value="30"></div>
+      <div class="coffee-cols">
+        <div><label class="flabel" for="coffeeMode">I know my…</label><select id="coffeeMode" class="input-dark"><option value="coffee">Coffee amount</option><option value="water">Water amount</option></select></div>
+        <div><label class="flabel" for="coffeeAmount" id="coffeeAmountLabel">Coffee (grams)</label><input class="input-dark" id="coffeeAmount" type="number" min="1" value="30"></div>
       </div>
-      <div style="margin-top:14px"><label class="flabel" for="ratioRange">Ratio — 1 : <span id="ratioVal">16</span> &nbsp;·&nbsp; <span id="strengthLabel">Balanced</span></label><div class="slider-row" style="background:#17100A;border-color:#4A3520"><input type="range" id="ratioRange" min="2" max="20" step="1" value="16"><span class="slider-val">1:<span id="ratioVal2">16</span></span></div><p style="font-size:12.5px;color:#C9A87A;margin:6px 2px 0">Lower = stronger. 1:12 strong · 1:16 balanced · 1:18 lighter. Espresso lives at 1:2.</p></div>
+      <div class="coffee-ratio"><label class="flabel" for="ratioRange">Ratio — 1 : <span id="ratioVal">16</span> &nbsp;·&nbsp; <span id="strengthLabel">Balanced</span></label><div class="slider-row"><input type="range" id="ratioRange" min="2" max="20" step="1" value="16"><span class="slider-val">1:<span id="ratioVal2">16</span></span></div><p class="hint">Lower = stronger. 1:12 strong · 1:16 balanced · 1:18 lighter. Espresso lives at 1:2.</p></div>
       <div class="coffee-grid" aria-live="polite">
-        <div class="coffee-out"><span>☕ Coffee needed</span><b id="outCoffee">30 g</b><span id="outCoffeeSub">≈ 3 tbsp · 1.06 oz</span></div>
-        <div class="coffee-out"><span>💧 Water needed</span><b id="outWater">480 ml</b><span id="outWaterSub">≈ 16.2 fl oz · 2 cups</span></div>
-        <div class="coffee-out"><span>☀️ Caffeine timing tip</span><b style="font-size:16px;font-family:inherit">Stop by midday</b><span>Caffeine’s half-life is 5–6 hours. A 3pm coffee still has half its caffeine at 8–9pm — use the sleep calculator above together with this one.</span></div>
+        <div class="coffee-out"><span class="out-label">Coffee needed</span><b id="outCoffee">30 g</b><span id="outCoffeeSub">≈ 3 tbsp · 1.06 oz</span></div>
+        <div class="coffee-out"><span class="out-label">Water needed</span><b id="outWater">480 ml</b><span id="outWaterSub">≈ 16.2 fl oz · 2 cups</span></div>
+        <div class="coffee-out"><span class="out-label">Caffeine timing tip</span><b class="plain">Stop by midday</b><span>Caffeine’s half-life is 5–6 hours. A 3pm coffee still has half its caffeine at 8–9pm — use the sleep calculator above together with this one.</span></div>
       </div>
     </div>
   </section>
@@ -504,7 +601,7 @@
           <li><strong>Watch alcohol:</strong> it sedates, but it fragments.</li>
           <li><strong>Write tomorrow’s list</strong> before bed to park racing thoughts.</li>
         </ul>
-        <p>None of these is exciting. All of them together outperform any single product — which is why this site sells you nothing.</p>
+        <p>None of these is exciting. All of them together outperform any single product — and they cost nothing to start.</p>
       </div>
     </details>
 
@@ -573,19 +670,19 @@
           </select>
         </div>
         <div>
+          <label for="suggestName">Your name <span class="optional">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
           <label for="suggestMessage">Your suggestion</label>
           <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
         </div>
-        <div>
-          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
-          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
         </div>
-        <div>
-          <button class="btn" type="submit" style="background:var(--teal);color:#fff">Send suggestion →</button>
-        </div>
-        <div class="suggest-thanks" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
       </form>
-      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+      <p class="suggest-note">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
     </div>
   </section>
 
@@ -596,9 +693,9 @@
     <div class="playbook">
       <div class="pb-grid">
         <div>
-          <h3>💡 Why this niche</h3>
+          <h3>Why this niche</h3>
           <p>People search for “sleep cycle calculator”, “sleep calculator”, and “if I go to bed now when should I wake up” every night with a clear, urgent intent that one simple free tool can fully satisfy. That intent-to-tool match is the ideal shape for organic search — no account, no paywall, just an instant answer.</p>
-          <h3 style="margin-top:18px">🎯 Traffic strategy</h3>
+          <h3 class="spaced">Traffic strategy</h3>
           <ul>
             <li>One fast page targeting the head term + the calculator above the fold</li>
             <li>Guides targeting long-tail searches (“why do I wake up tired after 8 hours”)</li>
@@ -607,14 +704,9 @@
           </ul>
         </div>
         <div>
-          <h3>💰 Planned monetisation — not yet live</h3>
-          <p style="margin:4px 0 6px">No ads or affiliate links run on this page today. The plan, once traffic justifies it:</p>
-          <ul>
-            <li><strong>Display ads</strong> (e.g. Google AdSense) — placed beside content, never over the calculator, never deceptive</li>
-            <li><strong>Affiliate links</strong>, clearly labelled, only for products mentioned in guides (e.g. blackout curtains, eye masks)</li>
-            <li>Zero paid APIs, hosting, or software required to run the tool itself</li>
-          </ul>
-          <h3 style="margin-top:18px">🤖 Kept fresh, automatically</h3>
+          <h3>How this free site is supported</h3>
+          <p class="tight">This site is free to use, supported by Google AdSense advertising. The AdSense verification is already in place, and ads will show once the site is approved — beside the content, never over the calculator.</p>
+          <h3 class="spaced">Kept fresh, automatically</h3>
           <ul>
             <li>Nap &amp; “sleep now” times compute live from the visitor’s clock — content never goes stale</li>
             <li>Review guides quarterly against CDC / National Sleep Foundation guidance</li>
@@ -625,8 +717,8 @@
     </div>
   </section>
 
-  <footer>
-    <span>🌙🎓☕ MileMoneyStudio — Sleep · GPA · Coffee calculators, free forever. Educational tools, not medical advice.</span>
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Sleep · GPA · Coffee · Asphalt calculators, free forever. Educational tools, not medical advice.</span>
     <span>Sources: CDC &amp; National Sleep Foundation (sleep) · Standard US 4.0 scale (GPA) · 1:16 golden ratio (coffee).</span>
     <span>Last updated: December 10, 2026</span>
   </footer>
