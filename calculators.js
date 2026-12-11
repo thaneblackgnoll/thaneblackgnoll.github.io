@@ -1,4 +1,4 @@
-/* MileMoneyStudio calculator search index — 111 new + 4 existing.
+/* MileMoneyStudio calculator search index — 111 new + 6 existing.
    Generated from manifest.json. Do not hand-edit; regenerate. */
 window.MMS_CALCULATORS = [
   {
@@ -690,5 +690,17 @@ window.MMS_CALCULATORS = [
     "file": "asphalt.html",
     "category": "construction",
     "keywords": "asphalt tons driveway paving cost"
+  },
+  {
+    "name": "Tile Calculator",
+    "file": "tile.html",
+    "category": "construction",
+    "keywords": "tile flooring grout thinset"
+  },
+  {
+    "name": "Cubic Yard Calculator",
+    "file": "cubic-yard.html",
+    "category": "construction",
+    "keywords": "cubic yard yards material slab footing"
   }
 ];

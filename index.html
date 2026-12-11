@@ -92,7 +92,7 @@
   .trust span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:8px;vertical-align:2px}
 
   /* tool hub cards */
-  .hub{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+  .hub{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
   @media(max-width:900px){.hub{grid-template-columns:1fr 1fr 1fr}}
   @media(max-width:720px){.hub{grid-template-columns:1fr 1fr}}
   @media(max-width:560px){.hub{grid-template-columns:1fr}}
@@ -101,6 +101,7 @@
   .hub .tag{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);display:block;margin-bottom:8px}
   .hub a strong{display:block;font-size:16px;margin-bottom:4px}
   .hub a span.desc{font-size:13.5px;color:var(--muted);display:block}
+  .hub a span{display:block;font-size:13.5px;color:var(--muted)}
   .hub a em{font-style:normal;color:var(--teal-text);font-weight:800;font-size:13px;display:block;margin-top:10px}
 
   /* calculator panel — one dark panel pattern, subtle per-tool tint */
@@ -298,6 +299,19 @@
   .site-footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   .site-footer a{color:var(--accent-text);font-weight:600}
 
+  /* ================= MMS universal search (added for the 111 build) ===== */
+  .mms-search{position:relative;max-width:720px;margin:18px auto 0}
+  .mms-search label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+  .mms-search input[type="search"]{width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+  .mms-search input[type="search"]:focus{outline:2px solid var(--accent);outline-offset:2px}
+  .mms-search-results{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(10,15,35,.18);z-index:50;overflow:hidden}
+  .mms-search-hit{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 14px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line)}
+  .mms-search-hit:first-child{border-top:0}
+  .mms-search-hit:hover,.mms-search-hit.active{background:var(--accent-soft)}
+  .mms-search-name{font-weight:600}
+  .mms-search-cat{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .mms-search-empty{padding:12px 14px;color:var(--muted);font-size:14.5px}
+
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     .article .chev{transition:none}
@@ -330,18 +344,34 @@
 
 <div class="wrap" id="top">
 
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 117 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+
   <!-- HERO -->
   <div class="hero">
     <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>Wake up <em>clear,</em> not groggy.</h1>
     <p class="lede">It’s not just how long you sleep — it’s <strong>when you wake up inside the cycle</strong>. This calculator works backwards (or forwards) in 90-minute sleep cycles so your alarm lands in light sleep, when waking feels easy.</p>
     <div class="trust"><span>Adjustable cycle length</span><span>Age-based recommendations</span><span>100% free, forever</span></div>
-    <div class="hub" aria-label="All calculators">
+    <p class="kicker" style="margin-top:24px">Most searched calculators</p>
+    <div class="hub" aria-label="Most searched calculators">
+      <a href="bmi-calculator.html"><span class="tag">01 · Health</span><strong>BMI Calculator</strong><span class="desc">Body mass index from height and weight, with weight category and healthy range.</span><em>Calculate my BMI</em></a>
+      <a href="mortgage-calculator.html"><span class="tag">02 · Money</span><strong>Mortgage Calculator</strong><span class="desc">Monthly mortgage payment (principal + interest, plus tax/insurance/PMI) and total interest.</span><em>Estimate my mortgage</em></a>
+      <a href="calorie-calculator.html"><span class="tag">03 · Health</span><strong>Calorie Calculator</strong><span class="desc">Daily calories needed (BMR/TDEE) for maintenance, loss or gain.</span><em>Calculate my calories</em></a>
+      <a href="compound-interest-calculator.html"><span class="tag">04 · Money</span><strong>Compound Interest Calculator</strong><span class="desc">Growth of a deposit plus regular contributions with compounding.</span><em>Grow my savings</em></a>
+      <a href="loan-calculator.html"><span class="tag">05 · Money</span><strong>Loan Calculator</strong><span class="desc">Monthly payment and total interest on a fixed-rate loan.</span><em>Work out my loan</em></a>
+      <a href="ovulation-calculator.html"><span class="tag">06 · Health</span><strong>Ovulation Calculator</strong><span class="desc">Ovulation date and fertile window from last period / cycle length.</span><em>Find my fertile days</em></a>
+    </div>
+    <p class="kicker" style="margin-top:24px">The tools this site started with</p>
+    <div class="hub" aria-label="Original calculators">
       <a href="#calculator"><span class="tag">01 · Sleep</span><strong>Sleep Cycle Calculator</strong><span class="desc">Bedtimes &amp; wake times in full cycles, tuned to your age and cycle length.</span><em>Use the flagship tool</em></a>
       <a href="#gpa"><span class="tag">02 · Grades</span><strong>GPA Calculator</strong><span class="desc">Weighted GPA from your courses &amp; credits, plus what you need for your target GPA.</span><em>Calculate my GPA</em></a>
       <a href="#coffee"><span class="tag">03 · Coffee</span><strong>Coffee Ratio Calculator</strong><span class="desc">Perfect coffee-to-water ratio for pour over, French press, espresso &amp; more.</span><em>Brew better coffee</em></a>
       <a href="https://thaneblackgnoll.github.io/asphalt.html"><span class="tag">04 · Driveway</span><strong>Asphalt Calculator</strong><span class="desc">Work out how many tons of asphalt, the cost and truckloads for a driveway or lot.</span><em>Estimate my asphalt</em></a>
       <a href="https://thaneblackgnoll.github.io/tile.html"><span class="tag">05 · Flooring</span><strong>Tile Calculator</strong><span class="desc">Work out how many tiles, boxes, grout and thinset you need for a room.</span><em>Estimate my tile</em></a>
+      <a href="https://thaneblackgnoll.github.io/cubic-yard.html"><span class="tag">06 · Materials</span><strong>Cubic Yard Calculator</strong><span class="desc">Cubic yards of material for a slab, footing or path.</span><em>Estimate my cubic yards</em></a>
     </div>
   </div>
 
@@ -547,6 +577,167 @@
     </div>
   </section>
 
+  <!-- ================= DIRECTORY ================= -->
+  <section class="block" id="directory">
+    <p class="kicker">Browse all calculators</p>
+    <h2 class="sec">Every calculator on the site</h2>
+    <p class="sec-lede">111 calculators, grouped by topic. Use the search box above to filter the list, or scroll to your category.</p>
+    <p id="calcDirectoryEmpty" hidden>No calculator matches that search — try “mortgage”, “BMI” or “paint”.</p>
+    <div id="calcDirectory">
+      <section data-category-group>
+        <h2>Finance &amp; money</h2>
+        <div class="hub">
+      <a href="mortgage-calculator.html" data-search-name="Mortgage calculator Finance &amp; money mortgage"><strong>Mortgage calculator</strong><span>Monthly mortgage payment (principal + interest, plus tax/insurance/PMI) and total interest.</span></a>
+      <a href="compound-interest-calculator.html" data-search-name="Compound interest calculator Finance &amp; money compound interest"><strong>Compound interest calculator</strong><span>Growth of a deposit plus regular contributions with compounding.</span></a>
+      <a href="loan-calculator.html" data-search-name="Loan calculator Finance &amp; money loan"><strong>Loan calculator</strong><span>Monthly payment and total interest on a fixed-rate loan.</span></a>
+      <a href="income-tax-calculator.html" data-search-name="Income tax calculator Finance &amp; money income tax"><strong>Income tax calculator</strong><span>Income tax owed on a year of earnings (federal/state).</span></a>
+      <a href="retirement-calculator.html" data-search-name="Retirement calculator Finance &amp; money retirement"><strong>Retirement calculator</strong><span>Savings/401(k)/IRA value at retirement and monthly income it supports.</span></a>
+      <a href="auto-loan-calculator.html" data-search-name="Auto loan calculator Finance &amp; money auto loan"><strong>Auto loan calculator</strong><span>Monthly car payment with price, down payment, trade-in, tax and APR.</span></a>
+      <a href="paycheck-calculator.html" data-search-name="Paycheck calculator Finance &amp; money paycheck"><strong>Paycheck calculator</strong><span>Take-home pay per paycheck after federal/state tax and deductions.</span></a>
+      <a href="salary-calculator.html" data-search-name="Salary calculator Finance &amp; money salary"><strong>Salary calculator</strong><span>Pay converted between hourly, weekly, monthly and annual.</span></a>
+      <a href="currency-converter.html" data-search-name="Currency converter Finance &amp; money currency"><strong>Currency converter</strong><span>One currency amount converted to another.</span></a>
+      <a href="investment-calculator.html" data-search-name="Investment calculator Finance &amp; money investment"><strong>Investment calculator</strong><span>Future value of a lump sum plus contributions at an assumed return.</span></a>
+      <a href="car-payment-calculator.html" data-search-name="Car payment calculator Finance &amp; money car payment"><strong>Car payment calculator</strong><span>Monthly car payment and total cost (variant of auto-loan query).</span></a>
+      <a href="sip-calculator.html" data-search-name="SIP calculator Finance &amp; money sip"><strong>SIP calculator</strong><span>Future value of a monthly mutual-fund SIP (systematic investment plan).</span></a>
+      <a href="emi-calculator.html" data-search-name="EMI calculator Finance &amp; money emi"><strong>EMI calculator</strong><span>Equated monthly instalment on a loan (India/UK term for loan payment).</span></a>
+      <a href="inflation-calculator.html" data-search-name="Inflation calculator Finance &amp; money inflation"><strong>Inflation calculator</strong><span>What a past amount is worth today (CPI), or future purchasing power.</span></a>
+      <a href="discount-calculator.html" data-search-name="Discount calculator Finance &amp; money discount"><strong>Discount calculator</strong><span>Sale price and savings after a % (or stacked) discount.</span></a>
+      <a href="sales-tax-calculator.html" data-search-name="Sales tax calculator Finance &amp; money sales tax"><strong>Sales tax calculator</strong><span>Tax added to (or extracted from) a price at a given rate.</span></a>
+      <a href="amortization-calculator.html" data-search-name="Amortization calculator Finance &amp; money amortization"><strong>Amortization calculator</strong><span>Month-by-month loan schedule: principal, interest, balance.</span></a>
+      <a href="401k-calculator.html" data-search-name="401(k) calculator Finance &amp; money 401(k)"><strong>401(k) calculator</strong><span>401(k) balance at retirement with contributions and employer match.</span></a>
+      <a href="savings-calculator.html" data-search-name="Savings calculator Finance &amp; money savings"><strong>Savings calculator</strong><span>Savings growth with deposits, or monthly amount to reach a goal.</span></a>
+      <a href="mortgage-affordability-calculator.html" data-search-name="Mortgage affordability calculator Finance &amp; money mortgage affordability"><strong>Mortgage affordability calculator</strong><span>Maximum house price / loan affordable from income, debts and down payment.</span></a>
+      <a href="refinance-calculator.html" data-search-name="Refinance calculator Finance &amp; money refinance"><strong>Refinance calculator</strong><span>New mortgage payment, monthly saving and break-even month on a refinance.</span></a>
+      <a href="rent-vs-buy-calculator.html" data-search-name="Rent vs buy calculator Finance &amp; money rent vs buy"><strong>Rent vs buy calculator</strong><span>Whether renting or buying costs less over a holding period, and break-even year.</span></a>
+      <a href="debt-payoff-calculator.html" data-search-name="Debt payoff calculator Finance &amp; money debt payoff"><strong>Debt payoff calculator</strong><span>Time and interest to clear debts under snowball/avalanche plans.</span></a>
+      <a href="student-loan-calculator.html" data-search-name="Student loan calculator Finance &amp; money student loan"><strong>Student loan calculator</strong><span>Monthly student-loan payment and total interest.</span></a>
+      <a href="credit-card-payoff-calculator.html" data-search-name="Credit card payoff calculator Finance &amp; money credit card payoff"><strong>Credit card payoff calculator</strong><span>Time/interest to pay off a card balance at a given monthly payment.</span></a>
+      <a href="apr-calculator.html" data-search-name="APR calculator Finance &amp; money apr"><strong>APR calculator</strong><span>Annual percentage rate from loan amount, fees and term.</span></a>
+      <a href="budget-calculator.html" data-search-name="Budget calculator Finance &amp; money budget"><strong>Budget calculator</strong><span>Monthly budget by category (e.g. 50/30/20) and cash left over.</span></a>
+      <a href="roth-ira-calculator.html" data-search-name="Roth IRA calculator Finance &amp; money roth ira"><strong>Roth IRA calculator</strong><span>Roth IRA growth vs taxable/traditional IRA, with contribution limits.</span></a>
+      <a href="roi-calculator.html" data-search-name="ROI calculator Finance &amp; money roi"><strong>ROI calculator</strong><span>Return on investment, annualised ROI and CAGR.</span></a>
+      <a href="simple-interest-calculator.html" data-search-name="Simple interest calculator Finance &amp; money simple interest"><strong>Simple interest calculator</strong><span>Interest on principal at a flat rate (P×R×T).</span></a>
+      <a href="down-payment-calculator.html" data-search-name="Down payment calculator Finance &amp; money down payment"><strong>Down payment calculator</strong><span>Down-payment amount and remaining loan from home price and %.</span></a>
+      <a href="property-tax-calculator.html" data-search-name="Property tax calculator Finance &amp; money property tax"><strong>Property tax calculator</strong><span>Annual/monthly property tax from home value and tax rate.</span></a>
+      <a href="closing-cost-calculator.html" data-search-name="Closing cost calculator Finance &amp; money closing cost"><strong>Closing cost calculator</strong><span>Home-buying closing costs from price and cost %.</span></a>
+      <a href="net-worth-calculator.html" data-search-name="Net worth calculator Finance &amp; money net worth"><strong>Net worth calculator</strong><span>Assets minus liabilities.</span></a>
+      <a href="hourly-to-salary-calculator.html" data-search-name="Hourly to salary calculator Finance &amp; money hourly to salary"><strong>Hourly to salary calculator</strong><span>Annual/monthly pay from an hourly wage (and reverse).</span></a>
+      <a href="vat-calculator.html" data-search-name="VAT calculator Finance &amp; money vat"><strong>VAT calculator</strong><span>VAT added to or removed from a price at a given rate.</span></a>
+      <a href="gst-calculator.html" data-search-name="GST calculator Finance &amp; money gst"><strong>GST calculator</strong><span>Goods-and-services tax added/removed (India/Australia/UK term).</span></a>
+      <a href="mortgage-payoff-calculator.html" data-search-name="Mortgage payoff calculator Finance &amp; money mortgage payoff"><strong>Mortgage payoff calculator</strong><span>Interest/time saved by extra mortgage payments.</span></a>
+        </div>
+      </section>
+      <section data-category-group>
+        <h2>Health &amp; fitness</h2>
+        <div class="hub">
+      <a href="bmi-calculator.html" data-search-name="BMI calculator Health &amp; fitness bmi"><strong>BMI calculator</strong><span>Body mass index from height and weight, with weight category and healthy range.</span></a>
+      <a href="calorie-calculator.html" data-search-name="Calorie calculator Health &amp; fitness calorie"><strong>Calorie calculator</strong><span>Daily calories needed (BMR/TDEE) for maintenance, loss or gain.</span></a>
+      <a href="ovulation-calculator.html" data-search-name="Ovulation calculator Health &amp; fitness ovulation"><strong>Ovulation calculator</strong><span>Ovulation date and fertile window from last period / cycle length.</span></a>
+      <a href="pregnancy-calculator.html" data-search-name="Pregnancy calculator Health &amp; fitness pregnancy"><strong>Pregnancy calculator</strong><span>Due date and how far along a pregnancy is, from last period/conception.</span></a>
+      <a href="tdee-calculator.html" data-search-name="TDEE calculator Health &amp; fitness tdee"><strong>TDEE calculator</strong><span>Total daily energy expenditure from BMR × activity level.</span></a>
+      <a href="bmr-calculator.html" data-search-name="BMR calculator Health &amp; fitness bmr"><strong>BMR calculator</strong><span>Calories burned at rest (Mifflin-St Jeor / Harris-Benedict).</span></a>
+      <a href="body-fat-calculator.html" data-search-name="Body fat calculator Health &amp; fitness body fat"><strong>Body fat calculator</strong><span>Body-fat % from tape measurements (U.S. Navy method).</span></a>
+      <a href="macro-calculator.html" data-search-name="Macro calculator Health &amp; fitness macro"><strong>Macro calculator</strong><span>Daily protein, carb and fat grams from a calorie target.</span></a>
+      <a href="ideal-weight-calculator.html" data-search-name="Ideal weight calculator Health &amp; fitness ideal weight"><strong>Ideal weight calculator</strong><span>Ideal/reference weight from height and sex (Devine/Hamwi).</span></a>
+      <a href="water-intake-calculator.html" data-search-name="Water intake calculator Health &amp; fitness water intake"><strong>Water intake calculator</strong><span>Daily water to drink from weight, activity and climate.</span></a>
+      <a href="protein-intake-calculator.html" data-search-name="Protein intake calculator Health &amp; fitness protein intake"><strong>Protein intake calculator</strong><span>Daily protein needs from weight and goal.</span></a>
+      <a href="weight-loss-calculator.html" data-search-name="Weight loss calculator Health &amp; fitness weight loss"><strong>Weight loss calculator</strong><span>Timeline to a target weight from a daily calorie deficit.</span></a>
+      <a href="calorie-deficit-calculator.html" data-search-name="Calorie deficit calculator Health &amp; fitness calorie deficit"><strong>Calorie deficit calculator</strong><span>Daily calorie target for weight loss at a chosen pace.</span></a>
+      <a href="target-heart-rate-calculator.html" data-search-name="Target heart rate calculator Health &amp; fitness target heart rate"><strong>Target heart rate calculator</strong><span>Max heart rate and training zones (fat-burn, cardio, peak).</span></a>
+      <a href="running-pace-calculator.html" data-search-name="Running pace calculator Health &amp; fitness running pace"><strong>Running pace calculator</strong><span>Pace per km/mile, speed and finish time from distance and time.</span></a>
+      <a href="one-rep-max-calculator.html" data-search-name="One-rep max calculator Health &amp; fitness one-rep max"><strong>One-rep max calculator</strong><span>Heaviest single lift estimated from a sub-maximal set.</span></a>
+      <a href="blood-alcohol-calculator.html" data-search-name="Blood alcohol calculator (BAC) Health &amp; fitness blood alcohol  (bac)"><strong>Blood alcohol calculator (BAC)</strong><span>Estimated blood alcohol content from drinks, weight, sex and time.</span></a>
+      <a href="period-calculator.html" data-search-name="Period calculator Health &amp; fitness period"><strong>Period calculator</strong><span>Next period dates, cycle day and fertile window.</span></a>
+      <a href="calories-burned-calculator.html" data-search-name="Calories burned calculator Health &amp; fitness calories burned"><strong>Calories burned calculator</strong><span>Calories burned by activity, weight and duration.</span></a>
+      <a href="conception-calculator.html" data-search-name="Conception calculator Health &amp; fitness conception"><strong>Conception calculator</strong><span>Likely conception date from due date or last period.</span></a>
+      <a href="pregnancy-weight-gain-calculator.html" data-search-name="Pregnancy weight gain calculator Health &amp; fitness pregnancy weight gain"><strong>Pregnancy weight gain calculator</strong><span>Recommended weight gain by pre-pregnancy BMI and week.</span></a>
+        </div>
+      </section>
+      <section data-category-group>
+        <h2>Math</h2>
+        <div class="hub">
+      <a href="ratio-calculator.html" data-search-name="Ratio calculator Math ratio"><strong>Ratio calculator</strong><span>Missing term in a proportion A:B = C:D.</span></a>
+      <a href="scientific-calculator.html" data-search-name="Scientific calculator Math scientific"><strong>Scientific calculator</strong><span>Trig, logs, powers, roots and other scientific functions.</span></a>
+      <a href="percentage-calculator.html" data-search-name="Percentage calculator Math percentage"><strong>Percentage calculator</strong><span>X% of a number, what % one number is of another, % change.</span></a>
+      <a href="random-number-generator.html" data-search-name="Random number generator Math random number generator"><strong>Random number generator</strong><span>A random number (or set) in a chosen range.</span></a>
+      <a href="fraction-calculator.html" data-search-name="Fraction calculator Math fraction"><strong>Fraction calculator</strong><span>Add, subtract, multiply and divide fractions, simplified.</span></a>
+      <a href="volume-calculator.html" data-search-name="Volume calculator Math volume"><strong>Volume calculator</strong><span>Volume of boxes, cylinders, spheres and other shapes.</span></a>
+      <a href="area-calculator.html" data-search-name="Area calculator Math area"><strong>Area calculator</strong><span>Area of rectangles, circles, triangles and other shapes.</span></a>
+      <a href="standard-deviation-calculator.html" data-search-name="Standard deviation calculator Math standard deviation"><strong>Standard deviation calculator</strong><span>Sample/population standard deviation and variance of a data set.</span></a>
+      <a href="average-calculator.html" data-search-name="Average calculator Math average"><strong>Average calculator</strong><span>Mean, median, mode and range of a list of numbers.</span></a>
+      <a href="slope-calculator.html" data-search-name="Slope calculator Math slope"><strong>Slope calculator</strong><span>Slope, line equation and angle from two points.</span></a>
+      <a href="square-root-calculator.html" data-search-name="Square root calculator Math square root"><strong>Square root calculator</strong><span>Square root of a number.</span></a>
+      <a href="exponent-calculator.html" data-search-name="Exponent calculator Math exponent"><strong>Exponent calculator</strong><span>Powers (x^y) and exponential growth.</span></a>
+      <a href="log-calculator.html" data-search-name="Log calculator (logarithm) Math log  (logarithm)"><strong>Log calculator (logarithm)</strong><span>Logarithms (base 10, natural, any base).</span></a>
+      <a href="pythagorean-theorem-calculator.html" data-search-name="Pythagorean theorem calculator Math pythagorean theorem"><strong>Pythagorean theorem calculator</strong><span>Missing side of a right triangle (a²+b²=c²).</span></a>
+      <a href="triangle-calculator.html" data-search-name="Triangle calculator Math triangle"><strong>Triangle calculator</strong><span>Sides, angles and area of a triangle from partial data.</span></a>
+      <a href="quadratic-formula-calculator.html" data-search-name="Quadratic formula calculator Math quadratic formula"><strong>Quadratic formula calculator</strong><span>Roots of ax²+bx+c=0.</span></a>
+      <a href="decimal-to-fraction-calculator.html" data-search-name="Decimal to fraction calculator Math decimal to fraction"><strong>Decimal to fraction calculator</strong><span>A decimal converted to a simplified fraction.</span></a>
+      <a href="fraction-to-decimal-calculator.html" data-search-name="Fraction to decimal calculator Math fraction to decimal"><strong>Fraction to decimal calculator</strong><span>A fraction converted to a decimal.</span></a>
+      <a href="percentage-change-calculator.html" data-search-name="Percentage increase/decrease calculator Math percentage increase/decrease"><strong>Percentage increase/decrease calculator</strong><span>% change between two values, or a value raised/lowered by a %.</span></a>
+        </div>
+      </section>
+      <section data-category-group>
+        <h2>Construction &amp; home</h2>
+        <div class="hub">
+      <a href="concrete-calculator.html" data-search-name="Concrete calculator Construction &amp; home concrete"><strong>Concrete calculator</strong><span>Concrete volume (and bags) for a slab, footing or column.</span></a>
+      <a href="square-footage-calculator.html" data-search-name="Square footage calculator Construction &amp; home square footage"><strong>Square footage calculator</strong><span>Floor/room area in square feet from length × width.</span></a>
+      <a href="paint-calculator.html" data-search-name="Paint calculator Construction &amp; home paint"><strong>Paint calculator</strong><span>Paint (gallons/litres and cans) for a room from area and coats.</span></a>
+      <a href="tile-calculator.html" data-search-name="Tile calculator Construction &amp; home tile"><strong>Tile calculator</strong><span>Tiles/boxes needed for a floor or wall, with waste.</span></a>
+      <a href="flooring-calculator.html" data-search-name="Flooring calculator Construction &amp; home flooring"><strong>Flooring calculator</strong><span>Flooring boxes/area for laminate, vinyl or wood.</span></a>
+      <a href="drywall-calculator.html" data-search-name="Drywall calculator Construction &amp; home drywall"><strong>Drywall calculator</strong><span>Drywall sheets (and screws/mud) for walls/ceilings.</span></a>
+      <a href="gravel-calculator.html" data-search-name="Gravel calculator Construction &amp; home gravel"><strong>Gravel calculator</strong><span>Gravel volume/weight for a driveway, path or bed.</span></a>
+      <a href="mulch-calculator.html" data-search-name="Mulch calculator Construction &amp; home mulch"><strong>Mulch calculator</strong><span>Mulch volume/bags for a bed from area and depth.</span></a>
+      <a href="brick-calculator.html" data-search-name="Brick calculator Construction &amp; home brick"><strong>Brick calculator</strong><span>Bricks (and mortar) needed for a wall.</span></a>
+        </div>
+      </section>
+      <section data-category-group>
+        <h2>Time &amp; date</h2>
+        <div class="hub">
+      <a href="age-calculator.html" data-search-name="Age calculator Time &amp; date age"><strong>Age calculator</strong><span>Exact age in years, months and days from a date of birth.</span></a>
+      <a href="date-calculator.html" data-search-name="Date calculator Time &amp; date date"><strong>Date calculator</strong><span>Add/subtract days, weeks, months or years from a date.</span></a>
+      <a href="hours-calculator.html" data-search-name="Hours calculator / time calculator Time &amp; date hours  / time"><strong>Hours calculator / time calculator</strong><span>Add/subtract hours, minutes and seconds; time between two times.</span></a>
+      <a href="days-between-dates-calculator.html" data-search-name="Days between dates calculator Time &amp; date days between dates"><strong>Days between dates calculator</strong><span>Exact days/weeks/months between two dates.</span></a>
+      <a href="business-days-calculator.html" data-search-name="Business days calculator Time &amp; date business days"><strong>Business days calculator</strong><span>Working days between dates, excluding weekends/holidays.</span></a>
+      <a href="time-card-calculator.html" data-search-name="Time card calculator Time &amp; date time card"><strong>Time card calculator</strong><span>Weekly work hours, overtime and gross pay from clock-in/out times.</span></a>
+        </div>
+      </section>
+      <section data-category-group>
+        <h2>Education</h2>
+        <div class="hub">
+      <a href="final-grade-calculator.html" data-search-name="Final grade calculator Education final grade"><strong>Final grade calculator</strong><span>Score needed on a final exam to reach a target course grade.</span></a>
+      <a href="test-grade-calculator.html" data-search-name="Test grade calculator Education test grade"><strong>Test grade calculator</strong><span>Test score as a % / letter grade from points earned and total.</span></a>
+        </div>
+      </section>
+      <section data-category-group>
+        <h2>Food &amp; cooking</h2>
+        <div class="hub">
+      <a href="recipe-scaler.html" data-search-name="Recipe scaler Food &amp; cooking recipe scaler"><strong>Recipe scaler</strong><span>Every ingredient rescaled to a new serving count.</span></a>
+      <a href="air-fryer-conversion-calculator.html" data-search-name="Air fryer conversion calculator Food &amp; cooking air fryer conversion"><strong>Air fryer conversion calculator</strong><span>Oven temperature/time converted to air-fryer settings.</span></a>
+      <a href="cooking-unit-converter.html" data-search-name="Cooking unit converter (cups to grams) Food &amp; cooking cooking unit  (cups to grams)"><strong>Cooking unit converter (cups to grams)</strong><span>Cups/tablespoons to grams/ounces for a chosen ingredient.</span></a>
+        </div>
+      </section>
+      <section data-category-group>
+        <h2>Everyday &amp; conversion</h2>
+        <div class="hub">
+      <a href="tip-calculator.html" data-search-name="Tip calculator Everyday &amp; conversion tip"><strong>Tip calculator</strong><span>Tip amount, total bill and each person&#x27;s share.</span></a>
+      <a href="kg-to-lbs-converter.html" data-search-name="Kg to lbs converter Everyday &amp; conversion kg to lbs"><strong>Kg to lbs converter</strong><span>Kilograms converted to pounds (and reverse).</span></a>
+      <a href="celsius-to-fahrenheit-converter.html" data-search-name="Celsius to Fahrenheit converter Everyday &amp; conversion celsius to fahrenheit"><strong>Celsius to Fahrenheit converter</strong><span>Temperature converted between °C and °F.</span></a>
+      <a href="unit-converter.html" data-search-name="Unit converter (general) Everyday &amp; conversion unit  (general)"><strong>Unit converter (general)</strong><span>Length, weight, volume and other units converted.</span></a>
+      <a href="cm-to-inches-converter.html" data-search-name="Cm to inches converter Everyday &amp; conversion cm to inches"><strong>Cm to inches converter</strong><span>Centimetres converted to inches.</span></a>
+      <a href="pounds-to-kilograms-converter.html" data-search-name="Pounds to kilograms converter Everyday &amp; conversion pounds to kilograms"><strong>Pounds to kilograms converter</strong><span>Pounds converted to kilograms.</span></a>
+      <a href="meters-to-feet-converter.html" data-search-name="Meters to feet converter Everyday &amp; conversion meters to feet"><strong>Meters to feet converter</strong><span>Metres converted to feet.</span></a>
+      <a href="fahrenheit-to-celsius-converter.html" data-search-name="Fahrenheit to Celsius converter Everyday &amp; conversion fahrenheit to celsius"><strong>Fahrenheit to Celsius converter</strong><span>Temperature converted from °F to °C.</span></a>
+      <a href="fuel-cost-calculator.html" data-search-name="Fuel cost calculator Everyday &amp; conversion fuel cost"><strong>Fuel cost calculator</strong><span>Trip/monthly fuel cost from distance, MPG and fuel price.</span></a>
+      <a href="tire-size-calculator.html" data-search-name="Tire size calculator Everyday &amp; conversion tire size"><strong>Tire size calculator</strong><span>Diameter, circumference, revs/mile and speedometer error from a tyre code.</span></a>
+      <a href="bra-size-calculator.html" data-search-name="Bra size calculator Everyday &amp; conversion bra size"><strong>Bra size calculator</strong><span>Band and cup size from underbust and bust measurements.</span></a>
+      <a href="ring-size-calculator.html" data-search-name="Ring size calculator Everyday &amp; conversion ring size"><strong>Ring size calculator</strong><span>Ring size (US/UK/EU) from finger circumference or diameter.</span></a>
+      <a href="speed-calculator.html" data-search-name="Speed calculator Everyday &amp; conversion speed"><strong>Speed calculator</strong><span>Speed, distance or time from the other two values.</span></a>
+        </div>
+      </section>
+    </div>
+  </section>
+
   <!-- GUIDES / ARTICLES -->
   <section class="block" id="guides">
     <p class="kicker">Sleep guides</p>
@@ -631,7 +822,7 @@
     <p class="kicker">About this site</p>
     <h2 class="sec">About, privacy &amp; contact</h2>
     <div class="cards3">
-      <div class="card"><h3>About MileMoneyStudio</h3><p>MileMoneyStudio makes free, no-sign-up calculators — sleep cycles, GPA, and coffee ratio — plus original guides. Everything runs in your browser. Built to answer one question instantly and well, with no account and no paywall.</p></div>
+      <div class="card"><h3>About MileMoneyStudio</h3><p>MileMoneyStudio makes free, no-sign-up calculators — sleep cycles, GPA, coffee ratio, asphalt, tile and cubic yards, plus a full directory of 111 more calculators — and original guides. Everything runs in your browser. Built to answer one question instantly and well, with no account and no paywall.</p></div>
       <div class="card"><h3>Privacy</h3><p>These calculators collect nothing. Your times, grades and coffee amounts never leave your device — there is no server and no database behind the tools themselves. This site uses Google AdSense, which may use cookies to serve personalised ads based on your visits to this and other sites. You can opt out of personalised advertising at <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>.</p></div>
       <div class="card"><h3>Contact &amp; corrections</h3><p>Spotted a wrong time, grade scale, or ratio? Sleep guidance follows CDC &amp; National Sleep Foundation recommendations; GPA uses the standard US 4.0 scale (your school may vary — check its handbook). Corrections are welcome — email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a>, use the <a href="#suggest">suggestion box</a> below, or see the site’s public code on <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io" target="_blank" rel="noopener">GitHub</a>.</p></div>
     </div>
@@ -721,9 +912,9 @@
   </section>
 
   <footer class="site-footer">
-    <span>MileMoneyStudio — Sleep · GPA · Coffee · Asphalt calculators, free forever. Educational tools, not medical advice.</span>
+    <span>MileMoneyStudio — Sleep · GPA · Coffee · Asphalt · Tile · Cubic Yard and 111 more calculators, free forever. Educational tools, not medical advice.</span>
     <span>Sources: CDC &amp; National Sleep Foundation (sleep) · Standard US 4.0 scale (GPA) · 1:16 golden ratio (coffee).</span>
-    <span>Last updated: December 10, 2026</span>
+    <span>Last updated: December 11, 2026</span>
   </footer>
 </div>
 
@@ -992,5 +1183,7 @@
   renderNaps();
 })();
 </script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
 </body>
 </html>
