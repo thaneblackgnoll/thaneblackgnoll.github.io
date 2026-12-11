@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked Concrete Calculator and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher (already in the head below).
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Concrete Calculator | MileMoneyStudio</title>
+<meta name="description" content="Free concrete calculator: volume in cubic feet and yards, plus 80/60/40-lb bags, for a slab, footing or column. With waste allowance.">
+<meta property="og:title" content="Concrete Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free concrete calculator: volume in cubic feet and yards, plus 80/60/40-lb bags, for a slab, footing or column. With waste allowance.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/concrete-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/concrete-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Concrete Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free concrete calculator: volume in cubic feet and yards, plus 80/60/40-lb bags, for a slab, footing or column. With waste allowance.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>How much concrete do you <em>actually</em> need?</h1>
+    <p class="lede">Length, width and thickness in — cubic yards and bag counts out. For slabs, footings and columns, with a waste allowance so you don't run short mid-pour.</p>
+    <div class="trust"><span>Slab, footing & column</span><span>80/60/40-lb bag counts</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Concrete Calculator</h2>
+    <p class="sub">Concrete volume — and how many bags — for a slab, footing or column.</p>
+    <div class="field">
+      <label class="flabel" for="shape">Shape</label>
+      <select class="input-dark" id="shape"><option value="slab" selected>Slab / footing (rectangle)</option><option value="column">Column (round)</option></select>
+    </div>    <div class="field">
+      <label class="flabel" for="length">Length (feet)</label>
+      <input class="input-dark input-mono" type="number" id="length" value="10" step="0.1" min="0.1">
+    </div>    <div class="field">
+      <label class="flabel" for="width">Width (feet)</label>
+      <input class="input-dark input-mono" type="number" id="width" value="12" step="0.1" min="0.1">
+    </div>    <div class="field">
+      <label class="flabel" for="thick">Thickness (inches)</label>
+      <input class="input-dark input-mono" type="number" id="thick" value="4" step="0.5" min="0.5">
+    </div>    <div class="field">
+      <label class="flabel" for="dia">Column diameter (inches)</label>
+      <input class="input-dark input-mono" type="number" id="dia" value="12" step="0.1" min="0.1">
+    </div>    <div class="field">
+      <label class="flabel" for="height">Column height (feet)</label>
+      <input class="input-dark input-mono" type="number" id="height" value="8" step="0.1" min="0.1">
+    </div>    <div class="field">
+      <label class="flabel" for="waste">Waste allowance (%)</label>
+      <input class="input-dark input-mono" type="number" id="waste" value="10" step="1" min="0">
+    </div>    <div class="field"><button class="btn" id="calcBtn" type="button" style="width:100%">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Volume only — stone base, reinforcement and formwork are not included.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+<p class="kicker">How it works</p>
+<h2 class="sec">Volume first, bags second</h2>
+<p class="sec-lede">Concrete is sold by volume — cubic yards from a truck, or bags by the cubic foot for a DIY pour. The calculator finds the volume of your shape, adds a waste allowance, then converts it both ways.</p>
+<div class="cards3">
+<div class="card"><span class="num">01</span><h3>A slab is length × width × thickness</h3><p>Thickness in inches is divided by 12 to get feet, so the volume comes out in cubic feet. Divide by 27 for cubic yards.</p></div>
+<div class="card"><span class="num">02</span><h3>One 80-lb bag is 0.6 cubic feet</h3><p>Bag yields are standard: 80-lb bags make 0.60 cu ft, 60-lb bags 0.45 cu ft, 40-lb bags 0.30 cu ft. Always round bags up — you cannot buy part of a bag.</p></div>
+<div class="card"><span class="num">03</span><h3>Add 10% for waste</h3><p>Spillage, uneven ground and formwork mean the pour always takes more than the neat volume. 10% is the standard allowance; use more on rough ground.</p></div>
+</div>
+  </section>
+
+  <section class="block" id="example">
+<p class="kicker">Worked example</p>
+<h2 class="sec">A 10 ft × 12 ft slab, 4 in thick, with 10% waste</h2>
+<p class="sec-lede">Volume, then conversion, then bags.</p>
+<div class="formula"><p><b>Volume:</b> 10 ft &times; 12 ft &times; (4 / 12) ft = <b>40.0 cu ft</b></p><p><b>With 10% waste:</b> 40.0 &times; 1.10 = <b>44.0 cu ft</b></p><p><b>Cubic yards:</b> 44.0 / 27 = <b>1.63 cu yd</b></p><p><b>80-lb bags:</b> 44.0 / 0.60 = 73.3, rounded up to <b>74 bags</b> (67 bags without the waste allowance).</p></div>
+  </section>
+
+  <section class="block" id="faq">
+<p class="kicker">Questions</p>
+<h2 class="sec">Frequently asked questions</h2>
+<p class="sec-lede">The searches that bring people here, answered plainly.</p>
+<details class="faq"><summary>How many bags of concrete for a 10×12 slab at 4 inches?<span>+</span></summary><div class="a">74 eighty-pound bags with the standard 10% waste allowance (67 without it). The volume is 40 cubic feet, or 1.63 cubic yards with waste.</div></details>
+<details class="faq"><summary>How many cubic yards in a 10×10 slab at 4 inches?<span>+</span></summary><div class="a">About 1.23 cubic yards before waste: 10 × 10 × (4/12) = 33.3 cu ft, divided by 27. With 10% waste that is 1.36 cubic yards — most suppliers have a 1 cubic yard minimum.</div></details>
+<details class="faq"><summary>Should I order ready-mix or bags?<span>+</span></summary><div class="a">Bags make sense up to about 1 cubic yard. Above that, ready-mix by the truck is usually cheaper and far less work — a standard truck carries up to about 10 cubic yards.</div></details>
+</section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Concrete Calculator calculators, free forever.</span>
+    <span>Sources: Standard concrete volume formulas; bag yields (0.60/0.45/0.30 cu ft)..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: slab 10 ft x 12 ft x 4 in, 10% waste => 44.0 cu ft; 1.63 cu yd; 74 x 80-lb bags (67 without waste) -->
+/* CALC-LOGIC-START */
+function calcConcreteSlab(lengthFt, widthFt, thicknessIn, wastePct){
+  var cuFt = lengthFt * widthFt * (thicknessIn / 12);
+  return concreteFromCuFt(cuFt, wastePct);
+}
+function calcConcreteColumn(diameterIn, heightFt, wastePct){
+  var rFt = (diameterIn / 12) / 2;
+  var cuFt = Math.PI * rFt * rFt * heightFt;
+  return concreteFromCuFt(cuFt, wastePct);
+}
+function concreteFromCuFt(cuFt, wastePct){
+  var withWaste = cuFt * (1 + wastePct / 100);
+  var cuYd = withWaste / 27;
+  return {
+    cuFt: cuFt, cuFtWaste: withWaste, cuYd: cuYd,
+    bags80: Math.ceil(withWaste / 0.6),
+    bags60: Math.ceil(withWaste / 0.45),
+    bags40: Math.ceil(withWaste / 0.3)
+  };
+}
+/* CALC-LOGIC-END */
+
+(function(){
+  function num(id, fb){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : fb; }
+  function str(id){ return document.getElementById(id).value; }
+  function money(x){ return '$' + x.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function money0(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
+  function card(label, big, sub, best){
+    return '<div class="rcard' + (best ? ' best' : '') + '"><div class="time">' + big + '</div>'
+      + '<div class="cyc">' + label + '</div>' + (sub ? '<div class="hrs">' + sub + '</div>' : '') + '</div>';
+  }
+  function showError(msg){
+    document.getElementById('resultsGrid').innerHTML = '';
+    document.getElementById('resultsNote').innerHTML = msg;
+  }
+
+  function update(){
+    var shape = str('shape'), waste = num('waste', 10);
+    var r;
+    if (shape === 'column') {
+      var dia = num('dia', 12), ht = num('height', 8);
+      if (!(dia > 0 && ht > 0)) { showError('Enter a valid column diameter and height.'); return; }
+      r = calcConcreteColumn(dia, ht, waste);
+    } else {
+      var L = num('length', 10), W = num('width', 12), T = num('thick', 4);
+      if (!(L > 0 && W > 0 && T > 0)) { showError('Enter valid length, width and thickness.'); return; }
+      r = calcConcreteSlab(L, W, T, waste);
+    }
+    if (waste < 0 || waste > 50) { showError('Waste allowance should be between 0% and 50%.'); return; }
+    document.getElementById('resultsGrid').innerHTML =
+      card('Concrete needed', r.cuYd.toFixed(2) + ' cu yd', r.cuFtWaste.toFixed(1) + ' cu ft incl. waste', true)
+      + card('80-lb bags', r.bags80 + ' bags', '0.60 cu ft per bag', false)
+      + card('60-lb bags', r.bags60 + ' bags', '0.45 cu ft per bag', false)
+      + card('40-lb bags', r.bags40 + ' bags', '0.30 cu ft per bag', false);
+    document.getElementById('resultsNote').innerHTML = 'Volume before waste is ' + r.cuFt.toFixed(1) + ' cu ft. Order by cubic yards for a ready-mix truck (usually a 1 cu yd minimum) and by bags for a DIY pour. This is the concrete volume only — a stone base, reinforcement and formwork are not included.';
+  }
+
+  var btn = document.getElementById('calcBtn');
+  if (btn) btn.addEventListener('click', update);
+  document.querySelectorAll('#calculator input, #calculator select').forEach(function(el){
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+  update();
+})();
+
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

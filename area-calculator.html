@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked Area Calculator and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher (already in the head below).
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Area Calculator | MileMoneyStudio</title>
+<meta name="description" content="Free area calculator: rectangle, square, circle, triangle, trapezoid and parallelogram area in m², ft² and cm². Instant, no sign-up.">
+<meta property="og:title" content="Area Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free area calculator: rectangle, square, circle, triangle, trapezoid and parallelogram area in m², ft² and cm². Instant, no sign-up.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/area-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/area-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Area Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free area calculator: rectangle, square, circle, triangle, trapezoid and parallelogram area in m², ft² and cm². Instant, no sign-up.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>How big is that <em>surface?</em></h1>
+    <p class="lede">Pick a shape, enter its dimensions, and get the area in square metres, square feet and square centimetres. Six shapes, one page.</p>
+    <div class="trust"><span>6 shapes</span><span>m², ft² & cm²</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Area Calculator</h2>
+    <p class="sub">The area of a rectangle, square, circle, triangle, trapezoid or parallelogram.</p>
+    <div class="field">
+      <label class="flabel" for="shape">Shape</label>
+      <select class="input-dark" id="shape"><option value="rectangle" selected>Rectangle</option><option value="square">Square</option><option value="circle">Circle</option><option value="triangle">Triangle</option><option value="trapezoid">Trapezoid</option><option value="parallelogram">Parallelogram</option></select>
+    </div><div class="field" id="dim1Row"><label class="flabel" id="dim1Label" for="dim1">Length (m)</label><input class="input-dark input-mono" type="number" id="dim1" value="8" step="any" min="0"></div><div class="field" id="dim2Row"><label class="flabel" id="dim2Label" for="dim2">Width (m)</label><input class="input-dark input-mono" type="number" id="dim2" value="5" step="any" min="0"></div><div class="field" id="dim3Row"><label class="flabel" id="dim3Label" for="dim3">Height (m)</label><input class="input-dark input-mono" type="number" id="dim3" value="4" step="any" min="0"></div>    <div class="field"><button class="btn" id="calcBtn" type="button" style="width:100%">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">All dimensions in metres; area in square metres, square feet and more.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+<p class="kicker">How it works</p>
+<h2 class="sec">Area is counting unit squares</h2>
+<p class="sec-lede">Area is how many unit squares fit inside a shape. Rectangles multiply two sides; triangles are half a rectangle; circles use π times the radius squared. Every formula here is one of those ideas.</p>
+<div class="cards3">
+<div class="card"><span class="num">01</span><h3>Rectangle: length × width</h3><p>The simplest area. A square is the special case where both sides are equal — side squared.</p></div>
+<div class="card"><span class="num">02</span><h3>Triangle: half a rectangle</h3><p>Base × height, divided by two — a triangle is exactly half the rectangle that encloses it. The height must be perpendicular to the base.</p></div>
+<div class="card"><span class="num">03</span><h3>Circle: πr²</h3><p>Pi times the radius squared. Double the radius and the area grows four times, not twice — area scales with the square of length.</p></div>
+</div>
+  </section>
+
+  <section class="block" id="example">
+<p class="kicker">Worked example</p>
+<h2 class="sec">A rectangle 8 m × 5 m (and a circle of radius 3 m)</h2>
+<p class="sec-lede">Two shapes, two formulas, one page.</p>
+<div class="formula"><p><b>Rectangle:</b> A = length &times; width = 8 &times; 5 = <b>40 m&sup2;</b></p><p><b>Circle, radius 3 m:</b> A = &pi; &times; r&sup2; = &pi; &times; 9 = <b>28.27 m&sup2;</b></p><p>40 m&sup2; is <b>430.56 ft&sup2;</b> (1 m&sup2; = 10.7639 ft&sup2;).</p></div>
+  </section>
+
+  <section class="block" id="faq">
+<p class="kicker">Questions</p>
+<h2 class="sec">Frequently asked questions</h2>
+<p class="sec-lede">The searches that bring people here, answered plainly.</p>
+<details class="faq"><summary>What is the area of an 8 × 5 m rectangle?<span>+</span></summary><div class="a">40 square metres — 8 × 5. In square feet that is 430.56 ft².</div></details>
+<details class="faq"><summary>How do I find the area of a circle?<span>+</span></summary><div class="a">π × radius². A circle of radius 3 m has an area of π × 9 = 28.27 m². Use the radius (half the diameter), not the diameter itself.</div></details>
+<details class="faq"><summary>Why is a triangle half base × height?<span>+</span></summary><div class="a">A triangle is exactly half of the rectangle built on the same base and height — draw the diagonal and you can see it. So the area is (base × height) / 2.</div></details>
+</section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Area Calculator calculators, free forever.</span>
+    <span>Sources: Standard geometry area formulas..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: rectangle 8 m x 5 m => 40 m2 = 430.56 ft2; circle radius 3 m => 28.27 m2 -->
+/* CALC-LOGIC-START */
+function calcArea(shape, a, b, c){
+  if (shape === 'rectangle') return a * b;
+  if (shape === 'square') return a * a;
+  if (shape === 'circle') return Math.PI * a * a;
+  if (shape === 'triangle') return (a * b) / 2;
+  if (shape === 'trapezoid') return ((a + b) / 2) * c;
+  if (shape === 'parallelogram') return a * b;
+  return NaN;
+}
+function areaFormula(shape){
+  var f = {
+    rectangle: 'A = length × width',
+    square: 'A = side²',
+    circle: 'A = π × r²',
+    triangle: 'A = (base × height) / 2',
+    trapezoid: 'A = ((a + b) / 2) × height',
+    parallelogram: 'A = base × height'
+  };
+  return f[shape] || '';
+}
+/* CALC-LOGIC-END */
+
+(function(){
+  function num(id, fb){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : fb; }
+  function str(id){ return document.getElementById(id).value; }
+  function money(x){ return '$' + x.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function money0(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
+  function card(label, big, sub, best){
+    return '<div class="rcard' + (best ? ' best' : '') + '"><div class="time">' + big + '</div>'
+      + '<div class="cyc">' + label + '</div>' + (sub ? '<div class="hrs">' + sub + '</div>' : '') + '</div>';
+  }
+  function showError(msg){
+    document.getElementById('resultsGrid').innerHTML = '';
+    document.getElementById('resultsNote').innerHTML = msg;
+  }
+
+  var shapeFields = {
+    rectangle: [['Length (m)', true], ['Width (m)', true], ['', false]],
+    square: [['Side (m)', true], ['', false], ['', false]],
+    circle: [['Radius (m)', true], ['', false], ['', false]],
+    triangle: [['Base (m)', true], ['Height (m)', true], ['', false]],
+    trapezoid: [['Top side a (m)', true], ['Bottom side b (m)', true], ['Height (m)', true]],
+    parallelogram: [['Base (m)', true], ['Height (m)', true], ['', false]]
+  };
+  function update(){
+    var shape = str('shape'), a = num('dim1', 8), b = num('dim2', 5), c = num('dim3', 4);
+    var f = shapeFields[shape];
+    ['dim1','dim2','dim3'].forEach(function(id, i){
+      var row = document.getElementById(id + 'Row');
+      var lab = document.getElementById(id + 'Label');
+      if (row) row.style.display = f[i][1] ? '' : 'none';
+      if (lab) lab.textContent = f[i][0];
+    });
+    if (!(a > 0) || (f[1][1] && !(b > 0)) || (f[2][1] && !(c > 0))) { showError('Enter valid positive dimensions for the chosen shape.'); return; }
+    var v = calcArea(shape, a, b, c);
+    document.getElementById('resultsGrid').innerHTML =
+      card('Area', v.toFixed(2) + ' m²', areaFormula(shape), true)
+      + card('In square feet', (v * 10.7639).toFixed(2) + ' ft²', '1 m² = 10.7639 ft²', false)
+      + card('In square cm', Math.round(v * 10000).toLocaleString() + ' cm²', '1 m² = 10,000 cm²', false)
+      + card('In hectares', (v / 10000).toFixed(4) + ' ha', '1 ha = 10,000 m²', false);
+    document.getElementById('resultsNote').innerHTML = 'All dimensions are in metres and the area is in square metres. For a triangle and a parallelogram, the height is the perpendicular height — straight across, not the slanted side.';
+  }
+
+  var btn = document.getElementById('calcBtn');
+  if (btn) btn.addEventListener('click', update);
+  document.querySelectorAll('#calculator input, #calculator select').forEach(function(el){
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+  update();
+})();
+
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Bra size calculator | MileMoneyStudio</title>
+<meta name="description" content="Bra size calculator: band and cup size from underbust and bust measurements. An estimate — sizes vary by brand. Free, instant.">
+<meta property="og:title" content="Bra size calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Bra size calculator: band and cup size from underbust and bust measurements. An estimate — sizes vary by brand. Free, instant.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/bra-size-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/bra-size-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Bra size calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Bra size calculator: band and cup size from underbust and bust measurements. An estimate — sizes vary by brand. Free, instant.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Find your <em>bra size</em> from two measurements.</h1>
+    <p class="lede">Measure under your bust and around the fullest part, enter the numbers, and get a starting-point band and cup size.</p>
+    <div class="trust"><span>Band + cup from two tapes</span><span>Labelled an estimate — sizes vary by brand</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Bra size calculator</h2>
+    <p class="sub">Band and cup size from underbust and bust — an estimate, sizes vary by brand.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:18px">
+<div class="field"><label class="flabel" for="fUnder">Underbust (in)</label><input class="input-dark input-mono" type="number" id="fUnder" value="32" min="0" step="0.5"></div><div class="field"><label class="flabel" for="fBust">Bust (in)</label><input class="input-dark input-mono" type="number" id="fBust" value="36" min="0" step="0.5"></div><div class="field"><label class="flabel" for="fUnit">Units</label><select class="input-dark" id="fUnit"><option value="in" selected>Inches</option><option value="cm">Centimetres</option></select></div>    </div>
+    <div style="margin-top:16px"><button class="btn" id="calcBtn" type="button">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your estimated size</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">This is an estimate and a starting point: sizing varies by brand, country and style. If the band feels tight, try a sister size — one band up, one cup down.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">Two tape measurements</p>
+    <h2 class="sec">How bra sizing works</h2>
+    <p class="sec-lede">A bra size is two numbers: the band (from under the bust) and the cup (from the difference between bust and band).</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>The band comes from the underbust</h3><p>Measure snugly around your ribcage, just under your bust, with the tape level. Round to the nearest even inch — 32 inches gives a 32 band. The band does most of the supporting, so it should feel snug.</p></div><div class="card"><span class="num">02</span><h3>The cup comes from the difference</h3><p>Measure around the fullest part of your bust. Each inch of difference between bust and band is one cup: 1 in is A, 2 in is B, 3 in is C, 4 in is D, and so on.</p></div><div class="card"><span class="num">03</span><h3>Sister sizes hold the same volume</h3><p>If a 32D band feels tight, try a 34C: one band up, one cup down keeps the cup volume the same. That is why the calculator shows a sister size.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Underbust 32 in, bust 36 in</h2>
+    <p class="sec-lede">An underbust of 32 inches and a bust of 36 inches.</p>
+    <div class="formula"><p><b>Formula:</b> band = underbust rounded to the nearest even inch; cup = bust − band, at 1 inch per cup (1 = A, 2 = B, 3 = C, 4 = D).</p><p>Band = 32 (already even). Difference = 36 − 32 = <b>4 in</b>, which is a <b>D</b> cup. Estimated size: <b>32D</b>. Sister size: <b>34C</b>. Remember this is an estimate — sizes vary by brand, so try the size on before trusting it.</p></div>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How do I measure for a bra size?<span>+</span></summary><div class="a">Measure under your bust, snug and level, for the band — 32 inches gives a 32 band. Then measure around the fullest part of your bust: the difference from the band is the cup, at 1 inch per cup. 32 under, 36 over is a 32D.</div></details>
+    <details class="faq"><summary>Why do sizes vary between brands?<span>+</span></summary><div class="a">There is no single enforced standard: brands cut differently, and cup scaling changes with band size. Treat any calculator result as a starting point and try on the size — or the sister size — before buying.</div></details>
+    <details class="faq"><summary>What is a sister size?<span>+</span></summary><div class="a">A size with the same cup volume on a different band: one band up, one cup down (32D and 34C are sisters). Sister sizes help when the band is too tight or too loose but the cup fits.</div></details>
+      </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Bra size calculator calculators, free forever.</span>
+    <span>Sources: Standard band-and-cup method (band = underbust rounded to nearest even inch; cup = bust minus band, 1 in per cup).</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  <!-- VERIFIED-EXAMPLE: underbust 32 in, bust 36 in => band 32, cup D (difference 4 in), size 32D; estimate, sizes vary by brand -->
+  /* CALC-LOGIC-START */
+var CUP_NAMES = ['AA','A','B','C','D','DD','DDD/F','G','H'];
+function calcBraSize(underIn, bustIn){
+  var band = Math.round(underIn / 2) * 2;
+  var diff = bustIn - band;
+  var idx = Math.round(diff);
+  if(idx < 0) idx = 0;
+  if(idx > CUP_NAMES.length - 1) idx = CUP_NAMES.length - 1;
+  var cup = CUP_NAMES[idx];
+  return {band: band, cup: cup, diff: diff, size: band + cup};
+}
+  /* CALC-LOGIC-END */
+  function num(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : NaN; }
+  function render(){
+    var under = num('fUnder'), bust = num('fBust');
+    var unit = document.getElementById('fUnit').value;
+    var grid = document.getElementById('resultsGrid');
+    var note = document.getElementById('resultsNote');
+    if(!isFinite(under) || !isFinite(bust) || under <= 0 || bust <= 0 || bust < under){
+      grid.innerHTML = '<div class="rcard"><div class="time">—</div><div class="cyc">Enter both measurements</div></div>';
+      note.textContent = 'Both measurements must be positive, and the bust should be at least the underbust.';
+      return;
+    }
+    if(unit === 'cm'){ under = under / 2.54; bust = bust / 2.54; }
+    var r = calcBraSize(under, bust);
+    grid.innerHTML =
+      '<div class="rcard best"><div class="time">' + r.size + '</div><div class="cyc">Estimated size</div><div class="hrs">band ' + r.band + ' · cup ' + r.cup + '</div></div>'
+      + '<div class="rcard"><div class="time">' + r.band + '</div><div class="cyc">Band size</div><div class="hrs">underbust rounded to nearest even inch</div></div>'
+      + '<div class="rcard"><div class="time">' + r.cup + '</div><div class="cyc">Cup size</div><div class="hrs">difference ' + r.diff.toFixed(1) + ' in</div></div>'
+      + '<div class="rcard"><div class="time">' + (r.band + 2) + CUP_NAMES[Math.max(0, CUP_NAMES.indexOf(r.cup) - 1)] + '</div><div class="cyc">Sister size</div><div class="hrs">one band up, one cup down</div></div>';
+    note.textContent = 'This is an estimate and a starting point: sizing varies by brand, country and style. If the band feels tight, try a sister size — one band up, one cup down.';
+  }
+  ['fUnder','fBust','fUnit'].forEach(function(id){ document.getElementById(id).addEventListener('input', render); document.getElementById(id).addEventListener('change', render); });
+  document.getElementById('calcBtn').addEventListener('click', render);
+  render();
+
+})();
+</script>
+  <script src="calculators.js"></script>
+  <script src="search.js"></script>
+</body>
+</html>

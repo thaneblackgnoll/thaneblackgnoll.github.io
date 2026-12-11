@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Brick calculator | MileMoneyStudio</title>
+<meta name="description" content="Brick calculator: how many bricks and how much mortar you need for a wall, with waste allowance. Free, instant, no sign-up.">
+<meta property="og:title" content="Brick calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Brick calculator: how many bricks and how much mortar you need for a wall, with waste allowance. Free, instant, no sign-up.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/brick-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/brick-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Brick calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Brick calculator: how many bricks and how much mortar you need for a wall, with waste allowance. Free, instant, no sign-up.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>How many <em>bricks</em> does your wall need?</h1>
+    <p class="lede">Enter the wall size and your brick size and get the brick count, mortar volume and bags to buy — with a waste allowance built in.</p>
+    <div class="trust"><span>Standard brick + mortar math</span><span>Waste allowance included</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Brick calculator</h2>
+    <p class="sub">Bricks and mortar for a wall, from the wall size and brick size.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:18px">
+<div class="field"><label class="flabel" for="fLen">Wall length (ft)</label><input class="input-dark input-mono" type="number" id="fLen" value="10" min="0" step="any"></div><div class="field"><label class="flabel" for="fHt">Wall height (ft)</label><input class="input-dark input-mono" type="number" id="fHt" value="8" min="0" step="any"></div><div class="field"><label class="flabel" for="fBL">Brick length (in)</label><input class="input-dark input-mono" type="number" id="fBL" value="8" min="0" step="any"></div><div class="field"><label class="flabel" for="fBH">Brick height (in)</label><input class="input-dark input-mono" type="number" id="fBH" value="2.25" min="0" step="0.01"></div><div class="field"><label class="flabel" for="fJoint">Mortar joint (in)</label><input class="input-dark input-mono" type="number" id="fJoint" value="0.375" min="0" step="0.001"></div><div class="field"><label class="flabel" for="fDepth">Brick depth (in)</label><input class="input-dark input-mono" type="number" id="fDepth" value="3.75" min="0" step="0.01"></div><div class="field"><label class="flabel" for="fWaste">Waste allowance (%)</label><input class="input-dark input-mono" type="number" id="fWaste" value="10" min="0" step="any"></div>    </div>
+    <div style="margin-top:16px"><button class="btn" id="calcBtn" type="button">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your brick order</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Mortar is estimated as wall volume minus brick volume, converted to dry volume (x1.33); one 80-lb bag of mortar mix yields about 0.6 cu ft. Order a few extra bricks — cutting and breakage are normal.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The estimating</p>
+    <h2 class="sec">How the brick count works</h2>
+    <p class="sec-lede">A wall is mostly empty joints: the calculator counts bricks by the area each brick plus its mortar joint covers, then adds waste.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Bricks per square foot</h3><p>One brick plus its mortar joint covers (length + joint) x (height + joint) square inches. Divide 144 sq in by that to get bricks per sq ft — 6.55 for a standard 8 x 2.25 in brick with a 3/8 in joint.</p></div><div class="card"><span class="num">02</span><h3>Add waste, always</h3><p>Cut bricks at corners and openings, plus breakage, mean you should order about 10% more than the exact count. For a small wall 5% may do; for a wall with many openings, use 10–15%.</p></div><div class="card"><span class="num">03</span><h3>Mortar is the gap</h3><p>Mortar volume is the wall volume minus the volume of the bricks themselves. Dry mortar mix takes about 1.33x the wet volume, and one 80-lb bag yields roughly 0.6 cu ft.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">A 10 ft x 8 ft wall</h2>
+    <p class="sec-lede">A garden wall 10 ft long and 8 ft high, built with standard 8 x 2.25 in bricks, a 3/8 in mortar joint and 10% waste.</p>
+    <div class="formula"><p><b>Formula:</b> bricks per sq ft = 144 / ((brick length + joint) x (brick height + joint)); total = wall area x bricks per sq ft x (1 + waste).</p><p>Wall area = 10 x 8 = <b>80 sq ft</b>. Bricks per sq ft = 144 / ((8 + 0.375) x (2.25 + 0.375)) = 144 / 21.98 = <b>6.55</b>. Net bricks = 80 x 6.55 = <b>524</b>. With 10% waste: 524 x 1.10 = 576.4, rounded up to <b>577 bricks</b>.</p><p>Mortar: wall volume = 80 x (3.75/12) = 25.0 cu ft; brick volume = 524 x (8 x 2.25 x 3.75 / 1728) = 20.47 cu ft; wet mortar = 4.53 cu ft; dry = 4.53 x 1.33 = <b>6.03 cu ft</b>, or <b>11</b> 80-lb bags.</p></div>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How many bricks are in a square foot of wall?<span>+</span></summary><div class="a">For a standard 8 x 2.25 in brick with a 3/8 in mortar joint, 6.55 bricks per sq ft. Larger bricks or wider joints lower the count; the calculator works it out from your exact brick and joint sizes.</div></details>
+    <details class="faq"><summary>How much waste should I allow for bricks?<span>+</span></summary><div class="a">10% is the usual allowance for a plain wall. Use 5% for a simple straight run with no openings, and 10–15% for walls with doors, windows or many corners, where cutting wastes more.</div></details>
+    <details class="faq"><summary>How much mortar do I need per 1,000 bricks?<span>+</span></summary><div class="a">Roughly 11–12 cu ft of dry mortar mix per 1,000 standard bricks (about 19–20 80-lb bags). This page's worked example needs 6.03 cu ft of dry mortar for 524 bricks, which scales to about 11.5 cu ft per 1,000.</div></details>
+      </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Brick calculator calculators, free forever.</span>
+    <span>Sources: Standard masonry estimating practice (bricks per sq ft from brick + joint size; mortar = wall volume minus brick volume).</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  <!-- VERIFIED-EXAMPLE: wall 10 ft x 8 ft, brick 8 in x 2.25 in, joint 3/8 in, waste 10% => 577 bricks, 6.55 bricks/sq ft, mortar 6.03 cu ft dry, 11 x 80-lb bags -->
+  /* CALC-LOGIC-START */
+function calcBrick(lenFt, hFt, bLenIn, bHtIn, jointIn, wastePct, depthIn){
+  var area = lenFt * hFt;
+  var perSqFt = 144 / ((bLenIn + jointIn) * (bHtIn + jointIn));
+  var net = area * perSqFt;
+  var total = Math.ceil(net * (1 + wastePct / 100));
+  var wallVol = area * (depthIn / 12);
+  var brickVolEach = (bLenIn * bHtIn * depthIn) / 1728;
+  var mortarWet = Math.max(0, wallVol - net * brickVolEach);
+  var mortarDry = mortarWet * 1.33;
+  var bags = Math.ceil(mortarDry / 0.6);
+  return {area: area, perSqFt: perSqFt, net: net, total: total, mortarWet: mortarWet, mortarDry: mortarDry, bags: bags};
+}
+  /* CALC-LOGIC-END */
+  var ids = ['fLen','fHt','fBL','fBH','fJoint','fDepth','fWaste'];
+  function num(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : NaN; }
+  function render(){
+    var vals = ids.map(num);
+    var grid = document.getElementById('resultsGrid');
+    var note = document.getElementById('resultsNote');
+    if(vals.some(function(v){ return !isFinite(v) || v <= 0; }) || vals[6] < 0){
+      grid.innerHTML = '<div class="rcard"><div class="time">—</div><div class="cyc">Enter all measurements</div></div>';
+      note.textContent = 'Enter positive numbers for every field (waste can be 0).';
+      return;
+    }
+    var r = calcBrick(vals[0], vals[1], vals[2], vals[3], vals[4], vals[6], vals[5]);
+    grid.innerHTML =
+      '<div class="rcard best"><div class="time">' + r.total.toLocaleString() + '</div><div class="cyc">Bricks to order</div><div class="hrs">incl. ' + vals[6] + '% waste</div></div>'
+      + '<div class="rcard"><div class="time">' + r.area.toFixed(0) + '</div><div class="cyc">Wall area (sq ft)</div></div>'
+      + '<div class="rcard"><div class="time">' + r.perSqFt.toFixed(2) + '</div><div class="cyc">Bricks per sq ft</div></div>'
+      + '<div class="rcard"><div class="time">' + Math.round(r.net).toLocaleString() + '</div><div class="cyc">Bricks before waste</div></div>'
+      + '<div class="rcard"><div class="time">' + r.mortarDry.toFixed(1) + '</div><div class="cyc">Mortar, dry (cu ft)</div></div>'
+      + '<div class="rcard"><div class="time">' + r.bags + '</div><div class="cyc">80-lb mortar bags</div></div>';
+    note.textContent = 'Mortar is estimated as wall volume minus brick volume, converted to dry volume (x1.33); one 80-lb bag of mortar mix yields about 0.6 cu ft.';
+  }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener('input', render); });
+  document.getElementById('calcBtn').addEventListener('click', render);
+  render();
+
+})();
+</script>
+  <script src="calculators.js"></script>
+  <script src="search.js"></script>
+</body>
+</html>

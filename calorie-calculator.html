@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked with placeholders and the calculator block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher code is in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Calorie calculator | MileMoneyStudio</title>
+<meta name="description" content="Free calorie calculator: estimate your daily calories (BMR and TDEE) with the Mifflin-St Jeor equation, for maintenance, loss or gain.">
+<meta property="og:title" content="Calorie calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free calorie calculator: estimate your daily calories (BMR and TDEE) with the Mifflin-St Jeor equation, for maintenance, loss or gain.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/calorie-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/calorie-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Calorie calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calorie calculator: estimate your daily calories (BMR and TDEE) with the Mifflin-St Jeor equation, for maintenance, loss or gain.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>How many <em>calories</em> do you need?</h1>
+    <p class="lede">Your daily calorie need starts with your basal metabolic rate — the energy you burn at rest — multiplied by how active you are. Enter your details and get maintenance, weight-loss and weight-gain targets.</p>
+    <div class="trust"><span>Mifflin-St Jeor equation</span><span>BMR × activity level</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+<div class="calc" id="calculator">
+    <h2>Calorie calculator</h2>
+    <p class="sub">Daily calories needed (BMR/TDEE) for maintenance, loss or gain.</p>
+    <div class="controls" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field" style="margin-top:0"><label class="flabel" for="sex">Sex</label><select class="input-dark" id="sex"><option value="female" selected>Female</option><option value="male">Male</option></select></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="age">Age (years)</label><input class="input-dark input-mono" type="number" id="age" value="30" min="1" max="120" step="1" inputmode="numeric"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="weight">Weight (kg)</label><input class="input-dark input-mono" type="number" id="weight" value="70" min="1" step="any" inputmode="decimal"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="height">Height (cm)</label><input class="input-dark input-mono" type="number" id="height" value="170" min="1" step="any" inputmode="decimal"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="activity">Activity level</label><select class="input-dark" id="activity"><option value="1.2">Sedentary — little or no exercise</option><option value="1.375">Lightly active — 1–3 days/week</option><option value="1.55" selected>Moderately active — 3–5 days/week</option><option value="1.725">Very active — 6–7 days/week</option><option value="1.9">Extra active — physical job / training twice daily</option></select></div>
+      <div class="field" style="margin-top:0;display:flex;align-items:end"><button class="btn" id="calcBtn" type="button">Calculate →</button></div>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your daily calories</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">An estimate, not a prescription. Real needs vary by body composition and day-to-day activity — adjust after a few weeks of tracking.</div>
+    </div>
+  </div>
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The science</p>
+    <h2 class="sec">How your calorie need is worked out</h2>
+    <p class="sec-lede">The Mifflin-St Jeor equation estimates BMR from sex, age, weight and height. Multiplying BMR by an activity factor gives TDEE — total daily energy expenditure, the calories that hold your weight steady.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Step 1 — BMR</h3><p>BMR is what you burn at complete rest. For women: 10 × weight (kg) + 6.25 × height (cm) − 5 × age − 161. For men the last term is +5 instead of −161.</p></div>
+      <div class="card"><span class="num">02</span><h3>Step 2 — activity</h3><p>BMR × an activity factor (1.2 sedentary to 1.9 very active) gives TDEE. Moderately active — exercise 3–5 days a week — uses 1.55.</p></div>
+      <div class="card"><span class="num">03</span><h3>Step 3 — your goal</h3><p>To lose about 0.5 kg a week, eat roughly 500 kcal a day under TDEE. To gain at the same pace, eat about 500 kcal over it.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: woman, 30, 70 kg, 170 cm, moderately active</h2>
+    <div class="formula"><p><strong>Woman, 30 years, 70 kg, 170 cm, moderately active (1.55).</strong> BMR = 10 × 70 + 6.25 × 170 − 5 × 30 − 161 = 700 + 1,062.5 − 150 − 161 = <strong>1,451.5 kcal/day</strong>. TDEE = 1,451.5 × 1.55 = <strong>2,250 kcal/day</strong> to maintain weight. Weight loss: 2,250 − 500 = <strong>1,750 kcal/day</strong>. Weight gain: 2,250 + 500 = <strong>2,750 kcal/day</strong>.</p></div>
+  </section>
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>What is the difference between BMR and TDEE?<span>+</span></summary><div class="a">BMR is the calories you burn at complete rest. TDEE is BMR multiplied by your activity level — the calories that hold your weight steady. For a 30-year-old woman at 70 kg and 170 cm, BMR is 1,451.5 kcal and TDEE at moderate activity is 2,250 kcal.</div></details>
+    <details class="faq"><summary>How accurate is a calorie calculator?<span>+</span></summary><div class="a">It is an estimate, typically within about 10–20% of your true need. Muscle mass, hormones and daily movement all shift the real number, so treat the result as a starting point and adjust after a few weeks.</div></details>
+    <details class="faq"><summary>How many calories should I eat to lose weight?<span>+</span></summary><div class="a">A deficit of about 500 kcal a day loses roughly 0.5 kg a week. From a 2,250 kcal maintenance level that means about 1,750 kcal a day — and never go below about 1,200 kcal (women) or 1,500 kcal (men) without medical supervision.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Calorie calculator calculators, free forever.</span>
+    <span>Sources: Mifflin-St Jeor equation (Mifflin et al., 1990); Academy of Nutrition and Dietetics activity factors..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+<!-- VERIFIED-EXAMPLE: Female, 30 years, 70 kg, 170 cm, activity 1.55 => BMR 1,451.5 kcal/day, TDEE 2,250 kcal/day, weight loss 1,750 kcal/day, weight gain 2,750 kcal/day -->
+  /* CALC-LOGIC-START */
+  function calcCalories(sex, age, wKg, hCm, activity){
+    var bmr = 10 * wKg + 6.25 * hCm - 5 * age + (sex === 'male' ? 5 : -161);
+    var tdee = bmr * activity;
+    return { bmr: bmr, tdee: tdee, loss: tdee - 500, gain: tdee + 500 };
+  }
+  /* CALC-LOGIC-END */
+  function runCal(){
+    var g = function(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : NaN; };
+    var age = g('age'), w = g('weight'), h = g('height'), act = parseFloat(document.getElementById('activity').value);
+    var grid = document.getElementById('resultsGrid'), hint = document.getElementById('resultsHint');
+    if(!isFinite(age) || !isFinite(w) || !isFinite(h) || age <= 0 || w <= 0 || h <= 0){ hint.textContent = 'Enter your age, weight and height above zero.'; grid.innerHTML = ''; return; }
+    var r = calcCalories(document.getElementById('sex').value, age, w, h, act);
+    hint.textContent = '';
+    var kcal = function(n){ return Math.round(n).toLocaleString('en-US') + ' kcal'; };
+    grid.innerHTML = '<div class="rcard best"><span class="badge gold">Maintain weight (TDEE)</span><div class="result-big">' + kcal(r.tdee) + '</div><p>Per day, at your activity level.</p></div>'
+      + '<div class="rcard"><span class="badge">BMR</span><div class="result-big">' + kcal(r.bmr) + '</div><p>Calories burned at complete rest.</p></div>'
+      + '<div class="rcard"><span class="badge">Lose weight</span><div class="result-big">' + kcal(r.loss) + '</div><p>About 0.5 kg a week (500 kcal deficit).</p></div>'
+      + '<div class="rcard"><span class="badge">Gain weight</span><div class="result-big">' + kcal(r.gain) + '</div><p>About 0.5 kg a week (500 kcal surplus).</p></div>';
+  }
+  ['sex','age','weight','height','activity'].forEach(function(id){ document.getElementById(id).addEventListener('input', runCal); document.getElementById(id).addEventListener('change', runCal); });
+  document.getElementById('calcBtn').addEventListener('click', runCal);
+  runCal();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

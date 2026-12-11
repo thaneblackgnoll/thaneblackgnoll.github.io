@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked the tool name and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher already in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Calories Burned Calculator | MileMoneyStudio</title>
+<meta name="description" content="Estimate calories burned by activity, body weight and duration using MET values from the Compendium of Physical Activities.">
+<meta property="og:title" content="Calories Burned Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Estimate calories burned by activity, body weight and duration using MET values from the Compendium of Physical Activities.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/calories-burned-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/calories-burned-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Calories Burned Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate calories burned by activity, body weight and duration using MET values from the Compendium of Physical Activities.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>What did that <em>burn</em>?</h1>
+    <p class="lede">Pick an activity, enter your weight and how long you did it, and get an estimate of the calories you burned — with per-minute and per-hour figures.</p>
+    <div class="trust"><span>MET-based formula</span><span>Compendium activity values</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Calories Burned Calculator</h2>
+    <p class="sub">Calories burned by activity, weight and duration (MET-based).</p>
+<div class="controls" style="display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0"><label class="flabel" for="activity">Activity</label><select class="input-dark" id="activity"><option value="3.5">Walking, brisk (3.5 MET)</option><option value="9.8" selected>Running, 10 km/h (9.8 MET)</option><option value="8.0">Cycling, moderate (8.0 MET)</option><option value="6.0">Swimming, moderate (6.0 MET)</option><option value="5.0">Dancing (5.0 MET)</option><option value="7.0">Soccer, casual (7.0 MET)</option><option value="4.0">Gardening (4.0 MET)</option><option value="3.0">House cleaning (3.0 MET)</option></select></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="weight">Weight (kg)</label><input class="input-dark input-mono" type="number" id="weight" value="70" min="30" max="250"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="mins">Duration (minutes)</label><input class="input-dark input-mono" type="number" id="mins" value="30" min="1" max="600"></div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Calories burned</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"><!-- result cards go here, class="rcard" --></div>
+      <div class="note" id="resultsNote">An estimate: MET values are averages, and real burn varies with intensity, fitness and body composition. One pound of body fat is roughly 3,500 kcal, so a 360-kcal run is about a tenth of a pound — weight change comes from sustained habits, not one workout.</div>
+    </div>
+  </div>
+
+    <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The MET formula</p>
+    <h2 class="sec">How calories burned are estimated</h2>
+    <p class="sec-lede">A MET is how many times harder than resting an activity is. Multiply it by your weight and time, and you get the energy used.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Calories = MET × 3.5 × weight ÷ 200 × minutes</h3><p>Running at 9.8 MET for 30 minutes at 70 kg gives 9.8 × 3.5 × 70 ÷ 200 × 30 = 360 kcal. That is the standard formula behind most fitness trackers.</p></div><div class="card"><span class="num">02</span><h3>MET values come from the Compendium</h3><p>The Compendium of Physical Activities assigns a MET to hundreds of activities — brisk walking 3.5, moderate cycling 8.0, running 9.8 at 10 km/h.</p></div><div class="card"><span class="num">03</span><h3>Weight matters, a lot</h3><p>The same 30-minute run burns about 360 kcal at 70 kg but about 515 kcal at 100 kg, because a heavier body costs more energy to move.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">The example below was hand-computed and verified — try the same inputs in the calculator above and you will get the same answers.</p>
+    <div class="toolbox">
+    <p>Running (9.8 MET) for 30 minutes at 70 kg.</p><p class="formula">Calories = 9.8 × 3.5 × 70 ÷ 200 × 30 = <b>360 kcal</b></p><p>That is <b>12.0 kcal per minute</b> and 720 kcal per hour at the same pace.</p>
+    </div>
+  </section>
+
+    <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How many calories does running burn?<span>+</span></summary><div class="a">At 70 kg, 30 minutes of running at 10 km/h (9.8 MET) burns about 360 kcal. Slower running burns less per minute; a heavier runner burns more.</div></details>
+    <details class="faq"><summary>What is a MET?<span>+</span></summary><div class="a">One MET is the energy you use at rest. An activity at 9.8 MET uses 9.8 times that. It is the standard unit in the Compendium of Physical Activities.</div></details>
+    <details class="faq"><summary>Are fitness-tracker calorie numbers accurate?<span>+</span></summary><div class="a">They use the same MET formula, plus heart rate if available. Treat any figure as an estimate within roughly ±20% — useful for comparing workouts, not exact accounting.</div></details>
+    </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Calories Burned Calculator calculator, free forever.</span>
+    <span>Sources: Compendium of Physical Activities (MET values); calories = MET × 3.5 × weight(kg) ÷ 200 × minutes.</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* Calculator logic is in the separate script before the closing body tag. */
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: Running 9.8 MET, 70 kg, 30 minutes => 360 kcal burned; 12.0 kcal per minute; 720 kcal per hour -->
+/* CALC-LOGIC-START */
+function calcCaloriesBurned(met, weightKg, minutes){
+  var perMin = met * 3.5 * weightKg / 200;
+  return {total: perMin * minutes, perMin: perMin, perHour: perMin * 60};
+}
+/* CALC-LOGIC-END */
+(function(){
+function update(){
+    var met = parseFloat(document.getElementById('activity').value);
+    var w = parseFloat(document.getElementById('weight').value);
+    var mins = parseFloat(document.getElementById('mins').value);
+    var grid = document.getElementById('resultsGrid');
+    if(!(met>0) || !(w>0) || !(mins>0)){ grid.innerHTML='<div class="rcard"><span>Enter your weight and duration to see calories burned.</span></div>'; return; }
+    var r = calcCaloriesBurned(met, w, mins);
+    grid.innerHTML =
+      '<div class="rcard best"><span>Calories burned</span><b>'+Math.round(r.total)+' kcal</b><span>'+mins+' minutes</span></div>'
+      +'<div class="rcard"><span>Per minute</span><b>'+r.perMin.toFixed(1)+' kcal</b><span>at this intensity</span></div>'
+      +'<div class="rcard"><span>Per hour</span><b>'+Math.round(r.perHour)+' kcal</b><span>if sustained</span></div>'
+      +'<div class="rcard"><span>As food</span><b>≈'+(r.total/150).toFixed(1)+' bananas</b><span>≈150 kcal each — rough guide</span></div>';
+  }
+  document.getElementById('calcBtn').addEventListener('click', update);
+  ['activity','weight','mins'].forEach(function(id){ document.getElementById(id).addEventListener('input', update); document.getElementById(id).addEventListener('change', update); });
+  update();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

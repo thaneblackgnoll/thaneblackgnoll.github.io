@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is in the head below — do not remove it.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Calorie Deficit Calculator | MileMoneyStudio</title>
+<meta name="description" content="Free calorie deficit calculator: enter your maintenance calories (TDEE) and your target weight-loss pace to get your daily calorie target.">
+<meta property="og:title" content="Calorie Deficit Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free calorie deficit calculator: enter your maintenance calories (TDEE) and your target weight-loss pace to get your daily calorie target.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/calorie-deficit-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/calorie-deficit-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Calorie Deficit Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calorie deficit calculator: enter your maintenance calories (TDEE) and your target weight-loss pace to get your daily calorie target.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Your daily calorie <em>target</em></h1>
+    <p class="lede">Weight loss is maintenance calories minus a deficit — and the deficit is set by how fast you want to lose. Pick your pace and get your daily target.</p>
+    <div class="trust"><span>Daily calorie target</span><span>Pace-based deficit</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+  <div class="calc" id="calculator">
+    <h2>Calorie Deficit Calculator</h2>
+    <p class="sub">Enter your maintenance calories and how fast you want to lose weight.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field"><label class="flabel" for="tdee">Maintenance calories / TDEE (kcal/day)</label>
+        <input class="input-dark input-mono" type="number" id="tdee" value="2500" step="10" min="0"></div>
+      <div class="field"><label class="flabel" for="pace">Target loss (kg per week)</label>
+        <input class="input-dark input-mono" type="number" id="pace" value="0.5" step="0.05" min="0"></div>
+    </div>
+    <button class="btn" id="calcBtn" type="button" style="margin-top:18px">Calculate &rarr;</button>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Deficit per day = pace (kg/week) × 7,700 kcal/kg ÷ 7 days. Daily target = TDEE − deficit. A pace of 0.5 kg/week is about 1.1 lb/week — the commonly recommended rate. Estimates only; if you do not know your TDEE, use the calorie calculator first.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How a weight-loss pace becomes a calorie target</h2>
+    <p class="sec-lede">Your pace fixes the deficit; the deficit, subtracted from maintenance, fixes your daily calories.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>One kilogram of fat is about 7,700 kcal</h3><p>To lose 0.5 kg a week you must run a weekly deficit of 0.5 × 7,700 = 3,850 kcal.</p></div>
+      <div class="card"><span class="num">02</span><h3>Spread it over seven days</h3><p>3,850 kcal a week is 550 kcal a day. That is the daily deficit for a 0.5 kg-per-week pace.</p></div>
+      <div class="card"><span class="num">03</span><h3>Subtract from maintenance</h3><p>Daily target = TDEE − deficit. At a 2,500 kcal maintenance, the target is 2,500 − 550 = 1,950 kcal a day.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">Maintenance of 2,500 kcal a day, aiming to lose 0.5 kg a week.</p>
+    <div class="formula">Daily target = TDEE − (pace × 7,700 ÷ 7)</div>
+    <div class="article">
+<p><strong>Weekly deficit:</strong> 0.5 kg × 7,700 kcal/kg = <strong>3,850 kcal per week</strong>.</p><p><strong>Daily deficit:</strong> 3,850 ÷ 7 = <strong>550 kcal per day</strong>.</p><p><strong>Daily target:</strong> 2,500 − 550 = <strong>1,950 kcal per day</strong>.</p><p>That pace is 0.5 kg/week, or about <strong>1.10 lb per week</strong>.</p>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>What calorie deficit do I need to lose 0.5 kg a week?<span>+</span></summary><div class="a">550 kcal a day — a weekly deficit of 3,850 kcal. At a 2,500 kcal maintenance, that means eating 1,950 kcal a day.</div></details>
+    <details class="faq"><summary>How do I find my maintenance calories (TDEE)?<span>+</span></summary><div class="a">Use the calorie calculator on this site: it estimates your BMR from age, sex, height and weight, then multiplies by your activity level. Or track your weight for two weeks at a steady intake.</div></details>
+    <details class="faq"><summary>Is a 1,000-calorie deficit safe?<span>+</span></summary><div class="a">A 1,000 kcal daily deficit gives about 0.9 kg (2 lb) a week — the upper end of the commonly recommended range. Go below about 1,200 kcal a day (women) or 1,500 (men) only with a clinician's guidance.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Calorie deficit calculators, free forever.</span>
+    <span>Sources: 7,700 kcal per kilogram of body fat (standard energy-balance rule).</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* VERIFIED-EXAMPLE: TDEE 2,500 kcal/day, pace 0.5 kg/week => weekly deficit 3,850 kcal; daily deficit 550 kcal; daily target 1,950 kcal/day; pace 1.10 lb/week */
+  /* CALC-LOGIC-START */
+  function calcCalorieDeficit(tdee, paceKgPerWeek) {
+    var weeklyDeficit = paceKgPerWeek * 7700;
+    var dailyDeficit = weeklyDeficit / 7;
+    return { weeklyDeficit: weeklyDeficit, dailyDeficit: dailyDeficit,
+      target: tdee - dailyDeficit, lbPerWeek: paceKgPerWeek * 2.20462 };
+  }
+  /* CALC-LOGIC-END */
+  function num(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : 0; }
+  function updateDeficit() {
+    var r = calcCalorieDeficit(num('tdee'), num('pace'));
+    document.getElementById('resultsGrid').innerHTML =
+      '<div class="rcard best"><span class="badge gold">Daily calorie target</span><div class="result-big">' + Math.round(r.target).toLocaleString('en-US') + ' kcal</div><p>Per day, to lose ' + num('pace') + ' kg per week.</p></div>'
+      + '<div class="rcard"><span class="badge">Daily deficit</span><div class="result-big">' + Math.round(r.dailyDeficit) + ' kcal</div></div>'
+      + '<div class="rcard"><span class="badge">Weekly deficit</span><div class="result-big">' + Math.round(r.weeklyDeficit).toLocaleString('en-US') + ' kcal</div></div>'
+      + '<div class="rcard"><span class="badge">Pace in pounds</span><div class="result-big">' + r.lbPerWeek.toFixed(2) + ' lb / wk</div></div>';
+    document.getElementById('resultsHint').textContent = r.target > 0 ? 'Target below maintenance' : 'Target is zero or negative — slow your pace';
+  }
+  ['tdee','pace'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', updateDeficit);
+  });
+  document.getElementById('calcBtn').addEventListener('click', updateDeficit);
+  updateDeficit();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

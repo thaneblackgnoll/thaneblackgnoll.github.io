@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked Body Fat Calculator and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher (already in the head below).
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Body Fat Calculator | MileMoneyStudio</title>
+<meta name="description" content="Free body fat calculator using the U.S. Navy method — body-fat % from tape measurements, plus fat mass and lean mass. Instant, no sign-up.">
+<meta property="og:title" content="Body Fat Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free body fat calculator using the U.S. Navy method — body-fat % from tape measurements, plus fat mass and lean mass. Instant, no sign-up.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/body-fat-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/body-fat-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Body Fat Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free body fat calculator using the U.S. Navy method — body-fat % from tape measurements, plus fat mass and lean mass. Instant, no sign-up.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>What is your body fat <em>percentage?</em></h1>
+    <p class="lede">A tape measure and 30 seconds is all it takes. The U.S. Navy method turns your waist, neck and height into a body-fat estimate — plus your fat and lean mass.</p>
+    <div class="trust"><span>U.S. Navy method</span><span>Fat mass & lean mass</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Body Fat Calculator</h2>
+    <p class="sub">Your body-fat percentage from tape measurements, using the U.S. Navy method.</p>
+    <div class="field">
+      <label class="flabel" for="sex">Sex</label>
+      <select class="input-dark" id="sex"><option value="male" selected>Male</option><option value="female">Female</option></select>
+    </div>    <div class="field">
+      <label class="flabel" for="height">Height (inches)</label>
+      <input class="input-dark input-mono" type="number" id="height" value="70" step="0.1" min="1">
+    </div>    <div class="field">
+      <label class="flabel" for="neck">Neck circumference (inches)</label>
+      <input class="input-dark input-mono" type="number" id="neck" value="15" step="0.1" min="1">
+    </div>    <div class="field">
+      <label class="flabel" for="waist">Waist circumference (inches, at navel)</label>
+      <input class="input-dark input-mono" type="number" id="waist" value="34" step="0.1" min="1">
+    </div><div class="field" id="hipRow" style="display:none"><label class="flabel" for="hip">Hip circumference (inches, women only)</label><input class="input-dark input-mono" type="number" id="hip" value="38" step="0.1" min="1"></div>    <div class="field">
+      <label class="flabel" for="weight">Weight (kg)</label>
+      <input class="input-dark input-mono" type="number" id="weight" value="80" step="0.1" min="1">
+    </div>    <div class="field"><button class="btn" id="calcBtn" type="button" style="width:100%">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">The U.S. Navy method estimates body fat from tape measurements — no calipers or scan needed.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+<p class="kicker">The science</p>
+<h2 class="sec">How a tape measure estimates body fat</h2>
+<p class="sec-lede">The U.S. Navy method, developed for the American military, turns a few circumference measurements into a body-fat percentage with a logarithmic formula. It is the most widely used at-home method because it needs nothing but a tape measure.</p>
+<div class="cards3">
+<div class="card"><span class="num">01</span><h3>Why the waist matters most</h3><p>For men the formula uses waist minus neck; for women it uses waist plus hip minus neck. Belly fat is what the tape is really detecting, and height corrects for body size.</p></div>
+<div class="card"><span class="num">02</span><h3>An estimate, not a scan</h3><p>Against a DEXA scan the Navy method is usually within 3–4 percentage points. It is good for tracking change over months, less good as a single exact number.</p></div>
+<div class="card"><span class="num">03</span><h3>Fat percentage beats the scale</h3><p>Two people can weigh the same with very different body fat. Fat mass and lean mass tell you what the weight is made of — which is what matters for health and training.</p></div>
+</div>
+  </section>
+
+  <section class="block" id="example">
+<p class="kicker">Worked example</p>
+<h2 class="sec">A man, 70 in tall, neck 15 in, waist 34 in, 80 kg</h2>
+<p class="sec-lede">Work the Navy formula step by step.</p>
+<div class="formula"><p><b>U.S. Navy (men):</b> BF% = 495 / (1.0324 &minus; 0.19077 &times; log<sub>10</sub>(waist &minus; neck) + 0.15456 &times; log<sub>10</sub>(height)) &minus; 450</p><p>waist &minus; neck = 34 &minus; 15 = 19 in; log<sub>10</sub>(19) = 1.2788; log<sub>10</sub>(70) = 1.8451</p><p>Denominator = 1.0324 &minus; 0.19077 &times; 1.2788 + 0.15456 &times; 1.8451 = 1.0736</p><p>BF% = 495 / 1.0736 &minus; 450 = <b>11.05%</b> (about 11.1%) — in the athletes range for men (6–13%).</p><p>Fat mass = 80 &times; 0.1105 = <b>8.84 kg</b>; lean mass = 80 &minus; 8.84 = <b>71.16 kg</b>.</p></div>
+  </section>
+
+  <section class="block" id="faq">
+<p class="kicker">Questions</p>
+<h2 class="sec">Frequently asked questions</h2>
+<p class="sec-lede">The searches that bring people here, answered plainly.</p>
+<details class="faq"><summary>How accurate is the Navy method?<span>+</span></summary><div class="a">Typically within 3–4 percentage points of a DEXA scan when measurements are taken carefully. Our example — 70 in, neck 15 in, waist 34 in — gives 11.05% body fat. A loose tape or measuring the waist at the wrong place is the usual source of error.</div></details>
+<details class="faq"><summary>Where exactly do I measure?<span>+</span></summary><div class="a">Waist at the level of the navel, tape horizontal, stomach relaxed (do not suck in). Neck just below the Adam's apple, tape sloping slightly down at the front. Women measure hips at the widest point.</div></details>
+<details class="faq"><summary>What is a healthy body-fat percentage?<span>+</span></summary><div class="a">For men, roughly 14–17% is the fitness range and 18–24% average; for women, 21–24% fitness and 25–31% average. Below about 6% (men) or 14% (women) is essential fat — the minimum the body needs to function.</div></details>
+</section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Body Fat Calculator calculators, free forever.</span>
+    <span>Sources: U.S. Navy / Hodgdon &amp; Friedl body-composition equations; American Council on Exercise body-fat ranges..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: man, height 70 in, neck 15 in, waist 34 in, weight 80 kg => body fat 11.05%; fat mass 8.84 kg; lean mass 71.16 kg -->
+/* CALC-LOGIC-START */
+function calcBodyFatNavy(sex, heightIn, neckIn, waistIn, hipIn){
+  if (sex === 'female') {
+    return 495 / (1.29579 - 0.35004 * Math.log10(waistIn + hipIn - neckIn) + 0.22100 * Math.log10(heightIn)) - 450;
+  }
+  return 495 / (1.0324 - 0.19077 * Math.log10(waistIn - neckIn) + 0.15456 * Math.log10(heightIn)) - 450;
+}
+function bodyFatCategory(sex, pct){
+  if (sex === 'female') {
+    if (pct < 14) return 'Essential fat range';
+    if (pct < 21) return 'Athletes';
+    if (pct < 25) return 'Fitness';
+    if (pct < 32) return 'Average';
+    return 'Above average';
+  }
+  if (pct < 6) return 'Essential fat range';
+  if (pct < 14) return 'Athletes';
+  if (pct < 18) return 'Fitness';
+  if (pct < 25) return 'Average';
+  return 'Above average';
+}
+/* CALC-LOGIC-END */
+
+(function(){
+  function num(id, fb){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : fb; }
+  function str(id){ return document.getElementById(id).value; }
+  function money(x){ return '$' + x.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function money0(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
+  function card(label, big, sub, best){
+    return '<div class="rcard' + (best ? ' best' : '') + '"><div class="time">' + big + '</div>'
+      + '<div class="cyc">' + label + '</div>' + (sub ? '<div class="hrs">' + sub + '</div>' : '') + '</div>';
+  }
+  function showError(msg){
+    document.getElementById('resultsGrid').innerHTML = '';
+    document.getElementById('resultsNote').innerHTML = msg;
+  }
+
+  function update(){
+    var sex = str('sex'), h = num('height', 70), neck = num('neck', 15), waist = num('waist', 34), hip = num('hip', 38), w = num('weight', 80);
+    var hipRow = document.getElementById('hipRow');
+    if (hipRow) hipRow.style.display = sex === 'female' ? '' : 'none';
+    if (!(h > 0 && neck > 0 && waist > neck)) { showError('Enter a valid height, neck and waist — waist must be larger than neck.'); return; }
+    if (sex === 'female' && !(waist + hip > neck)) { showError('For women, waist + hip must be larger than neck.'); return; }
+    if (!(w > 0)) { showError('Enter a valid weight to see fat and lean mass.'); return; }
+    var pct = calcBodyFatNavy(sex, h, neck, waist, hip);
+    var fatKg = w * pct / 100, leanKg = w - fatKg;
+    document.getElementById('resultsGrid').innerHTML =
+      card('Body fat', pct.toFixed(1) + '%', bodyFatCategory(sex, pct), true)
+      + card('Fat mass', fatKg.toFixed(2) + ' kg', 'of your ' + w + ' kg is fat', false)
+      + card('Lean mass', leanKg.toFixed(2) + ' kg', 'muscle, bone, water and organs', false)
+      + card('Waist − neck', (waist - neck).toFixed(1) + ' in', 'the key Navy measurement', false);
+    document.getElementById('resultsNote').innerHTML = 'The U.S. Navy method is an estimate from tape measurements — typically within about 3–4 percentage points of a DEXA scan. Measure waist at the navel, relaxed, and neck just below the Adam\'s apple. Not medical advice.';
+  }
+
+  var btn = document.getElementById('calcBtn');
+  if (btn) btn.addEventListener('click', update);
+  document.querySelectorAll('#calculator input, #calculator select').forEach(function(el){
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+  update();
+})();
+
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

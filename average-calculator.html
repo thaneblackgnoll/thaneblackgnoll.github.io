@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked the tool name and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher already in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Average Calculator | MileMoneyStudio</title>
+<meta name="description" content="Find the mean, median, mode and range of a list of numbers, with the sum, count and sorted list shown.">
+<meta property="og:title" content="Average Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Find the mean, median, mode and range of a list of numbers, with the sum, count and sorted list shown.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/average-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/average-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Average Calculator","applicationCategory":"MathApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Find the mean, median, mode and range of a list of numbers, with the sum, count and sorted list shown.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>The <em>average</em>, all four ways</h1>
+    <p class="lede">Paste a list of numbers to get the mean, median, mode and range — the four ways people mean “average” — plus the sum and count.</p>
+    <div class="trust"><span>Mean · median · mode · range</span><span>Sorted list shown</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Average Calculator</h2>
+    <p class="sub">Mean, median, mode and range of a list of numbers.</p>
+<div class="controls" style="display:grid;grid-template-columns:1.6fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0"><label class="flabel" for="data">Numbers (comma or space separated)</label><input class="input-dark input-mono" type="text" id="data" value="4, 8, 15, 16, 23, 42"></div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Averages of your numbers</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"><!-- result cards go here, class="rcard" --></div>
+      <div class="note" id="resultsNote">Mean and median can disagree when the data is skewed — a few very large values pull the mean up while the median stays put. That is why income is usually reported as a median, not a mean.</div>
+    </div>
+  </div>
+
+    <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">Four averages</p>
+    <h2 class="sec">How each average works</h2>
+    <p class="sec-lede">“Average” usually means the mean, but the median, mode and range each answer a different question about the same list.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Mean: add them up, divide by how many</h3><p>4 + 8 + 15 + 16 + 23 + 42 = 108, and 108 ÷ 6 = 18. The mean is the balance point of the data.</p></div><div class="card"><span class="num">02</span><h3>Median: the middle value</h3><p>Sorted, the list is 4, 8, 15, 16, 23, 42. With an even count, the median is the average of the two middle values: (15 + 16) ÷ 2 = 15.5.</p></div><div class="card"><span class="num">03</span><h3>Mode and range</h3><p>The mode is the most frequent value — this list has none, since every value appears once. The range is max − min = 42 − 4 = 38.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">The example below was hand-computed and verified — try the same inputs in the calculator above and you will get the same answers.</p>
+    <div class="toolbox">
+    <p>Data: 4, 8, 15, 16, 23, 42 (n = 6, sum = 108).</p><p class="formula">Mean = 108 ÷ 6 = <b>18.00</b></p><p>Sorted: 4, 8, 15, 16, 23, 42. Median = (15 + 16) ÷ 2 = <b>15.50</b>. Mode: <b>none</b> (no repeats). Range = 42 − 4 = <b>38</b>.</p>
+    </div>
+  </section>
+
+    <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>What is the difference between mean and median?<span>+</span></summary><div class="a">The mean (18.00 here) is the sum divided by the count; the median (15.50) is the middle value. Outliers move the mean but barely move the median.</div></details>
+    <details class="faq"><summary>What if there is no mode?<span>+</span></summary><div class="a">Then the list has no mode — that is a valid answer. Here every value appears once, so the calculator reports “none”.</div></details>
+    <details class="faq"><summary>When should I use the median instead of the mean?<span>+</span></summary><div class="a">When the data is skewed, for example salaries or house prices, where a few huge values would make the mean misleading. The median describes the typical case better.</div></details>
+    </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Average Calculator calculator, free forever.</span>
+    <span>Sources: Standard definitions: mean = sum ÷ n; median = middle value; mode = most frequent value; range = max − min.</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* Calculator logic is in the separate script before the closing body tag. */
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: Data 4, 8, 15, 16, 23, 42 => mean 18.00; median 15.50; mode none; range 38; sum 108; count 6 -->
+/* CALC-LOGIC-START */
+function calcAverage(values){
+  var sorted = values.slice().sort(function(a,b){ return a-b; });
+  var n = sorted.length;
+  var sum = sorted.reduce(function(a,b){ return a+b; }, 0);
+  var mean = sum / n;
+  var median = n % 2 === 1 ? sorted[(n-1)/2] : (sorted[n/2 - 1] + sorted[n/2]) / 2;
+  var counts = {};
+  sorted.forEach(function(x){ counts[x] = (counts[x]||0) + 1; });
+  var maxCount = 0; var modes = [];
+  Object.keys(counts).forEach(function(k){ if(counts[k] > maxCount){ maxCount = counts[k]; modes = [Number(k)]; } else if(counts[k] === maxCount){ modes.push(Number(k)); } });
+  var mode = maxCount > 1 ? modes : null;
+  return {n: n, sum: sum, mean: mean, median: median, mode: mode, range: sorted[n-1] - sorted[0], min: sorted[0], max: sorted[n-1], sorted: sorted};
+}
+/* CALC-LOGIC-END */
+(function(){
+function parseNums(s){ return s.split(/[ ,;\n]+/).map(function(t){ return parseFloat(t); }).filter(function(x){ return isFinite(x); }); }
+  function update(){
+    var vals = parseNums(document.getElementById('data').value);
+    var grid = document.getElementById('resultsGrid');
+    if(vals.length < 1){ grid.innerHTML='<div class="rcard"><span>Enter at least one number.</span></div>'; return; }
+    var r = calcAverage(vals);
+    grid.innerHTML =
+      '<div class="rcard best"><span>Mean (average)</span><b>'+r.mean.toFixed(2)+'</b><span>sum ÷ count</span></div>'
+      +'<div class="rcard"><span>Median</span><b>'+r.median.toFixed(2)+'</b><span>middle value</span></div>'
+      +'<div class="rcard"><span>Mode</span><b>'+(r.mode ? r.mode.join(', ') : 'None')+'</b><span>'+(r.mode ? 'most frequent' : 'no repeats')+'</span></div>'
+      +'<div class="rcard"><span>Range</span><b>'+r.range+'</b><span>'+r.min+' to '+r.max+'</span></div>'
+      +'<div class="rcard"><span>Sum</span><b>'+r.sum+'</b><span>'+r.n+' numbers</span></div>'
+      +'<div class="rcard"><span>Sorted</span><b>'+r.sorted.join(', ')+'</b><span>ascending</span></div>';
+  }
+  document.getElementById('calcBtn').addEventListener('click', update);
+  document.getElementById('data').addEventListener('input', update);
+  update();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

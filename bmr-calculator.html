@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked BMR Calculator and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher (already in the head below).
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>BMR Calculator | MileMoneyStudio</title>
+<meta name="description" content="Free BMR calculator: basal metabolic rate by Mifflin-St Jeor and Harris-Benedict, plus TDEE by activity level. Instant, no sign-up.">
+<meta property="og:title" content="BMR Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free BMR calculator: basal metabolic rate by Mifflin-St Jeor and Harris-Benedict, plus TDEE by activity level. Instant, no sign-up.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/bmr-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/bmr-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"BMR Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free BMR calculator: basal metabolic rate by Mifflin-St Jeor and Harris-Benedict, plus TDEE by activity level. Instant, no sign-up.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>How many calories do you burn <em>at rest?</em></h1>
+    <p class="lede">Your BMR is the energy your body needs just to stay alive — before a single step. Enter your details and get your BMR and daily calorie needs instantly.</p>
+    <div class="trust"><span>Mifflin-St Jeor & Harris-Benedict</span><span>TDEE by activity level</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>BMR Calculator</h2>
+    <p class="sub">Your basal metabolic rate — the calories your body burns at rest — plus your daily total (TDEE).</p>
+    <div class="field">
+      <label class="flabel" for="sex">Sex</label>
+      <select class="input-dark" id="sex"><option value="male" selected>Male</option><option value="female">Female</option></select>
+    </div>    <div class="field">
+      <label class="flabel" for="age">Age (years)</label>
+      <input class="input-dark input-mono" type="number" id="age" value="30" step="1" min="1">
+    </div>    <div class="field">
+      <label class="flabel" for="height">Height (cm)</label>
+      <input class="input-dark input-mono" type="number" id="height" value="180" step="0.1" min="1">
+    </div>    <div class="field">
+      <label class="flabel" for="weight">Weight (kg)</label>
+      <input class="input-dark input-mono" type="number" id="weight" value="80" step="0.1" min="1">
+    </div>    <div class="field">
+      <label class="flabel" for="formula">Formula</label>
+      <select class="input-dark" id="formula"><option value="mifflin" selected>Mifflin-St Jeor (recommended)</option><option value="hb">Harris-Benedict (revised)</option></select>
+    </div>    <div class="field">
+      <label class="flabel" for="activity">Activity level</label>
+      <select class="input-dark" id="activity"><option value="1.2">Sedentary — desk job, little exercise</option><option value="1.375">Lightly active — light exercise 1–3 days/week</option><option value="1.55" selected>Moderately active — moderate exercise 3–5 days/week</option><option value="1.725">Very active — hard exercise 6–7 days/week</option><option value="1.9">Extra active — physical job or twice-daily training</option></select>
+    </div>    <div class="field"><button class="btn" id="calcBtn" type="button" style="width:100%">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">BMR is what your body burns at complete rest. Multiply by your activity level to get TDEE.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+<p class="kicker">The science</p>
+<h2 class="sec">What BMR actually measures</h2>
+<p class="sec-lede">Your basal metabolic rate is the energy your body needs to keep you alive at rest — breathing, circulation, body temperature, cell repair. It is most of what you burn in a day, before any movement.</p>
+<div class="cards3">
+<div class="card"><span class="num">01</span><h3>Rest is most of the burn</h3><p>For most adults, BMR is 60–70% of total daily calories. Activity, digestion and exercise make up the rest.</p></div>
+<div class="card"><span class="num">02</span><h3>Two standard formulas</h3><p>Mifflin-St Jeor (1990) is the modern standard and the more accurate of the two for most people. Harris-Benedict (1918, revised 1984) is the classic alternative — it usually lands a little higher.</p></div>
+<div class="card"><span class="num">03</span><h3>BMR is not your calorie target</h3><p>To maintain weight you need your TDEE — BMR times an activity factor. Eat below it to lose weight, above it to gain.</p></div>
+</div>
+  </section>
+
+  <section class="block" id="example">
+<p class="kicker">Worked example</p>
+<h2 class="sec">A 30-year-old man, 180 cm, 80 kg</h2>
+<p class="sec-lede">Plug the numbers into both formulas and compare them.</p>
+<div class="formula"><p><b>Mifflin-St Jeor (men):</b> BMR = 10 &times; weight + 6.25 &times; height &minus; 5 &times; age + 5</p><p>10 &times; 80 + 6.25 &times; 180 &minus; 5 &times; 30 + 5 = 800 + 1,125 &minus; 150 + 5 = <b>1,780 kcal/day</b></p><p><b>Harris-Benedict, revised (men):</b> BMR = 88.362 + 13.397 &times; 80 + 4.799 &times; 180 &minus; 5.677 &times; 30 = <b>1,853.6 kcal/day</b></p><p><b>TDEE, moderately active (&times;1.55):</b> 1,780 &times; 1.55 = <b>2,759 kcal/day</b> to maintain weight.</p></div>
+  </section>
+
+  <section class="block" id="faq">
+<p class="kicker">Questions</p>
+<h2 class="sec">Frequently asked questions</h2>
+<p class="sec-lede">The searches that bring people here, answered plainly.</p>
+<details class="faq"><summary>What is a good BMR?<span>+</span></summary><div class="a">There is no universal good number — BMR scales with size, sex and age. A 30-year-old man of 180 cm and 80 kg has a Mifflin-St Jeor BMR of 1,780 kcal/day; a smaller or older person will be lower, and that is normal.</div></details>
+<details class="faq"><summary>Which formula should I use?<span>+</span></summary><div class="a">Mifflin-St Jeor is the recommended default — it was validated against measured resting energy use and beats Harris-Benedict for most adults. This page shows both so you can compare: for our example they differ by about 74 kcal.</div></details>
+<details class="faq"><summary>How is BMR different from TDEE?<span>+</span></summary><div class="a">BMR is calories at complete rest. TDEE is BMR times an activity factor (1.2 sedentary up to 1.9 extra active). Our example's TDEE at moderate activity is 2,759 kcal/day — that, not the BMR, is the maintenance calorie target.</div></details>
+</section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — BMR Calculator calculators, free forever.</span>
+    <span>Sources: Mifflin et al. (1990); Harris &amp; Benedict (1918), revised Roza &amp; Shizgal (1984)..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: man, 30 years, 180 cm, 80 kg => Mifflin-St Jeor 1,780 kcal/day; Harris-Benedict 1,853.6 kcal/day; TDEE (moderately active x1.55) 2,759 kcal/day -->
+/* CALC-LOGIC-START */
+function calcBMRMifflin(sex, age, heightCm, weightKg){
+  var base = 10 * weightKg + 6.25 * heightCm - 5 * age;
+  return sex === 'female' ? base - 161 : base + 5;
+}
+function calcBMRHarrisBenedict(sex, age, heightCm, weightKg){
+  if (sex === 'female') return 447.593 + 9.247 * weightKg + 3.098 * heightCm - 4.330 * age;
+  return 88.362 + 13.397 * weightKg + 4.799 * heightCm - 5.677 * age;
+}
+function calcTDEE(bmr, factor){ return bmr * factor; }
+function activityLabel(factor){
+  var m = {'1.2':'Sedentary','1.375':'Lightly active','1.55':'Moderately active','1.725':'Very active','1.9':'Extra active'};
+  return m[String(factor)] || 'Active';
+}
+/* CALC-LOGIC-END */
+
+(function(){
+  function num(id, fb){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : fb; }
+  function str(id){ return document.getElementById(id).value; }
+  function money(x){ return '$' + x.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function money0(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
+  function card(label, big, sub, best){
+    return '<div class="rcard' + (best ? ' best' : '') + '"><div class="time">' + big + '</div>'
+      + '<div class="cyc">' + label + '</div>' + (sub ? '<div class="hrs">' + sub + '</div>' : '') + '</div>';
+  }
+  function showError(msg){
+    document.getElementById('resultsGrid').innerHTML = '';
+    document.getElementById('resultsNote').innerHTML = msg;
+  }
+
+  function update(){
+    var sex = str('sex'), age = num('age', 30), h = num('height', 180), w = num('weight', 80);
+    var formula = str('formula'), factor = num('activity', 1.55);
+    if (!(age > 0 && age < 120 && h > 0 && w > 0)) { showError('Enter a valid age, height and weight to see your BMR.'); return; }
+    var mif = calcBMRMifflin(sex, age, h, w);
+    var hb = calcBMRHarrisBenedict(sex, age, h, w);
+    var bmr = formula === 'hb' ? hb : mif;
+    var tdee = calcTDEE(bmr, factor);
+    document.getElementById('resultsGrid').innerHTML =
+      card('BMR — ' + (formula === 'hb' ? 'Harris-Benedict' : 'Mifflin-St Jeor'), Math.round(bmr).toLocaleString() + ' kcal', 'calories burned at rest per day', true)
+      + card('Mifflin-St Jeor', Math.round(mif).toLocaleString() + ' kcal', 'the modern standard formula', false)
+      + card('Harris-Benedict (revised)', Math.round(hb).toLocaleString() + ' kcal', 'the classic 1918 formula, revised 1984', false)
+      + card('TDEE — ' + activityLabel(factor), Math.round(tdee).toLocaleString() + ' kcal', 'daily calories to maintain weight', false);
+    document.getElementById('resultsNote').innerHTML = 'BMR is what your body burns at complete rest. Multiply by your activity level to get TDEE — the calories that maintain your current weight. These are estimates for a healthy adult, not medical advice.';
+  }
+
+  var btn = document.getElementById('calcBtn');
+  if (btn) btn.addEventListener('click', update);
+  document.querySelectorAll('#calculator input, #calculator select').forEach(function(el){
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+  update();
+})();
+
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

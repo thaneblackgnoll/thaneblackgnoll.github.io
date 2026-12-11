@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is already in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Air fryer conversion calculator | MileMoneyStudio</title>
+<meta name="description" content="Free air fryer conversion calculator: turn any oven temperature and time into air-fryer settings with the standard 25°F / 20% rules.">
+<meta property="og:title" content="Air fryer conversion calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free air fryer conversion calculator: turn any oven temperature and time into air-fryer settings with the standard 25°F / 20% rules.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/air-fryer-conversion-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/air-fryer-conversion-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Air fryer conversion calculator","applicationCategory":"CalculatorApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free air fryer conversion calculator: turn any oven temperature and time into air-fryer settings with the standard 25°F / 20% rules.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Air fryer <em>conversion</em> calculator</h1>
+    <p class="lede">Converting an oven recipe to the air fryer? Drop the temperature by 25°F and cut the time by 20% — this calculator does both, in °F or °C.</p>
+    <div class="trust"><span>Standard 25°F / 20% rules</span><span>Works in °F and °C</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+  <div class="calc" id="calculator">
+    <h2>Air fryer conversion calculator</h2>
+    <p class="sub">Oven temperature and time → air-fryer settings.</p>
+    <div class="controls" style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="inTemp">Oven temperature</label>
+        <input class="input-dark input-mono" type="number" id="inTemp" value="400" step="any">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="inUnit">Temperature unit</label>
+        <select class="input-dark" id="inUnit"><option value="F">°F</option><option value="C">°C</option></select>
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="inTime">Oven time (minutes)</label>
+        <input class="input-dark input-mono" type="number" id="inTime" value="30" step="any">
+      </div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your air-fryer settings</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Enter the oven temperature and time from your recipe.</div>
+    </div>
+    <p class="formula">Air-fryer temp = oven temp − 25°F (about −14°C) &nbsp;·&nbsp; Air-fryer time = oven time × 0.8</p>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The rules</p>
+    <h2 class="sec">How air fryer conversion works</h2>
+    <p class="sec-lede">An air fryer is a small, powerful convection oven: hot air circulates fast around the food, so it cooks hotter and quicker than a regular oven. Two standard rules adjust for that.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Rule 1: temperature down 25°F</h3><p>Subtract 25°F from the oven temperature (about 14°C). A 400°F oven recipe becomes 375°F in the air fryer.</p></div>
+      <div class="card"><span class="num">02</span><h3>Rule 2: time down 20%</h3><p>Multiply the oven time by 0.8. A 30-minute oven bake becomes 24 minutes in the air fryer.</p></div>
+      <div class="card"><span class="num">03</span><h3>Check early, shake halfway</h3><p>These are starting points, not guarantees — air fryers vary. Check food a few minutes early, and shake the basket or flip halfway through.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: 400°F for 30 minutes</h2>
+    <p class="sec-lede">Oven settings converted, step by step.</p>
+    <p class="formula">Air-fryer temp = oven temp − 25°F &nbsp;·&nbsp; Air-fryer time = oven time × 0.8</p>
+    <p>Temperature: 400 − 25 = <strong>375°F</strong> (204.4°C becomes 190.6°C). Time: 30 × 0.8 = <strong>24 minutes</strong>. So a recipe that bakes at 400°F for 30 minutes goes in the air fryer at 375°F for 24 minutes — and check it a couple of minutes early the first time.</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>What is 400°F for 30 minutes in an air fryer?<span>+</span></summary><div class="a">375°F for 24 minutes. Subtract 25°F from the temperature and take 20% off the time (30 × 0.8 = 24).</div></details>
+    <details class="faq"><summary>What is the air fryer conversion rule?<span>+</span></summary><div class="a">Two rules: lower the temperature by 25°F (about 14°C) and shorten the time by 20% (multiply by 0.8). They are the standard rules used across air-fryer conversion charts.</div></details>
+    <details class="faq"><summary>Do I still preheat the air fryer?<span>+</span></summary><div class="a">Yes — preheat for 3–5 minutes as usual. The conversion only changes the cooking temperature and time, not the preheat.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Sleep · GPA · Coffee · Asphalt · Air fryer conversion calculator calculators, free forever.</span>
+    <span>Sources: Standard air-fryer conversion rules: temperature −25°F (≈ −14°C), time × 0.8; °F/°C conversion..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  <!-- VERIFIED-EXAMPLE: oven 400F for 30 min => air fryer 375F for 24 min; 400F = 204.4C, 375F = 190.6C -->
+  /* CALC-LOGIC-START */
+  function fToC(f){ return (f-32)*5/9; }
+  function cToF(c){ return c*9/5+32; }
+  function calcAirFryer(temp, unit, timeMin){
+    if(!(timeMin>0)) return {error:'The oven time must be more than 0 minutes.'};
+    var tempF=(unit==='C')?cToF(temp):temp;
+    if(!(tempF>25)) return {error:'That temperature is too low to convert — oven recipes start well above 25°F.'};
+    var afF=tempF-25;
+    return {afF:afF, afC:fToC(afF), ovenF:tempF, ovenC:fToC(tempF), afTime:timeMin*0.8, timeSaved:timeMin*0.2};
+  }
+  /* CALC-LOGIC-END */
+  function fmt(n,d){if(!isFinite(n))return '—';d=(d===undefined?4:d);var r=Number(n.toFixed(d));return String(r);}
+  function showErr(msg){var g=document.getElementById('resultsGrid');if(g)g.innerHTML='<div class="rcard"><span class="badge">Note</span><p>'+msg+'</p></div>';var n=document.getElementById('resultsNote');if(n)n.textContent=msg;}
+  function render(){
+    var t=parseFloat(document.getElementById('inTemp').value);
+    var unit=document.getElementById('inUnit').value;
+    var tm=parseFloat(document.getElementById('inTime').value);
+    var g=document.getElementById('resultsGrid'), n=document.getElementById('resultsNote');
+    if(isNaN(t)||isNaN(tm)){showErr('Enter the oven temperature and time — for example 400°F for 30 minutes.');return;}
+    var r=calcAirFryer(t,unit,tm);
+    if(r.error){showErr(r.error);return;}
+    g.innerHTML='<div class="rcard best"><span class="badge gold">Air-fryer temperature</span><p class="result-big">'+fmt(r.afF,1)+'°F ('+fmt(r.afC,1)+'°C)</p><p>Oven '+fmt(r.ovenF,1)+'°F minus 25°F.</p></div>'
+      +'<div class="rcard"><span class="badge">Air-fryer time</span><p class="result-big">'+fmt(r.afTime,1)+' minutes</p><p>Oven '+fmt(tm,1)+' minutes × 0.8 — '+fmt(r.timeSaved,1)+' minutes saved.</p></div>'
+      +'<div class="rcard"><span class="badge">In Celsius</span><p class="result-big">'+fmt(r.ovenC,1)+'°C → '+fmt(r.afC,1)+'°C</p><p>Oven temperature in °C, converted the same way.</p></div>';
+    n.textContent='Set the air fryer to '+fmt(r.afF,1)+'°F ('+fmt(r.afC,1)+'°C) for '+fmt(r.afTime,1)+' minutes — check a couple of minutes early the first time.';
+  }
+  document.getElementById('calcBtn').addEventListener('click',render);
+  ['inTemp','inUnit','inTime'].forEach(function(id){document.getElementById(id).addEventListener('input',render);document.getElementById(id).addEventListener('change',render);}); render();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked  and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense code is in the head below — keep it on every page.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Age calculator | MileMoneyStudio</title>
+<meta name="description" content="Free age calculator: exact age in years, months and days from your date of birth, plus total days lived. Uses UTC dates — no timezone drift.">
+<meta property="og:title" content="Age calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free age calculator: exact age in years, months and days from your date of birth, plus total days lived. Uses UTC dates — no timezone drift.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/age-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/age-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Age calculator","applicationCategory":"CalculatorApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free age calculator: exact age in years, months and days from your date of birth, plus total days lived. Uses UTC dates — no timezone drift.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>How old are you, <em>exactly?</em></h1>
+    <p class="lede">Years, months, days — and total days lived — from your date of birth to any date you choose. Dates are handled in UTC, so the answer never shifts with your timezone.</p>
+    <div class="trust"><span>UTC dates, no drift</span><span>Years · months · days</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Age calculator</h2>
+    <p class="sub">Enter your date of birth and the date to calculate your age on.</p>
+    <div class="controls" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field" style="margin-top:0"><label class="flabel" for="dob">Date of birth</label><input class="input-dark" type="date" id="dob" value="1990-06-15"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="asof">Age on this date</label><input class="input-dark" type="date" id="asof" value="2026-12-11"></div>
+    </div>
+    <div style="margin-top:14px"><button class="btn" id="calcBtn" type="button">Calculate →</button></div>
+    <div class="results" aria-live="polite"><div class="results-head"><h3>Your age</h3><span id="resultsHint"></span></div><div class="grid" id="resultsGrid"></div><div class="note" id="resultsNote">Dates are compared in UTC, so the result is the same in every timezone.</div></div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+<section class="block" id="how">
+    <p class="kicker">How it works</p>
+    <h2 class="sec">How this calculator works</h2>
+    <p class="sec-lede">Three things to know before you trust the number.</p>
+    <div class="cards3"><div class="card"><span class="num">01</span><h3>Years first, then months, then days</h3><p>Whole years are counted to the most recent birthday, then whole months, then the leftover days. That is the standard way ages are stated.</p></div><div class="card"><span class="num">02</span><h3>UTC dates, no timezone drift</h3><p>Both dates are read as UTC calendar dates, so midnight in one timezone cannot make you a day older or younger than in another.</p></div><div class="card"><span class="num">03</span><h3>Total days too</h3><p>As well as years/months/days you get the raw count — 13,328 days for the example — plus the same age in total months and weeks.</p></div></div>
+  </section>
+
+<section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Try it: born 15 June 1990</h2>
+    <p class="sec-lede">One example, worked through step by step, so you can check the maths yourself.</p>
+    <div class="formula">From 15 June 1990 to 15 June 2026 is 36 whole years. From 15 June 2026 to 11 December 2026 is 5 months and 26 days.<br>So on 11 December 2026 the age is <strong>36 years, 5 months, 26 days</strong> — 13,328 days lived in total.</div>
+  </section>
+
+<section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How old am I if I was born on 15 June 1990?<span>+</span></summary><div class="a">On 11 December 2026 you are 36 years, 5 months and 26 days old — 13,328 days in total. Enter your own dates above for your exact age.</div></details><details class="faq"><summary>Why does the age change by timezone on some sites?<span>+</span></summary><div class="a">Some calculators use local midnight, so the same birth date can flip a day early or late depending on where you are. This page compares UTC calendar dates, so it cannot drift.</div></details><details class="faq"><summary>Does it handle leap years?<span>+</span></summary><div class="a">Yes — the day count uses the real Gregorian calendar, so 29 February birthdays and leap years are counted correctly.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Age calculator calculators, free forever.</span>
+    <span>Sources: Gregorian calendar date arithmetic (UTC)..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* Calculator JS is in the script block before </body>. */
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: DOB 1990-06-15 to 2026-12-11 => 36 years, 5 months, 26 days; 13,328 total days -->
+/* CALC-LOGIC-START */
+function daysInMonthUTC(y, m){ return new Date(Date.UTC(y, m+1, 0)).getUTCDate(); }
+function calcAge(y1, m1, d1, y2, m2, d2){
+  var start = Date.UTC(y1, m1-1, d1), end = Date.UTC(y2, m2-1, d2);
+  if(!isFinite(start) || !isFinite(end)) return null;
+  if(end < start) return { error: "The “age on” date is before the date of birth." };
+  var years = y2 - y1, months = m2 - m1, days = d2 - d1;
+  if(days < 0){ months -= 1; var pm = (m2 - 2 + 12) % 12, py = m2 === 1 ? y2 - 1 : y2; days += daysInMonthUTC(py, pm); }
+  if(months < 0){ years -= 1; months += 12; }
+  var totalDays = Math.round((end - start) / 86400000);
+  return { years: years, months: months, days: days, totalDays: totalDays, totalWeeks: Math.floor(totalDays/7), totalMonths: years*12 + months };
+}
+function parseISODate(s){ var p = String(s||"").split("-"); if(p.length!==3) return null; var y=+p[0], m=+p[1], d=+p[2]; if(!y||!m||!d) return null; return {y:y, m:m, d:d}; }
+/* CALC-LOGIC-END */
+function ageShow(){
+  var grid = document.getElementById('resultsGrid'), note = document.getElementById('resultsNote');
+  var a = parseISODate(document.getElementById('dob').value), b = parseISODate(document.getElementById('asof').value);
+  if(!a || !b){ grid.innerHTML=''; note.textContent='Enter both dates to see your age.'; return; }
+  var r = calcAge(a.y, a.m, a.d, b.y, b.m, b.d);
+  if(!r){ grid.innerHTML=''; note.textContent='Enter both dates to see your age.'; return; }
+  if(r.error){ grid.innerHTML=''; note.textContent=r.error; return; }
+  grid.innerHTML =
+    '<div class="rcard best"><span class="badge gold">Age</span><strong>' + r.years + ' years, ' + r.months + ' months, ' + r.days + ' days</strong><span>on ' + document.getElementById('asof').value + '</span></div>' +
+    '<div class="rcard"><span class="badge">Total days</span><strong>' + r.totalDays.toLocaleString('en-US') + '</strong><span>days lived</span></div>' +
+    '<div class="rcard"><span class="badge">Total</span><strong>' + r.totalMonths + ' months · ' + r.totalWeeks.toLocaleString('en-US') + ' weeks</strong><span>same age, other units</span></div>';
+  note.textContent = 'Dates are compared in UTC, so the result is the same in every timezone.';
+}
+['dob','asof'].forEach(function(id){ document.getElementById(id).addEventListener('change', ageShow); document.getElementById(id).addEventListener('input', ageShow); });
+document.getElementById('calcBtn').addEventListener('click', ageShow);
+ageShow();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

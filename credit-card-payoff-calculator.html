@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- MileMoneyStudio calculator page — see BUILDER_SPEC.md for the build rules. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Credit card payoff calculator | MileMoneyStudio</title>
+<meta name="description" content="Free credit card payoff calculator: how long a card balance takes to clear at a fixed monthly payment, and the interest.">
+<meta property="og:title" content="Credit card payoff calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free credit card payoff calculator: how long a card balance takes to clear at a fixed monthly payment, and the interest.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/credit-card-payoff-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/credit-card-payoff-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Credit card payoff calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free credit card payoff calculator: how long a card balance takes to clear at a fixed monthly payment, and the interest.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Kill the card balance, <em>for good</em></h1>
+    <p class="lede">Enter your card balance, APR and the monthly payment you can afford, and see how many months it takes to reach zero — and what it really costs.</p>
+    <div class="trust"><span>Month-by-month interest</span><span>Shows the minimum-payment trap</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Credit card payoff calculator</h2>
+    <p class="sub">Enter your card balance, APR and the monthly payment you can afford, and see how many months it takes to reach zero — and what it really costs.</p>
+<div class="controls" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field" style="margin-top:0"><label class="flabel" for="bal">Card balance ($)</label><input class="input-dark input-mono" type="number" id="bal" value="5000" min="0" step="100"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="apr">APR (%)</label><input class="input-dark input-mono" type="number" id="apr" value="22" min="0" step="0.1"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="pay">Monthly payment ($)</label><input class="input-dark input-mono" type="number" id="pay" value="150" min="0" step="5"></div>
+    </div>
+    <button class="btn" id="calcBtn" type="button" style="margin-top:16px">Calculate &rarr;</button>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Enter your numbers above — results update instantly.</div>
+    </div>
+    <p class="note" style="margin-top:14px">This calculator gives an estimate for planning. It is not financial advice — check the exact terms with your lender or adviser.</p>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">How card interest works</p>
+    <h2 class="sec">How the credit card payoff calculator works</h2>
+    <p class="sec-lede">Card interest is charged monthly on the outstanding balance. Your payment covers that month's interest first; only the rest shrinks what you owe.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Interest is charged monthly</h3><p>Each month adds balance &times; APR &divide; 12 in interest. At 22% APR on $5,000, the first month alone adds about $91.67.</p></div><div class="card"><span class="num">02</span><h3>The payment must beat the interest</h3><p>If your monthly payment is smaller than the interest added, the balance grows even while you pay. The calculator warns you when that happens.</p></div><div class="card"><span class="num">03</span><h3>Fixed payments finish faster</h3><p>Paying the same amount every month — instead of a shrinking minimum — cuts years off the payoff and thousands off the interest.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">The numbers below were worked out by hand and checked — try them in the calculator above and you will get the same answers.</p>
+    <p><strong>$5,000</strong> balance at <strong>22% APR</strong>, paying a fixed <strong>$150 a month</strong>.</p>
+    <p>Monthly rate r = 0.22 &divide; 12 = 0.018333. The first month adds $5,000 &times; 0.018333 = $91.67 interest, so only $58.33 of the $150 reduces the balance — but that share grows every month as the balance falls.</p>
+    <p>Simulated month by month, the balance reaches zero after <strong>52 months</strong> (4 years 4 months). Total paid = <strong>$7,798.05</strong>, so interest = <strong>$2,798.05</strong>.</p>
+    <p class="formula">Months n = &minus;ln(1 &minus; r&middot;B &divide; P) &divide; ln(1 + r) &nbsp;·&nbsp; monthly interest = balance &times; APR &divide; 12</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+<details class="faq"><summary>How long will it take to pay off a $5,000 credit card?<span>+</span></summary><div class="a">At 22% APR with a fixed $150 monthly payment, 52 months — 4 years 4 months — costing $2,798.05 in interest on top of the $5,000. Paying $200 a month instead would clear it in about 36 months.</div></details>
+    <details class="faq"><summary>Why does paying the minimum take so long?<span>+</span></summary><div class="a">Minimum payments are usually 1–2% of the balance, so they shrink as the balance shrinks — most of each payment goes to interest and the balance barely moves. A fixed payment that stays the same every month finishes years sooner.</div></details>
+    <details class="faq"><summary>What happens if my payment is less than the interest?<span>+</span></summary><div class="a">The balance grows. At 22% APR, a $5,000 balance adds $91.67 of interest in the first month alone, so any payment under that leaves you deeper in debt even while you pay.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Credit card payoff calculator, free forever.</span>
+    <span>Sources: Standard card amortisation maths; Consumer Financial Protection Bureau (CFPB) credit-card guidance.</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  <!-- VERIFIED-EXAMPLE: $5,000 balance, 22% APR, $150/month fixed payment => 52 months (4 years 4 months), total paid $7,798.05, total interest $2,798.05 -->
+  /* CALC-LOGIC-START */
+function calcCardPayoff(balance, aprPct, payment){
+  var r = aprPct / 100 / 12;
+  if (payment <= 0) return {never: true, reason: 'payment'};
+  if (r > 0 && payment <= balance * r) return {never: true, reason: 'interest'};
+  var b = balance, months = 0, totalPaid = 0;
+  while (b > 0.005 && months < 1200){
+    months++;
+    var interest = b * r;
+    var p = Math.min(payment, b + interest);
+    b = b + interest - p;
+    totalPaid += p;
+  }
+  return {never: false, months: months, totalPaid: totalPaid, interest: totalPaid - balance};
+}
+/* CALC-LOGIC-END */
+  function fmt$(n){ return '$' + n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function update(){
+    var v = function(id){ return parseFloat(document.getElementById(id).value); };
+    var bal=v('bal'), apr=v('apr'), pay=v('pay');
+    var grid = document.getElementById('resultsGrid'), note = document.getElementById('resultsNote');
+    if ([bal,apr,pay].some(function(x){ return isNaN(x) || x < 0; }) || bal <= 0){
+      grid.innerHTML = ''; note.textContent = 'Enter a balance above $0, an APR of 0% or more, and a monthly payment.'; return;
+    }
+    var r = calcCardPayoff(bal, apr, pay);
+    if (r.never){
+      grid.innerHTML = '<div class="rcard best"><span class="badge gold">Never pays off</span><div class="big">Balance grows</div><p>your payment does not cover the monthly interest</p></div>';
+      note.textContent = r.reason === 'interest' ? 'At ' + apr + '% APR, one month\'s interest on ' + fmt$(bal) + ' is ' + fmt$(bal * apr / 100 / 12) + ' — more than your $' + pay + ' payment. Raise the payment above the monthly interest to make progress.' : 'Enter a monthly payment above $0.';
+      return;
+    }
+    grid.innerHTML =
+      '<div class="rcard best"><span class="badge gold">Time to pay off</span><div class="big">' + r.months + ' months</div><p>' + Math.floor(r.months/12) + ' years ' + (r.months%12) + ' months at ' + fmt$(pay) + '/mo</p></div>' +
+      '<div class="rcard"><span class="badge">Total interest</span><div class="big">' + fmt$(r.interest) + '</div><p>interest on top of the balance</p></div>' +
+      '<div class="rcard"><span class="badge">Total paid</span><div class="big">' + fmt$(r.totalPaid) + '</div><p>balance + interest</p></div>';
+    note.textContent = 'Assumes a fixed APR, no new purchases, no fees, and the same payment every month. Paying only the card\'s minimum would take far longer.';
+  }
+  ['input','change'].forEach(function(ev){
+    document.querySelectorAll('#calculator input, #calculator select').forEach(function(el){ el.addEventListener(ev, update); });
+  });
+  document.getElementById('calcBtn').addEventListener('click', update);
+  update();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

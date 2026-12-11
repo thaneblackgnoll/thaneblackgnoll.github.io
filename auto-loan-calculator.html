@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked  and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense code is in the head below — keep it on every page.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Auto loan calculator | MileMoneyStudio</title>
+<meta name="description" content="Free auto loan calculator: monthly car payment from price, down payment, trade-in, sales tax, APR and term — plus total interest paid.">
+<meta property="og:title" content="Auto loan calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free auto loan calculator: monthly car payment from price, down payment, trade-in, sales tax, APR and term — plus total interest paid.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/auto-loan-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/auto-loan-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Auto loan calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free auto loan calculator: monthly car payment from price, down payment, trade-in, sales tax, APR and term — plus total interest paid.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>What will the car <em>really</em> cost each month?</h1>
+    <p class="lede">Price, down payment, trade-in, sales tax, APR and term — one monthly payment, plus the total interest you will pay over the life of the loan.</p>
+    <div class="trust"><span>Tax &amp; trade-in included</span><span>Total interest shown</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Auto loan calculator</h2>
+    <p class="sub">Monthly payment on a fixed-rate car loan.</p>
+    <div class="controls" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field" style="margin-top:0"><label class="flabel" for="alPrice">Vehicle price ($)</label><input class="input-dark input-mono" type="number" id="alPrice" value="30000" min="0" step="any"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="alDown">Down payment ($)</label><input class="input-dark input-mono" type="number" id="alDown" value="5000" min="0" step="any"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="alTrade">Trade-in value ($)</label><input class="input-dark input-mono" type="number" id="alTrade" value="2000" min="0" step="any"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="alTax">Sales tax rate (%)</label><input class="input-dark input-mono" type="number" id="alTax" value="6" min="0" step="any"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="alApr">APR (%)</label><input class="input-dark input-mono" type="number" id="alApr" value="6.9" min="0" step="any"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="alTerm">Loan term (months)</label><input class="input-dark input-mono" type="number" id="alTerm" value="60" min="1" step="1"></div>
+    </div>
+    <div style="margin-top:14px"><button class="btn" id="calcBtn" type="button">Calculate →</button></div>
+    <div class="results" aria-live="polite"><div class="results-head"><h3>Your monthly payment</h3><span id="resultsHint"></span></div><div class="grid" id="resultsGrid"></div><div class="note" id="resultsNote">Sales tax is charged on the vehicle price and added to the amount financed. This is an estimate, not financial advice.</div></div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+<section class="block" id="how">
+    <p class="kicker">How it works</p>
+    <h2 class="sec">How this calculator works</h2>
+    <p class="sec-lede">Three things to know before you trust the number.</p>
+    <div class="cards3"><div class="card"><span class="num">01</span><h3>Amount financed first</h3><p>Price minus down payment minus trade-in, plus sales tax on the price. That financed amount — not the sticker price — is what interest is charged on.</p></div><div class="card"><span class="num">02</span><h3>The standard loan formula</h3><p>Monthly payment M = P·r(1+r)^n ÷ ((1+r)^n − 1), where r is the monthly rate (APR ÷ 12) and n is the number of months.</p></div><div class="card"><span class="num">03</span><h3>Shorter term, less interest</h3><p>A bigger down payment or a shorter term cuts total interest. Compare the total-interest card, not just the monthly payment, when choosing a term.</p></div></div>
+  </section>
+
+<section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Try it: a $30,000 car</h2>
+    <p class="sec-lede">One example, worked through step by step, so you can check the maths yourself.</p>
+    <div class="formula">Price $30,000 − down $5,000 − trade-in $2,000 + 6% sales tax ($1,800) = <strong>$24,800 financed</strong>.<br>Monthly rate r = 6.9% ÷ 12 = 0.00575, n = 60. Monthly payment = 24,800 × 0.00575 × (1.00575)^60 ÷ ((1.00575)^60 − 1) = <strong>$489.90</strong>.<br>Total paid = $489.90 × 60 = $29,394.03, so total interest = <strong>$4,594.03</strong>.</div>
+  </section>
+
+<section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>What is the monthly payment on a $30,000 car?<span>+</span></summary><div class="a">With $5,000 down, a $2,000 trade-in, 6% sales tax, 6.9% APR and 60 months, the payment is $489.90 a month and total interest is $4,594.03. Change any input above to price your own deal.</div></details><details class="faq"><summary>Does the trade-in reduce the sales tax?<span>+</span></summary><div class="a">It depends on your state — some states tax the price minus trade-in, others tax the full price. This calculator taxes the full price; check your state's rule before signing.</div></details><details class="faq"><summary>Is a longer loan term better?<span>+</span></summary><div class="a">It lowers the monthly payment but raises total interest, and you may owe more than the car is worth for longer. The total-interest card shows the true cost.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Auto loan calculator calculators, free forever.</span>
+    <span>Sources: Standard amortising-loan formula M = P·r(1+r)^n / ((1+r)^n − 1)..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* Calculator JS is in the script block before </body>. */
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: Price $30,000, down $5,000, trade-in $2,000, tax 6%, APR 6.9%, 60 months => financed $24,800; monthly $489.90; total interest $4,594.03 -->
+/* CALC-LOGIC-START */
+function calcAutoLoan(price, down, trade, taxPct, aprPct, months){
+  if(!isFinite(price)||!isFinite(down)||!isFinite(trade)||!isFinite(taxPct)||!isFinite(aprPct)||!isFinite(months)||months<=0) return null;
+  var tax = price * (taxPct/100);
+  var financed = price - down - trade + tax;
+  if(financed <= 0) return { financed: financed, monthly: 0, totalPaid: 0, totalInterest: 0, tax: tax };
+  var r = (aprPct/100)/12;
+  var monthly = r === 0 ? financed/months : financed * r * Math.pow(1+r, months) / (Math.pow(1+r, months) - 1);
+  var totalPaid = monthly * months;
+  return { financed: financed, monthly: monthly, totalPaid: totalPaid, totalInterest: totalPaid - financed, tax: tax };
+}
+/* CALC-LOGIC-END */
+function alNum(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : NaN; }
+var money = function(n){ return '$' + n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}); };
+function alShow(){
+  var grid = document.getElementById('resultsGrid'), note = document.getElementById('resultsNote');
+  var r = calcAutoLoan(alNum('alPrice'), alNum('alDown'), alNum('alTrade'), alNum('alTax'), alNum('alApr'), alNum('alTerm'));
+  if(!r){ grid.innerHTML=''; note.textContent='Enter the price, APR and a term of at least 1 month.'; return; }
+  grid.innerHTML =
+    '<div class="rcard best"><span class="badge gold">Monthly payment</span><strong>' + money(r.monthly) + '</strong><span>per month for ' + document.getElementById('alTerm').value + ' months</span></div>' +
+    '<div class="rcard"><span class="badge">Amount financed</span><strong>' + money(r.financed) + '</strong><span>incl. ' + money(r.tax) + ' sales tax</span></div>' +
+    '<div class="rcard"><span class="badge">Total interest</span><strong>' + money(r.totalInterest) + '</strong><span>total paid ' + money(r.totalPaid) + '</span></div>';
+  note.textContent = 'Sales tax is charged on the vehicle price and added to the amount financed. Estimate only — not financial advice.';
+}
+['alPrice','alDown','alTrade','alTax','alApr','alTerm'].forEach(function(id){ document.getElementById(id).addEventListener('input', alShow); });
+document.getElementById('calcBtn').addEventListener('click', alShow);
+alShow();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

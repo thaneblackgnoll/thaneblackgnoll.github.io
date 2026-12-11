@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- MileMoneyStudio calculator page — see BUILDER_SPEC.md for the build rules. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>APR calculator | MileMoneyStudio</title>
+<meta name="description" content="Free APR calculator: the true annual percentage rate of a loan from the amount borrowed, fees, term and payment.">
+<meta property="og:title" content="APR calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free APR calculator: the true annual percentage rate of a loan from the amount borrowed, fees, term and payment.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/apr-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/apr-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"APR calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free APR calculator: the true annual percentage rate of a loan from the amount borrowed, fees, term and payment.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>The <em>true</em> cost of a loan</h1>
+    <p class="lede">A loan's advertised rate ignores fees. Enter the amount borrowed, upfront fees, term and monthly payment to find the APR — the rate that reflects everything you pay.</p>
+    <div class="trust"><span>Solved by bisection, exact to 0.01%</span><span>Fees included in the true rate</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>APR calculator</h2>
+    <p class="sub">A loan's advertised rate ignores fees. Enter the amount borrowed, upfront fees, term and monthly payment to find the APR — the rate that reflects everything you pay.</p>
+<div class="controls" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field" style="margin-top:0"><label class="flabel" for="loan">Loan amount ($)</label><input class="input-dark input-mono" type="number" id="loan" value="20000" min="0" step="500"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="fees">Upfront fees ($)</label><input class="input-dark input-mono" type="number" id="fees" value="400" min="0" step="10"></div>
+      <div class="field"><label class="flabel" for="term">Term (months)</label><input class="input-dark input-mono" type="number" id="term" value="60" min="1" step="1"></div>
+      <div class="field"><label class="flabel" for="pay">Monthly payment ($)</label><input class="input-dark input-mono" type="number" id="pay" value="386.66" min="0" step="0.01"></div>
+    </div>
+    <button class="btn" id="calcBtn" type="button" style="margin-top:16px">Calculate &rarr;</button>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Enter your numbers above — results update instantly.</div>
+    </div>
+    <p class="note" style="margin-top:14px">This calculator gives an estimate for planning. It is not financial advice — check the exact terms with your lender or adviser.</p>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">What APR really means</p>
+    <h2 class="sec">How the APR calculator works</h2>
+    <p class="sec-lede">APR is the single annual rate that makes the present value of all your payments equal to the amount you actually receive (loan minus upfront fees).</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Fees raise the APR above the rate</h3><p>You receive the loan minus fees, but you repay the full loan. That smaller amount received is what pushes the APR above the advertised interest rate.</p></div><div class="card"><span class="num">02</span><h3>Solved, not guessed</h3><p>There is no closed-form formula for APR, so the calculator solves it by bisection: it tries rates until the present value of the payments matches the amount financed.</p></div><div class="card"><span class="num">03</span><h3>APR is the fair comparison</h3><p>Two loans with the same rate but different fees have different APRs. Comparing APRs — not headline rates — shows which loan really costs less.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">The numbers below were worked out by hand and checked — try them in the calculator above and you will get the same answers.</p>
+    <p><strong>$20,000</strong> loan with <strong>$400</strong> upfront fees, <strong>60 months</strong>, monthly payment <strong>$386.66</strong> (the payment on a 6% loan with no fees).</p>
+    <p>Amount actually received = $20,000 &minus; $400 = <strong>$19,600</strong>. APR is the rate r that makes the present value of 60 payments of $386.66 equal $19,600.</p>
+    <p>Solving by bisection gives a monthly rate of 0.570%, so APR = 0.570% &times; 12 = <strong>6.84%</strong> — above the 6% headline rate because of the fees. Total paid = $386.66 &times; 60 = <strong>$23,199.60</strong>.</p>
+    <p class="formula">APR = 12 &times; r &nbsp;where&nbsp; payment &times; (1 &minus; (1+r)<sup>&minus;n</sup>) &divide; r = loan &minus; fees</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+<details class="faq"><summary>What is APR, in plain words?<span>+</span></summary><div class="a">APR is the yearly cost of borrowing as one rate, including interest and most upfront fees. It answers: what rate would make my payments exactly repay the money I actually received? A loan with a 6% rate and $400 in fees has an APR of 6.84% in the example above.</div></details>
+    <details class="faq"><summary>Why is APR higher than the interest rate?<span>+</span></summary><div class="a">Because fees shrink the amount you receive without shrinking the payments. You repay based on $20,000 but only got $19,600 in hand, so the true rate is higher than the advertised one.</div></details>
+    <details class="faq"><summary>Can I compare two loans by APR?<span>+</span></summary><div class="a">Yes — that is what APR is for. For loans with the same term, the lower APR is the cheaper loan overall, fees included. Just make sure both APRs cover the same fees.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — APR calculator, free forever.</span>
+    <span>Sources: Truth in Lending Act (Regulation Z) APR definition; standard present-value loan maths.</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  <!-- VERIFIED-EXAMPLE: $20,000 loan, $400 fees, 60-month term, $386.66/month payment => amount financed $19,600, APR 6.84%, total paid $23,199.60 -->
+  /* CALC-LOGIC-START */
+function pvOfPayments(monthlyRate, payment, n){
+  return monthlyRate === 0 ? payment * n : payment * (1 - Math.pow(1 + monthlyRate, -n)) / monthlyRate;
+}
+function calcAPR(loan, fees, termMonths, payment){
+  var financed = loan - fees;
+  var n = Math.round(termMonths);
+  if (financed <= 0 || payment <= 0 || n <= 0) return null;
+  if (payment * n <= financed) return null;
+  var lo = 0, hi = 0.05;
+  for (var i = 0; i < 200; i++){
+    var mid = (lo + hi) / 2;
+    if (pvOfPayments(mid, payment, n) > financed) lo = mid; else hi = mid;
+  }
+  var monthlyRate = (lo + hi) / 2;
+  return {aprPct: monthlyRate * 12 * 100, financed: financed, totalPaid: payment * n,
+    totalCost: payment * n - financed};
+}
+/* CALC-LOGIC-END */
+  function fmt$(n){ return '$' + n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function update(){
+    var v = function(id){ return parseFloat(document.getElementById(id).value); };
+    var loan=v('loan'), fees=v('fees'), term=v('term'), pay=v('pay');
+    var grid = document.getElementById('resultsGrid'), note = document.getElementById('resultsNote');
+    if ([loan,fees,term,pay].some(function(x){ return isNaN(x) || x < 0; }) || loan <= 0 || term <= 0 || pay <= 0){
+      grid.innerHTML = ''; note.textContent = 'Enter a loan amount, fees, term in months and a monthly payment above $0.'; return;
+    }
+    var r = calcAPR(loan, fees, term, pay);
+    if (!r){
+      grid.innerHTML = ''; note.textContent = 'Those payments do not cover the amount financed — check the payment, term and fees.'; return;
+    }
+    grid.innerHTML =
+      '<div class="rcard best"><span class="badge gold">APR</span><div class="big">' + r.aprPct.toFixed(2) + '%</div><p>annual percentage rate, fees included</p></div>' +
+      '<div class="rcard"><span class="badge">Amount financed</span><div class="big">' + fmt$(r.financed) + '</div><p>loan minus upfront fees</p></div>' +
+      '<div class="rcard"><span class="badge">Total paid</span><div class="big">' + fmt$(r.totalPaid) + '</div><p>interest + fees: ' + fmt$(r.totalCost) + '</p></div>';
+    note.textContent = 'APR is the rate that makes the present value of the ' + Math.round(term) + ' payments equal the amount financed. Solved by bisection to within 0.01%.';
+  }
+  ['input','change'].forEach(function(ev){
+    document.querySelectorAll('#calculator input, #calculator select').forEach(function(el){ el.addEventListener(ev, update); });
+  });
+  document.getElementById('calcBtn').addEventListener('click', update);
+  update();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

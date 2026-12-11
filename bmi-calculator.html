@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked with placeholders and the calculator block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher code is in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>BMI calculator | MileMoneyStudio</title>
+<meta name="description" content="Free BMI calculator: enter your height and weight to get your body mass index, weight category and healthy weight range instantly.">
+<meta property="og:title" content="BMI calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free BMI calculator: enter your height and weight to get your body mass index, weight category and healthy weight range instantly.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/bmi-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/bmi-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"BMI calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free BMI calculator: enter your height and weight to get your body mass index, weight category and healthy weight range instantly.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Know your <em>BMI</em> in seconds</h1>
+    <p class="lede">Body mass index is a quick screen for whether your weight sits in a healthy range for your height. Enter your numbers and get your BMI, your category and the healthy weight range for your height.</p>
+    <div class="trust"><span>WHO weight categories</span><span>Metric & imperial</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+<div class="calc" id="calculator">
+    <h2>BMI calculator</h2>
+    <p class="sub">Body mass index from height and weight, with weight category and healthy range.</p>
+    <div class="controls" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="units">Units</label>
+        <select class="input-dark" id="units"><option value="metric" selected>Metric — kg, cm</option><option value="imperial">Imperial — lb, in</option></select>
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="weight">Weight</label>
+        <input class="input-dark input-mono" type="number" id="weight" value="80" min="1" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="height">Height</label>
+        <input class="input-dark input-mono" type="number" id="height" value="180" min="1" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0;display:flex;align-items:end">
+        <button class="btn" id="calcBtn" type="button">Calculate →</button>
+      </div>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your BMI</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">BMI is a screening tool, not a medical diagnosis. Talk to a clinician before acting on a result.</div>
+    </div>
+  </div>
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The formula</p>
+    <h2 class="sec">How BMI works</h2>
+    <p class="sec-lede">BMI is your weight in kilograms divided by your height in metres squared. It is a screening tool, not a diagnosis — muscle, age and body composition all matter too.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>One simple formula</h3><p>BMI = weight (kg) ÷ height (m)². A person who is 1.80 m tall and weighs 80 kg has a BMI of 80 ÷ 3.24 = 24.69.</p></div>
+      <div class="card"><span class="num">02</span><h3>WHO categories</h3><p>Under 18.5 is underweight, 18.5–24.9 is a healthy weight, 25–29.9 is overweight, and 30 or above is in the obesity range.</p></div>
+      <div class="card"><span class="num">03</span><h3>Your healthy range</h3><p>The calculator also shows the weight range that keeps your BMI between 18.5 and 24.9 for your height — a practical target, not a single magic number.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: 80 kg, 180 cm</h2>
+    <div class="formula"><p><strong>80 kg, 180 cm.</strong> Height in metres: 1.80 m. Square it: 1.80² = 3.24. BMI = 80 ÷ 3.24 = <strong>24.69</strong> — a <strong>healthy weight</strong> (18.5–24.9). Healthy weight range for 1.80 m: 18.5 × 3.24 = 59.9 kg to 24.9 × 3.24 = 80.7 kg.</p></div>
+  </section>
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>What is a healthy BMI?<span>+</span></summary><div class="a">The World Health Organization puts a healthy BMI at 18.5–24.9. Below 18.5 is underweight, 25–29.9 is overweight, and 30 or above is in the obesity range.</div></details>
+    <details class="faq"><summary>Is BMI accurate?<span>+</span></summary><div class="a">BMI is a useful screen, not a full health check. It does not separate muscle from fat, so very muscular people can score high while being lean, and it does not account for age or where fat is carried.</div></details>
+    <details class="faq"><summary>How do I lower my BMI?<span>+</span></summary><div class="a">BMI falls as weight falls for a fixed height. A steady loss of about 0.5 kg a week — roughly a 500 kcal daily deficit — is the usual sustainable pace. For example, at 80 kg and 180 cm your BMI is 24.69, already in the healthy range.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — BMI calculator calculators, free forever.</span>
+    <span>Sources: World Health Organization BMI classification; CDC BMI guidance..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+<!-- VERIFIED-EXAMPLE: 80 kg, 180 cm => BMI 24.69, Healthy weight, healthy range 59.9–80.7 kg -->
+  /* CALC-LOGIC-START */
+  function calcBMI(wKg, hCm){
+    var hM = hCm / 100;
+    var bmi = wKg / (hM * hM);
+    var cat = bmi < 18.5 ? 'Underweight' : bmi < 25 ? 'Healthy weight' : bmi < 30 ? 'Overweight' : 'Obesity';
+    return { bmi: bmi, cat: cat, low: 18.5 * hM * hM, high: 24.9 * hM * hM };
+  }
+  /* CALC-LOGIC-END */
+  function runBMI(){
+    var metric = document.getElementById('units').value === 'metric';
+    var w = parseFloat(document.getElementById('weight').value);
+    var h = parseFloat(document.getElementById('height').value);
+    var grid = document.getElementById('resultsGrid');
+    var hint = document.getElementById('resultsHint');
+    if(!isFinite(w) || !isFinite(h) || w <= 0 || h <= 0){ hint.textContent = 'Enter a weight and height above zero.'; grid.innerHTML = ''; return; }
+    var wKg = metric ? w : w * 0.45359237;
+    var hCm = metric ? h : h * 2.54;
+    var r = calcBMI(wKg, hCm);
+    hint.textContent = '';
+    grid.innerHTML = '<div class="rcard best"><span class="badge gold">BMI</span><div class="result-big">' + r.bmi.toFixed(2) + '</div><p>' + r.cat + '</p></div>'
+      + '<div class="rcard"><span class="badge">Category</span><div class="result-big">' + r.cat + '</div><p>Under 18.5 underweight · 18.5–24.9 healthy · 25–29.9 overweight · 30+ obesity</p></div>'
+      + '<div class="rcard"><span class="badge">Healthy weight range</span><div class="result-big">' + r.low.toFixed(1) + '–' + r.high.toFixed(1) + ' kg</div><p>For your height, the weight range that keeps BMI between 18.5 and 24.9.</p></div>';
+  }
+  ['units','weight','height'].forEach(function(id){ document.getElementById(id).addEventListener('input', runBMI); document.getElementById(id).addEventListener('change', runBMI); });
+  document.getElementById('calcBtn').addEventListener('click', runBMI);
+  runBMI();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- MileMoneyStudio calculator page — see BUILDER_SPEC.md for the build rules. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Budget calculator | MileMoneyStudio</title>
+<meta name="description" content="Free budget calculator: split your take-home pay with the 50/30/20 rule and see what's left over each month.">
+<meta property="og:title" content="Budget calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free budget calculator: split your take-home pay with the 50/30/20 rule and see what's left over each month.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/budget-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/budget-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Budget calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free budget calculator: split your take-home pay with the 50/30/20 rule and see what's left over each month.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>A budget that <em>balances</em></h1>
+    <p class="lede">Enter your monthly take-home pay and what you spend on needs, wants and savings, and see how your split compares to the 50/30/20 rule — and what's left over.</p>
+    <div class="trust"><span>50/30/20 rule built in</span><span>Needs, wants &amp; savings split</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Budget calculator</h2>
+    <p class="sub">Enter your monthly take-home pay and what you spend on needs, wants and savings, and see how your split compares to the 50/30/20 rule — and what's left over.</p>
+<div class="controls" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field" style="margin-top:0"><label class="flabel" for="income">Monthly take-home pay ($)</label><input class="input-dark input-mono" type="number" id="income" value="5000" min="0" step="50"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="needs">Needs — rent, bills, food, transport ($)</label><input class="input-dark input-mono" type="number" id="needs" value="2600" min="0" step="10"></div>
+      <div class="field"><label class="flabel" for="wants">Wants — fun, eating out, subscriptions ($)</label><input class="input-dark input-mono" type="number" id="wants" value="1400" min="0" step="10"></div>
+      <div class="field"><label class="flabel" for="savings">Savings &amp; extra debt payments ($)</label><input class="input-dark input-mono" type="number" id="savings" value="1000" min="0" step="10"></div>
+    </div>
+    <button class="btn" id="calcBtn" type="button" style="margin-top:16px">Calculate &rarr;</button>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Enter your numbers above — results update instantly.</div>
+    </div>
+    <p class="note" style="margin-top:14px">This calculator gives an estimate for planning. It is not financial advice — check the exact terms with your lender or adviser.</p>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The 50/30/20 rule</p>
+    <h2 class="sec">How the budget calculator works</h2>
+    <p class="sec-lede">The 50/30/20 rule splits after-tax income into three buckets: 50% for needs, 30% for wants, 20% for savings and extra debt payments. The calculator measures your real spending against those targets.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Needs — 50%</h3><p>Rent or mortgage, utilities, groceries, transport to work, insurance and minimum debt payments. If needs eat more than half your pay, housing is usually the lever.</p></div><div class="card"><span class="num">02</span><h3>Wants — 30%</h3><p>Dining out, streaming, holidays, hobbies, new clothes beyond basics. Wants are the easiest bucket to trim without pain.</p></div><div class="card"><span class="num">03</span><h3>Savings — 20%</h3><p>Emergency fund, retirement, and extra payments above the minimum on debts. Paying off high-interest debt counts here, because it saves future interest.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">The numbers below were worked out by hand and checked — try them in the calculator above and you will get the same answers.</p>
+    <p>Take-home pay <strong>$5,000 a month</strong>. Spending: needs <strong>$2,600</strong>, wants <strong>$1,400</strong>, savings <strong>$1,000</strong>.</p>
+    <p>Total spent = $2,600 + $1,400 + $1,000 = $5,000, so leftover = <strong>$0.00</strong>.</p>
+    <p>As shares of income: needs $2,600 &divide; $5,000 = <strong>52%</strong> (target 50% = $2,500), wants <strong>28%</strong> (target 30% = $1,500), savings <strong>20%</strong> (target 20% = $1,000). Needs run $100 over target; wants run $100 under.</p>
+    <p class="formula">50/30/20 targets = income &times; 50% &nbsp;·&nbsp; income &times; 30% &nbsp;·&nbsp; income &times; 20%</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+<details class="faq"><summary>What is the 50/30/20 budget rule?<span>+</span></summary><div class="a">Split after-tax pay into 50% needs, 30% wants and 20% savings plus extra debt payments. On $5,000 a month that is $2,500 / $1,500 / $1,000. It is a starting point — high-rent cities often need a 60/25/15 split instead.</div></details>
+    <details class="faq"><summary>What counts as a need vs a want?<span>+</span></summary><div class="a">Needs keep you housed, fed, working and insured: rent, utilities, groceries, transport, insurance, minimum debt payments. Wants are everything you could cut without harm: eating out, streaming, holidays, hobbies.</div></details>
+    <details class="faq"><summary>What if my leftover is negative?<span>+</span></summary><div class="a">You spend more than you earn. Cut wants first — they are the painless bucket — then attack the biggest need, usually housing or the car. A negative leftover is also a sign to check for subscriptions you forgot.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Budget calculator, free forever.</span>
+    <span>Sources: 50/30/20 rule (popularised by Sen. Elizabeth Warren's book All Your Worth); CFPB budgeting guidance.</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  <!-- VERIFIED-EXAMPLE: $5,000/month take-home pay, needs $2,600, wants $1,400, savings $1,000 => leftover $0.00, needs 52% (target $2,500), wants 28% (target $1,500), savings 20% (target $1,000) -->
+  /* CALC-LOGIC-START */
+function calcBudget(income, needs, wants, savings){
+  var spent = needs + wants + savings;
+  return {spent: spent, leftover: income - spent,
+    needsPct: income > 0 ? needs / income * 100 : 0,
+    wantsPct: income > 0 ? wants / income * 100 : 0,
+    savingsPct: income > 0 ? savings / income * 100 : 0,
+    targetNeeds: income * 0.50, targetWants: income * 0.30, targetSavings: income * 0.20};
+}
+/* CALC-LOGIC-END */
+  function fmt$(n){ return '$' + n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function update(){
+    var v = function(id){ return parseFloat(document.getElementById(id).value); };
+    var inc=v('income'), needs=v('needs'), wants=v('wants'), sav=v('savings');
+    var grid = document.getElementById('resultsGrid'), note = document.getElementById('resultsNote');
+    if ([inc,needs,wants,sav].some(function(x){ return isNaN(x) || x < 0; }) || inc <= 0){
+      grid.innerHTML = ''; note.textContent = 'Enter your monthly take-home pay and your spending in each bucket.'; return;
+    }
+    var r = calcBudget(inc, needs, wants, sav);
+    grid.innerHTML =
+      '<div class="rcard best"><span class="badge gold">Left over</span><div class="big">' + fmt$(r.leftover) + '</div><p>unallocated each month' + (r.leftover < 0 ? ' — over budget' : '') + '</p></div>' +
+      '<div class="rcard"><span class="badge">Needs ' + r.needsPct.toFixed(0) + '%</span><div class="big">' + fmt$(needs) + '</div><p>50/30/20 target: ' + fmt$(r.targetNeeds) + '</p></div>' +
+      '<div class="rcard"><span class="badge">Wants ' + r.wantsPct.toFixed(0) + '%</span><div class="big">' + fmt$(wants) + '</div><p>50/30/20 target: ' + fmt$(r.targetWants) + '</p></div>' +
+      '<div class="rcard"><span class="badge">Savings ' + r.savingsPct.toFixed(0) + '%</span><div class="big">' + fmt$(sav) + '</div><p>50/30/20 target: ' + fmt$(r.targetSavings) + '</p></div>';
+    note.textContent = r.leftover < 0 ? 'You spend ' + fmt$(-r.leftover) + ' more than you bring in — trim wants first, then look at the biggest need (usually housing).' : 'Total spending ' + fmt$(r.spent) + ' of ' + fmt$(inc) + ' income. The 50/30/20 split is a guideline, not a rule — adjust it to your life.';
+  }
+  ['input','change'].forEach(function(ev){
+    document.querySelectorAll('#calculator input, #calculator select').forEach(function(el){ el.addEventListener(ev, update); });
+  });
+  document.getElementById('calcBtn').addEventListener('click', update);
+  update();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Cm to inches converter | MileMoneyStudio</title>
+<meta name="description" content="Convert centimetres to inches (and inches back to cm) instantly — with the result also shown in feet and inches and millimetres.">
+<meta property="og:title" content="Cm to inches converter | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Convert centimetres to inches (and inches back to cm) instantly — with the result also shown in feet and inches and millimetres.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/cm-to-inches-converter.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/cm-to-inches-converter.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Cm to inches converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert centimetres to inches (and inches back to cm) instantly — with the result also shown in feet and inches and millimetres.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Centimetres to <em>inches</em></h1>
+    <p class="lede">Type a length in centimetres and get inches instantly — plus the same length in feet and inches, so a height or a screen size reads naturally.</p>
+    <div class="trust"><span>1 in = 2.54 cm exactly</span><span>Also shows feet & inches</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Cm to inches converter</h2>
+    <p class="sub">Centimetres to inches, or inches back to centimetres.</p>
+    <div class="controls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px">
+<div class="field" style="margin-top:0"><label class="flabel" for="cVal">Length</label><input class="input-dark input-mono" type="number" id="cVal" value="100" min="0" step="any" inputmode="decimal" ></div><div class="field" style="margin-top:0"><label class="flabel" for="cDir">Direction</label><select class="input-dark" id="cDir"><option value="cm-in" selected>Centimetres → inches</option><option value="in-cm">Inches → centimetres</option></select></div>
+    </div>
+    <div style="margin-top:16px"><button class="btn" id="calcBtn" type="button">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Converted length</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">1 inch = 2.54 cm exactly.</div>
+    </div>
+    <p class="formula">Formula: inches = centimetres ÷ 2.54. Reverse: centimetres = inches × 2.54.</p>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The conversion</p>
+    <h2 class="sec">Divide by 2.54</h2>
+    <p class="sec-lede">The inch is defined as exactly 2.54 centimetres, so this conversion is exact — the only rounding is how many decimals you show.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Exact by definition</h3><p>Since 1959 the inch has been defined as exactly 25.4 mm. There is no approximation hiding in the factor.</p></div>
+      <div class="card"><span class="num">02</span><h3>Feet and inches too</h3><p>Heights are usually spoken in feet and inches, so the result is split for you: 39.37 in is 3 ft 3.37 in.</p></div>
+      <div class="card"><span class="num">03</span><h3>Works both ways</h3><p>Flip the direction and the same factor multiplies instead of dividing — inches × 2.54 gives centimetres.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="worked">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: 100 cm to inches</h2>
+    <p class="sec-lede">The page opens on this exact example — 100 cm is 39.37 inches.</p>
+    <p class="formula">100 cm ÷ 2.54 = 39.3700787… in ≈ <b>39.37 inches</b></p><p>Step 1: 1 inch = 2.54 cm. Step 2: divide 100 ÷ 2.54 = 39.3700787…. Step 3: round to two decimals, 39.37 in. As feet and inches that is 3 ft 3.37 in (39.37 ÷ 12 = 3 remainder 3.37), and in millimetres it is 1,000 mm.</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How many inches is 100 cm?<span>+</span></summary><div class="a">100 cm is 39.37 inches (39.3700787… exactly). Divide centimetres by 2.54.</div></details>
+    <details class="faq"><summary>How many cm is 1 inch?<span>+</span></summary><div class="a">1 inch is exactly 2.54 cm — that is the international definition of the inch, not a rounded value.</div></details>
+    <details class="faq"><summary>What is 180 cm in feet and inches?<span>+</span></summary><div class="a">180 cm is 70.87 inches, which is 5 ft 10.87 in — about 5 ft 11 in. Enter 180 above to see it.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Cm to inches converter calculators, free forever.</span>
+    <span>Sources: NIST: 1 inch is defined as exactly 2.54 cm..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+<!-- VERIFIED-EXAMPLE: 100 cm => 39.3701 in (39.37 in rounded) = 3 ft 3.37 in; 100 cm = 1000 mm -->
+/* CALC-LOGIC-START */
+function cmToInches(cm){ return cm / 2.54; }
+function inchesToCm(inches){ return inches * 2.54; }
+function inchesToFeetInches(inches){
+  var ft = Math.floor(inches / 12);
+  var rem = inches - ft * 12;
+  return {feet: ft, inches: rem};
+}
+/* CALC-LOGIC-END */
+
+function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:NaN;}
+function fmt(n,d){if(d===undefined)d=2;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function card(label,value,sub,best){return '<div class="rcard'+(best?' best':'')+'"><span class="badge">'+label+'</span><div class="result-big">'+value+'</div>'+(sub?'<div class="note">'+sub+'</div>':'')+'</div>';}
+function showCards(html,note){document.getElementById('resultsGrid').innerHTML=html;var n=document.getElementById('resultsNote');if(n&&note!==undefined)n.textContent=note;}
+function bad(msg){showCards('<div class="rcard"><span class="badge">Enter a value</span><div class="note">'+msg+'</div></div>','Enter positive numbers to see your result.');}
+
+function render90(){
+  var v = num('cVal'), dir = document.getElementById('cDir').value;
+  if(!isFinite(v) || v < 0){ bad('Enter a length of 0 or more.'); return; }
+  if(dir === 'cm-in'){
+    var inch = cmToInches(v);
+    var fi = inchesToFeetInches(inch);
+    showCards(
+      card('Inches', fmt(inch, 2) + ' in', v + ' cm ÷ 2.54 = ' + fmt(inch, 4) + ' in', true) +
+      card('Feet & inches', fi.feet + ' ft ' + fmt(fi.inches, 2) + ' in', 'The same length written as feet and inches.') +
+      card('Millimetres', fmt(v * 10, 1) + ' mm', '1 cm = 10 mm.'),
+      '1 inch is exactly 2.54 cm, so divide centimetres by 2.54.');
+  } else {
+    var cm = inchesToCm(v);
+    showCards(
+      card('Centimetres', fmt(cm, 2) + ' cm', v + ' in × 2.54 = ' + fmt(cm, 4) + ' cm', true) +
+      card('Metres', fmt(cm / 100, 4) + ' m', '100 cm = 1 m.') +
+      card('Millimetres', fmt(cm * 10, 1) + ' mm', '1 cm = 10 mm.'),
+      '1 inch is exactly 2.54 cm, so multiply inches by 2.54.');
+  }
+}
+['cVal','cDir'].forEach(function(id){ document.getElementById(id).addEventListener('input', render90); document.getElementById(id).addEventListener('change', render90); });
+document.getElementById('calcBtn').addEventListener('click', render90);
+render90();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

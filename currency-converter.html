@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked  and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense code is in the head below — keep it on every page.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Currency converter | MileMoneyStudio</title>
+<meta name="description" content="Free currency converter: convert any amount using an exchange rate you enter, with the rate's date. No live rates — you control the rate.">
+<meta property="og:title" content="Currency converter | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free currency converter: convert any amount using an exchange rate you enter, with the rate's date. No live rates — you control the rate.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/currency-converter.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/currency-converter.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Currency converter","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free currency converter: convert any amount using an exchange rate you enter, with the rate's date. No live rates — you control the rate.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Convert currencies with <em>your</em> rate</h1>
+    <p class="lede">Enter the amount, the exchange rate and the date that rate is from. No live feed, no API — you decide which rate to trust, and the page shows it plainly.</p>
+    <div class="trust"><span>You enter the rate</span><span>Rate date shown</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Currency converter</h2>
+    <p class="sub">Convert one amount using a rate you enter — with its date.</p>
+    <div class="note" style="margin-top:14px">This page has <strong>no live exchange rates</strong>: it does not fetch rates from any API or website. Enter the rate yourself (from your bank, card provider or a rate site) and the date it applies to — the result is only as fresh as the rate you type in.</div>
+    <div class="controls" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field" style="margin-top:0"><label class="flabel" for="ccAmount">Amount</label><input class="input-dark input-mono" type="number" id="ccAmount" value="100" min="0" step="any"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="ccRate">Exchange rate (1 unit of “from” = this much “to”)</label><input class="input-dark input-mono" type="number" id="ccRate" value="0.92" min="0" step="any"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="ccFrom">From currency (code)</label><input class="input-dark input-mono" type="text" id="ccFrom" value="USD" maxlength="3"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="ccTo">To currency (code)</label><input class="input-dark input-mono" type="text" id="ccTo" value="EUR" maxlength="3"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="ccDate">Rate date</label><input class="input-dark" type="date" id="ccDate" value="2026-12-11"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="ccFee">Fee, if any (%) — 0 if none</label><input class="input-dark input-mono" type="number" id="ccFee" value="0" min="0" step="any"></div>
+    </div>
+    <div style="margin-top:14px"><button class="btn" id="calcBtn" type="button">Convert →</button></div>
+    <div class="results" aria-live="polite"><div class="results-head"><h3>Converted amount</h3><span id="resultsHint"></span></div><div class="grid" id="resultsGrid"></div><div class="note" id="resultsNote">No live rates are used on this page. The rate and its date are entered by you.</div></div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+<section class="block" id="how">
+    <p class="kicker">How it works</p>
+    <h2 class="sec">How this calculator works</h2>
+    <p class="sec-lede">Three things to know before you trust the number.</p>
+    <div class="cards3"><div class="card"><span class="num">01</span><h3>No live rates — by design</h3><p>This page never fetches a rate from an API or website. Exchange rates move all day, so a hidden live rate would be stale the moment you read it. You enter the rate and its date instead.</p></div><div class="card"><span class="num">02</span><h3>Amount × rate</h3><p>The conversion is one multiplication: amount × rate = converted amount. A fee percentage, if you enter one, is taken off the converted amount.</p></div><div class="card"><span class="num">03</span><h3>Check the rate before you exchange</h3><p>Banks and card providers add their own spread to the mid-market rate. Use the rate your provider actually offers, not a headline rate, for a realistic figure.</p></div></div>
+  </section>
+
+<section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Try it: $100 to euros</h2>
+    <p class="sec-lede">One example, worked through step by step, so you can check the maths yourself.</p>
+    <div class="formula">Rate entered: 1 USD = 0.92 EUR, dated 11 December 2026.<br>100 × 0.92 = <strong>92.00 EUR</strong> (no fee).<br>Inverse rate: 1 EUR = 1 ÷ 0.92 = 1.086957 USD.</div>
+  </section>
+
+<section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>Why doesn't this page show live exchange rates?<span>+</span></summary><div class="a">It is a static page with no API, so it cannot fetch live rates. You enter the rate and its date — that keeps the result honest about how fresh the rate is.</div></details><details class="faq"><summary>How much is $100 in euros?<span>+</span></summary><div class="a">At a rate of 0.92 EUR per USD (dated 11 December 2026), $100 converts to 92.00 EUR before any fee. Enter your own current rate above for today's figure.</div></details><details class="faq"><summary>What is the inverse rate?<span>+</span></summary><div class="a">If 1 USD = 0.92 EUR, then 1 EUR = 1 ÷ 0.92 = 1.086957 USD. The calculator shows both directions.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Currency converter calculators, free forever.</span>
+    <span>Sources: User-entered exchange rate; no live rate source is used..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* Calculator JS is in the script block before </body>. */
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: 100 USD x 0.92 EUR/USD (rate date 2026-12-11) => 92.00 EUR received (no fee) -->
+/* CALC-LOGIC-START */
+function convertCurrency(amount, rate, feePct){
+  if(!isFinite(amount)||!isFinite(rate)||!isFinite(feePct)||rate<0||amount<0) return null;
+  var converted = amount * rate;
+  var fee = converted * (feePct/100);
+  return { converted: converted, fee: fee, received: converted - fee, inverseRate: rate === 0 ? null : 1/rate };
+}
+/* CALC-LOGIC-END */
+function ccNum(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : NaN; }
+function ccShow(){
+  var grid = document.getElementById('resultsGrid'), note = document.getElementById('resultsNote');
+  var from = (document.getElementById('ccFrom').value || 'FROM').toUpperCase();
+  var to = (document.getElementById('ccTo').value || 'TO').toUpperCase();
+  var date = document.getElementById('ccDate').value || 'no date given';
+  var r = convertCurrency(ccNum('ccAmount'), ccNum('ccRate'), ccNum('ccFee'));
+  if(!r){ grid.innerHTML=''; note.textContent='Enter an amount and an exchange rate above 0.'; return; }
+  grid.innerHTML =
+    '<div class="rcard best"><span class="badge gold">You receive</span><strong>' + r.received.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}) + ' ' + to + '</strong><span>' + ccNum('ccAmount') + ' ' + from + ' at ' + ccNum('ccRate') + ' on ' + date + '</span></div>' +
+    '<div class="rcard"><span class="badge">Before fee</span><strong>' + r.converted.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}) + ' ' + to + '</strong><span>fee ' + r.fee.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}) + ' ' + to + '</span></div>' +
+    '<div class="rcard"><span class="badge">Inverse rate</span><strong>' + (r.inverseRate === null ? '—' : '1 ' + to + ' = ' + r.inverseRate.toLocaleString('en-US',{maximumFractionDigits:6}) + ' ' + from) + '</strong><span>rate dated ' + date + '</span></div>';
+  note.textContent = 'No live rates are used on this page — the rate and its date are entered by you, so check them against your bank or card provider before exchanging money.';
+}
+['ccAmount','ccRate','ccFrom','ccTo','ccDate','ccFee'].forEach(function(id){ document.getElementById(id).addEventListener('input', ccShow); document.getElementById(id).addEventListener('change', ccShow); });
+document.getElementById('calcBtn').addEventListener('click', ccShow);
+ccShow();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

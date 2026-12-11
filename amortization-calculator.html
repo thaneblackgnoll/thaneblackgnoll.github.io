@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked in the template and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Amortization Calculator | MileMoneyStudio</title>
+<meta name="description" content="Amortization calculator: monthly payment on a loan plus a month-by-month schedule showing principal, interest and remaining balance.">
+<meta property="og:title" content="Amortization Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Amortization calculator: monthly payment on a loan plus a month-by-month schedule showing principal, interest and remaining balance.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/amortization-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/amortization-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Amortization Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Amortization calculator: monthly payment on a loan plus a month-by-month schedule showing principal, interest and remaining balance.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>See every payment, <em>month by month</em></h1>
+    <p class="lede">Enter the loan amount, rate and term to get the monthly payment — and a full amortization schedule showing how much of each payment is interest, how much is principal, and what you still owe.</p>
+    <div class="trust"><span>Full month-by-month schedule</span><span>Standard amortization formula</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Amortization Calculator</h2>
+    <p class="sub">Monthly payment and a month-by-month loan schedule.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="amLoan">Loan amount ($)</label>
+        <input class="input-dark input-mono" type="number" id="amLoan" value="200000" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="amRate">Annual rate (%)</label>
+        <input class="input-dark input-mono" type="number" id="amRate" value="6" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="amYears">Term (years)</label>
+        <input class="input-dark input-mono" type="number" id="amYears" value="30" min="1" step="1" inputmode="numeric">
+      </div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your loan</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Early payments are mostly interest; the principal share grows as the balance falls.</div>
+    </div>
+    <div class="tablewrap" style="margin-top:18px;max-height:340px;overflow:auto">
+      <table>
+        <thead><tr><th>Month</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead>
+        <tbody id="amSchedule"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How amortization works</h2>
+    <p class="sec-lede">A fixed-rate loan is repaid in equal monthly payments. Each month the interest is charged on the balance you still owe, and the rest of the payment cuts the balance — so the interest share shrinks over time.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>The monthly payment</h3><p>M = P · r(1+r)ⁿ / ((1+r)ⁿ − 1), where P is the loan, r the monthly rate and n the number of payments. On $200,000 at 6% over 30 years that is $1,199.10.</p></div><div class="card"><span class="num">02</span><h3>Interest first, principal later</h3><p>Month 1 on that loan: $1,000.00 interest and only $199.10 principal. By month 12 the split is $988.77 interest and $210.33 principal.</p></div><div class="card"><span class="num">03</span><h3>The schedule tells the story</h3><p>The balance falls slowly at first, then faster. Total interest over 30 years is $231,676.38 — more than the loan itself.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: $200,000 at 6% over 30 years</h2>
+    <div class="formula">Monthly rate r = 0.06/12 = 0.005, n = 360. M = 200,000 × 0.005 × 1.005³⁶⁰ / (1.005³⁶⁰ − 1) = <b>$1,199.10</b> per month. Total interest = $1,199.10 × 360 − $200,000 = <b>$231,676.38</b>.</div>
+    <ol><li>Loan $200,000, annual rate 6%, term 30 years (360 payments).</li><li>Monthly rate: 0.06 ÷ 12 = 0.005.</li><li>Monthly payment: $200,000 × 0.005 × 1.005³⁶⁰ / (1.005³⁶⁰ − 1) = <b>$1,199.10</b>.</li><li>Month 1: interest $200,000 × 0.005 = <b>$1,000.00</b>; principal $1,199.10 − $1,000.00 = <b>$199.10</b>; balance <b>$199,800.90</b>.</li><li>Month 12: interest <b>$988.77</b>, principal <b>$210.33</b>, balance <b>$197,543.98</b>.</li><li>Over the full term you pay $231,676.38 in interest.</li></ol>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>What is the monthly payment on a $200,000 loan at 6% for 30 years?<span>+</span></summary><div class="a">$1,199.10. The formula is M = P · r(1+r)ⁿ / ((1+r)ⁿ − 1) with a monthly rate of 0.5% and 360 payments.</div></details>
+    <details class="faq"><summary>Why is the first payment mostly interest?<span>+</span></summary><div class="a">Interest is charged on the full balance each month. In month 1 that is $200,000 × 0.5% = $1,000.00, leaving only $199.10 of the $1,199.10 payment for principal. As the balance falls, the interest share shrinks.</div></details>
+    <details class="faq"><summary>How much interest will I pay in total?<span>+</span></summary><div class="a">On $200,000 at 6% over 30 years, $231,676.38 — more than the amount borrowed. Shorter terms and extra principal payments cut this sharply.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Amortization Calculator calculators, free forever.</span>
+    <span>Sources: Standard amortization formula M = P·r(1+r)^n/((1+r)^n−1)..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* VERIFIED-EXAMPLE: loan $200,000, rate 6%, term 30 years => monthly payment $1,199.10; month 1: interest $1,000.00, principal $199.10, balance $199,800.90; month 12: interest $988.77, principal $210.33, balance $197,543.98; total interest $231,676.38 */
+<!-- VERIFIED-EXAMPLE: loan $200,000, rate 6%, term 30 years => monthly payment $1,199.10; month 1: interest $1,000.00, principal $199.10, balance $199,800.90; month 12: interest $988.77, principal $210.33, balance $197,543.98; total interest $231,676.38 -->
+  /* CALC-LOGIC-START */
+  function calcAmortization(principal, annualRatePct, years){
+    var r = annualRatePct / 100 / 12;
+    var n = Math.round(years * 12);
+    var payment = r === 0 ? principal / n : principal * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+    var rows = [], balance = principal, totalInterest = 0;
+    for(var m = 1; m <= n; m++){
+      var interest = balance * r;
+      var princ = payment - interest;
+      if(m === n){ princ = balance; }
+      balance -= princ;
+      totalInterest += interest;
+      rows.push({month: m, payment: payment, principal: princ, interest: interest, balance: Math.max(0, balance)});
+    }
+    return {payment: payment, totalPaid: payment * n, totalInterest: totalInterest, rows: rows};
+  }
+  /* CALC-LOGIC-END */
+
+function $(id){return document.getElementById(id);}
+function num(id,def){var v=parseFloat($(id).value);return isFinite(v)?v:def;}
+function money(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function money0(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function num2(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function card(label,value,sub,best){
+  var d=document.createElement('div');d.className='rcard'+(best?' best':'');
+  d.innerHTML='<span class="badge'+(best?' gold':'')+'">'+label+'</span><div class="time">'+value+'</div>'+(sub?'<div class="cyc">'+sub+'</div>':'');
+  return d;
+}
+function showCards(list){var g=$('resultsGrid');g.innerHTML='';list.forEach(function(c){g.appendChild(card(c[0],c[1],c[2],c[3]));});}
+function setNote(t){$('resultsNote').textContent=t;}
+
+  function render(){
+    var P=num('amLoan',0), rate=num('amRate',0), yrs=num('amYears',0);
+    if(!(P>0)||!(yrs>0)){setNote('Enter a loan amount and a term greater than zero to see the schedule.');$('resultsGrid').innerHTML='';$('amSchedule').innerHTML='';$('resultsHint').textContent='';return;}
+    if(rate<0){setNote('The interest rate cannot be negative.');$('resultsGrid').innerHTML='';$('amSchedule').innerHTML='';return;}
+    var r=calcAmortization(P,rate,yrs);
+    showCards([
+      ['Monthly payment', money(r.payment), 'principal + interest', true],
+      ['Total interest', money(r.totalInterest), 'over '+yrs+' years'],
+      ['Total paid', money(r.totalPaid), 'loan + interest'],
+      ['Month 1 interest', money(r.rows[0].interest), 'principal '+money(r.rows[0].principal)]
+    ]);
+    $('resultsHint').textContent=money0(P)+' at '+rate+'% over '+yrs+' years';
+    setNote('Early payments are mostly interest; the principal share grows as the balance falls.');
+    var tb=$('amSchedule'); tb.innerHTML='';
+    var show = r.rows.length > 24 ? r.rows.slice(0,12).concat([{month:0}]).concat(r.rows.slice(-12)) : r.rows;
+    show.forEach(function(row){
+      var tr=document.createElement('tr');
+      if(row.month===0){ tr.innerHTML='<td colspan="5" style="text-align:center;color:var(--muted)">… middle months omitted — first 12 and last 12 shown …</td>'; }
+      else { tr.innerHTML='<td>'+row.month+'</td><td>'+money(row.payment)+'</td><td>'+money(row.principal)+'</td><td>'+money(row.interest)+'</td><td>'+money(row.balance)+'</td>'; }
+      tb.appendChild(tr);
+    });
+  }
+  ['amLoan','amRate','amYears'].forEach(function(id){$(id).addEventListener('input',render);});
+  $('calcBtn').addEventListener('click',render);
+  render();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

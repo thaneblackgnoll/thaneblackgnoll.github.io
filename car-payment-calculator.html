@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked Car Payment Calculator and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher (already in the head below).
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Car Payment Calculator | MileMoneyStudio</title>
+<meta name="description" content="Free car payment calculator: monthly payment, total paid and total interest from price, down payment, trade-in, APR and term. Instant.">
+<meta property="og:title" content="Car Payment Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free car payment calculator: monthly payment, total paid and total interest from price, down payment, trade-in, APR and term. Instant.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/car-payment-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/car-payment-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Car Payment Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free car payment calculator: monthly payment, total paid and total interest from price, down payment, trade-in, APR and term. Instant.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>What will your car payment <em>really</em> be?</h1>
+    <p class="lede">Price, down payment, APR and term in — monthly payment and total interest out. See what the loan actually costs before you sign anything.</p>
+    <div class="trust"><span>Principal + interest</span><span>Total cost shown</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Car Payment Calculator</h2>
+    <p class="sub">Your monthly car payment, total paid and total interest — from price, down payment and APR.</p>
+    <div class="field">
+      <label class="flabel" for="price">Vehicle price ($)</label>
+      <input class="input-dark input-mono" type="number" id="price" value="30000" step="1" min="1">
+    </div>    <div class="field">
+      <label class="flabel" for="down">Down payment ($)</label>
+      <input class="input-dark input-mono" type="number" id="down" value="5000" step="1" min="0">
+    </div>    <div class="field">
+      <label class="flabel" for="trade">Trade-in value ($)</label>
+      <input class="input-dark input-mono" type="number" id="trade" value="0" step="1" min="0">
+    </div>    <div class="field">
+      <label class="flabel" for="apr">APR (% per year)</label>
+      <input class="input-dark input-mono" type="number" id="apr" value="6" step="0.01" min="0">
+    </div>    <div class="field">
+      <label class="flabel" for="term">Loan term (months)</label>
+      <input class="input-dark input-mono" type="number" id="term" value="60" step="1" min="1">
+    </div>    <div class="field"><button class="btn" id="calcBtn" type="button" style="width:100%">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Principal and interest only — tax, registration and fees are not included.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+<p class="kicker">How it works</p>
+<h2 class="sec">How a monthly car payment is built</h2>
+<p class="sec-lede">A car loan is a fixed-rate amortising loan: the same payment every month, with the interest share shrinking and the principal share growing as the balance falls. The payment comes from the standard loan formula.</p>
+<div class="cards3">
+<div class="card"><span class="num">01</span><h3>The amount financed is the key</h3><p>Payment is calculated on price minus down payment and trade-in — not on the sticker price. Every extra $1,000 down lowers the payment.</p></div>
+<div class="card"><span class="num">02</span><h3>APR decides the interest share</h3><p>A higher APR does not just raise the payment — it raises the total interest much faster, because interest is charged on the balance every month.</p></div>
+<div class="card"><span class="num">03</span><h3>Longer term, lower payment, more interest</h3><p>Stretching from 48 to 72 months cuts the monthly payment but adds many more months of interest. The total paid is what really matters.</p></div>
+</div>
+  </section>
+
+  <section class="block" id="example">
+<p class="kicker">Worked example</p>
+<h2 class="sec">$30,000 car, $5,000 down, 6% APR, 60 months</h2>
+<p class="sec-lede">The standard amortisation formula, worked through.</p>
+<div class="formula"><p><b>Amount financed:</b> $30,000 &minus; $5,000 = $25,000</p><p><b>Formula:</b> M = P &times; r(1+r)<sup>n</sup> / ((1+r)<sup>n</sup> &minus; 1), with r = 0.06/12 = 0.005 and n = 60</p><p>(1.005)<sup>60</sup> = 1.34885, so M = 25,000 &times; 0.005 &times; 1.34885 / 0.34885 = <b>$483.32/month</b></p><p>Total paid = $483.32 &times; 60 = <b>$28,999.20</b>; total interest = $28,999.20 &minus; $25,000 = <b>$3,999.20</b>.</p></div>
+  </section>
+
+  <section class="block" id="faq">
+<p class="kicker">Questions</p>
+<h2 class="sec">Frequently asked questions</h2>
+<p class="sec-lede">The searches that bring people here, answered plainly.</p>
+<details class="faq"><summary>What is the monthly payment on a $25,000 loan at 6% for 60 months?<span>+</span></summary><div class="a">$483.32 a month. The total paid is $28,999.20, so the interest over the life of the loan is $3,999.20.</div></details>
+<details class="faq"><summary>Does a bigger down payment lower the payment?<span>+</span></summary><div class="a">Yes — the payment is calculated on the amount financed, not the sticker price. On a $30,000 car, $5,000 down means financing $25,000; $10,000 down would mean financing $20,000 and a payment of about $386.66 at the same rate and term.</div></details>
+<details class="faq"><summary>Why is my payment higher than this calculator says?<span>+</span></summary><div class="a">This calculator covers principal and interest only. Dealer fees, sales tax, registration and insurance are often rolled into the loan or paid monthly, and your actual APR depends on your credit — both raise the real payment.</div></details>
+</section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Car Payment Calculator calculators, free forever.</span>
+    <span>Sources: Standard fixed-rate amortisation formula..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: price $30,000, down $5,000, APR 6%, 60 months => loan $25,000; payment $483.32/month; total paid $28,999.20; total interest $3,999.20 -->
+/* CALC-LOGIC-START */
+function calcLoanPayment(principal, annualRatePct, months){
+  var r = annualRatePct / 100 / 12;
+  if (r === 0) return principal / months;
+  var f = Math.pow(1 + r, months);
+  return principal * r * f / (f - 1);
+}
+function calcLoanTotals(principal, annualRatePct, months){
+  var pmt = calcLoanPayment(principal, annualRatePct, months);
+  var total = pmt * months;
+  return { payment: pmt, total: total, interest: total - principal };
+}
+/* CALC-LOGIC-END */
+
+(function(){
+  function num(id, fb){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : fb; }
+  function str(id){ return document.getElementById(id).value; }
+  function money(x){ return '$' + x.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function money0(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
+  function card(label, big, sub, best){
+    return '<div class="rcard' + (best ? ' best' : '') + '"><div class="time">' + big + '</div>'
+      + '<div class="cyc">' + label + '</div>' + (sub ? '<div class="hrs">' + sub + '</div>' : '') + '</div>';
+  }
+  function showError(msg){
+    document.getElementById('resultsGrid').innerHTML = '';
+    document.getElementById('resultsNote').innerHTML = msg;
+  }
+
+  function update(){
+    var price = num('price', 30000), down = num('down', 5000), trade = num('trade', 0);
+    var apr = num('apr', 6), months = num('term', 60);
+    var loan = price - down - trade;
+    if (!(price > 0 && months > 0 && months <= 600)) { showError('Enter a valid price and loan term (1–600 months).'); return; }
+    if (loan <= 0) { showError('Your down payment and trade-in cover the full price — there is nothing to finance.'); return; }
+    if (apr < 0) { showError('APR cannot be negative.'); return; }
+    var t = calcLoanTotals(loan, apr, months);
+    document.getElementById('resultsGrid').innerHTML =
+      card('Monthly payment', money(t.payment), 'principal + interest', true)
+      + card('Amount financed', money0(loan), 'price minus down payment and trade-in', false)
+      + card('Total paid', money(t.total), 'over ' + months + ' months', false)
+      + card('Total interest', money(t.interest), 'the cost of borrowing', false);
+    document.getElementById('resultsNote').innerHTML = 'This is principal and interest only. Sales tax, registration, dealer fees and insurance are not included — add them to the price if you want them financed. Figures are estimates, not a loan offer.';
+  }
+
+  var btn = document.getElementById('calcBtn');
+  if (btn) btn.addEventListener('click', update);
+  document.querySelectorAll('#calculator input, #calculator select').forEach(function(el){
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+  update();
+})();
+
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>
