@@ -1,292 +1,679 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
-<!-- ========================================================================
-  MileMoneyStudio — base page template (v1)
-  Copy this file to start a new calculator page, then replace everything
-  marked placeholders and the calculator block. See README.md.
-
-  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
-  AdSense publisher ID is in the head block below.
-  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
-  ======================================================================== -->
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
-<title>Free Calculators — Every Calculator in One Place | MileMoneyStudio</title>
-<meta name="description" content="Free calculators — all 115 in one place. Mortgage, BMI, calorie, loan, tax, age, paint and more. Free forever, no sign-up, instant results in your browser.">
-<meta property="og:title" content="Free Calculators — Every Calculator in One Place | MileMoneyStudio">
-<meta property="og:site_name" content="MileMoneyStudio">
-<meta property="og:description" content="Free calculators — all 115 in one place. Mortgage, BMI, calorie, loan, tax, age, paint and more. Free forever, no sign-up, instant results in your browser.">
-<meta property="og:type" content="website">
-<link rel="canonical" href="https://thaneblackgnoll.github.io/">
-<meta property="og:url" content="https://thaneblackgnoll.github.io/">
-<!-- AdSense verification — keep on every page, do not remove -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Sleep Cycle Calculator + GPA & Coffee Ratio Calculators | MileMoneyStudio</title>
+<meta name="description" content="Free calculators from MileMoneyStudio: a sleep cycle calculator with adjustable cycle length and age-based recommendations, plus a GPA calculator and coffee ratio calculator. No sign-up, instant results — wake up refreshed, track your grades, brew better coffee." />
+<meta name="keywords" content="sleep cycle calculator, sleep calculator, bedtime calculator, 90 minute sleep cycle, nap calculator, gpa calculator, grade calculator, coffee ratio calculator, coffee to water ratio, brew ratio" />
+<meta property="og:title" content="Sleep Cycle Calculator — Wake Up Refreshed | MileMoneyStudio" />
+<meta property="og:site_name" content="MileMoneyStudio" />
+<meta property="og:description" content="Calculate bedtimes and wake times based on 90-minute sleep cycles. Free, instant, no sign-up." />
+<meta property="og:type" content="website" />
+<link rel="canonical" href="https://thaneblackgnoll.github.io/" />
+<meta property="og:url" content="https://thaneblackgnoll.github.io/" />
 <meta name="google-adsense-account" content="ca-pub-3449285275476727">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
-<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<!-- Shared design system — one file for all pages -->
-<link rel="stylesheet" href="milemoneystudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Free Calculators — MileMoneyStudio","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculators — all 115 in one place. Mortgage, BMI, calorie, loan, tax, age, paint and more. Free forever, no sign-up, instant results in your browser.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sleep Cycle Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate ideal bedtimes and wake-up times based on 90-minute sleep cycles.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
 </script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long is a sleep cycle?","acceptedAnswer":{"@type":"Answer","text":"A full sleep cycle lasts about 90 minutes and moves through light sleep, deep sleep, and REM (dream) sleep. Most adults complete 4 to 6 cycles per night."}},{"@type":"Question","name":"How much sleep do I need?","acceptedAnswer":{"@type":"Answer","text":"Most adults need 7 to 9 hours, which is 5 to 6 full 90-minute cycles. Teenagers need 8 to 10 hours and school-age children 9 to 12 hours."}},{"@type":"Question","name":"Why do I wake up tired after 8 hours?","acceptedAnswer":{"@type":"Answer","text":"8 hours often ends mid-cycle, during deep sleep. Waking in deep sleep causes sleep inertia — grogginess that can last an hour. 7.5 hours (5 full cycles) or 9 hours (6 cycles) often feels better than 8."}}]}
+</script>
+<style>
+  /* MileMoneyStudio v1 — shared design system (from workspace/templates/milemoneystudio),
+     inlined so this page stays a single self-contained file. Per-tool tints:
+     sleep navy/gold, GPA subtle teal, coffee subtle brown — gold accent throughout. */
+  :root{
+    --bg:#EEF0F6; --bg-2:#E3E7F2;
+    --card:#FFFFFF; --card-2:#F7F8FC;
+    --ink:#141A2E; --muted:#5B6478; --line:#D8DCE9;
+    --shadow:0 10px 30px rgba(20,26,46,.10);
+    --shadow-sm:0 4px 14px rgba(20,26,46,.08);
+    --accent:#D99A26;          /* bright amber: fills, borders, large type */
+    --accent-bright:#F2C14E;   /* amber on the dark panels */
+    --accent-text:#A66E00;     /* dark amber: small gold text on light bg (contrast-safe) */
+    --accent-ink:#1A1430;
+    --accent-soft:#FBF0D3;
+    --hero-bg:#141B33; --hero-bg-2:#1D2748;
+    --hero-ink:#EDF0FA; --hero-muted:#A7B0CC;
+    --hero-line:#39477A; --hero-field:#0E1330;
+    --teal:#0E7C6B; --teal-soft:#DDF2EC; --teal-text:#0B5F53;
+    --rose:#C24B4B; --rose-soft:#FBE7E7;
+    --radius:18px; --radius-sm:12px; --radius-lg:24px; --radius-pill:999px;
+    --font-sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --font-serif:"DM Serif Display",Georgia,serif;
+    --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0B0F1D; --bg-2:#10162A;
+      --card:#151C33; --card-2:#1A2340;
+      --ink:#EEF0F8; --muted:#9AA3BC; --line:#2A3352;
+      --accent-text:#E8B34B; --teal-text:#5FC9AE;
+      --accent-soft:#3A2F14; --teal-soft:#123B34; --rose-soft:#3D1E22;
+      --shadow:0 10px 30px rgba(0,0,0,.4);
+      --shadow-sm:0 4px 14px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+  button,input,select,textarea{font:inherit;min-height:44px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px 72px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  /* header — sticky, blur, one pattern on every page */
+  .site-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .site-header-inner{max-width:1060px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px;text-decoration:none;min-height:44px}
+  .brand-mark{width:32px;height:32px;border-radius:10px;flex:none;display:grid;place-items:center;background:var(--hero-bg);color:var(--accent-bright);border:1px solid var(--line)}
+  .brand-mark::before{content:"";width:14px;height:14px;border-radius:50%;box-shadow:4px -3px 0 0 currentColor;transform:rotate(-20deg)}
+  .site-nav{display:flex;gap:4px;flex-wrap:wrap}
+  .site-nav a{text-decoration:none;font-size:13.5px;font-weight:600;color:var(--muted);padding:7px 11px;border-radius:var(--radius-pill);white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+  .site-nav a:hover{color:var(--ink);background:var(--card)}
+  @media(max-width:720px){.site-nav{width:100%}}
+
+  /* hero */
+  .hero{padding:44px 0 8px}
+  .eyebrow{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-pill);padding:6px 14px;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .eyebrow b{color:var(--teal-text)}
+  h1{font-family:var(--font-serif);font-weight:400;font-size:clamp(38px,6.5vw,62px);line-height:1.04;letter-spacing:-.01em;margin:18px 0 14px;max-width:14ch}
+  h1 em{font-style:italic;color:var(--accent-text)}
+  .lede{font-size:17.5px;color:var(--muted);max-width:56ch;margin:0 0 8px}
+  .trust{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px;font-weight:600;color:var(--muted)}
+  .trust span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:8px;vertical-align:2px}
+
+  /* tool hub cards */
+  .hub{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+  @media(max-width:900px){.hub{grid-template-columns:1fr 1fr 1fr}}
+  @media(max-width:720px){.hub{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.hub{grid-template-columns:1fr}}
+  .hub a{text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:block;box-shadow:var(--shadow-sm)}
+  .hub a:hover{border-color:var(--accent)}
+  .hub .tag{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);display:block;margin-bottom:8px}
+  .hub a strong{display:block;font-size:16px;margin-bottom:4px}
+  .hub a span.desc{font-size:13.5px;color:var(--muted);display:block}
+  .hub a em{font-style:normal;color:var(--teal-text);font-weight:800;font-size:13px;display:block;margin-top:10px}
+
+  /* calculator panel — one dark panel pattern, subtle per-tool tint */
+  .calc{margin-top:28px;background:var(--hero-bg);color:var(--hero-ink);border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .calc.tool-panel{margin-top:0}
+  .calc-gpa{background:linear-gradient(160deg,#16233B,#122620)}
+  .calc-coffee{background:linear-gradient(160deg,#1C1C31,#261B11)}
+  .calc h2{margin:0 0 4px;font-size:21px;letter-spacing:-.01em;color:var(--hero-ink)}
+  .calc p.sub{margin:0 0 20px;color:var(--hero-muted);font-size:14px;max-width:60ch}
+  .flabel{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .calc .flabel{color:#93A0C4}
+  .calc-gpa .flabel{color:#9FC4B4}
+  .calc-coffee .flabel{color:#D8B99A}
+  .hint{font-size:12.5px;margin:6px 2px 0;color:var(--hero-muted)}
+  .calc-gpa .hint{color:#9FC4B4}
+  .calc-coffee .hint{color:#C9A87A}
+
+  .seg{display:flex;background:var(--hero-bg-2);border-radius:14px;padding:5px;gap:5px;max-width:520px}
+  .seg button{flex:1;border:0;background:transparent;color:#B9C1DC;font-weight:700;font-size:14px;padding:11px 8px;border-radius:10px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--accent-bright);color:var(--accent-ink)}
+  .controls{display:grid;grid-template-columns:1.1fr 1fr auto;gap:14px;margin-top:18px;align-items:end}
+  @media(max-width:720px){.controls{grid-template-columns:1fr}}
+  .controls-extra{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  @media(max-width:720px){.controls-extra{grid-template-columns:1fr}}
+  .input-dark{width:100%;background:var(--hero-field);border:1.5px solid var(--hero-line);color:#fff;border-radius:var(--radius-sm);padding:13px 14px;font-size:18px;font-weight:700}
+  .input-dark:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);outline:none}
+  .input-mono{font-family:var(--font-mono);font-size:22px;color-scheme:dark}
+  select.input-dark{font-size:15px;font-weight:600}
+  .calc-gpa .input-dark{background:#0C1A16;border-color:#2A4A3E}
+  .calc-coffee .input-dark{background:#17100A;border-color:#4A3520}
+  .slider-row{display:flex;align-items:center;gap:12px;background:var(--hero-field);border:1.5px solid var(--hero-line);border-radius:var(--radius-sm);padding:12px 14px;min-height:52px}
+  .calc-coffee .slider-row{background:#17100A;border-color:#4A3520}
+  input[type="range"]{flex:1;accent-color:var(--accent-bright);min-height:0}
+  .slider-val{font-family:var(--font-mono);font-weight:700;font-size:15px;white-space:nowrap;color:var(--accent-bright)}
+
+  /* buttons — one set, everywhere */
+  .btn{border:0;border-radius:var(--radius-sm);padding:15px 22px;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap;background:var(--accent);color:var(--accent-ink);text-decoration:none;display:inline-block;text-align:center}
+  .calc .btn{background:var(--accent-bright)}
+  .btn:hover{filter:brightness(1.07)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .calc .btn.ghost{background:transparent;color:#C9D2EE;border-color:var(--hero-line)}
+  .calc-gpa .btn.ghost{color:#CDE8DC;border-color:#2A4A3E}
+  .btn.teal,.calc .btn.teal{background:var(--teal);color:#fff}
+  .quickrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  @media(max-width:560px){.quickrow .btn{white-space:normal;text-align:left}}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+  /* results */
+  .results{margin-top:22px}
+  .results-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .results-head h3{margin:0;font-size:16px;color:var(--hero-ink)}
+  .results-head span{font-size:13px;color:var(--hero-muted)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:420px){.grid{grid-template-columns:1fr}}
+  .rcard{background:#1B2450;border:1.5px solid #2E3B73;border-radius:16px;padding:16px;text-align:left}
+  .rcard.best{border-color:var(--accent-bright);background:#26204A}
+  .rcard .time{font-family:var(--font-mono);font-size:25px;font-weight:700;letter-spacing:-.02em}
+  .rcard .cyc{font-size:13px;color:var(--hero-muted);margin-top:2px}
+  .rcard .hrs{font-size:13px;font-weight:700;margin-top:8px}
+  .badge{display:inline-block;margin-top:10px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:var(--radius-pill);background:#2E3B73;color:#C9D2EE}
+  .badge.gold{background:var(--accent-bright);color:var(--accent-ink)}
+  .badge.short{background:#5A2B33;color:#F3B8B8}
+  .note{margin-top:16px;background:var(--hero-field);border:1px dashed var(--hero-line);border-radius:var(--radius-sm);padding:12px 14px;font-size:13.5px;color:#B9C1DC}
+  .note b{color:var(--accent-bright)}
+  .copy-row{margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .copy-feedback{font-size:13.5px;font-weight:700;color:#8FE3C8}
+
+  /* sections */
+  section.block{margin-top:56px}
+  .kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text);margin:0 0 8px}
+  h2.sec{font-family:var(--font-serif);font-weight:400;font-size:clamp(27px,4vw,36px);margin:0 0 10px;letter-spacing:-.01em}
+  .sec-lede{color:var(--muted);max-width:64ch;margin:0 0 22px;font-size:15.5px}
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:820px){.cards3{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm)}
+  .card h3{margin:0 0 8px;font-size:16.5px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .card .num,.nap-card .num{font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--accent-text);display:block;margin-bottom:10px}
+  .nap-card .num.rose{color:var(--rose)}
+
+  /* cycle visual */
+  .cycle-card{margin-bottom:14px}
+  .cyclebar{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:6px 0 12px;font-size:12px;font-weight:700;color:#fff;text-align:center}
+  .cyclebar div{padding:12px 4px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+
+  /* table */
+  .tablewrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:13px 16px;text-align:left}
+  th{background:var(--card-2);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  tr+tr td{border-top:1px solid var(--line)}
+  td.strong{font-weight:700}
+  tr.hl td{background:var(--accent-soft)}
+  @media(max-width:560px){th:nth-child(3),td:nth-child(3){display:none}}
+
+  /* nap */
+  .nap-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:820px){.nap-grid3{grid-template-columns:1fr}}
+  .nap-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm)}
+  .nap-card .big{font-family:var(--font-serif);font-size:34px;margin:4px 0}
+  .nap-card p{color:var(--muted);margin:0;font-size:14.5px}
+  .nap-out{font-family:var(--font-mono);font-size:20px;font-weight:700;color:var(--teal-text);margin-top:10px}
+  .nap-out.rose{color:var(--rose)}
+  .nap-note{font-size:13px;color:var(--muted);margin-top:10px}
+  .nap-refresh{background:none;border:none;color:var(--teal-text);font-weight:700;cursor:pointer;text-decoration:underline;padding:10px 6px}
+
+  /* GPA tool (teal tint inside the shared dark panel) */
+  .gpa-head{display:grid;grid-template-columns:1fr 110px 140px 44px;gap:8px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#9FC4B4;margin-bottom:8px}
+  @media(max-width:560px){.gpa-head{display:none}}
+  .gpa-row{display:grid;grid-template-columns:1fr 110px 140px 44px;gap:8px;margin-bottom:8px;align-items:center}
+  @media(max-width:560px){.gpa-row{grid-template-columns:1fr 1fr} .gpa-row .rm{grid-column:span 2}}
+  .gpa-row input,.gpa-row select{width:100%;border:1.5px solid #2A4A3E;background:#0C1A16;color:#fff;border-radius:10px;padding:11px 12px;font-size:15px}
+  .gpa-row input:focus,.gpa-row select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);outline:none}
+  .rm{border:1px solid #2A4A3E;background:#0C1A16;border-radius:10px;height:44px;cursor:pointer;font-size:18px;color:#9FC4B4}
+  .result-strip{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#123B34;border:1px solid #2A4A3E;border-radius:14px;padding:18px;margin-top:16px}
+  .result-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8FE3C8}
+  .result-big{font-family:var(--font-serif);font-size:52px;line-height:1;color:var(--accent-bright)}
+  .result-summary{font-size:14.5px;max-width:36ch}
+  .result-detail{color:#B9CFC6}
+  .result-credits{font-family:var(--font-mono);font-weight:700}
+  .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  @media(max-width:720px){.mini-grid{grid-template-columns:1fr}}
+  .panel-card{border:1px solid #2A4A3E;border-radius:14px;padding:16px;background:rgba(0,0,0,.18)}
+  .panel-card h3{margin:0 0 10px;font-size:16px}
+  .panel-card p{color:#B9CFC6;font-size:14.5px;margin:0}
+  .mini-label{font-size:13px;font-weight:700;display:block}
+  .mini-label .input-dark{margin-top:4px;font-size:15px;padding:11px 12px}
+  .mini-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .mini-stack{margin-top:8px}
+  .target-out{margin:12px 0 0;font-weight:700;color:#8FE3C8}
+
+  /* coffee tool (brown tint inside the shared dark panel) */
+  .preset-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .preset{border:1.5px solid #4A3520;background:#17100A;color:#EAD9BE;border-radius:var(--radius-pill);padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
+  .preset:hover{border-color:var(--accent)}
+  .preset[aria-pressed="true"]{background:var(--accent-bright);color:var(--accent-ink);border-color:var(--accent-bright)}
+  .coffee-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.coffee-cols{grid-template-columns:1fr}}
+  .coffee-ratio{margin-top:14px}
+  .coffee-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
+  @media(max-width:720px){.coffee-grid{grid-template-columns:1fr}}
+  .coffee-out{background:#17100A;border:1px solid #4A3520;border-radius:14px;padding:16px}
+  .coffee-out b{font-family:var(--font-mono);font-size:22px;display:block;color:var(--accent-bright)}
+  .coffee-out b.plain{font-size:16px;font-family:var(--font-sans)}
+  .coffee-out span{font-size:13px;color:#C9A87A}
+  .coffee-out .out-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#D8B99A;display:block;margin-bottom:4px}
+
+  /* guides + FAQ */
+  .article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow-sm)}
+  .article summary{list-style:none;cursor:pointer;padding:20px 22px;display:flex;gap:16px;align-items:flex-start;min-height:44px}
+  .article summary::-webkit-details-marker{display:none}
+  .article .meta{font-size:12px;font-weight:700;color:var(--accent-text);letter-spacing:.08em;text-transform:uppercase}
+  .article h3{margin:4px 0 6px;font-size:19px;font-family:var(--font-serif);font-weight:400}
+  .article summary p{margin:0;color:var(--muted);font-size:14px}
+  .article .chev{margin-left:auto;font-size:20px;color:var(--muted);flex:none;transition:transform .2s}
+  .article[open] .chev{transform:rotate(45deg)}
+  .article .body{padding:0 22px 22px;color:var(--muted);font-size:15px;max-width:72ch}
+  .article .body p{margin:0 0 12px}
+  .article .body strong{color:var(--ink)}
+  .article .body ul{margin:0 0 12px;padding-left:20px}
+  .article .body li{margin-bottom:6px}
+  .faq{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+  .faq summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;font-size:15.5px;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq .a{padding:0 18px 16px;color:var(--muted);font-size:14.5px;max-width:70ch}
+
+  /* suggestion box — one layout on every page */
+  .toolbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-sm)}
+  .suggest-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.suggest-form{grid-template-columns:1fr}}
+  .suggest-form .full{grid-column:1/-1}
+  .suggest-form label{font-size:13px;font-weight:700;display:block}
+  .suggest-form .optional{color:var(--muted);font-weight:600}
+  .suggest-form select,.suggest-form input,.suggest-form textarea{width:100%;margin-top:6px;border:1.5px solid var(--line);background:var(--card-2);color:var(--ink);border-radius:10px;padding:11px 12px;font-size:15px}
+  .suggest-form textarea{min-height:120px;resize:vertical}
+  .suggest-form select:focus,.suggest-form input:focus,.suggest-form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);outline:none}
+  .suggest-thanks{display:none;background:var(--teal-soft);border-radius:12px;padding:14px 16px;font-size:14.5px}
+  .suggest-thanks.show{display:block}
+  .suggest-note{color:var(--muted);font-size:14.5px;margin:16px 0 0}
+
+  /* playbook */
+  .playbook{background:var(--card-2);border:1.5px dashed var(--line);border-radius:var(--radius);padding:24px}
+  .playbook h3{margin:0 0 6px;font-size:17px}
+  .playbook h3.spaced{margin-top:18px}
+  .playbook p,.playbook li{color:var(--muted);font-size:14.5px}
+  .playbook .tight{margin:4px 0 6px}
+  .playbook ul{padding-left:20px;margin:8px 0}
+  .pb-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:720px){.pb-grid{grid-template-columns:1fr}}
+
+  /* footer — three spans, same on every page */
+  .site-footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .site-footer a{color:var(--accent-text);font-weight:600}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .article .chev{transition:none}
+  }
+  @media print{
+    .site-header nav{display:none}
+    body{background:#fff}
+    .card,.toolbox,.calc{box-shadow:none}
+  }
+</style>
 </head>
 <body>
 
-<!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
     <nav class="site-nav" aria-label="Sections">
-      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
-      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
-      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
-      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="#calculator">Sleep</a>
+      <a href="#gpa">GPA</a>
+      <a href="#coffee">Coffee</a>
       <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="https://thaneblackgnoll.github.io/tile.html">Tile Calculator</a>
+      <a href="#nap">Nap timer</a>
+      <a href="#guides">Guides</a>
       <a href="#faq">FAQ</a>
       <a href="#suggest">Suggest</a>
     </nav>
   </div>
 </header>
 
-<div class="wrap">
+<div class="wrap" id="top">
 
-  <div class="mms-search" role="search">
-    <label for="mmsSearch">Find a calculator</label>
-    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
-    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
-  </div>
-
-  <!-- ================= HERO ================= -->
+  <!-- HERO -->
   <div class="hero">
     <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
-    <h1>Every calculator, <em>in one place</em></h1>
-    <p class="lede">All 115 free calculators on this site — mortgage, BMI, calorie, loan, tax, age, paint and more — listed below so you can find the one you need in seconds. Pick a tool, type in your numbers, and get the answer instantly.</p>
-    <div class="trust"><span>115 calculators</span><span>No sign-up, no downloads</span><span>100% free, forever</span></div>
+    <h1>Wake up <em>clear,</em> not groggy.</h1>
+    <p class="lede">It’s not just how long you sleep — it’s <strong>when you wake up inside the cycle</strong>. This calculator works backwards (or forwards) in 90-minute sleep cycles so your alarm lands in light sleep, when waking feels easy.</p>
+    <div class="trust"><span>Adjustable cycle length</span><span>Age-based recommendations</span><span>100% free, forever</span></div>
+    <div class="hub" aria-label="All calculators">
+      <a href="#calculator"><span class="tag">01 · Sleep</span><strong>Sleep Cycle Calculator</strong><span class="desc">Bedtimes &amp; wake times in full cycles, tuned to your age and cycle length.</span><em>Use the flagship tool</em></a>
+      <a href="#gpa"><span class="tag">02 · Grades</span><strong>GPA Calculator</strong><span class="desc">Weighted GPA from your courses &amp; credits, plus what you need for your target GPA.</span><em>Calculate my GPA</em></a>
+      <a href="#coffee"><span class="tag">03 · Coffee</span><strong>Coffee Ratio Calculator</strong><span class="desc">Perfect coffee-to-water ratio for pour over, French press, espresso &amp; more.</span><em>Brew better coffee</em></a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html"><span class="tag">04 · Driveway</span><strong>Asphalt Calculator</strong><span class="desc">Work out how many tons of asphalt, the cost and truckloads for a driveway or lot.</span><em>Estimate my asphalt</em></a>
+      <a href="https://thaneblackgnoll.github.io/tile.html"><span class="tag">05 · Flooring</span><strong>Tile Calculator</strong><span class="desc">Work out how many tiles, boxes, grout and thinset you need for a room.</span><em>Estimate my tile</em></a>
+    </div>
   </div>
 
-<!-- ================= FEATURED TOOLS ================= -->
-  <section class="block" id="featured">
-    <p class="kicker">Featured tools</p>
-    <h2 class="sec">The tools people use most</h2>
-    <p class="sec-lede">Our original four calculators — the ones this site started with.</p>
-    <div class="hub">
-      <a href="#calculator"><strong>Sleep Cycle Calculator</strong><span>Best bedtimes from 90-minute sleep cycles, for any wake-up time.</span></a>
-      <a href="#gpa"><strong>GPA Calculator</strong><span>Your grade point average from courses, credits and grades.</span></a>
-      <a href="#coffee"><strong>Coffee Ratio Calculator</strong><span>30 g of coffee to 480 ml of water — the 1:16 brew ratio, scaled to any cup.</span></a>
-      <a href="asphalt.html"><strong>Asphalt Calculator</strong><span>Tons, cost and bags of asphalt for a driveway, path or slab.</span></a>
-    </div>
-  </section>
+  <!-- CALCULATOR -->
+  <div class="calc" id="calculator">
+    <h2>Sleep Cycle Calculator</h2>
+    <p class="sub">Pick a direction, set your time, and get four options — from a short 3-cycle night to a full 6-cycle recovery sleep. The gold cards are the sweet spot for most adults.</p>
 
-  <!-- ================= DIRECTORY ================= -->
-  <section class="block" id="directory">
-    <p class="kicker">Browse all calculators</p>
-    <h2 class="sec">Every calculator on the site</h2>
-    <p class="sec-lede">111 calculators, grouped by topic. Use the search box above to filter the list, or scroll to your category.</p>
-    <p id="calcDirectoryEmpty" hidden>No calculator matches that search — try “mortgage”, “BMI” or “paint”.</p>
-    <div id="calcDirectory">
-      <section data-category-group>
-        <h2>Finance &amp; money</h2>
-        <div class="hub">
-      <a href="mortgage-calculator.html" data-search-name="Mortgage calculator Finance &amp; money mortgage"><strong>Mortgage calculator</strong><span>Monthly mortgage payment (principal + interest, plus tax/insurance/PMI) and total interest.</span></a>
-      <a href="compound-interest-calculator.html" data-search-name="Compound interest calculator Finance &amp; money compound interest"><strong>Compound interest calculator</strong><span>Growth of a deposit plus regular contributions with compounding.</span></a>
-      <a href="loan-calculator.html" data-search-name="Loan calculator Finance &amp; money loan"><strong>Loan calculator</strong><span>Monthly payment and total interest on a fixed-rate loan.</span></a>
-      <a href="income-tax-calculator.html" data-search-name="Income tax calculator Finance &amp; money income tax"><strong>Income tax calculator</strong><span>Income tax owed on a year of earnings (federal/state).</span></a>
-      <a href="retirement-calculator.html" data-search-name="Retirement calculator Finance &amp; money retirement"><strong>Retirement calculator</strong><span>Savings/401(k)/IRA value at retirement and monthly income it supports.</span></a>
-      <a href="auto-loan-calculator.html" data-search-name="Auto loan calculator Finance &amp; money auto loan"><strong>Auto loan calculator</strong><span>Monthly car payment with price, down payment, trade-in, tax and APR.</span></a>
-      <a href="paycheck-calculator.html" data-search-name="Paycheck calculator Finance &amp; money paycheck"><strong>Paycheck calculator</strong><span>Take-home pay per paycheck after federal/state tax and deductions.</span></a>
-      <a href="salary-calculator.html" data-search-name="Salary calculator Finance &amp; money salary"><strong>Salary calculator</strong><span>Pay converted between hourly, weekly, monthly and annual.</span></a>
-      <a href="currency-converter.html" data-search-name="Currency converter Finance &amp; money currency"><strong>Currency converter</strong><span>One currency amount converted to another.</span></a>
-      <a href="investment-calculator.html" data-search-name="Investment calculator Finance &amp; money investment"><strong>Investment calculator</strong><span>Future value of a lump sum plus contributions at an assumed return.</span></a>
-      <a href="car-payment-calculator.html" data-search-name="Car payment calculator Finance &amp; money car payment"><strong>Car payment calculator</strong><span>Monthly car payment and total cost (variant of auto-loan query).</span></a>
-      <a href="sip-calculator.html" data-search-name="SIP calculator Finance &amp; money sip"><strong>SIP calculator</strong><span>Future value of a monthly mutual-fund SIP (systematic investment plan).</span></a>
-      <a href="emi-calculator.html" data-search-name="EMI calculator Finance &amp; money emi"><strong>EMI calculator</strong><span>Equated monthly instalment on a loan (India/UK term for loan payment).</span></a>
-      <a href="inflation-calculator.html" data-search-name="Inflation calculator Finance &amp; money inflation"><strong>Inflation calculator</strong><span>What a past amount is worth today (CPI), or future purchasing power.</span></a>
-      <a href="discount-calculator.html" data-search-name="Discount calculator Finance &amp; money discount"><strong>Discount calculator</strong><span>Sale price and savings after a % (or stacked) discount.</span></a>
-      <a href="sales-tax-calculator.html" data-search-name="Sales tax calculator Finance &amp; money sales tax"><strong>Sales tax calculator</strong><span>Tax added to (or extracted from) a price at a given rate.</span></a>
-      <a href="amortization-calculator.html" data-search-name="Amortization calculator Finance &amp; money amortization"><strong>Amortization calculator</strong><span>Month-by-month loan schedule: principal, interest, balance.</span></a>
-      <a href="401k-calculator.html" data-search-name="401(k) calculator Finance &amp; money 401(k)"><strong>401(k) calculator</strong><span>401(k) balance at retirement with contributions and employer match.</span></a>
-      <a href="savings-calculator.html" data-search-name="Savings calculator Finance &amp; money savings"><strong>Savings calculator</strong><span>Savings growth with deposits, or monthly amount to reach a goal.</span></a>
-      <a href="mortgage-affordability-calculator.html" data-search-name="Mortgage affordability calculator Finance &amp; money mortgage affordability"><strong>Mortgage affordability calculator</strong><span>Maximum house price / loan affordable from income, debts and down payment.</span></a>
-      <a href="refinance-calculator.html" data-search-name="Refinance calculator Finance &amp; money refinance"><strong>Refinance calculator</strong><span>New mortgage payment, monthly saving and break-even month on a refinance.</span></a>
-      <a href="rent-vs-buy-calculator.html" data-search-name="Rent vs buy calculator Finance &amp; money rent vs buy"><strong>Rent vs buy calculator</strong><span>Whether renting or buying costs less over a holding period, and break-even year.</span></a>
-      <a href="debt-payoff-calculator.html" data-search-name="Debt payoff calculator Finance &amp; money debt payoff"><strong>Debt payoff calculator</strong><span>Time and interest to clear debts under snowball/avalanche plans.</span></a>
-      <a href="student-loan-calculator.html" data-search-name="Student loan calculator Finance &amp; money student loan"><strong>Student loan calculator</strong><span>Monthly student-loan payment and total interest.</span></a>
-      <a href="credit-card-payoff-calculator.html" data-search-name="Credit card payoff calculator Finance &amp; money credit card payoff"><strong>Credit card payoff calculator</strong><span>Time/interest to pay off a card balance at a given monthly payment.</span></a>
-      <a href="apr-calculator.html" data-search-name="APR calculator Finance &amp; money apr"><strong>APR calculator</strong><span>Annual percentage rate from loan amount, fees and term.</span></a>
-      <a href="budget-calculator.html" data-search-name="Budget calculator Finance &amp; money budget"><strong>Budget calculator</strong><span>Monthly budget by category (e.g. 50/30/20) and cash left over.</span></a>
-      <a href="roth-ira-calculator.html" data-search-name="Roth IRA calculator Finance &amp; money roth ira"><strong>Roth IRA calculator</strong><span>Roth IRA growth vs taxable/traditional IRA, with contribution limits.</span></a>
-      <a href="roi-calculator.html" data-search-name="ROI calculator Finance &amp; money roi"><strong>ROI calculator</strong><span>Return on investment, annualised ROI and CAGR.</span></a>
-      <a href="simple-interest-calculator.html" data-search-name="Simple interest calculator Finance &amp; money simple interest"><strong>Simple interest calculator</strong><span>Interest on principal at a flat rate (P×R×T).</span></a>
-      <a href="down-payment-calculator.html" data-search-name="Down payment calculator Finance &amp; money down payment"><strong>Down payment calculator</strong><span>Down-payment amount and remaining loan from home price and %.</span></a>
-      <a href="property-tax-calculator.html" data-search-name="Property tax calculator Finance &amp; money property tax"><strong>Property tax calculator</strong><span>Annual/monthly property tax from home value and tax rate.</span></a>
-      <a href="closing-cost-calculator.html" data-search-name="Closing cost calculator Finance &amp; money closing cost"><strong>Closing cost calculator</strong><span>Home-buying closing costs from price and cost %.</span></a>
-      <a href="net-worth-calculator.html" data-search-name="Net worth calculator Finance &amp; money net worth"><strong>Net worth calculator</strong><span>Assets minus liabilities.</span></a>
-      <a href="hourly-to-salary-calculator.html" data-search-name="Hourly to salary calculator Finance &amp; money hourly to salary"><strong>Hourly to salary calculator</strong><span>Annual/monthly pay from an hourly wage (and reverse).</span></a>
-      <a href="vat-calculator.html" data-search-name="VAT calculator Finance &amp; money vat"><strong>VAT calculator</strong><span>VAT added to or removed from a price at a given rate.</span></a>
-      <a href="gst-calculator.html" data-search-name="GST calculator Finance &amp; money gst"><strong>GST calculator</strong><span>Goods-and-services tax added/removed (India/Australia/UK term).</span></a>
-      <a href="mortgage-payoff-calculator.html" data-search-name="Mortgage payoff calculator Finance &amp; money mortgage payoff"><strong>Mortgage payoff calculator</strong><span>Interest/time saved by extra mortgage payments.</span></a>
-        </div>
-      </section>
-      <section data-category-group>
-        <h2>Health &amp; fitness</h2>
-        <div class="hub">
-      <a href="bmi-calculator.html" data-search-name="BMI calculator Health &amp; fitness bmi"><strong>BMI calculator</strong><span>Body mass index from height and weight, with weight category and healthy range.</span></a>
-      <a href="calorie-calculator.html" data-search-name="Calorie calculator Health &amp; fitness calorie"><strong>Calorie calculator</strong><span>Daily calories needed (BMR/TDEE) for maintenance, loss or gain.</span></a>
-      <a href="ovulation-calculator.html" data-search-name="Ovulation calculator Health &amp; fitness ovulation"><strong>Ovulation calculator</strong><span>Ovulation date and fertile window from last period / cycle length.</span></a>
-      <a href="pregnancy-calculator.html" data-search-name="Pregnancy calculator Health &amp; fitness pregnancy"><strong>Pregnancy calculator</strong><span>Due date and how far along a pregnancy is, from last period/conception.</span></a>
-      <a href="tdee-calculator.html" data-search-name="TDEE calculator Health &amp; fitness tdee"><strong>TDEE calculator</strong><span>Total daily energy expenditure from BMR × activity level.</span></a>
-      <a href="bmr-calculator.html" data-search-name="BMR calculator Health &amp; fitness bmr"><strong>BMR calculator</strong><span>Calories burned at rest (Mifflin-St Jeor / Harris-Benedict).</span></a>
-      <a href="body-fat-calculator.html" data-search-name="Body fat calculator Health &amp; fitness body fat"><strong>Body fat calculator</strong><span>Body-fat % from tape measurements (U.S. Navy method).</span></a>
-      <a href="macro-calculator.html" data-search-name="Macro calculator Health &amp; fitness macro"><strong>Macro calculator</strong><span>Daily protein, carb and fat grams from a calorie target.</span></a>
-      <a href="ideal-weight-calculator.html" data-search-name="Ideal weight calculator Health &amp; fitness ideal weight"><strong>Ideal weight calculator</strong><span>Ideal/reference weight from height and sex (Devine/Hamwi).</span></a>
-      <a href="water-intake-calculator.html" data-search-name="Water intake calculator Health &amp; fitness water intake"><strong>Water intake calculator</strong><span>Daily water to drink from weight, activity and climate.</span></a>
-      <a href="protein-intake-calculator.html" data-search-name="Protein intake calculator Health &amp; fitness protein intake"><strong>Protein intake calculator</strong><span>Daily protein needs from weight and goal.</span></a>
-      <a href="weight-loss-calculator.html" data-search-name="Weight loss calculator Health &amp; fitness weight loss"><strong>Weight loss calculator</strong><span>Timeline to a target weight from a daily calorie deficit.</span></a>
-      <a href="calorie-deficit-calculator.html" data-search-name="Calorie deficit calculator Health &amp; fitness calorie deficit"><strong>Calorie deficit calculator</strong><span>Daily calorie target for weight loss at a chosen pace.</span></a>
-      <a href="target-heart-rate-calculator.html" data-search-name="Target heart rate calculator Health &amp; fitness target heart rate"><strong>Target heart rate calculator</strong><span>Max heart rate and training zones (fat-burn, cardio, peak).</span></a>
-      <a href="running-pace-calculator.html" data-search-name="Running pace calculator Health &amp; fitness running pace"><strong>Running pace calculator</strong><span>Pace per km/mile, speed and finish time from distance and time.</span></a>
-      <a href="one-rep-max-calculator.html" data-search-name="One-rep max calculator Health &amp; fitness one-rep max"><strong>One-rep max calculator</strong><span>Heaviest single lift estimated from a sub-maximal set.</span></a>
-      <a href="blood-alcohol-calculator.html" data-search-name="Blood alcohol calculator (BAC) Health &amp; fitness blood alcohol  (bac)"><strong>Blood alcohol calculator (BAC)</strong><span>Estimated blood alcohol content from drinks, weight, sex and time.</span></a>
-      <a href="period-calculator.html" data-search-name="Period calculator Health &amp; fitness period"><strong>Period calculator</strong><span>Next period dates, cycle day and fertile window.</span></a>
-      <a href="calories-burned-calculator.html" data-search-name="Calories burned calculator Health &amp; fitness calories burned"><strong>Calories burned calculator</strong><span>Calories burned by activity, weight and duration.</span></a>
-      <a href="conception-calculator.html" data-search-name="Conception calculator Health &amp; fitness conception"><strong>Conception calculator</strong><span>Likely conception date from due date or last period.</span></a>
-      <a href="pregnancy-weight-gain-calculator.html" data-search-name="Pregnancy weight gain calculator Health &amp; fitness pregnancy weight gain"><strong>Pregnancy weight gain calculator</strong><span>Recommended weight gain by pre-pregnancy BMI and week.</span></a>
-        </div>
-      </section>
-      <section data-category-group>
-        <h2>Math</h2>
-        <div class="hub">
-      <a href="ratio-calculator.html" data-search-name="Ratio calculator Math ratio"><strong>Ratio calculator</strong><span>Missing term in a proportion A:B = C:D.</span></a>
-      <a href="scientific-calculator.html" data-search-name="Scientific calculator Math scientific"><strong>Scientific calculator</strong><span>Trig, logs, powers, roots and other scientific functions.</span></a>
-      <a href="percentage-calculator.html" data-search-name="Percentage calculator Math percentage"><strong>Percentage calculator</strong><span>X% of a number, what % one number is of another, % change.</span></a>
-      <a href="random-number-generator.html" data-search-name="Random number generator Math random number generator"><strong>Random number generator</strong><span>A random number (or set) in a chosen range.</span></a>
-      <a href="fraction-calculator.html" data-search-name="Fraction calculator Math fraction"><strong>Fraction calculator</strong><span>Add, subtract, multiply and divide fractions, simplified.</span></a>
-      <a href="volume-calculator.html" data-search-name="Volume calculator Math volume"><strong>Volume calculator</strong><span>Volume of boxes, cylinders, spheres and other shapes.</span></a>
-      <a href="area-calculator.html" data-search-name="Area calculator Math area"><strong>Area calculator</strong><span>Area of rectangles, circles, triangles and other shapes.</span></a>
-      <a href="standard-deviation-calculator.html" data-search-name="Standard deviation calculator Math standard deviation"><strong>Standard deviation calculator</strong><span>Sample/population standard deviation and variance of a data set.</span></a>
-      <a href="average-calculator.html" data-search-name="Average calculator Math average"><strong>Average calculator</strong><span>Mean, median, mode and range of a list of numbers.</span></a>
-      <a href="slope-calculator.html" data-search-name="Slope calculator Math slope"><strong>Slope calculator</strong><span>Slope, line equation and angle from two points.</span></a>
-      <a href="square-root-calculator.html" data-search-name="Square root calculator Math square root"><strong>Square root calculator</strong><span>Square root of a number.</span></a>
-      <a href="exponent-calculator.html" data-search-name="Exponent calculator Math exponent"><strong>Exponent calculator</strong><span>Powers (x^y) and exponential growth.</span></a>
-      <a href="log-calculator.html" data-search-name="Log calculator (logarithm) Math log  (logarithm)"><strong>Log calculator (logarithm)</strong><span>Logarithms (base 10, natural, any base).</span></a>
-      <a href="pythagorean-theorem-calculator.html" data-search-name="Pythagorean theorem calculator Math pythagorean theorem"><strong>Pythagorean theorem calculator</strong><span>Missing side of a right triangle (a²+b²=c²).</span></a>
-      <a href="triangle-calculator.html" data-search-name="Triangle calculator Math triangle"><strong>Triangle calculator</strong><span>Sides, angles and area of a triangle from partial data.</span></a>
-      <a href="quadratic-formula-calculator.html" data-search-name="Quadratic formula calculator Math quadratic formula"><strong>Quadratic formula calculator</strong><span>Roots of ax²+bx+c=0.</span></a>
-      <a href="decimal-to-fraction-calculator.html" data-search-name="Decimal to fraction calculator Math decimal to fraction"><strong>Decimal to fraction calculator</strong><span>A decimal converted to a simplified fraction.</span></a>
-      <a href="fraction-to-decimal-calculator.html" data-search-name="Fraction to decimal calculator Math fraction to decimal"><strong>Fraction to decimal calculator</strong><span>A fraction converted to a decimal.</span></a>
-      <a href="percentage-change-calculator.html" data-search-name="Percentage increase/decrease calculator Math percentage increase/decrease"><strong>Percentage increase/decrease calculator</strong><span>% change between two values, or a value raised/lowered by a %.</span></a>
-        </div>
-      </section>
-      <section data-category-group>
-        <h2>Construction &amp; home</h2>
-        <div class="hub">
-      <a href="concrete-calculator.html" data-search-name="Concrete calculator Construction &amp; home concrete"><strong>Concrete calculator</strong><span>Concrete volume (and bags) for a slab, footing or column.</span></a>
-      <a href="square-footage-calculator.html" data-search-name="Square footage calculator Construction &amp; home square footage"><strong>Square footage calculator</strong><span>Floor/room area in square feet from length × width.</span></a>
-      <a href="paint-calculator.html" data-search-name="Paint calculator Construction &amp; home paint"><strong>Paint calculator</strong><span>Paint (gallons/litres and cans) for a room from area and coats.</span></a>
-      <a href="tile-calculator.html" data-search-name="Tile calculator Construction &amp; home tile"><strong>Tile calculator</strong><span>Tiles/boxes needed for a floor or wall, with waste.</span></a>
-      <a href="flooring-calculator.html" data-search-name="Flooring calculator Construction &amp; home flooring"><strong>Flooring calculator</strong><span>Flooring boxes/area for laminate, vinyl or wood.</span></a>
-      <a href="drywall-calculator.html" data-search-name="Drywall calculator Construction &amp; home drywall"><strong>Drywall calculator</strong><span>Drywall sheets (and screws/mud) for walls/ceilings.</span></a>
-      <a href="gravel-calculator.html" data-search-name="Gravel calculator Construction &amp; home gravel"><strong>Gravel calculator</strong><span>Gravel volume/weight for a driveway, path or bed.</span></a>
-      <a href="mulch-calculator.html" data-search-name="Mulch calculator Construction &amp; home mulch"><strong>Mulch calculator</strong><span>Mulch volume/bags for a bed from area and depth.</span></a>
-      <a href="brick-calculator.html" data-search-name="Brick calculator Construction &amp; home brick"><strong>Brick calculator</strong><span>Bricks (and mortar) needed for a wall.</span></a>
-        </div>
-      </section>
-      <section data-category-group>
-        <h2>Time &amp; date</h2>
-        <div class="hub">
-      <a href="age-calculator.html" data-search-name="Age calculator Time &amp; date age"><strong>Age calculator</strong><span>Exact age in years, months and days from a date of birth.</span></a>
-      <a href="date-calculator.html" data-search-name="Date calculator Time &amp; date date"><strong>Date calculator</strong><span>Add/subtract days, weeks, months or years from a date.</span></a>
-      <a href="hours-calculator.html" data-search-name="Hours calculator / time calculator Time &amp; date hours  / time"><strong>Hours calculator / time calculator</strong><span>Add/subtract hours, minutes and seconds; time between two times.</span></a>
-      <a href="days-between-dates-calculator.html" data-search-name="Days between dates calculator Time &amp; date days between dates"><strong>Days between dates calculator</strong><span>Exact days/weeks/months between two dates.</span></a>
-      <a href="business-days-calculator.html" data-search-name="Business days calculator Time &amp; date business days"><strong>Business days calculator</strong><span>Working days between dates, excluding weekends/holidays.</span></a>
-      <a href="time-card-calculator.html" data-search-name="Time card calculator Time &amp; date time card"><strong>Time card calculator</strong><span>Weekly work hours, overtime and gross pay from clock-in/out times.</span></a>
-        </div>
-      </section>
-      <section data-category-group>
-        <h2>Education</h2>
-        <div class="hub">
-      <a href="final-grade-calculator.html" data-search-name="Final grade calculator Education final grade"><strong>Final grade calculator</strong><span>Score needed on a final exam to reach a target course grade.</span></a>
-      <a href="test-grade-calculator.html" data-search-name="Test grade calculator Education test grade"><strong>Test grade calculator</strong><span>Test score as a % / letter grade from points earned and total.</span></a>
-        </div>
-      </section>
-      <section data-category-group>
-        <h2>Food &amp; cooking</h2>
-        <div class="hub">
-      <a href="recipe-scaler.html" data-search-name="Recipe scaler Food &amp; cooking recipe scaler"><strong>Recipe scaler</strong><span>Every ingredient rescaled to a new serving count.</span></a>
-      <a href="air-fryer-conversion-calculator.html" data-search-name="Air fryer conversion calculator Food &amp; cooking air fryer conversion"><strong>Air fryer conversion calculator</strong><span>Oven temperature/time converted to air-fryer settings.</span></a>
-      <a href="cooking-unit-converter.html" data-search-name="Cooking unit converter (cups to grams) Food &amp; cooking cooking unit  (cups to grams)"><strong>Cooking unit converter (cups to grams)</strong><span>Cups/tablespoons to grams/ounces for a chosen ingredient.</span></a>
-        </div>
-      </section>
-      <section data-category-group>
-        <h2>Everyday &amp; conversion</h2>
-        <div class="hub">
-      <a href="tip-calculator.html" data-search-name="Tip calculator Everyday &amp; conversion tip"><strong>Tip calculator</strong><span>Tip amount, total bill and each person&#x27;s share.</span></a>
-      <a href="kg-to-lbs-converter.html" data-search-name="Kg to lbs converter Everyday &amp; conversion kg to lbs"><strong>Kg to lbs converter</strong><span>Kilograms converted to pounds (and reverse).</span></a>
-      <a href="celsius-to-fahrenheit-converter.html" data-search-name="Celsius to Fahrenheit converter Everyday &amp; conversion celsius to fahrenheit"><strong>Celsius to Fahrenheit converter</strong><span>Temperature converted between °C and °F.</span></a>
-      <a href="unit-converter.html" data-search-name="Unit converter (general) Everyday &amp; conversion unit  (general)"><strong>Unit converter (general)</strong><span>Length, weight, volume and other units converted.</span></a>
-      <a href="cm-to-inches-converter.html" data-search-name="Cm to inches converter Everyday &amp; conversion cm to inches"><strong>Cm to inches converter</strong><span>Centimetres converted to inches.</span></a>
-      <a href="pounds-to-kilograms-converter.html" data-search-name="Pounds to kilograms converter Everyday &amp; conversion pounds to kilograms"><strong>Pounds to kilograms converter</strong><span>Pounds converted to kilograms.</span></a>
-      <a href="meters-to-feet-converter.html" data-search-name="Meters to feet converter Everyday &amp; conversion meters to feet"><strong>Meters to feet converter</strong><span>Metres converted to feet.</span></a>
-      <a href="fahrenheit-to-celsius-converter.html" data-search-name="Fahrenheit to Celsius converter Everyday &amp; conversion fahrenheit to celsius"><strong>Fahrenheit to Celsius converter</strong><span>Temperature converted from °F to °C.</span></a>
-      <a href="fuel-cost-calculator.html" data-search-name="Fuel cost calculator Everyday &amp; conversion fuel cost"><strong>Fuel cost calculator</strong><span>Trip/monthly fuel cost from distance, MPG and fuel price.</span></a>
-      <a href="tire-size-calculator.html" data-search-name="Tire size calculator Everyday &amp; conversion tire size"><strong>Tire size calculator</strong><span>Diameter, circumference, revs/mile and speedometer error from a tyre code.</span></a>
-      <a href="bra-size-calculator.html" data-search-name="Bra size calculator Everyday &amp; conversion bra size"><strong>Bra size calculator</strong><span>Band and cup size from underbust and bust measurements.</span></a>
-      <a href="ring-size-calculator.html" data-search-name="Ring size calculator Everyday &amp; conversion ring size"><strong>Ring size calculator</strong><span>Ring size (US/UK/EU) from finger circumference or diameter.</span></a>
-      <a href="speed-calculator.html" data-search-name="Speed calculator Everyday &amp; conversion speed"><strong>Speed calculator</strong><span>Speed, distance or time from the other two values.</span></a>
-        </div>
-      </section>
+    <div class="seg" role="group" aria-label="Calculation mode">
+      <button id="modeWake" aria-pressed="true">I need to wake up at…</button>
+      <button id="modeBed" aria-pressed="false">I’m going to bed at…</button>
     </div>
-  </section>
 
-  <!-- ================= CONTENT SECTIONS ================= -->
-  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
-       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
-       example, and an FAQ — that prose is what keeps a tool page from being
-       judged "thin content" by AdSense/Google. -->
+    <div class="controls">
+      <div>
+        <label class="flabel" for="timeInput" id="timeLabel">Wake-up time</label>
+        <input class="input-dark input-mono" type="time" id="timeInput" value="06:30" />
+      </div>
+      <div>
+        <label class="flabel" for="fallRange">Time to fall asleep</label>
+        <div class="slider-row">
+          <input type="range" id="fallRange" min="0" max="45" step="5" value="15" />
+          <span class="slider-val" id="fallVal">15 min</span>
+        </div>
+      </div>
+      <button class="btn" id="calcBtn">Calculate</button>
+    </div>
+
+    <div class="controls-extra">
+      <div>
+        <label class="flabel" for="cycleRange">Your cycle length — new</label>
+        <div class="slider-row">
+          <input type="range" id="cycleRange" min="80" max="110" step="5" value="90" />
+          <span class="slider-val" id="cycleVal">90 min</span>
+        </div>
+        <p class="hint">Cycles average 90 min but range 80–110. If 7½h never feels right, try 80 or 100 for a week.</p>
+      </div>
+      <div>
+        <label class="flabel" for="ageSelect">Who is this for? — age-based pick</label>
+        <select id="ageSelect" class="input-dark">
+          <option value="adult" selected>Adult (18–64) — needs 7–9 hours</option>
+          <option value="teen">Teenager (13–18) — needs 8–10 hours</option>
+          <option value="child">Child (6–12) — needs 9–12 hours</option>
+          <option value="older">Older adult (65+) — needs 7–8 hours</option>
+          <option value="all">Show all — no age filter</option>
+        </select>
+        <p class="hint" id="ageHint">Gold = best for adults: 5–6 cycles.</p>
+      </div>
+    </div>
+
+    <div class="quickrow">
+      <button class="btn ghost" id="sleepNowBtn">Going to sleep now — when should I wake?</button>
+      <button class="btn ghost" id="wakeNowBtn">Waking soon — when should I have slept?</button>
+    </div>
+
+    <div class="results" id="results" aria-live="polite">
+      <div class="results-head"><h3 id="resultsTitle">Go to bed at one of these times:</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="copy-row"><button class="btn ghost" id="copyTimesBtn" type="button">Copy my times</button><span class="copy-feedback" id="copyFeedback" aria-live="polite"></span></div>
+      <div class="note" id="resultsNote"></div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
   <section class="block" id="how">
-    <p class="kicker">How it works</p>
-    <h2 class="sec">Find it, use it, done</h2>
-    <p class="sec-lede">Every calculator on this site works the same way: it runs entirely in your browser, so your numbers never leave your device and the answer appears as you type.</p>
+    <p class="kicker">The science</p>
+    <h2 class="sec">How sleep cycles actually work</h2>
+    <p class="sec-lede">You don’t sleep at one steady depth. All night, your brain loops through a roughly 90-minute cycle of stages. Where your alarm catches you in that loop matters more than most people realise.</p>
+
+    <div class="card cycle-card">
+      <span class="num">ONE CYCLE · ≈ 90 MINUTES</span>
+      <div class="cyclebar" role="img" aria-label="A sleep cycle: light sleep, deep sleep, then REM dream sleep">
+        <div style="background:#5B7FBF;flex:2">Light sleep</div>
+        <div style="background:#2E4470;flex:2.4">Deep sleep</div>
+        <div style="background:#7A5FBF;flex:1.4">REM · dreams</div>
+        <div style="background:#5B7FBF;flex:1">Light again</div>
+      </div>
+      <div class="legend">
+        <span><i style="background:#5B7FBF"></i>Light (N1–N2) — easy to wake from</span>
+        <span><i style="background:#2E4470"></i>Deep (N3) — waking here = groggy</span>
+        <span><i style="background:#7A5FBF"></i>REM — dreaming, memory consolidation</span>
+      </div>
+    </div>
+
     <div class="cards3">
-      <div class="card"><span class="num">01</span><h3>Search or browse</h3><p>Type a word in the search box above, or scroll to a category — Finance &amp; money, Health &amp; fitness, Math, Construction &amp; home and more.</p></div>
-      <div class="card"><span class="num">02</span><h3>Enter your numbers</h3><p>Each tool asks only for what it needs — a loan amount, a height and weight, a room size — and updates the answer instantly as you type.</p></div>
-      <div class="card"><span class="num">03</span><h3>Read the worked example</h3><p>Every calculator page shows its formula and a worked example with real numbers, so you can check the answer yourself instead of taking it on trust.</p></div>
+      <div class="card"><span class="num">01</span><h3>Waking mid-cycle hurts</h3><p>An alarm during deep sleep triggers <strong>sleep inertia</strong> — the heavy, disoriented feeling that can linger for 30–60 minutes, even after a long night.</p></div>
+      <div class="card"><span class="num">02</span><h3>7½ hours can beat 8</h3><p>8 hours = 5 cycles <em>plus</em> 30 awkward minutes into a sixth. 7h 30m (exactly 5 cycles) or 9h (6 cycles) ends at a cycle boundary — so it often feels better.</p></div>
+      <div class="card"><span class="num">03</span><h3>Falling asleep takes time</h3><p>The average person needs about 10–20 minutes to drift off. This calculator subtracts that automatically — set the slider to match you.</p></div>
     </div>
   </section>
 
+  <!-- AGE TABLE -->
+  <section class="block" id="ages">
+    <p class="kicker">How much do you need?</p>
+    <h2 class="sec">Recommended sleep by age</h2>
+    <p class="sec-lede">Guidelines from the CDC and National Sleep Foundation, translated into full 90-minute cycles. Aim for a cycle count inside your range — not just an hours number.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Age group</th><th>Recommended</th><th>In full cycles</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Newborns (0–3 mo)</td><td>14–17 hours</td><td>Throughout the day</td></tr>
+          <tr><td class="strong">Infants (4–12 mo)</td><td>12–16 hours</td><td>Incl. naps</td></tr>
+          <tr><td class="strong">Children (6–12 yrs)</td><td>9–12 hours</td><td>6–8 cycles</td></tr>
+          <tr><td class="strong">Teenagers (13–18 yrs)</td><td>8–10 hours</td><td>5–6 cycles</td></tr>
+          <tr class="hl"><td class="strong">Adults (18–64 yrs) (most readers)</td><td>7–9 hours</td><td>5–6 cycles</td></tr>
+          <tr><td class="strong">Older adults (65+)</td><td>7–8 hours</td><td>5 cycles</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- NAP -->
+  <section class="block" id="nap">
+    <p class="kicker">Bonus tool</p>
+    <h2 class="sec">Nap calculator</h2>
+    <p class="sec-lede">Naps follow the same rule: short and light, or one full cycle — nothing in between. If you nap now, here’s when to set the alarm.</p>
+    <div class="nap-grid3">
+      <div class="nap-card">
+        <span class="num">POWER NAP · 20 MIN</span>
+        <div class="big">Quick recharge</div>
+        <p>Stays in light sleep, so you wake sharp with no grogginess. Best before 3pm. Includes ~10 minutes to drift off.</p>
+        <div class="nap-out" id="nap20">Wake at —</div>
+      </div>
+      <div class="nap-card">
+        <span class="num rose">THE DANGER ZONE · 30–60 MIN</span>
+        <div class="big">Wake up groggy</div>
+        <p>This length drops you into deep sleep then yanks you out of it. If you nap now for 30 min, this is the wake time to <strong>avoid</strong> relying on:</p>
+        <div class="nap-out rose" id="nap30">Wake at —</div>
+      </div>
+      <div class="nap-card">
+        <span class="num">FULL CYCLE NAP · 90 MIN</span>
+        <div class="big">Deep reset</div>
+        <p>One complete cycle including deep and REM sleep. Great for shift workers and serious sleep debt. Includes ~10 minutes to drift off.</p>
+        <div class="nap-out" id="nap90">Wake at —</div>
+      </div>
+    </div>
+    <p class="nap-note">Nap times above are calculated from the current time and update when you reload or press a button below. <button id="napRefresh" class="nap-refresh" type="button">Recalculate from now</button></p>
+  </section>
+
+  <!-- GPA CALCULATOR -->
+  <section class="block" id="gpa">
+    <p class="kicker">New tool · For students</p>
+    <h2 class="sec">GPA calculator</h2>
+    <p class="sec-lede">Add your courses, credits and grades — your weighted GPA updates live on the standard 4.0 scale. Then use the target planner below to see exactly what average you need from here.</p>
+    <div class="calc calc-gpa tool-panel">
+      <div class="gpa-head"><span>Course</span><span>Credits</span><span>Grade</span><span></span></div>
+      <div id="gpaRows"></div>
+      <div class="btn-row">
+        <button class="btn teal" id="addCourse">+ Add course</button>
+        <button class="btn ghost" id="resetGpa">Reset example</button>
+      </div>
+      <div class="result-strip" aria-live="polite">
+        <div><div class="result-label">Your GPA</div><div class="result-big" id="gpaResult">—</div></div>
+        <div class="result-summary"><strong id="gpaSummary">Add at least one graded course.</strong><br><span class="result-detail" id="gpaDetail">A = 4.0 · A− = 3.7 · B+ = 3.3 · B = 3.0 · B− = 2.7 · C+ = 2.3 · C = 2.0 · D = 1.0 · F = 0.0</span></div>
+        <div class="result-credits" id="gpaCredits">0 credits</div>
+      </div>
+      <div class="mini-grid">
+        <div class="panel-card">
+          <h3>What GPA do I need?</h3>
+          <label class="mini-label">Current GPA <input class="input-dark" id="curGpa" type="number" step="0.01" min="0" max="4" value="3.20"></label>
+          <div class="mini-cols">
+            <label class="mini-label">Credits done <input class="input-dark" id="curCredits" type="number" value="60"></label>
+            <label class="mini-label">New credits <input class="input-dark" id="newCredits" type="number" value="15"></label>
+          </div>
+          <label class="mini-label mini-stack">Target GPA <input class="input-dark" id="targetGpa" type="number" step="0.01" min="0" max="4" value="3.30"></label>
+          <p id="targetOut" class="target-out">—</p>
+        </div>
+        <div class="panel-card">
+          <h3>How GPA is weighted</h3>
+          <p>GPA = Σ(grade points × credits) ÷ total credits. A 3-credit A (12 points) lifts you three times more than a 1-credit A — which is why protecting grades in high-credit courses matters most. Sleep matters here too: students who sleep in full cycles before exams consistently recall more than all-night crammers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COFFEE RATIO CALCULATOR -->
+  <section class="block" id="coffee">
+    <p class="kicker">New tool · For mornings</p>
+    <h2 class="sec">Coffee ratio calculator</h2>
+    <p class="sec-lede">Great coffee is a ratio, not a guess. Pick your brewer, pick a strength, and get exact coffee and water — in grams, ounces, tablespoons and cups. The “golden ratio” most cafés start from is 1:16.</p>
+    <div class="calc calc-coffee tool-panel">
+      <label class="flabel">Brew method</label>
+      <div class="preset-row" id="coffeePresets">
+        <button class="preset" data-ratio="16">Pour Over · 1:16</button>
+        <button class="preset" data-ratio="17">Drip · 1:17</button>
+        <button class="preset" data-ratio="15">Chemex · 1:15</button>
+        <button class="preset" data-ratio="12">French Press · 1:12</button>
+        <button class="preset" data-ratio="13">AeroPress · 1:13</button>
+        <button class="preset" data-ratio="10">Moka Pot · 1:10</button>
+        <button class="preset" data-ratio="8">Cold Brew · 1:8</button>
+        <button class="preset" data-ratio="2">Espresso · 1:2</button>
+      </div>
+      <div class="coffee-cols">
+        <div><label class="flabel" for="coffeeMode">I know my…</label><select id="coffeeMode" class="input-dark"><option value="coffee">Coffee amount</option><option value="water">Water amount</option></select></div>
+        <div><label class="flabel" for="coffeeAmount" id="coffeeAmountLabel">Coffee (grams)</label><input class="input-dark" id="coffeeAmount" type="number" min="1" value="30"></div>
+      </div>
+      <div class="coffee-ratio"><label class="flabel" for="ratioRange">Ratio — 1 : <span id="ratioVal">16</span> &nbsp;·&nbsp; <span id="strengthLabel">Balanced</span></label><div class="slider-row"><input type="range" id="ratioRange" min="2" max="20" step="1" value="16"><span class="slider-val">1:<span id="ratioVal2">16</span></span></div><p class="hint">Lower = stronger. 1:12 strong · 1:16 balanced · 1:18 lighter. Espresso lives at 1:2.</p></div>
+      <div class="coffee-grid" aria-live="polite">
+        <div class="coffee-out"><span class="out-label">Coffee needed</span><b id="outCoffee">30 g</b><span id="outCoffeeSub">≈ 3 tbsp · 1.06 oz</span></div>
+        <div class="coffee-out"><span class="out-label">Water needed</span><b id="outWater">480 ml</b><span id="outWaterSub">≈ 16.2 fl oz · 2 cups</span></div>
+        <div class="coffee-out"><span class="out-label">Caffeine timing tip</span><b class="plain">Stop by midday</b><span>Caffeine’s half-life is 5–6 hours. A 3pm coffee still has half its caffeine at 8–9pm — use the sleep calculator above together with this one.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDES / ARTICLES -->
+  <section class="block" id="guides">
+    <p class="kicker">Sleep guides</p>
+    <h2 class="sec">Read &amp; sleep better</h2>
+    <p class="sec-lede">Original, practical guides written for the questions people actually search at 1am. Tap any guide to read it in full — no sign-up.</p>
+
+    <details class="article">
+      <summary><div><span class="meta">Guide 1 · 4 min read</span><h3>Why you wake up tired even after 8 hours</h3><p>The mid-cycle problem, sleep debt, and 5 fixes that work this week.</p></div><span class="chev">+</span></summary>
+      <div class="body">
+        <p><strong>The short answer:</strong> 8 hours is a round number, not a biological one. Sleep runs in ~90-minute cycles, and 8 hours cuts the sixth cycle in half — often right in deep sleep. That’s why 7½ hours can leave you feeling clearer than 8.</p>
+        <p><strong>Four other common culprits:</strong></p>
+        <ul>
+          <li><strong>Sleep debt:</strong> one good night doesn’t repay a week of short ones. Debt clears over several consistent nights, not one lie-in.</li>
+          <li><strong>Inconsistent timing:</strong> shifting your wake time by 2+ hours on weekends creates “social jet lag” — Monday feels like flying across time zones.</li>
+          <li><strong>Alcohol:</strong> a nightcap fragments the second half of the night and suppresses REM, even if you fall asleep faster.</li>
+          <li><strong>Light &amp; screens:</strong> bright light late at night delays your body clock, so your “8 hours” starts later in your biological night than you think.</li>
+        </ul>
+        <p><strong>Try this week:</strong> pick a wake time, count back 5 or 6 cycles (use the calculator above), keep that wake time within 30 minutes every day — yes, weekends too — and get outdoor light within an hour of waking. Most people feel the difference by night four.</p>
+        <p><em>If you snore heavily, wake gasping, or stay exhausted despite 9 hours in bed, talk to a doctor — sleep apnoea is common, under-diagnosed, and very treatable.</em></p>
+      </div>
+    </details>
+
+    <details class="article">
+      <summary><div><span class="meta">Guide 2 · 5 min read</span><h3>The 90-minute rule, explained honestly</h3><p>What the science supports, where the rule is oversimplified, and how to use it well.</p></div><span class="chev">+</span></summary>
+      <div class="body">
+        <p><strong>The idea:</strong> sleep cycles average about 90 minutes, so timing sleep in multiples of 90 (4.5h, 6h, 7.5h, 9h) should place your wake-up at a light-sleep boundary.</p>
+        <p><strong>The honest caveat:</strong> real cycles vary — roughly 70 to 120 minutes between people, and they lengthen across the night. Nobody’s cycles are exactly 90:00 on a stopwatch. The rule is a useful heuristic, not a law of physiology, and any site that promises otherwise is overselling it.</p>
+        <p><strong>Why it still works for most people:</strong> even an approximate cycle boundary beats the alternative — an alarm set by a round-hours habit with no relationship to cycles at all. And the counting-back process makes you plan bedtime deliberately, which improves consistency, the single biggest driver of sleep quality.</p>
+        <p><strong>How to personalise it:</strong> try 7.5h for a week, then 9h, and note your 10am alertness (1–10) each day. If neither helps, your cycles may run long or short — shift in 15-minute steps until mornings feel easiest. You’re calibrating the rule to your own brain.</p>
+      </div>
+    </details>
+
+    <details class="article">
+      <summary><div><span class="meta">Guide 3 · 4 min read</span><h3>How to fix your sleep schedule in 3 nights</h3><p>A realistic reset for night owls, shift workers, and post-holiday chaos.</p></div><span class="chev">+</span></summary>
+      <div class="body">
+        <p><strong>Night 1 — anchor the morning.</strong> Set your target wake time and get up then, even if last night was rough. Get outside light within an hour, eat breakfast, and don’t nap after 3pm. You’ll be genuinely tired by evening — that’s the point.</p>
+        <p><strong>Night 2 — count back in cycles.</strong> From your wake time, count back 5–6 cycles with the calculator above and treat that as a non-negotiable bedtime. Dim lights an hour before, phone on charge outside the bedroom, room cool (around 18°C / 65°F suits most people).</p>
+        <p><strong>Night 3 — lock it in.</strong> Repeat exactly. Resist the weekend lie-in; sleeping in “to catch up” restarts the jet lag you just fixed. If you’re still wired at bedtime, move wake time earlier by 15 minutes per day rather than forcing an earlier bedtime you can’t sleep through.</p>
+        <p><strong>Shift workers:</strong> anchor sleep around your most consistent off-hours block, use blackout curtains and an eye mask for daytime sleep, and use the nap calculator for a full 90-minute cycle before a night shift.</p>
+      </div>
+    </details>
+
+    <details class="article">
+      <summary><div><span class="meta">Guide 4 · 3 min read</span><h3>10 small habits that outperform every sleep hack</h3><p>No gadgets, no supplements to buy — just the boring fundamentals that actually move the needle.</p></div><span class="chev">+</span></summary>
+      <div class="body">
+        <ul>
+          <li><strong>Same wake time daily</strong> — the master switch for your body clock.</li>
+          <li><strong>Morning daylight</strong> within an hour of waking, even on cloudy days.</li>
+          <li><strong>Caffeine curfew:</strong> none after midday if you’re sensitive — its half-life is 5–6 hours.</li>
+          <li><strong>Cool, dark, quiet room;</strong> blackout curtains beat any app.</li>
+          <li><strong>Bed = sleep:</strong> if you’re awake ~20 minutes, get up to a dim room until sleepy.</li>
+          <li><strong>Exercise regularly,</strong> but finish vigorous workouts 2–3 hours before bed.</li>
+          <li><strong>Wind-down ritual:</strong> shower, stretch, book — same order nightly.</li>
+          <li><strong>Limit naps</strong> to 20 or 90 minutes, never after 3pm.</li>
+          <li><strong>Watch alcohol:</strong> it sedates, but it fragments.</li>
+          <li><strong>Write tomorrow’s list</strong> before bed to park racing thoughts.</li>
+        </ul>
+        <p>None of these is exciting. All of them together outperform any single product — and they cost nothing to start.</p>
+      </div>
+    </details>
+
+    <details class="article">
+      <summary><div><span class="meta">Guide 5 · 4 min read · New</span><h3>Sleep for shift workers: a plan that actually fits rotating shifts</h3><p>Anchor sleep, strategic naps, and light — for nights, earlies, and everything in between.</p></div><span class="chev">+</span></summary>
+      <div class="body">
+        <p><strong>Anchor sleep:</strong> keep one 4-hour block at the same time every day, even on days off, and top it up with a second block to reach 5–6 cycles total. Your body clock can hold onto an anchor even when the rest of your schedule rotates.</p>
+        <p><strong>Before a night shift:</strong> take one full 90-minute nap (use the nap calculator above) ending 30 minutes before you leave. It beats a 20-minute doze when you face a full night.</p>
+        <p><strong>Light is your lever:</strong> bright light early in a night shift, sunglasses on the morning commute home, blackout curtains and a cool room for daytime sleep. Tell household members your sleep block is non-negotiable — fragmented daytime sleep is the shift worker’s biggest hidden debt.</p>
+      </div>
+    </details>
+
+    <details class="article">
+      <summary><div><span class="meta">Guide 6 · 3 min read · New</span><h3>Coffee, GPA &amp; sleep: the student triangle</h3><p>Why your brew ratio, your bedtime, and your grades are the same problem.</p></div><span class="chev">+</span></summary>
+      <div class="body">
+        <p>Caffeine blocks adenosine — the chemical that builds sleep pressure — for 5–6 hours per half-life. A strong 1:12 French press at 4pm can still be half-active at 10pm, pushing your first deep cycle later and cutting total cycles before a 7am lecture.</p>
+        <p><strong>The fix students actually keep:</strong> front-load coffee before noon (use the ratio calculator to make one great cup instead of three weak ones), protect a 5- or 6-cycle night before study days, and use a 20-minute nap — not a second coffee — for the afternoon slump. Your GPA planner above will thank you at finals.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ABOUT / PRIVACY / CONTACT -->
+  <section class="block" id="about">
+    <p class="kicker">About this site</p>
+    <h2 class="sec">About, privacy &amp; contact</h2>
+    <div class="cards3">
+      <div class="card"><h3>About MileMoneyStudio</h3><p>MileMoneyStudio makes free, no-sign-up calculators — sleep cycles, GPA, and coffee ratio — plus original guides. Everything runs in your browser. Built to answer one question instantly and well, with no account and no paywall.</p></div>
+      <div class="card"><h3>Privacy</h3><p>These calculators collect nothing. Your times, grades and coffee amounts never leave your device — there is no server and no database behind the tools themselves. This site uses Google AdSense, which may use cookies to serve personalised ads based on your visits to this and other sites. You can opt out of personalised advertising at <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>.</p></div>
+      <div class="card"><h3>Contact &amp; corrections</h3><p>Spotted a wrong time, grade scale, or ratio? Sleep guidance follows CDC &amp; National Sleep Foundation recommendations; GPA uses the standard US 4.0 scale (your school may vary — check its handbook). Corrections are welcome — email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a>, use the <a href="#suggest">suggestion box</a> below, or see the site’s public code on <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io" target="_blank" rel="noopener">GitHub</a>.</p></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
   <section class="block" id="faq">
     <p class="kicker">Questions</p>
     <h2 class="sec">Frequently asked questions</h2>
-    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
-    <details class="faq"><summary>Are all the calculators free?<span>+</span></summary><div class="a">Yes — all 115 calculators on this site are free, with no sign-up, no account and no download. They run in your browser, so there is nothing to install and nothing to pay for.</div></details>
-    <details class="faq"><summary>Do the calculators store my data?<span>+</span></summary><div class="a">No. Every calculation happens in your browser on your own device. We do not collect, store or send the numbers you type in — close the page and they are gone.</div></details>
-    <details class="faq"><summary>Can I suggest a calculator that is missing?<span>+</span></summary><div class="a">Yes — use the suggestion box below. Tell us what you need it to work out and we will consider adding it. Corrections to a wrong number are welcome too.</div></details>
+    <p class="sec-lede">The searches that bring people here at 1am, answered plainly.</p>
+
+    <details class="faq"><summary>How long is a sleep cycle?<span>+</span></summary><div class="a">About 90 minutes on average, moving through light sleep (N1–N2), deep sleep (N3), and REM dream sleep. Individual cycles range from roughly 70 to 120 minutes and get longer later in the night.</div></details>
+    <details class="faq"><summary>Is 6 hours of sleep enough?<span>+</span></summary><div class="a">6 hours is 4 full cycles — better timed than a mid-cycle 6½ hours, but below the 7–9 hours most adults need. Occasionally it’s fine; chronically it accumulates as sleep debt affecting mood, focus, and immunity.</div></details>
+    <details class="faq"><summary>If I go to bed at 11pm, when should I wake up?<span>+</span></summary><div class="a">Add ~15 minutes to fall asleep, then count cycles: 5 cycles: <strong>6:45am</strong> (7h 30m asleep), 6 cycles: <strong>8:15am</strong> (9h asleep). Try it in the calculator above with your own times.</div></details>
+    <details class="faq"><summary>What’s the best time to wake up?<span>+</span></summary><div class="a">There’s no universal best clock time — the best wake time is at the end of a complete cycle, at a consistent time daily, after 5–6 cycles. A 6:00am wake-up after 5 full cycles beats a 7:00am wake-up that cuts a cycle in half.</div></details>
+    <details class="faq"><summary>Should I count the time it takes to fall asleep?<span>+</span></summary><div class="a">Yes — that’s why this calculator has the slider. Most people take 10–20 minutes. If you regularly take over 30 minutes, or fall asleep instantly every night (a sign of exhaustion), adjust and look at the habits guide above.</div></details>
+    <details class="faq"><summary>Is this calculator medical advice?<span>+</span></summary><div class="a">No. It’s an educational tool based on average sleep-cycle lengths. Persistent insomnia, loud snoring, or daytime sleepiness despite enough time in bed deserves a conversation with a clinician.</div></details>
+    <details class="faq"><summary>How is GPA calculated?<span>+</span></summary><div class="a">Multiply each grade’s points (A=4.0, B=3.0…) by its credits, add them all, divide by total credits. Try it live in the <a href="#gpa">GPA calculator</a> above — add or remove courses and it updates instantly.</div></details>
+    <details class="faq"><summary>What is the best coffee-to-water ratio?<span>+</span></summary><div class="a">Start at <strong>1:16</strong> (e.g. 30g coffee to 480ml water) for pour over. Go stronger at 1:12–1:13 for French press / AeroPress, lighter at 1:17 for drip, and 1:2 for espresso. Adjust one step at a time in the <a href="#coffee">coffee ratio calculator</a>.</div></details>
+    <details class="faq"><summary>Can I change the 90-minute cycle length?<span>+</span></summary><div class="a">Yes — that’s new. Use the “Your cycle length” slider (80–110 min) in the sleep calculator. If 7½ hours at 90 min never feels right, your personal cycle may run shorter or longer.</div></details>
   </section>
 
-  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+
+  <!-- SUGGESTION BOX -->
   <section class="block" id="suggest">
     <p class="kicker">Suggestion box</p>
     <h2 class="sec">Suggest an improvement</h2>
-    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <p class="sec-lede">Want a new calculator, spotted a wrong time, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
     <div class="toolbox">
       <form class="suggest-form" id="suggestForm">
         <div>
           <label for="suggestTopic">Topic</label>
           <select id="suggestTopic" name="topic">
             <option>New calculator idea</option>
-            <option>Bug or wrong result</option>
+            <option>Bug or wrong time</option>
             <option>Guide request</option>
             <option>Correction</option>
             <option>Other</option>
           </select>
         </div>
         <div>
-          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <label for="suggestName">Your name <span class="optional">(optional)</span></label>
           <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
         </div>
         <div class="full">
@@ -294,46 +681,316 @@
           <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
         </div>
         <div class="full">
-          <button class="btn teal" type="submit">Send suggestion →</button>
+          <button class="btn teal" type="submit">Send suggestion</button>
         </div>
         <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
       </form>
-      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+      <p class="suggest-note">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
     </div>
   </section>
 
-  <!-- ================= FOOTER (same on every page) ================= -->
+  <!-- PLAYBOOK (owner-facing, transparent) -->
+  <section class="block" id="playbook">
+    <p class="kicker">Behind the site</p>
+    <h2 class="sec">The plan behind this free site</h2>
+    <div class="playbook">
+      <div class="pb-grid">
+        <div>
+          <h3>Why this niche</h3>
+          <p>People search for “sleep cycle calculator”, “sleep calculator”, and “if I go to bed now when should I wake up” every night with a clear, urgent intent that one simple free tool can fully satisfy. That intent-to-tool match is the ideal shape for organic search — no account, no paywall, just an instant answer.</p>
+          <h3 class="spaced">Traffic strategy</h3>
+          <ul>
+            <li>One fast page targeting the head term + the calculator above the fold</li>
+            <li>Guides targeting long-tail searches (“why do I wake up tired after 8 hours”)</li>
+            <li>FAQ structured data for rich results; fully mobile-first</li>
+            <li>New guide added regularly; seasonal pushes (daylight saving, back-to-school, New Year)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>How this free site is supported</h3>
+          <p class="tight">This site is free to use and supported by Google AdSense advertising. Verification is in place, and ads will show once the site is approved — beside the content, never over the calculator.</p>
+          <h3 class="spaced">Kept fresh, automatically</h3>
+          <ul>
+            <li>Nap &amp; “sleep now” times compute live from the visitor’s clock — content never goes stale</li>
+            <li>Review guides quarterly against CDC / National Sleep Foundation guidance</li>
+            <li>Track rankings for the target keywords and expand whichever guide gains traction</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="site-footer">
-    <span>MileMoneyStudio — Sleep · GPA · Coffee · Asphalt and 111 more calculators, free forever.</span>
-    <span>Sources: standard formulas and official standards named on each calculator page.</span>
-    <span>Last updated: 2026-12-11</span>
+    <span>MileMoneyStudio — Sleep · GPA · Coffee · Asphalt calculators, free forever. Educational tools, not medical advice.</span>
+    <span>Sources: CDC &amp; National Sleep Foundation (sleep) · Standard US 4.0 scale (GPA) · 1:16 golden ratio (coffee).</span>
+    <span>Last updated: December 10, 2026</span>
   </footer>
 </div>
 
 <script>
-/* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "MileMoneyStudio suggestion: <topic>". */
 (function(){
-  var form = document.getElementById('suggestForm');
-  if(!form) return;
-  form.addEventListener('submit', function(ev){
-    ev.preventDefault();
-    var topic = document.getElementById('suggestTopic').value;
-    var message = document.getElementById('suggestMessage').value.trim();
-    var name = document.getElementById('suggestName').value.trim();
-    if(!message) return;
-    var subject = 'MileMoneyStudio suggestion: ' + topic;
-    var body = message + (name ? '\n\n— ' + name : '');
-    document.getElementById('suggestThanks').classList.add('show');
-    var a = document.createElement('a');
-    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
-           + '&body=' + encodeURIComponent(body);
-    document.body.appendChild(a); a.click(); a.remove();
+  var mode = 'wake';
+  var timeInput = document.getElementById('timeInput');
+  var fallRange = document.getElementById('fallRange');
+  var fallVal = document.getElementById('fallVal');
+  var cycleRange = document.getElementById('cycleRange');
+  var cycleVal = document.getElementById('cycleVal');
+  var ageSelect = document.getElementById('ageSelect');
+  var ageHint = document.getElementById('ageHint');
+  var timeLabel = document.getElementById('timeLabel');
+  var grid = document.getElementById('resultsGrid');
+  var title = document.getElementById('resultsTitle');
+  var hint = document.getElementById('resultsHint');
+  var note = document.getElementById('resultsNote');
+  var AGE_BEST = { adult:[5,6], teen:[6], child:[6], older:[5], all:[5,6] };
+  var AGE_NOTE = { adult:'Gold = best for adults: 5–6 cycles (7½–9h at 90 min).', teen:'Gold = best for teens: 6 cycles. Teens need 8–10 hours — 5 cycles is a floor, not a target.', child:'Gold = best for children: 6 cycles. Children need 9–12 hours, so favour the longest option.', older:'Gold = best for older adults: 5 cycles (about 7½h at 90 min).', all:'Gold = the usual adult sweet spot: 5–6 cycles.' };
+  function getCycle(){ return cycleRange ? parseInt(cycleRange.value,10) : 90; }
+  function getBest(){ var v = ageSelect ? ageSelect.value : 'adult'; return AGE_BEST[v] || [5,6]; }
+
+  function fmt(date){
+    var h = date.getHours(), m = date.getMinutes();
+    var ampm = h >= 12 ? 'PM' : 'AM';
+    var h12 = h % 12; if(h12 === 0) h12 = 12;
+    return h12 + ':' + (m < 10 ? '0' : '') + m + ' ' + ampm;
+  }
+  function dayTag(date, ref){
+    var d = new Date(date); d.setHours(0,0,0,0);
+    var r = new Date(ref); r.setHours(0,0,0,0);
+    var diff = Math.round((d - r) / 86400000);
+    if(diff === -1) return ' · tonight';
+    if(diff === 1) return ' · tomorrow';
+    if(diff === 0) return '';
+    return '';
+  }
+  function parseTime(){
+    var v = timeInput.value || '06:30';
+    var parts = v.split(':');
+    var now = new Date();
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate(), parseInt(parts[0],10), parseInt(parts[1],10), 0, 0);
+    return d;
+  }
+  function hoursLabel(mins){
+    var h = Math.floor(mins/60), m = mins % 60;
+    return h + 'h' + (m ? ' ' + m + 'm' : '') + ' of sleep';
+  }
+
+  function render(){
+    var fall = parseInt(fallRange.value,10);
+    var CYCLE = getCycle();
+    fallVal.textContent = fall + ' min';
+    if(cycleVal) cycleVal.textContent = CYCLE + ' min';
+    if(ageHint && ageSelect) ageHint.textContent = AGE_NOTE[ageSelect.value] || AGE_NOTE.adult;
+    var base = parseTime();
+    grid.innerHTML = '';
+    var bestNote = '';
+    var best = getBest();
+    if(mode === 'wake'){
+      title.textContent = 'Go to bed at one of these times:';
+      hint.textContent = 'to wake at ' + fmt(base) + ' · ' + CYCLE + '-min cycles';
+      [6,5,4,3].forEach(function(c){
+        var t = new Date(base.getTime() - (fall + c*CYCLE) * 60000);
+        addCard(t, c, base, CYCLE);
+      });
+      bestNote = '<b>Best bet for you:</b> the gold option(s) match your age group at a ' + CYCLE + '-minute cycle. The 3-cycle option is for emergencies only.';
+    } else {
+      title.textContent = 'Set your alarm for one of these times:';
+      hint.textContent = 'if you\'re in bed at ' + fmt(base) + ' · ' + CYCLE + '-min cycles';
+      [6,5,4,3].forEach(function(c){
+        var t = new Date(base.getTime() + (fall + c*CYCLE) * 60000);
+        addCard(t, c, base, CYCLE);
+      });
+      bestNote = '<b>Best bet for you:</b> aim for the gold wake time(s) for your age group. Waking at a cycle boundary is what makes the difference.';
+    }
+    note.innerHTML = bestNote + ' All times include your <b>' + fall + ' minutes</b> to fall asleep. Verified check at defaults (6:30 AM wake, 15 min, 90-min cycles, adult): 9:15 PM / 10:45 PM / 12:15 AM / 1:45 AM.';
+  }
+
+  function addCard(t, cycles, ref, CYCLE){
+    CYCLE = CYCLE || getCycle();
+    var div = document.createElement('div');
+    var isBest = getBest().indexOf(cycles) !== -1;
+    var isShort = (cycles === 3);
+    div.className = 'rcard' + (isBest ? ' best' : '');
+    var badge = isBest ? '<span class="badge gold">Recommended for you</span>'
+              : isShort ? '<span class="badge short">Short night</span>'
+              : '<span class="badge">Minimum</span>';
+    div.innerHTML = '<div class="time">' + fmt(t) + '</div>' +
+      '<div class="cyc">' + cycles + ' sleep cycles' + dayTag(t, ref) + '</div>' +
+      '<div class="hrs">' + hoursLabel(cycles*CYCLE) + '</div>' + badge;
+    grid.appendChild(div);
+  }
+
+  function setMode(m){
+    mode = m;
+    document.getElementById('modeWake').setAttribute('aria-pressed', m==='wake' ? 'true' : 'false');
+    document.getElementById('modeBed').setAttribute('aria-pressed', m==='bed' ? 'true' : 'false');
+    timeLabel.textContent = m==='wake' ? 'Wake-up time' : 'Bedtime';
+    render();
+  }
+  document.getElementById('modeWake').addEventListener('click', function(){ setMode('wake'); });
+  document.getElementById('modeBed').addEventListener('click', function(){ setMode('bed'); });
+  document.getElementById('calcBtn').addEventListener('click', render);
+  timeInput.addEventListener('change', render);
+  timeInput.addEventListener('input', render);
+  fallRange.addEventListener('input', render);
+  if(cycleRange) cycleRange.addEventListener('input', render);
+  if(ageSelect) ageSelect.addEventListener('change', render);
+
+  function setTimeTo(d){
+    var h = d.getHours(), m = d.getMinutes();
+    timeInput.value = (h<10?'0':'') + h + ':' + (m<10?'0':'') + m;
+  }
+  document.getElementById('sleepNowBtn').addEventListener('click', function(){
+    setMode('bed'); setTimeTo(new Date()); render();
+    document.getElementById('results').scrollIntoView({behavior:'smooth', block:'center'});
   });
-  /* Hub page: no calculator JS of its own; directory filtering lives in search.js. */
+  document.getElementById('wakeNowBtn').addEventListener('click', function(){
+    setMode('wake'); setTimeTo(new Date()); render();
+    document.getElementById('results').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  function renderNaps(){
+    var now = new Date();
+    var n20 = new Date(now.getTime() + (10 + 20) * 60000);
+    var n30 = new Date(now.getTime() + (10 + 30) * 60000);
+    var n90 = new Date(now.getTime() + (10 + 90) * 60000);
+    document.getElementById('nap20').textContent = 'Wake at ' + fmt(n20);
+    var el30 = document.getElementById('nap30'); if(el30) el30.textContent = 'Wake at ' + fmt(n30) + ' — avoid';
+    document.getElementById('nap90').textContent = 'Wake at ' + fmt(n90);
+  }
+  document.getElementById('napRefresh').addEventListener('click', renderNaps);
+
+  /* ---- GPA Calculator ---- */
+  var GRADE_POINTS = {'A':4.0,'A-':3.7,'B+':3.3,'B':3.0,'B-':2.7,'C+':2.3,'C':2.0,'C-':1.7,'D+':1.3,'D':1.0,'F':0.0};
+  var GRADE_KEYS = ['A','A-','B+','B','B-','C+','C','C-','D+','D','F'];
+  var gpaRowsEl = document.getElementById('gpaRows');
+  function gpaRow(name, credits, grade){
+    var row = document.createElement('div'); row.className='gpa-row';
+    var opts = GRADE_KEYS.map(function(g){ return '<option value="'+g+'"'+(g===grade?' selected':'')+'>'+g+' ('+GRADE_POINTS[g].toFixed(1)+')</option>'; }).join('');
+    row.innerHTML = '<input type="text" placeholder="Course name" value="'+(name||'')+'" aria-label="Course name"><input type="number" min="0" step="0.5" value="'+credits+'" aria-label="Credits"><select aria-label="Grade">'+opts+'</select><button class="rm" aria-label="Remove course">x</button>';
+    row.querySelector('.rm').addEventListener('click', function(){ row.remove(); calcGpa(); });
+    row.querySelectorAll('input,select').forEach(function(el){ el.addEventListener('input', calcGpa); el.addEventListener('change', calcGpa); });
+    return row;
+  }
+  function calcGpa(){
+    if(!gpaRowsEl) return;
+    var total=0, points=0, count=0;
+    gpaRowsEl.querySelectorAll('.gpa-row').forEach(function(r){
+      var ins=r.querySelectorAll('input,select'); var cr=parseFloat(ins[1].value)||0; var gr=ins[2].value;
+      if(cr>0){ total+=cr; points+=cr*(GRADE_POINTS[gr]||0); count++; }
+    });
+    var res=document.getElementById('gpaResult'), sum=document.getElementById('gpaSummary'), crEl=document.getElementById('gpaCredits');
+    if(total===0){ res.textContent='—'; sum.textContent='Add at least one graded course.'; crEl.textContent='0 credits'; return; }
+    var gpa=points/total; res.textContent=gpa.toFixed(2);
+    crEl.textContent=total+' credits · '+count+' course'+(count===1?'':'s');
+    sum.textContent = gpa>=3.7 ? 'Excellent — Dean\u2019s List territory at most schools.' : gpa>=3.0 ? 'Solid — above a B average.' : gpa>=2.0 ? 'Passing — focus next credits on your highest-credit courses.' : 'Below 2.0 — prioritise support and a lighter load if you can.';
+    calcTarget();
+  }
+  function calcTarget(){
+    var out=document.getElementById('targetOut'); if(!out) return;
+    var cur=parseFloat(document.getElementById('curGpa').value)||0, cc=parseFloat(document.getElementById('curCredits').value)||0, nc=parseFloat(document.getElementById('newCredits').value)||0, tg=parseFloat(document.getElementById('targetGpa').value)||0;
+    if(!nc){ out.textContent='Add new credits to see what you need.'; return; }
+    var need=((tg*(cc+nc))-(cur*cc))/nc;
+    if(need>4.0) out.textContent='You would need a '+need.toFixed(2)+' — above 4.0, so that target isn\u2019t reachable in '+nc+' credits alone. Try more credits or a closer target.';
+    else if(need<0) out.textContent='You\u2019re already above that target — even a 0.00 term keeps you there.';
+    else out.textContent='You need to average '+need.toFixed(2)+' across your next '+nc+' credits to reach '+tg.toFixed(2)+'.';
+  }
+  function resetGpa(){
+    if(!gpaRowsEl) return; gpaRowsEl.innerHTML='';
+    gpaRowsEl.appendChild(gpaRow('Biology',3,'A'));
+    gpaRowsEl.appendChild(gpaRow('English',3,'B+'));
+    gpaRowsEl.appendChild(gpaRow('Maths',4,'B'));
+    gpaRowsEl.appendChild(gpaRow('History',3,'A-'));
+    calcGpa();
+  }
+  if(gpaRowsEl){
+    document.getElementById('addCourse').addEventListener('click', function(){ gpaRowsEl.appendChild(gpaRow('',3,'B')); calcGpa(); });
+    document.getElementById('resetGpa').addEventListener('click', resetGpa);
+    ['curGpa','curCredits','newCredits','targetGpa'].forEach(function(id){ document.getElementById(id).addEventListener('input', calcTarget); });
+    resetGpa();
+  }
+
+  /* ---- Coffee Ratio Calculator ---- */
+  var ratioRange=document.getElementById('ratioRange'), coffeeAmount=document.getElementById('coffeeAmount'), coffeeMode=document.getElementById('coffeeMode');
+  function strength(r){ return r<=4?'Espresso strength':r<=10?'Very strong':r<=13?'Strong':r<=17?'Balanced':'Light & delicate'; }
+  function calcCoffee(){
+    if(!ratioRange) return;
+    var ratio=parseInt(ratioRange.value,10); var amt=parseFloat(coffeeAmount.value)||0;
+    document.getElementById('ratioVal').textContent=ratio; document.getElementById('ratioVal2').textContent=ratio;
+    document.getElementById('strengthLabel').textContent=strength(ratio);
+    document.getElementById('coffeeAmountLabel').textContent = coffeeMode.value==='coffee' ? 'Coffee (grams)' : 'Water (ml)';
+    var coffee, water;
+    if(coffeeMode.value==='coffee'){ coffee=amt; water=amt*ratio; } else { water=amt; coffee=ratio?amt/ratio:0; }
+    document.getElementById('outCoffee').textContent=(Math.round(coffee*10)/10)+' g';
+    document.getElementById('outCoffeeSub').textContent='≈ '+(Math.round((coffee/10)*10)/10)+' tbsp · '+(coffee/28.35).toFixed(2)+' oz';
+    document.getElementById('outWater').textContent=Math.round(water)+' ml';
+    document.getElementById('outWaterSub').textContent='≈ '+(water/29.57).toFixed(1)+' fl oz · '+(Math.round((water/240)*10)/10)+' cups';
+  }
+  if(ratioRange){
+    ratioRange.addEventListener('input', calcCoffee);
+    coffeeAmount.addEventListener('input', calcCoffee);
+    coffeeMode.addEventListener('change', calcCoffee);
+    document.querySelectorAll('#coffeePresets .preset').forEach(function(b){
+      if(parseInt(b.getAttribute('data-ratio'),10)===16) b.setAttribute('aria-pressed','true');
+      b.addEventListener('click', function(){
+        document.querySelectorAll('#coffeePresets .preset').forEach(function(x){ x.removeAttribute('aria-pressed'); });
+        b.setAttribute('aria-pressed','true'); ratioRange.value=b.getAttribute('data-ratio'); calcCoffee();
+      });
+    });
+    calcCoffee();
+  }
+
+  /* ---- Copy sleep times ---- */
+  var copyBtn = document.getElementById('copyTimesBtn');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var cards = grid.querySelectorAll('.rcard');
+      var lines = [title.textContent];
+      cards.forEach(function(card){
+        var t = card.querySelector('.time').textContent;
+        var c = card.querySelector('.cyc').textContent;
+        var h = card.querySelector('.hrs').textContent;
+        lines.push(t + ' — ' + c + ' (' + h + ')');
+      });
+      var text = lines.join('\n');
+      var feedback = document.getElementById('copyFeedback');
+      function done(){ if(feedback) feedback.textContent = 'Copied!'; }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch(e){ if(feedback) feedback.textContent = 'Copy failed — select the times above instead.'; }
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    });
+  }
+
+  /* ---- Suggestion box (mailto, no backend) ---- */
+  var suggestForm = document.getElementById('suggestForm');
+  if(suggestForm){
+    suggestForm.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var topic = document.getElementById('suggestTopic').value;
+      var message = document.getElementById('suggestMessage').value.trim();
+      var name = document.getElementById('suggestName').value.trim();
+      if(!message) return;
+      var subject = 'MileMoneyStudio suggestion: ' + topic;
+      var body = message + (name ? '\n\n— ' + name : '');
+      document.getElementById('suggestThanks').classList.add('show');
+      var mailLink = document.createElement('a');
+      mailLink.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      document.body.appendChild(mailLink);
+      mailLink.click();
+      mailLink.remove();
+    });
+  }
+
+  render();
+  renderNaps();
 })();
 </script>
-<script src="calculators.js"></script>
-<script src="search.js"></script>
 </body>
 </html>
