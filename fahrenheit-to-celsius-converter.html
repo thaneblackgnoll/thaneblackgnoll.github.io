@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Fahrenheit to Celsius converter | MileMoneyStudio</title>
+<meta name="description" content="Convert Fahrenheit to Celsius (and Celsius back to Fahrenheit) instantly — with Kelvin shown, and the freezing and boiling points for reference.">
+<meta property="og:title" content="Fahrenheit to Celsius converter | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Convert Fahrenheit to Celsius (and Celsius back to Fahrenheit) instantly — with Kelvin shown, and the freezing and boiling points for reference.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/fahrenheit-to-celsius-converter.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/fahrenheit-to-celsius-converter.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Fahrenheit to Celsius converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert Fahrenheit to Celsius (and Celsius back to Fahrenheit) instantly — with Kelvin shown, and the freezing and boiling points for reference.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Fahrenheit to <em>Celsius</em></h1>
+    <p class="lede">Type a temperature in Fahrenheit and get Celsius instantly — plus Kelvin, so a weather forecast, an oven setting or a fever reads in any scale.</p>
+    <div class="trust"><span>Water boils: 212 °F = 100 °C</span><span>Also shows Kelvin</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Fahrenheit to Celsius converter</h2>
+    <p class="sub">Fahrenheit to Celsius, or Celsius back to Fahrenheit.</p>
+    <div class="controls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px">
+<div class="field" style="margin-top:0"><label class="flabel" for="tVal">Temperature</label><input class="input-dark input-mono" type="number" id="tVal" value="212" min="0" step="any" inputmode="decimal" ></div><div class="field" style="margin-top:0"><label class="flabel" for="tDir">Direction</label><select class="input-dark" id="tDir"><option value="f-c" selected>Fahrenheit → Celsius</option><option value="c-f">Celsius → Fahrenheit</option></select></div>
+    </div>
+    <div style="margin-top:16px"><button class="btn" id="calcBtn" type="button">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Converted temperature</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Water freezes at 32 °F / 0 °C.</div>
+    </div>
+    <p class="formula">Formula: °C = (°F − 32) × 5/9. Reverse: °F = °C × 9/5 + 32.</p>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The conversion</p>
+    <h2 class="sec">Subtract 32, multiply by 5/9</h2>
+    <p class="sec-lede">The two scales share the same physical temperatures but start at different zeros and use different-sized degrees — so converting needs a shift and a scale, not just a factor.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Two different zeros</h3><p>Fahrenheit puts the freezing point of water at 32° and Celsius at 0°, so 32 has to come off before anything else.</p></div>
+      <div class="card"><span class="num">02</span><h3>Different-sized degrees</h3><p>A Celsius degree is 9/5 the size of a Fahrenheit degree, which is why the 5/9 factor appears after the shift.</p></div>
+      <div class="card"><span class="num">03</span><h3>Kelvin for science</h3><p>Kelvin starts at absolute zero: add 273.15 to Celsius. Water boils at 373.15 K.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="worked">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: 212 °F to Celsius</h2>
+    <p class="sec-lede">The page opens on this exact example — 212 °F is exactly 100 °C, the boiling point of water.</p>
+    <p class="formula">(212 − 32) × 5/9 = 180 × 5/9 = 100 °C</p><p>Step 1: subtract 32: 212 − 32 = 180. Step 2: multiply by 5/9: 180 × 5 ÷ 9 = 100. So 212 °F = <b>100 °C</b>. Two more checks: 32 °F gives (32 − 32) × 5/9 = 0 °C, and body temperature 98.6 °F gives 37.00 °C. In Kelvin, 100 °C is 373.15 K.</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>What is 212 °F in Celsius?<span>+</span></summary><div class="a">212 °F is exactly 100 °C — the boiling point of water at sea level. (212 − 32) × 5/9 = 100.</div></details>
+    <details class="faq"><summary>What is 32 °F in Celsius?<span>+</span></summary><div class="a">32 °F is 0 °C — the freezing point of water. The two scales meet at −40°, where −40 °F = −40 °C.</div></details>
+    <details class="faq"><summary>What is normal body temperature in Celsius?<span>+</span></summary><div class="a">98.6 °F is 37 °C. (98.6 − 32) × 5/9 = 37.0.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Fahrenheit to Celsius converter calculators, free forever.</span>
+    <span>Sources: NIST: Fahrenheit and Celsius scales; water boiling point 100 °C / 212 °F at sea level..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+<!-- VERIFIED-EXAMPLE: 212 F => 100.00 C; 32 F => 0.00 C; 98.6 F => 37.00 C; 100 C = 373.15 K -->
+/* CALC-LOGIC-START */
+function fToC(f){ return (f - 32) * 5 / 9; }
+function cToF(c){ return c * 9 / 5 + 32; }
+function cToK(c){ return c + 273.15; }
+/* CALC-LOGIC-END */
+
+function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:NaN;}
+function fmt(n,d){if(d===undefined)d=2;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function card(label,value,sub,best){return '<div class="rcard'+(best?' best':'')+'"><span class="badge">'+label+'</span><div class="result-big">'+value+'</div>'+(sub?'<div class="note">'+sub+'</div>':'')+'</div>';}
+function showCards(html,note){document.getElementById('resultsGrid').innerHTML=html;var n=document.getElementById('resultsNote');if(n&&note!==undefined)n.textContent=note;}
+function bad(msg){showCards('<div class="rcard"><span class="badge">Enter a value</span><div class="note">'+msg+'</div></div>','Enter positive numbers to see your result.');}
+
+function render93(){
+  var v = num('tVal'), dir = document.getElementById('tDir').value;
+  if(!isFinite(v)){ bad('Enter a temperature to convert.'); return; }
+  var c, f;
+  if(dir === 'f-c'){ f = v; c = fToC(v); } else { c = v; f = cToF(v); }
+  showCards(
+    card(dir === 'f-c' ? 'Celsius' : 'Fahrenheit', fmt(dir === 'f-c' ? c : f, 2) + ' °' + (dir === 'f-c' ? 'C' : 'F'),
+      dir === 'f-c' ? v + ' °F − 32 = ' + fmt(v - 32, 2) + ', × 5/9 = ' + fmt(c, 2) + ' °C' : v + ' °C × 9/5 + 32 = ' + fmt(f, 2) + ' °F', true) +
+    card('Kelvin', fmt(cToK(c), 2) + ' K', 'Absolute temperature: 0 °C = 273.15 K.') +
+    card('The other scale', fmt(dir === 'f-c' ? f : c, 2) + ' °' + (dir === 'f-c' ? 'F' : 'C'), 'Your starting temperature, for reference.'),
+    'Water freezes at 32 °F / 0 °C and boils at 212 °F / 100 °C at sea level.');
+}
+['tVal','tDir'].forEach(function(id){ document.getElementById(id).addEventListener('input', render93); document.getElementById(id).addEventListener('change', render93); });
+document.getElementById('calcBtn').addEventListener('click', render93);
+render93();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

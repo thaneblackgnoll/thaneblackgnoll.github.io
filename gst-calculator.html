@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is in the head below — do not remove it.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>GST Calculator | MileMoneyStudio</title>
+<meta name="description" content="Free GST calculator: add GST to a price or strip GST out of a total at any rate — see the GST amount, the net price and the total instantly.">
+<meta property="og:title" content="GST Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free GST calculator: add GST to a price or strip GST out of a total at any rate — see the GST amount, the net price and the total instantly.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/gst-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/gst-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"GST Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free GST calculator: add GST to a price or strip GST out of a total at any rate — see the GST amount, the net price and the total instantly.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Add or remove <em>GST</em></h1>
+    <p class="lede">Goods and Services Tax works like VAT: a percentage on top of the net price. Add it to a net price, or take it back out of a price that already includes it.</p>
+    <div class="trust"><span>Add or remove GST</span><span>Any GST rate</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+  <div class="calc" id="calculator">
+    <h2>GST Calculator</h2>
+    <p class="sub">Choose whether to add GST to a net price or remove it from a GST-inclusive price.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field"><label class="flabel" for="mode">Calculation</label>
+        <select class="input-dark" id="mode"><option value="add" selected>Add GST (net → gross)</option><option value="remove">Remove GST (gross → net)</option></select></div>
+      <div class="field"><label class="flabel" for="price">Price</label>
+        <input class="input-dark input-mono" type="number" id="price" value="1000" step="0.01" min="0"></div>
+      <div class="field"><label class="flabel" for="rate">GST rate (%)</label>
+        <input class="input-dark input-mono" type="number" id="rate" value="18" step="0.01" min="0"></div>
+    </div>
+    <button class="btn" id="calcBtn" type="button" style="margin-top:18px">Calculate &rarr;</button>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Add GST: GST = net price × rate, total = net + GST. Remove GST: net = total ÷ (1 + rate), GST = total − net. Common rates: India 5/12/18/28%, Australia 10%.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How GST works</h2>
+    <p class="sec-lede">GST is a percentage tax on the net price, so adding it is multiplication — and removing it is division, not subtraction.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Adding GST is simple multiplication</h3><p>GST = net price × rate. At 18%, a $1,000 net price carries $180 of GST, for a $1,180 total.</p></div>
+      <div class="card"><span class="num">02</span><h3>Removing GST means dividing</h3><p>Net price = total ÷ (1 + rate). On a $1,180 total at 18%, the net price is $1,180 ÷ 1.18 = $1,000, so the GST inside it is $180.</p></div>
+      <div class="card"><span class="num">03</span><h3>Rates vary by country and item</h3><p>India uses 5%, 12%, 18% and 28% slabs; Australia charges a flat 10%. Pick the rate that applies to the item you are pricing.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">A $1,000 price at the 18% GST rate, both ways.</p>
+    <div class="formula">Add: GST = net × rate. Remove: net = total ÷ (1 + rate)</div>
+    <div class="article">
+<p><strong>Adding GST:</strong> net price $1,000, rate 18%. GST = $1,000 × 0.18 = <strong>$180.00</strong>. Total = $1,000 + $180 = <strong>$1,180.00</strong>.</p><p><strong>Removing GST:</strong> total $1,180, rate 18%. Net price = $1,180 ÷ 1.18 = <strong>$1,000.00</strong>. GST = $1,180 − $1,000 = <strong>$180.00</strong>.</p>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How do I add 18% GST to $1,000?<span>+</span></summary><div class="a">Multiply by the rate: $1,000 × 0.18 = $180 of GST, so the price including GST is $1,180.00.</div></details>
+    <details class="faq"><summary>How do I remove GST from a price?<span>+</span></summary><div class="a">Divide by 1 plus the rate: $1,180 ÷ 1.18 = $1,000 net, so $180 of the $1,180 is GST. Subtracting 18% of the total ($212.40) would be wrong.</div></details>
+    <details class="faq"><summary>What is the GST rate in India?<span>+</span></summary><div class="a">India has four main slabs — 5%, 12%, 18% and 28% — depending on the goods or service. Australia charges a flat 10% GST.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — GST calculators, free forever.</span>
+    <span>Sources: Standard GST arithmetic; India GST slabs 5/12/18/28%, Australia 10%.</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* VERIFIED-EXAMPLE: add GST: net $1,000 at 18% => GST $180.00, total $1,180.00; remove GST: total $1,180 at 18% => net $1,000.00, GST $180.00 */
+  /* CALC-LOGIC-START */
+  function calcGst(price, ratePct, mode) {
+    var r = ratePct / 100;
+    if (mode === 'remove') {
+      var net = price / (1 + r);
+      return { net: net, gst: price - net, gross: price };
+    }
+    var gst = price * r;
+    return { net: price, gst: gst, gross: price + gst };
+  }
+  /* CALC-LOGIC-END */
+  function fmt2(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function num(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : 0; }
+  function updateGst() {
+    var r = calcGst(num('price'), num('rate'), document.getElementById('mode').value);
+    document.getElementById('resultsGrid').innerHTML =
+      '<div class="rcard best"><span class="badge gold">Price including GST</span><div class="result-big">' + fmt2(r.gross) + '</div></div>'
+      + '<div class="rcard"><span class="badge">Price excluding GST</span><div class="result-big">' + fmt2(r.net) + '</div></div>'
+      + '<div class="rcard"><span class="badge">GST amount</span><div class="result-big">' + fmt2(r.gst) + '</div><p>At ' + num('rate') + '%.</p></div>';
+    document.getElementById('resultsHint').textContent = document.getElementById('mode').value === 'add' ? 'GST added' : 'GST removed';
+  }
+  ['mode','price','rate'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', updateGst);
+    document.getElementById(id).addEventListener('change', updateGst);
+  });
+  document.getElementById('calcBtn').addEventListener('click', updateGst);
+  updateGst();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

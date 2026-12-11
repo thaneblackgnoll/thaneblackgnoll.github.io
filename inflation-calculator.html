@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked Inflation Calculator and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher (already in the head below).
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Inflation Calculator | MileMoneyStudio</title>
+<meta name="description" content="Free inflation calculator: what a past amount is worth today using CPI values you enter (BLS CPI-U defaults, assumption stated plainly).">
+<meta property="og:title" content="Inflation Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free inflation calculator: what a past amount is worth today using CPI values you enter (BLS CPI-U defaults, assumption stated plainly).">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/inflation-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/inflation-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Inflation Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free inflation calculator: what a past amount is worth today using CPI values you enter (BLS CPI-U defaults, assumption stated plainly).","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>What is $100 from 2000 <em>worth</em> today?</h1>
+    <p class="lede">Enter an amount and two CPI values and see its value in today's dollars, the cumulative inflation, and the average annual rate. The CPI assumption is stated plainly on the page.</p>
+    <div class="trust"><span>CPI-U (BLS) defaults</span><span>Assumption stated plainly</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Inflation Calculator</h2>
+    <p class="sub">What a past amount is worth today — using CPI values you enter, with the assumption stated plainly.</p>
+    <div class="field">
+      <label class="flabel" for="amount">Amount ($)</label>
+      <input class="input-dark input-mono" type="number" id="amount" value="100" step="1" min="0.01">
+    </div>    <div class="field">
+      <label class="flabel" for="yearStart">Start year</label>
+      <input class="input-dark input-mono" type="number" id="yearStart" value="2000" step="1" min="1900">
+    </div>    <div class="field">
+      <label class="flabel" for="cpiStart">CPI in start year</label>
+      <input class="input-dark input-mono" type="number" id="cpiStart" value="172.2" step="0.1" min="0.1">
+    </div>    <div class="field">
+      <label class="flabel" for="yearEnd">End year</label>
+      <input class="input-dark input-mono" type="number" id="yearEnd" value="2024" step="1" min="1900">
+    </div>    <div class="field">
+      <label class="flabel" for="cpiEnd">CPI in end year</label>
+      <input class="input-dark input-mono" type="number" id="cpiEnd" value="314.1" step="0.1" min="0.1">
+    </div>    <div class="field"><button class="btn" id="calcBtn" type="button" style="width:100%">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">CPI-U annual averages (BLS) by default — enter different values for other years or countries.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+<p class="kicker">How it works</p>
+<h2 class="sec">Prices then, prices now</h2>
+<p class="sec-lede">Inflation is measured with a price index — the CPI. If the index rose from 172 to 314, average prices rose by that same ratio, and a dollar from the earlier year buys that much less. The calculator is just that ratio, applied to your amount.</p>
+<div class="cards3">
+<div class="card"><span class="num">01</span><h3>The assumption, stated plainly</h3><p>This page uses the U.S. CPI-U annual averages from the Bureau of Labor Statistics — 172.2 for 2000 and 314.1 for 2024 in the example. It is not a live feed: you enter the CPI values, so the result is only as current as the numbers you type.</p></div>
+<div class="card"><span class="num">02</span><h3>Cumulative vs annual</h3><p>The headline number is the total change since the start year. The average annual rate is the steady yearly rate that would produce the same total — useful for comparing periods of different lengths.</p></div>
+<div class="card"><span class="num">03</span><h3>Your inflation is personal</h3><p>CPI tracks an average basket. If you spend heavily on housing, healthcare or education, your costs may have risen faster than the CPI — and the reverse for electronics-heavy spending.</p></div>
+</div>
+  </section>
+
+  <section class="block" id="example">
+<p class="kicker">Worked example</p>
+<h2 class="sec">$100 in 2000, in 2024 dollars</h2>
+<p class="sec-lede">One ratio, from the CPI.</p>
+<div class="formula"><p><b>Formula:</b> value in end year = amount &times; (CPI end / CPI start)</p><p>CPI-U: 2000 = 172.2, 2024 = 314.1 (BLS annual averages)</p><p>$100 &times; (314.1 / 172.2) = $100 &times; 1.8240 = <b>$182.40</b></p><p>Cumulative inflation = <b>+82.4%</b>. Average annual rate = 1.8240<sup>1/24</sup> &minus; 1 = <b>2.54%/year</b>.</p></div>
+  </section>
+
+  <section class="block" id="faq">
+<p class="kicker">Questions</p>
+<h2 class="sec">Frequently asked questions</h2>
+<p class="sec-lede">The searches that bring people here, answered plainly.</p>
+<details class="faq"><summary>What is $100 from 2000 worth in 2024?<span>+</span></summary><div class="a">$182.40. The CPI-U rose from 172.2 to 314.1 over those 24 years, a cumulative +82.4% — about 2.54% a year on average.</div></details>
+<details class="faq"><summary>Where do the CPI numbers come from?<span>+</span></summary><div class="a">The U.S. Bureau of Labor Statistics publishes the CPI-U (Consumer Price Index for All Urban Consumers) every month, with annual averages. The defaults on this page are the BLS annual averages for 2000 (172.2) and 2024 (314.1). For other years, look up the BLS annual average and type it in.</div></details>
+<details class="faq"><summary>Can I use this for another country?<span>+</span></summary><div class="a">Yes — replace both CPI values with your country's index (for example the UK CPI or the euro-area HICP) and the same formula applies. Just make sure both values come from the same index.</div></details>
+</section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Inflation Calculator calculators, free forever.</span>
+    <span>Sources: U.S. Bureau of Labor Statistics, CPI-U annual averages (2000: 172.2; 2024: 314.1)..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: $100 in 2000, CPI 172.2 -> 2024, CPI 314.1 => $182.40; cumulative +82.4%; average 2.54%/year -->
+/* CALC-LOGIC-START */
+function calcInflation(amount, cpiStart, cpiEnd, years){
+  var factor = cpiEnd / cpiStart;
+  var avgAnnual = years > 0 ? (Math.pow(factor, 1 / years) - 1) * 100 : 0;
+  return { value: amount * factor, factor: factor, pctChange: (factor - 1) * 100, avgAnnual: avgAnnual };
+}
+/* CALC-LOGIC-END */
+
+(function(){
+  function num(id, fb){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : fb; }
+  function str(id){ return document.getElementById(id).value; }
+  function money(x){ return '$' + x.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function money0(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
+  function card(label, big, sub, best){
+    return '<div class="rcard' + (best ? ' best' : '') + '"><div class="time">' + big + '</div>'
+      + '<div class="cyc">' + label + '</div>' + (sub ? '<div class="hrs">' + sub + '</div>' : '') + '</div>';
+  }
+  function showError(msg){
+    document.getElementById('resultsGrid').innerHTML = '';
+    document.getElementById('resultsNote').innerHTML = msg;
+  }
+
+  function update(){
+    var amount = num('amount', 100), cpiA = num('cpiStart', 172.2), cpiB = num('cpiEnd', 314.1);
+    var yA = num('yearStart', 2000), yB = num('yearEnd', 2024);
+    if (!(amount > 0 && cpiA > 0 && cpiB > 0)) { showError('Enter a valid amount and both CPI values.'); return; }
+    if (!(yB > yA)) { showError('The end year must be after the start year.'); return; }
+    var r = calcInflation(amount, cpiA, cpiB, yB - yA);
+    document.getElementById('resultsGrid').innerHTML =
+      card('Worth in ' + Math.round(yB), money(r.value), money0(amount) + ' in ' + Math.round(yA) + ' dollars', true)
+      + card('Cumulative inflation', '+' + r.pctChange.toFixed(1) + '%', 'prices rose by this much', false)
+      + card('Average per year', r.avgAnnual.toFixed(2) + '%/yr', 'the steady rate that gives the same change', false)
+      + card('Buying power', money(amount / r.factor), 'what ' + money0(amount) + ' in ' + Math.round(yB) + ' buys in ' + Math.round(yA) + ' terms', false);
+    document.getElementById('resultsNote').innerHTML = 'Assumption, stated plainly: this uses the CPI-U (Consumer Price Index for All Urban Consumers, U.S. Bureau of Labor Statistics, annual averages) — 172.2 for 2000 and 314.1 for 2024 by default. Enter different CPI values for other years or countries. CPI measures average prices, so your own costs may have risen faster or slower.';
+  }
+
+  var btn = document.getElementById('calcBtn');
+  if (btn) btn.addEventListener('click', update);
+  document.querySelectorAll('#calculator input, #calculator select').forEach(function(el){
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+  update();
+})();
+
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

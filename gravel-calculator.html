@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Gravel calculator | MileMoneyStudio</title>
+<meta name="description" content="How much gravel for a driveway, path or bed? Enter length, width and depth — get cubic yards, tons and the number of 50-lb bags.">
+<meta property="og:title" content="Gravel calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="How much gravel for a driveway, path or bed? Enter length, width and depth — get cubic yards, tons and the number of 50-lb bags.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/gravel-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/gravel-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Gravel calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"How much gravel for a driveway, path or bed? Enter length, width and depth — get cubic yards, tons and the number of 50-lb bags.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>How much gravel for <em>your driveway?</em></h1>
+    <p class="lede">Enter the length, width and depth, pick your stone, and get cubic yards to order, the weight in tons, and how many 50-lb bags that would be.</p>
+    <div class="trust"><span>Cubic yards & tons</span><span>Driveway · path · bed</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Gravel calculator</h2>
+    <p class="sub">Gravel volume and weight for a driveway, path or bed.</p>
+    <div class="controls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px">
+<div class="field" style="margin-top:0"><label class="flabel" for="gLen">Length (ft)</label><input class="input-dark input-mono" type="number" id="gLen" value="20" min="0" step="any" inputmode="decimal" ></div><div class="field" style="margin-top:0"><label class="flabel" for="gWid">Width (ft)</label><input class="input-dark input-mono" type="number" id="gWid" value="10" min="0" step="any" inputmode="decimal" ></div><div class="field" style="margin-top:0"><label class="flabel" for="gDepth">Depth (in)</label><input class="input-dark input-mono" type="number" id="gDepth" value="3" min="0" step="any" inputmode="decimal" ></div><div class="field" style="margin-top:0"><label class="flabel" for="gMat">Material</label><select class="input-dark" id="gMat"><option value="2800" selected>Gravel (~2,800 lb/cu yd)</option><option value="2700">Crushed stone (~2,700 lb/cu yd)</option><option value="2600">Pea gravel (~2,600 lb/cu yd)</option></select></div>
+    </div>
+    <div style="margin-top:16px"><button class="btn" id="calcBtn" type="button">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Gravel needed</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Order by the cubic yard; round up a little for settling.</div>
+    </div>
+    <p class="formula">Formula: cubic feet = length × width × (depth in inches ÷ 12); cubic yards = cubic feet ÷ 27; tons = cubic yards × lb per cubic yard ÷ 2,000.</p>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">How gravel is worked out</p>
+    <h2 class="sec">Volume, then weight</h2>
+    <p class="sec-lede">Gravel is ordered by volume (cubic yards) and hauled by weight (tons), so the calculation does both: area times depth, then volume times density.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Volume from depth</h3><p>Length × width × depth gives cubic feet. Depth in inches is divided by 12 first — 3 inches is a quarter of a foot.</p></div>
+      <div class="card"><span class="num">02</span><h3>27 cubic feet per yard</h3><p>Bulk stone is sold by the cubic yard, and 1 cubic yard is 27 cubic feet. Divide to get the order quantity.</p></div>
+      <div class="card"><span class="num">03</span><h3>Density gives the tons</h3><p>A cubic yard of gravel weighs about 2,800 lb (1.4 tons). Multiply cubic yards by density to get the truckload weight.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="worked">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: a 20 × 10 ft driveway, 3 in deep</h2>
+    <p class="sec-lede">The page opens on this exact example — a 20 × 10 ft driveway at 3 inches deep needs 1.85 cubic yards.</p>
+    <p class="formula">Volume = 20 × 10 × (3 ÷ 12) = 50 cu ft = 50 ÷ 27 = 1.8519 cu yd; weight = 1.8519 × 2,800 = 5,185 lb = <b>2.59 tons</b></p><p>Step 1: volume = 20 × 10 × 0.25 = 50 cu ft. Step 2: cubic yards = 50 ÷ 27 = <b>1.85 cu yd</b>. Step 3: weight = 1.85 × 2,800 lb = 5,185 lb, which is <b>2.59 tons</b>. Bagged, that is 5,185 ÷ 50 = 104 bags — bulk delivery is far cheaper at this size.</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How much gravel for a 10x10 area at 3 inches deep?<span>+</span></summary><div class="a">A 10 × 10 ft area at 3 in deep is 25 cu ft, or 0.93 cu yd — about 1.30 tons of gravel. Round up to 1 cubic yard when ordering.</div></details>
+    <details class="faq"><summary>How many tons is a cubic yard of gravel?<span>+</span></summary><div class="a">About 1.4 tons — a cubic yard of gravel weighs roughly 2,800 lb. Crushed stone is a little lighter at about 2,700 lb per cubic yard.</div></details>
+    <details class="faq"><summary>How deep should gravel be for a driveway?<span>+</span></summary><div class="a">3 to 4 inches is typical for a driveway over a compacted base; garden paths and beds usually take 2 to 3 inches.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Gravel calculator calculators, free forever.</span>
+    <span>Sources: Standard bulk densities: gravel ~2,800 lb/cu yd, crushed stone ~2,700 lb/cu yd, pea gravel ~2,600 lb/cu yd; 27 cu ft = 1 cu yd..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+<!-- VERIFIED-EXAMPLE: 20x10 ft driveway, 3 in deep, gravel 2800 lb/cu yd => 50 cu ft, 1.85 cu yd, 5,185 lb, 2.59 tons, 104 x 50-lb bags -->
+/* CALC-LOGIC-START */
+function calcGravel(lenFt, widFt, depthIn, lbPerCuYd){
+  var cuFt = lenFt * widFt * (depthIn / 12);
+  var cuYd = cuFt / 27;
+  var lb = cuYd * lbPerCuYd;
+  return {cuFt: cuFt, cuYd: cuYd, lb: lb, tons: lb / 2000, bags50: Math.ceil(lb / 50)};
+}
+/* CALC-LOGIC-END */
+
+function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:NaN;}
+function fmt(n,d){if(d===undefined)d=2;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function card(label,value,sub,best){return '<div class="rcard'+(best?' best':'')+'"><span class="badge">'+label+'</span><div class="result-big">'+value+'</div>'+(sub?'<div class="note">'+sub+'</div>':'')+'</div>';}
+function showCards(html,note){document.getElementById('resultsGrid').innerHTML=html;var n=document.getElementById('resultsNote');if(n&&note!==undefined)n.textContent=note;}
+function bad(msg){showCards('<div class="rcard"><span class="badge">Enter a value</span><div class="note">'+msg+'</div></div>','Enter positive numbers to see your result.');}
+
+function render98(){
+  var L = num('gLen'), W = num('gWid'), D = num('gDepth');
+  var dens = parseFloat(document.getElementById('gMat').value);
+  if(![L,W,D].every(isFinite) || L<=0 || W<=0 || D<=0){ bad('Enter the length, width and depth of the area.'); return; }
+  var r = calcGravel(L, W, D, dens);
+  var matName = document.getElementById('gMat').selectedOptions[0].textContent;
+  showCards(
+    card('Cubic yards', fmt(r.cuYd, 2) + ' cu yd', fmt(r.cuFt, 1) + ' cu ft — order by the cubic yard', true) +
+    card('Weight', fmt(r.tons, 2) + ' tons', fmt(r.lb, 0) + ' lb of ' + matName.toLowerCase() + '.') +
+    card('50-lb bags', r.bags50 + ' bags', 'If you buy bagged instead of bulk.'),
+    'Bulk gravel is sold by the cubic yard (27 cu ft). A 3-inch depth is typical for driveways and paths; garden beds often use 2 inches.');
+}
+['gLen','gWid','gDepth','gMat'].forEach(function(id){ document.getElementById(id).addEventListener('input', render98); document.getElementById(id).addEventListener('change', render98); });
+document.getElementById('calcBtn').addEventListener('click', render98);
+render98();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

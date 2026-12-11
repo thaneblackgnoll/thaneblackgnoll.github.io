@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Fuel cost calculator | MileMoneyStudio</title>
+<meta name="description" content="Fuel cost calculator: trip and monthly fuel cost from distance, MPG and fuel price. Free, instant, no sign-up.">
+<meta property="og:title" content="Fuel cost calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Fuel cost calculator: trip and monthly fuel cost from distance, MPG and fuel price. Free, instant, no sign-up.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/fuel-cost-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/fuel-cost-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Fuel cost calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Fuel cost calculator: trip and monthly fuel cost from distance, MPG and fuel price. Free, instant, no sign-up.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>What will the <em>fuel</em> cost?</h1>
+    <p class="lede">Enter the distance, your car's MPG and the price at the pump, and see the trip cost, the fuel used and what a month of driving costs.</p>
+    <div class="trust"><span>Trip and monthly cost</span><span>Cost per mile included</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Fuel cost calculator</h2>
+    <p class="sub">Trip and monthly fuel cost from distance, MPG and fuel price.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:18px">
+<div class="field"><label class="flabel" for="fDist">Trip distance (miles)</label><input class="input-dark input-mono" type="number" id="fDist" value="300" min="0" step="any"></div><div class="field"><label class="flabel" for="fMpg">Fuel economy (MPG)</label><input class="input-dark input-mono" type="number" id="fMpg" value="30" min="0" step="0.1"></div><div class="field"><label class="flabel" for="fPrice">Fuel price ($ per gallon)</label><input class="input-dark input-mono" type="number" id="fPrice" value="3.50" min="0" step="0.01"></div><div class="field"><label class="flabel" for="fMonthly">Miles driven per month</label><input class="input-dark input-mono" type="number" id="fMonthly" value="1200" min="0" step="any"></div>    </div>
+    <div style="margin-top:16px"><button class="btn" id="calcBtn" type="button">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your fuel cost</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">MPG is your real-world average — check it over a few fill-ups rather than trusting the dashboard figure. Costs use the fuel price you enter.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">Gallons times price</p>
+    <h2 class="sec">How fuel cost is calculated</h2>
+    <p class="sec-lede">Fuel cost is two multiplications: distance divided by MPG gives gallons, and gallons times the pump price gives the cost.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Gallons first</h3><p>Gallons = miles / MPG. A 300-mile trip at 30 MPG uses 10 gallons. Your MPG matters more than the distance — a 20 MPG car uses 50% more fuel on the same trip.</p></div><div class="card"><span class="num">02</span><h3>Then the pump price</h3><p>Cost = gallons x price per gallon. At $3.50 a gallon, those 10 gallons cost $35.00. A 50-cent price rise adds $5.00 to this trip.</p></div><div class="card"><span class="num">03</span><h3>Monthly is the same math</h3><p>Monthly cost is just the same formula with your monthly mileage: 1,200 miles a month at 30 MPG and $3.50 a gallon is $140.00 a month.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">A 300-mile trip</h2>
+    <p class="sec-lede">A 300-mile trip in a car that does 30 MPG, with fuel at $3.50 a gallon, and 1,200 miles driven a month.</p>
+    <div class="formula"><p><b>Formula:</b> gallons = miles / MPG; cost = gallons × price per gallon.</p><p>Gallons = 300 / 30 = <b>10.0 gallons</b>. Trip cost = 10.0 × $3.50 = <b>$35.00</b>. Monthly cost = (1,200 / 30) × $3.50 = 40 × $3.50 = <b>$140.00</b>. Cost per mile = $3.50 / 30 = <b>$0.117</b>.</p></div>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How much fuel will a 300-mile trip use?<span>+</span></summary><div class="a">Divide the distance by your MPG: 300 miles at 30 MPG uses 10.0 gallons, costing $35.00 at $3.50 a gallon. At 20 MPG the same trip uses 15 gallons and costs $52.50.</div></details>
+    <details class="faq"><summary>What is a good MPG for a car?<span>+</span></summary><div class="a">Most petrol cars sold today do roughly 25–35 MPG combined; hybrids often reach 40–50 MPG. Use your own measured MPG — divide miles driven by gallons filled over a few tanks — rather than the brochure figure.</div></details>
+    <details class="faq"><summary>How do I work out my monthly fuel cost?<span>+</span></summary><div class="a">Monthly cost = (monthly miles / MPG) x fuel price. At 1,200 miles a month, 30 MPG and $3.50 a gallon, that is $140.00 a month.</div></details>
+      </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Fuel cost calculator calculators, free forever.</span>
+    <span>Sources: Standard fuel-cost formula (gallons = miles / MPG; cost = gallons x price).</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  <!-- VERIFIED-EXAMPLE: trip 300 miles, 30 MPG, $3.50/gal, 1,200 miles/month => 10.0 gallons, trip cost $35.00, monthly cost $140.00, $0.117 per mile -->
+  /* CALC-LOGIC-START */
+function calcFuelCost(distMi, mpg, pricePerGal, milesPerMonth){
+  var gallons = distMi / mpg;
+  var tripCost = gallons * pricePerGal;
+  var monthlyCost = (milesPerMonth / mpg) * pricePerGal;
+  var costPerMile = pricePerGal / mpg;
+  return {gallons: gallons, tripCost: tripCost, monthlyCost: monthlyCost, costPerMile: costPerMile};
+}
+  /* CALC-LOGIC-END */
+  var ids = ['fDist','fMpg','fPrice','fMonthly'];
+  function num(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : NaN; }
+  function render(){
+    var vals = ids.map(num);
+    var grid = document.getElementById('resultsGrid');
+    var note = document.getElementById('resultsNote');
+    if(vals.some(function(v){ return !isFinite(v) || v < 0; }) || vals[1] === 0){
+      grid.innerHTML = '<div class="rcard"><div class="time">—</div><div class="cyc">Enter distance, MPG, price and monthly miles</div></div>';
+      note.textContent = 'All values must be numbers; MPG must be above zero.';
+      return;
+    }
+    var r = calcFuelCost(vals[0], vals[1], vals[2], vals[3]);
+    grid.innerHTML =
+      '<div class="rcard best"><div class="time">$' + r.tripCost.toFixed(2) + '</div><div class="cyc">Trip fuel cost</div><div class="hrs">' + r.gallons.toFixed(1) + ' gallons for the trip</div></div>'
+      + '<div class="rcard"><div class="time">' + r.gallons.toFixed(1) + '</div><div class="cyc">Gallons used</div></div>'
+      + '<div class="rcard"><div class="time">$' + r.monthlyCost.toFixed(2) + '</div><div class="cyc">Monthly fuel cost</div><div class="hrs">at ' + vals[3].toLocaleString() + ' miles/month</div></div>'
+      + '<div class="rcard"><div class="time">$' + r.costPerMile.toFixed(3) + '</div><div class="cyc">Cost per mile</div></div>';
+    note.textContent = 'MPG is your real-world average — check it over a few fill-ups rather than trusting the dashboard figure.';
+  }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener('input', render); });
+  document.getElementById('calcBtn').addEventListener('click', render);
+  render();
+
+})();
+</script>
+  <script src="calculators.js"></script>
+  <script src="search.js"></script>
+</body>
+</html>

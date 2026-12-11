@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked Fraction Calculator and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher (already in the head below).
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Fraction Calculator | MileMoneyStudio</title>
+<meta name="description" content="Free fraction calculator: add, subtract, multiply and divide fractions, simplified to lowest terms, with mixed number and decimal.">
+<meta property="og:title" content="Fraction Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free fraction calculator: add, subtract, multiply and divide fractions, simplified to lowest terms, with mixed number and decimal.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/fraction-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/fraction-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Fraction Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free fraction calculator: add, subtract, multiply and divide fractions, simplified to lowest terms, with mixed number and decimal.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Add, subtract, multiply, divide — <em>simplified.</em></h1>
+    <p class="lede">Enter two fractions and pick an operation. Get the answer in lowest terms, as a mixed number, and as a decimal — instantly.</p>
+    <div class="trust"><span>Exact integer maths</span><span>Simplified + decimal</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Fraction Calculator</h2>
+    <p class="sub">Add, subtract, multiply and divide fractions — simplified to lowest terms, with the decimal.</p>
+    <div class="field">
+      <label class="flabel" for="n1">First numerator</label>
+      <input class="input-dark input-mono" type="number" id="n1" value="3" step="1">
+    </div>    <div class="field">
+      <label class="flabel" for="d1">First denominator</label>
+      <input class="input-dark input-mono" type="number" id="d1" value="4" step="1">
+    </div>    <div class="field">
+      <label class="flabel" for="op">Operation</label>
+      <select class="input-dark" id="op"><option value="add" selected>Add (+)</option><option value="sub">Subtract (−)</option><option value="mul">Multiply (×)</option><option value="div">Divide (÷)</option></select>
+    </div>    <div class="field">
+      <label class="flabel" for="n2">Second numerator</label>
+      <input class="input-dark input-mono" type="number" id="n2" value="2" step="1">
+    </div>    <div class="field">
+      <label class="flabel" for="d2">Second denominator</label>
+      <input class="input-dark input-mono" type="number" id="d2" value="3" step="1">
+    </div>    <div class="field"><button class="btn" id="calcBtn" type="button" style="width:100%">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Exact integer arithmetic — simplified with the greatest common divisor.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+<p class="kicker">How it works</p>
+<h2 class="sec">Fraction arithmetic, step by step</h2>
+<p class="sec-lede">Fractions only combine once they share a denominator. Addition and subtraction find a common denominator; multiplication multiplies straight across; division flips the second fraction and multiplies. Then the answer is simplified.</p>
+<div class="cards3">
+<div class="card"><span class="num">01</span><h3>Add and subtract need a common denominator</h3><p>Multiply each fraction so both denominators match — the product of the two denominators always works — then add or subtract the numerators.</p></div>
+<div class="card"><span class="num">02</span><h3>Multiply straight across</h3><p>Numerator times numerator, denominator times denominator. No common denominator needed, which is why multiplication is the easiest of the four.</p></div>
+<div class="card"><span class="num">03</span><h3>Divide by flipping</h3><p>Dividing by a fraction is the same as multiplying by its reciprocal: 3/4 ÷ 2/3 is 3/4 × 3/2. Then simplify with the greatest common divisor.</p></div>
+</div>
+  </section>
+
+  <section class="block" id="example">
+<p class="kicker">Worked example</p>
+<h2 class="sec">3/4 + 2/3</h2>
+<p class="sec-lede">Common denominator, then simplify.</p>
+<div class="formula"><p><b>Common denominator:</b> 4 &times; 3 = 12</p><p>3/4 = 9/12 and 2/3 = 8/12</p><p>9/12 + 8/12 = 17/12</p><p>17 and 12 share no common factor, so the answer is already simplified: <b>17/12 = 1 5/12 &asymp; 1.4167</b>.</p></div>
+  </section>
+
+  <section class="block" id="faq">
+<p class="kicker">Questions</p>
+<h2 class="sec">Frequently asked questions</h2>
+<p class="sec-lede">The searches that bring people here, answered plainly.</p>
+<details class="faq"><summary>What is 3/4 + 2/3?<span>+</span></summary><div class="a">17/12, which is 1 5/12 or about 1.4167. The common denominator is 12: 3/4 becomes 9/12 and 2/3 becomes 8/12, and 9 + 8 = 17.</div></details>
+<details class="faq"><summary>How do you divide fractions?<span>+</span></summary><div class="a">Flip the second fraction and multiply. For example 3/4 ÷ 2/3 = 3/4 × 3/2 = 9/8 = 1 1/8.</div></details>
+<details class="faq"><summary>Why simplify fractions?<span>+</span></summary><div class="a">17/12 and 34/24 are the same number, but 17/12 is the simplest way to write it. Simplifying divides the numerator and denominator by their greatest common divisor — here 17 and 12 share none, so 17/12 is already simplest.</div></details>
+</section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Fraction Calculator calculators, free forever.</span>
+    <span>Sources: Standard fraction arithmetic (common denominators, GCD simplification)..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: 3/4 + 2/3 => 17/12 = 1 5/12 = 1.4167 -->
+/* CALC-LOGIC-START */
+function gcd(a, b){ a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a || 1; }
+function simplify(n, d){
+  if (d === 0) return null;
+  if (d < 0) { n = -n; d = -d; }
+  var g = gcd(n, d);
+  return { n: n / g, d: d / g };
+}
+function fracOp(n1, d1, n2, d2, op){
+  var n, d;
+  if (op === 'add') { n = n1 * d2 + n2 * d1; d = d1 * d2; }
+  else if (op === 'sub') { n = n1 * d2 - n2 * d1; d = d1 * d2; }
+  else if (op === 'mul') { n = n1 * n2; d = d1 * d2; }
+  else if (op === 'div') { if (n2 === 0) return null; n = n1 * d2; d = d1 * n2; }
+  else return null;
+  return simplify(n, d);
+}
+function fracToString(f){
+  if (!f) return '';
+  if (f.d === 1) return String(f.n);
+  return f.n + '/' + f.d;
+}
+function fracToMixed(f){
+  if (!f) return '';
+  if (f.d === 1) return String(f.n);
+  var whole = Math.trunc(f.n / f.d), rem = Math.abs(f.n % f.d);
+  if (whole === 0) return f.n + '/' + f.d;
+  return (f.n < 0 ? '-' : '') + Math.abs(whole) + ' ' + rem + '/' + f.d;
+}
+function fracDecimal(f){ return f ? f.n / f.d : NaN; }
+/* CALC-LOGIC-END */
+
+(function(){
+  function num(id, fb){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : fb; }
+  function str(id){ return document.getElementById(id).value; }
+  function money(x){ return '$' + x.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function money0(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
+  function card(label, big, sub, best){
+    return '<div class="rcard' + (best ? ' best' : '') + '"><div class="time">' + big + '</div>'
+      + '<div class="cyc">' + label + '</div>' + (sub ? '<div class="hrs">' + sub + '</div>' : '') + '</div>';
+  }
+  function showError(msg){
+    document.getElementById('resultsGrid').innerHTML = '';
+    document.getElementById('resultsNote').innerHTML = msg;
+  }
+
+  function update(){
+    var n1 = num('n1', 3), d1 = num('d1', 4), n2 = num('n2', 2), d2 = num('d2', 3), op = str('op');
+    if (!isFinite(n1) || !isFinite(d1) || !isFinite(n2) || !isFinite(d2)) { showError('Enter whole numbers for all four boxes.'); return; }
+    if (d1 === 0 || d2 === 0) { showError('A denominator cannot be zero.'); return; }
+    if (op === 'div' && n2 === 0) { showError('You cannot divide by zero.'); return; }
+    var f = fracOp(Math.trunc(n1), Math.trunc(d1), Math.trunc(n2), Math.trunc(d2), op);
+    var sym = {add: '+', sub: '−', mul: '×', div: '÷'}[op];
+    var dec = fracDecimal(f);
+    document.getElementById('resultsGrid').innerHTML =
+      card('Answer', fracToString(f), fracToMixed(f) + ' as a mixed number', true)
+      + card('As a decimal', dec.toFixed(4), 'rounded to 4 places', false)
+      + card('Simplified', fracToString(f), 'lowest terms (GCD divided out)', false)
+      + card('Your sum', Math.trunc(n1) + '/' + Math.trunc(d1) + ' ' + sym + ' ' + Math.trunc(n2) + '/' + Math.trunc(d2), 'the calculation you entered', false);
+    document.getElementById('resultsNote').innerHTML = 'Fractions are simplified with the greatest common divisor. A negative sign is always carried on the numerator. Results use exact integer arithmetic, so there is no rounding error in the fraction itself.';
+  }
+
+  var btn = document.getElementById('calcBtn');
+  if (btn) btn.addEventListener('click', update);
+  document.querySelectorAll('#calculator input, #calculator select').forEach(function(el){
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+  update();
+})();
+
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

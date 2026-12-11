@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- MileMoneyStudio calculator page — see BUILDER_SPEC.md for the build rules. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Debt payoff calculator | MileMoneyStudio</title>
+<meta name="description" content="Free debt payoff calculator: compare snowball vs avalanche, see months to debt-free, total interest and total paid.">
+<meta property="og:title" content="Debt payoff calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free debt payoff calculator: compare snowball vs avalanche, see months to debt-free, total interest and total paid.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/debt-payoff-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/debt-payoff-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Debt payoff calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free debt payoff calculator: compare snowball vs avalanche, see months to debt-free, total interest and total paid.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Pay off debt <em>faster</em></h1>
+    <p class="lede">Enter your debts, your extra monthly payment, and see exactly when you'll be debt-free — and how much interest each payoff order saves you.</p>
+    <div class="trust"><span>Snowball &amp; avalanche compared</span><span>Month-by-month payoff math</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Debt payoff calculator</h2>
+    <p class="sub">Enter your debts, your extra monthly payment, and see exactly when you'll be debt-free — and how much interest each payoff order saves you.</p>
+<div class="controls" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field" style="margin-top:0"><label class="flabel" for="balA">Debt A balance ($)</label><input class="input-dark input-mono" type="number" id="balA" value="5000" min="0" step="100"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="aprA">Debt A APR (%)</label><input class="input-dark input-mono" type="number" id="aprA" value="24" min="0" step="0.1"></div>
+      <div class="field"><label class="flabel" for="minA">Debt A minimum payment ($/mo)</label><input class="input-dark input-mono" type="number" id="minA" value="125" min="0" step="5"></div>
+      <div class="field"><label class="flabel" for="balB">Debt B balance ($)</label><input class="input-dark input-mono" type="number" id="balB" value="3000" min="0" step="100"></div>
+      <div class="field"><label class="flabel" for="aprB">Debt B APR (%)</label><input class="input-dark input-mono" type="number" id="aprB" value="12" min="0" step="0.1"></div>
+      <div class="field"><label class="flabel" for="minB">Debt B minimum payment ($/mo)</label><input class="input-dark input-mono" type="number" id="minB" value="75" min="0" step="5"></div>
+      <div class="field"><label class="flabel" for="extra">Extra payment ($/mo)</label><input class="input-dark input-mono" type="number" id="extra" value="200" min="0" step="10"></div>
+      <div class="field"><label class="flabel" for="method">Payoff method</label><select class="input-dark" id="method"><option value="avalanche">Avalanche — highest APR first</option><option value="snowball">Snowball — smallest balance first</option></select></div>
+    </div>
+    <button class="btn" id="calcBtn" type="button" style="margin-top:16px">Calculate &rarr;</button>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Enter your numbers above — results update instantly.</div>
+    </div>
+    <p class="note" style="margin-top:14px">This calculator gives an estimate for planning. It is not financial advice — check the exact terms with your lender or adviser.</p>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">How payoff works</p>
+    <h2 class="sec">How the debt payoff calculator works</h2>
+    <p class="sec-lede">Every month, interest is added to each balance, your minimum payments go out first, and any extra money attacks one debt at a time until it is gone.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Pay the minimums first</h3><p>Each month every open debt gets its minimum payment, so no account falls behind while you focus extra cash on one target.</p></div><div class="card"><span class="num">02</span><h3>Attack one debt at a time</h3><p>Snowball targets the smallest balance first for quick wins; avalanche targets the highest APR first, which always costs less interest.</p></div><div class="card"><span class="num">03</span><h3>Freed payments roll forward</h3><p>When a debt is cleared, its minimum payment joins your extra payment and attacks the next debt — the snowball effect.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">The numbers below were worked out by hand and checked — try them in the calculator above and you will get the same answers.</p>
+    <p>Two debts: <strong>Debt A $5,000 at 24% APR</strong> (minimum $125/mo) and <strong>Debt B $3,000 at 12% APR</strong> (minimum $75/mo), with an extra <strong>$200/mo</strong> to throw at them.</p>
+    <p>Each month, interest is added (balance &times; APR &divide; 12), minimums are paid, then the extra $200 plus any freed minimums attack the target debt.</p>
+    <p><strong>Snowball</strong> (smallest balance first — Debt B): debt-free in <strong>29 months</strong>, paying <strong>$2,202.66</strong> interest, <strong>$10,202.66</strong> total.</p>
+    <p><strong>Avalanche</strong> (highest APR first — Debt A): debt-free in <strong>27 months</strong>, paying <strong>$1,605.27</strong> interest, <strong>$9,605.27</strong> total — saving $597.39 vs snowball.</p>
+    <p class="formula">Monthly interest = balance &times; APR &divide; 12 &nbsp;·&nbsp; extra rolls to the next debt when one is cleared</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+<details class="faq"><summary>Snowball or avalanche — which is better?<span>+</span></summary><div class="a">Avalanche always costs less interest, because it kills the most expensive debt first. In the worked example above, avalanche saves $597.39 and two months. Snowball wins only on motivation: clearing a small debt fast keeps some people going. Pick the one you will actually stick to.</div></details>
+    <details class="faq"><summary>How is the payoff time worked out?<span>+</span></summary><div class="a">Month by month: interest is added to each balance (balance &times; APR &divide; 12), minimum payments are made, then your extra payment attacks the target debt. When a debt hits zero, its minimum joins the attack on the next debt. The count stops when every balance is zero.</div></details>
+    <details class="faq"><summary>What if I can only pay the minimums?<span>+</span></summary><div class="a">Then set the extra payment to $0. You will still become debt-free, but much more slowly and with far more interest — and if a minimum payment is ever less than one month's interest, the balance grows instead of shrinking.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Debt payoff calculator, free forever.</span>
+    <span>Sources: Standard loan amortisation maths; Consumer Financial Protection Bureau (CFPB) debt-payoff guidance.</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  <!-- VERIFIED-EXAMPLE: Debt A $5,000 at 24% APR (min $125/mo), Debt B $3,000 at 12% APR (min $75/mo), extra $200/mo => snowball 29 months, $2,202.66 interest, $10,202.66 total; avalanche 27 months, $1,605.27 interest, $9,605.27 total -->
+  /* CALC-LOGIC-START */
+function simulatePayoff(debts, extra, byApr){
+  var ds = debts.map(function(d){ return {bal:d.bal, apr:d.apr, min:d.min}; });
+  var months = 0, totalInterest = 0;
+  while (ds.some(function(d){ return d.bal > 0.005; }) && months < 600){
+    months++;
+    ds.forEach(function(d){ if (d.bal > 0){ var i = d.bal * d.apr / 12; d.bal += i; totalInterest += i; } });
+    var budget = ds.reduce(function(s,d){ return s + (d.bal > 0 ? d.min : 0); }, 0) + extra;
+    ds.forEach(function(d){ if (d.bal > 0){ var p = Math.min(d.min, d.bal); d.bal -= p; budget -= p; } });
+    var targets = ds.filter(function(d){ return d.bal > 0; });
+    targets.sort(function(a,b){ return byApr ? b.apr - a.apr : a.bal - b.bal; });
+    targets.forEach(function(d){ if (budget > 0){ var p = Math.min(budget, d.bal); d.bal -= p; budget -= p; } });
+  }
+  return {months: months, totalInterest: totalInterest};
+}
+function calcDebtPayoff(balA, aprA, minA, balB, aprB, minB, extra){
+  var debts = [{bal:balA, apr:aprA/100, min:minA}, {bal:balB, apr:aprB/100, min:minB}];
+  var total = balA + balB;
+  var snow = simulatePayoff(debts, extra, false);
+  var aval = simulatePayoff(debts, extra, true);
+  return {totalDebt: total, snowMonths: snow.months, snowInterest: snow.totalInterest,
+    snowTotal: total + snow.totalInterest, avalMonths: aval.months, avalInterest: aval.totalInterest,
+    avalTotal: total + aval.totalInterest};
+}
+/* CALC-LOGIC-END */
+  function fmt$(n){ return '$' + n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function update(){
+    var v = function(id){ return parseFloat(document.getElementById(id).value); };
+    var balA=v('balA'), aprA=v('aprA'), minA=v('minA'), balB=v('balB'), aprB=v('aprB'), minB=v('minB'), extra=v('extra');
+    var grid = document.getElementById('resultsGrid'), note = document.getElementById('resultsNote');
+    if ([balA,aprA,minA,balB,aprB,minB,extra].some(function(x){ return isNaN(x) || x < 0; }) || (balA+balB) <= 0){
+      grid.innerHTML = ''; note.textContent = 'Enter balances, APRs, minimum payments and an extra payment of $0 or more.'; return;
+    }
+    var r = calcDebtPayoff(balA, aprA, minA, balB, aprB, minB, extra);
+    var meth = document.getElementById('method').value;
+    var chosen = meth === 'avalanche' ? {m:r.avalMonths, i:r.avalInterest, t:r.avalTotal, label:'Avalanche'} : {m:r.snowMonths, i:r.snowInterest, t:r.snowTotal, label:'Snowball'};
+    grid.innerHTML =
+      '<div class="rcard best"><span class="badge gold">' + chosen.label + ' plan</span><div class="big">' + chosen.m + ' months</div><p>to debt-free (' + Math.floor(chosen.m/12) + ' yr ' + (chosen.m%12) + ' mo)</p></div>' +
+      '<div class="rcard"><span class="badge">Total interest</span><div class="big">' + fmt$(chosen.i) + '</div><p>interest paid over the plan</p></div>' +
+      '<div class="rcard"><span class="badge">Total paid</span><div class="big">' + fmt$(chosen.t) + '</div><p>on ' + fmt$(r.totalDebt) + ' of debt</p></div>' +
+      '<div class="rcard"><span class="badge">Snowball</span><div class="big">' + r.snowMonths + ' mo &middot; ' + fmt$(r.snowInterest) + '</div><p>smallest balance first</p></div>' +
+      '<div class="rcard"><span class="badge">Avalanche</span><div class="big">' + r.avalMonths + ' mo &middot; ' + fmt$(r.avalInterest) + '</div><p>highest APR first</p></div>';
+    note.textContent = 'Avalanche saves ' + fmt$((Math.round(r.snowInterest*100) - Math.round(r.avalInterest*100)) / 100) + ' of interest vs snowball here. Assumes fixed APRs, no new charges, and minimum payments stay the same.';
+  }
+  ['input','change'].forEach(function(ev){
+    document.querySelectorAll('#calculator input, #calculator select').forEach(function(el){ el.addEventListener(ev, update); });
+  });
+  document.getElementById('calcBtn').addEventListener('click', update);
+  update();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

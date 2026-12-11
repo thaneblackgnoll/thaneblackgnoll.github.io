@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked in the template and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Hours Calculator | MileMoneyStudio</title>
+<meta name="description" content="Hours calculator: add or subtract hours, minutes and seconds, or find the time between two clock times — in hours and minutes.">
+<meta property="og:title" content="Hours Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Hours calculator: add or subtract hours, minutes and seconds, or find the time between two clock times — in hours and minutes.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/hours-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/hours-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Hours Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Hours calculator: add or subtract hours, minutes and seconds, or find the time between two clock times — in hours and minutes.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Add hours, or find the <em>time between</em> two times</h1>
+    <p class="lede">Add or subtract two durations, or enter two clock times and get the gap between them — in hours, minutes and total minutes. Handy for shifts, timesheets and travel.</p>
+    <div class="trust"><span>Add, subtract & compare</span><span>Hours, minutes & seconds</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Hours Calculator</h2>
+    <p class="sub">Add/subtract durations, or the time between two clock times.</p>
+    <div class="seg" role="group" aria-label="Mode" style="margin-top:18px">
+      <button type="button" id="modeAdd" aria-pressed="true">Add / subtract</button>
+      <button type="button" id="modeBetween" aria-pressed="false">Time between</button>
+    </div>
+    <div id="addMode" style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="hrH1">First: hours</label>
+        <input class="input-dark input-mono" type="number" id="hrH1" value="2" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="hrM1">Minutes</label>
+        <input class="input-dark input-mono" type="number" id="hrM1" value="45" min="0" max="59" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="hrH2">Second: hours</label>
+        <input class="input-dark input-mono" type="number" id="hrH2" value="1" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="hrM2">Minutes</label>
+        <input class="input-dark input-mono" type="number" id="hrM2" value="30" min="0" max="59" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="hrOp">Operation</label>
+        <select class="input-dark" id="hrOp">
+          <option value="add">+ Add</option>
+          <option value="sub">− Subtract</option>
+        </select>
+      </div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div id="betweenMode" style="display:none;grid-template-columns:1fr 1fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="hrT1">Start time</label>
+        <input class="input-dark input-mono" type="time" id="hrT1" value="09:15">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="hrT2">End time</label>
+        <input class="input-dark input-mono" type="time" id="hrT2" value="17:45">
+      </div>
+      <button class="btn" id="calcBtn2" type="button">Calculate →</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your time</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">60 minutes make an hour and 60 seconds make a minute — this tool carries the extra minutes into hours for you.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How time arithmetic works</h2>
+    <p class="sec-lede">Time is base-60, not base-10, so you cannot just add the numbers as decimals. Convert everything to minutes (or seconds), do the maths, then convert back.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Add durations</h3><p>2 h 45 min + 1 h 30 min: add the minutes (45 + 30 = 75 = 1 h 15 min), so the total is 4 h 15 min.</p></div><div class="card"><span class="num">02</span><h3>Subtract durations</h3><p>Subtract the smaller from the larger. If the minutes go negative, borrow an hour (60 minutes) from the hours.</p></div><div class="card"><span class="num">03</span><h3>Time between two clock times</h3><p>09:15 to 17:45 is 8 h 30 min. Convert both to minutes since midnight (555 and 1,065), subtract, and convert back.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: 09:15 to 17:45</h2>
+    <div class="formula">09:15 = 9 × 60 + 15 = 555 minutes. 17:45 = 17 × 60 + 45 = 1,065 minutes. Difference = 1,065 − 555 = 510 minutes = <b>8 h 30 min</b>.</div>
+    <ol><li>Start time 09:15, end time 17:45.</li><li>Convert to minutes since midnight: 09:15 = 555 min, 17:45 = 1,065 min.</li><li>Subtract: 1,065 − 555 = <b>510 minutes</b>.</li><li>Convert back: 510 ÷ 60 = 8 hours with 30 minutes left over = <b>8 h 30 min</b>.</li><li>Bonus: 2 h 45 min + 1 h 30 min = 165 + 90 = 255 min = <b>4 h 15 min</b>.</li></ol>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How many hours are there between 9:15 AM and 5:45 PM?<span>+</span></summary><div class="a">8 hours 30 minutes. In minutes that is 510 minutes (1,065 − 555).</div></details>
+    <details class="faq"><summary>How do I add 2 h 45 min and 1 h 30 min?<span>+</span></summary><div class="a">Add the minutes first: 45 + 30 = 75 minutes, which is 1 hour 15 minutes. Then 2 + 1 + 1 = 4 hours, so the total is 4 h 15 min.</div></details>
+    <details class="faq"><summary>What if the end time is earlier than the start time?<span>+</span></summary><div class="a">This calculator treats an earlier end time as the next day — for example 22:00 to 06:00 is 8 hours, as an overnight shift.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Hours Calculator calculators, free forever.</span>
+    <span>Sources: Standard time arithmetic (60 minutes per hour, 60 seconds per minute)..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* VERIFIED-EXAMPLE: 09:15 to 17:45 => 8 h 30 min (510 minutes); 2 h 45 min + 1 h 30 min => 4 h 15 min (255 minutes) */
+<!-- VERIFIED-EXAMPLE: 09:15 to 17:45 => 8 h 30 min (510 minutes); 2 h 45 min + 1 h 30 min => 4 h 15 min (255 minutes) -->
+  /* CALC-LOGIC-START */
+  function fmtDuration(totalMin){
+    var neg = totalMin < 0;
+    var m = Math.abs(Math.round(totalMin));
+    var h = Math.floor(m / 60), mm = m % 60;
+    return {text: (neg ? '-' : '') + h + ' h ' + String(mm).padStart(2, '0') + ' min', hours: h, minutes: mm, totalMinutes: m, negative: neg};
+  }
+  function calcAddHours(h1, m1, h2, m2, op){
+    var a = h1 * 60 + m1, b = h2 * 60 + m2;
+    var total = op === 'sub' ? a - b : a + b;
+    return fmtDuration(total);
+  }
+  function calcBetween(t1, t2){
+    var p1 = t1.split(':'), p2 = t2.split(':');
+    var a = parseInt(p1[0], 10) * 60 + parseInt(p1[1], 10);
+    var b = parseInt(p2[0], 10) * 60 + parseInt(p2[1], 10);
+    var diff = b - a;
+    if(diff < 0){ diff += 24 * 60; }
+    return fmtDuration(diff);
+  }
+  /* CALC-LOGIC-END */
+
+function $(id){return document.getElementById(id);}
+function num(id,def){var v=parseFloat($(id).value);return isFinite(v)?v:def;}
+function money(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function money0(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function num2(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function card(label,value,sub,best){
+  var d=document.createElement('div');d.className='rcard'+(best?' best':'');
+  d.innerHTML='<span class="badge'+(best?' gold':'')+'">'+label+'</span><div class="time">'+value+'</div>'+(sub?'<div class="cyc">'+sub+'</div>':'');
+  return d;
+}
+function showCards(list){var g=$('resultsGrid');g.innerHTML='';list.forEach(function(c){g.appendChild(card(c[0],c[1],c[2],c[3]));});}
+function setNote(t){$('resultsNote').textContent=t;}
+
+  var mode = 'add';
+  function setMode(m){
+    mode = m;
+    $('modeAdd').setAttribute('aria-pressed', m === 'add' ? 'true' : 'false');
+    $('modeBetween').setAttribute('aria-pressed', m === 'between' ? 'true' : 'false');
+    $('addMode').style.display = m === 'add' ? 'grid' : 'none';
+    $('betweenMode').style.display = m === 'between' ? 'grid' : 'none';
+    render();
+  }
+  function render(){
+    if(mode === 'between'){
+      var t1 = $('hrT1').value, t2 = $('hrT2').value;
+      if(!t1 || !t2){ setNote('Enter both clock times to see the gap between them.'); $('resultsGrid').innerHTML=''; $('resultsHint').textContent=''; return; }
+      var r = calcBetween(t1, t2);
+      showCards([
+        ['Time between', r.text, r.totalMinutes + ' minutes in total', true],
+        ['In hours', (r.totalMinutes / 60).toFixed(2) + ' h', 'decimal hours'],
+        ['In minutes', r.totalMinutes + ' min', 'total minutes'],
+        ['In seconds', (r.totalMinutes * 60).toLocaleString('en-US') + ' s', 'total seconds']
+      ]);
+      $('resultsHint').textContent = t1 + ' → ' + t2;
+      setNote('If the end time is earlier than the start time, it is counted as the next day (overnight).');
+      return;
+    }
+    var h1 = num('hrH1', 0), m1 = num('hrM1', 0), h2 = num('hrH2', 0), m2 = num('hrM2', 0), op = $('hrOp').value;
+    var r = calcAddHours(h1, m1, h2, m2, op);
+    showCards([
+      ['Result', r.text, r.totalMinutes + ' minutes in total', true],
+      ['In hours', (r.totalMinutes / 60).toFixed(2) + ' h', 'decimal hours'],
+      ['In minutes', r.totalMinutes + ' min', 'total minutes'],
+      ['In seconds', (r.totalMinutes * 60).toLocaleString('en-US') + ' s', 'total seconds']
+    ]);
+    $('resultsHint').textContent = h1 + ' h ' + m1 + ' min ' + (op === 'add' ? '+' : '−') + ' ' + h2 + ' h ' + m2 + ' min';
+    setNote('60 minutes make an hour and 60 seconds make a minute — the extra minutes are carried into hours for you.');
+  }
+  $('modeAdd').addEventListener('click', function(){ setMode('add'); });
+  $('modeBetween').addEventListener('click', function(){ setMode('between'); });
+  ['hrH1','hrM1','hrH2','hrM2','hrOp'].forEach(function(id){ $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+  ['hrT1','hrT2'].forEach(function(id){ $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+  $('calcBtn').addEventListener('click', render);
+  $('calcBtn2').addEventListener('click', render);
+  render();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

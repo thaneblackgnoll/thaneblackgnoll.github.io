@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked with placeholders and the calculator block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher code is in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Income tax calculator | MileMoneyStudio</title>
+<meta name="description" content="Free income tax calculator: estimate your 2025 US federal income tax as a single filer, with effective rate and take-home pay.">
+<meta property="og:title" content="Income tax calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free income tax calculator: estimate your 2025 US federal income tax as a single filer, with effective rate and take-home pay.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/income-tax-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/income-tax-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Income tax calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free income tax calculator: estimate your 2025 US federal income tax as a single filer, with effective rate and take-home pay.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Your 2025 federal <em>income tax</em>, estimated</h1>
+    <p class="lede">Enter your annual income to estimate the federal income tax you owe as a single filer under the 2025 brackets, after the standard deduction. Add a state rate if you want a rough state figure too.</p>
+    <div class="trust"><span>2025 IRS brackets</span><span>Single filer · estimate only</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+<div class="calc" id="calculator">
+    <h2>Income tax calculator</h2>
+    <p class="sub">2025 US federal income tax estimate for a single filer — brackets, effective rate and take-home pay.</p>
+    <div class="controls" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field" style="margin-top:0"><label class="flabel" for="income">Annual income ($)</label><input class="input-dark input-mono" type="number" id="income" value="80000" min="0" step="any" inputmode="decimal"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="ded">Standard deduction ($)</label><input class="input-dark input-mono" type="number" id="ded" value="15000" min="0" step="any" inputmode="decimal"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="state">State tax rate (%) — optional</label><input class="input-dark input-mono" type="number" id="state" value="0" min="0" step="any" inputmode="decimal"></div>
+      <div class="field" style="margin-top:0;display:flex;align-items:end"><button class="btn" id="calcBtn" type="button">Calculate →</button></div>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your estimated tax</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Estimate for 2025 federal income tax, single filer, standard deduction only. Not tax advice — credits, deductions, payroll tax and state rules are not included.</div>
+    </div>
+  </div>
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The brackets</p>
+    <h2 class="sec">How federal income tax works</h2>
+    <p class="sec-lede">The US taxes income in brackets: each slice of income is taxed at its own rate, so only the part above a threshold pays the higher rate. The 2025 standard deduction for a single filer is $15,000.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>2025 single-filer brackets</h3><p>10% to $11,925; 12% to $48,475; 22% to $103,350; 24% to $197,300; 32% to $250,525; 35% to $626,350; 37% above that.</p></div>
+      <div class="card"><span class="num">02</span><h3>The standard deduction</h3><p>Taxable income is income minus the $15,000 standard deduction (2025, single). On $80,000 of income that leaves $65,000 taxable.</p></div>
+      <div class="card"><span class="num">03</span><h3>Estimate, not a filing</h3><p>This covers federal income tax only — no state tax unless you enter a rate, no credits, no payroll tax and no deductions beyond the standard one.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: $80,000 income, single filer, 2025</h2>
+    <div class="formula"><p><strong>$80,000 income, $15,000 standard deduction, 0% state rate.</strong> Taxable income: 80,000 − 15,000 = $65,000. 10% × $11,925 = $1,192.50; 12% × $36,550 = $4,386.00; 22% × $16,525 = $3,635.50. Federal tax: <strong>$9,214.00</strong>. Effective rate: 9,214 ÷ 80,000 = <strong>11.52%</strong>. Take-home: <strong>$70,786.00</strong>.</p></div>
+  </section>
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How much federal tax do I pay on $80,000?<span>+</span></summary><div class="a">As a single filer in 2025 with the $15,000 standard deduction, taxable income is $65,000 and federal tax is $9,214.00 — an effective rate of 11.52% of gross income.</div></details>
+    <details class="faq"><summary>What are the 2025 federal tax brackets for single filers?<span>+</span></summary><div class="a">10% to $11,925; 12% to $48,475; 22% to $103,350; 24% to $197,300; 32% to $250,525; 35% to $626,350; and 37% above $626,350. Each rate applies only to the income inside that slice.</div></details>
+    <details class="faq"><summary>Does this include state tax?<span>+</span></summary><div class="a">No, unless you enter a state rate — the figure shown is federal income tax only. It also leaves out payroll tax (Social Security and Medicare), credits and itemised deductions.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Income tax calculator calculators, free forever.</span>
+    <span>Sources: IRS 2025 federal income tax brackets and standard deduction (Rev. Proc. 2024-40)..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+<!-- VERIFIED-EXAMPLE: $80,000 income, $15,000 standard deduction, single filer, 2025 => federal tax $9,214.00, effective rate 11.52%, take-home $70,786.00 -->
+  /* CALC-LOGIC-START */
+  var TAX_BRACKETS_2025_SINGLE = [[11925, 0.10], [48475, 0.12], [103350, 0.22], [197300, 0.24], [250525, 0.32], [626350, 0.35], [Infinity, 0.37]];
+  function calcFederalTax(income, deduction){
+    var taxable = Math.max(0, income - deduction);
+    var tax = 0, prev = 0;
+    for(var i = 0; i < TAX_BRACKETS_2025_SINGLE.length; i++){
+      var top = TAX_BRACKETS_2025_SINGLE[i][0], rate = TAX_BRACKETS_2025_SINGLE[i][1];
+      if(taxable <= prev) break;
+      tax += (Math.min(taxable, top) - prev) * rate;
+      prev = top;
+    }
+    return { taxable: taxable, federal: tax, effectiveRate: income > 0 ? tax / income * 100 : 0, takeHome: income - tax };
+  }
+  /* CALC-LOGIC-END */
+  function money(n){ return '$' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function runTax(){
+    var g = function(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : NaN; };
+    var income = g('income'), ded = g('ded'), state = g('state');
+    var grid = document.getElementById('resultsGrid'), hint = document.getElementById('resultsHint');
+    if(!isFinite(income) || !isFinite(ded) || !isFinite(state) || income < 0 || ded < 0 || state < 0){ hint.textContent = 'Enter an income of $0 or more.'; grid.innerHTML = ''; return; }
+    var r = calcFederalTax(income, ded);
+    var stateTax = income * state / 100;
+    hint.textContent = '';
+    grid.innerHTML = '<div class="rcard best"><span class="badge gold">Federal tax (estimate)</span><div class="result-big">' + money(r.federal) + '</div><p>2025 brackets, single filer, standard deduction.</p></div>'
+      + '<div class="rcard"><span class="badge">Effective tax rate</span><div class="result-big">' + r.effectiveRate.toFixed(2) + '%</div><p>Of gross income. Your top (marginal) bracket is higher than this.</p></div>'
+      + '<div class="rcard"><span class="badge">Taxable income</span><div class="result-big">' + money(r.taxable) + '</div><p>Income minus the standard deduction.</p></div>'
+      + '<div class="rcard"><span class="badge">Take-home pay</span><div class="result-big">' + money(r.takeHome - stateTax) + '</div><p>After federal tax' + (state > 0 ? ' and ' + money(stateTax) + ' state tax at ' + state + '%' : '') + '.</p></div>';
+  }
+  ['income','ded','state'].forEach(function(id){ document.getElementById(id).addEventListener('input', runTax); });
+  document.getElementById('calcBtn').addEventListener('click', runTax);
+  runTax();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

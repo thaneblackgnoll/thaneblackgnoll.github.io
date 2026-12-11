@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is in the head below — do not remove it.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Hourly to Salary Calculator | MileMoneyStudio</title>
+<meta name="description" content="Free hourly to salary calculator: convert an hourly wage to annual, monthly, weekly and daily pay — or work backwards from a salary to an hourly rate.">
+<meta property="og:title" content="Hourly to Salary Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free hourly to salary calculator: convert an hourly wage to annual, monthly, weekly and daily pay — or work backwards from a salary to an hourly rate.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/hourly-to-salary-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/hourly-to-salary-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Hourly to Salary Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free hourly to salary calculator: convert an hourly wage to annual, monthly, weekly and daily pay — or work backwards from a salary to an hourly rate.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Hourly wage, <em>annual</em> pay</h1>
+    <p class="lede">One hourly rate, multiplied out over the hours you actually work, is your salary. This calculator converts both ways — hourly to salary, and salary to hourly.</p>
+    <div class="trust"><span>Both directions</span><span>Weekly, monthly & annual pay</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+  <div class="calc" id="calculator">
+    <h2>Hourly to Salary Calculator</h2>
+    <p class="sub">Enter your rate and hours — pay for every period updates instantly.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field"><label class="flabel" for="mode">Convert</label>
+        <select class="input-dark" id="mode"><option value="h2s" selected>Hourly wage → salary</option><option value="s2h">Salary → hourly wage</option></select></div>
+      <div class="field"><label class="flabel" for="rate">Hourly wage ($/hr)</label>
+        <input class="input-dark input-mono" type="number" id="rate" value="28" step="0.01" min="0"></div>
+      <div class="field"><label class="flabel" for="salary">Annual salary ($)</label>
+        <input class="input-dark input-mono" type="number" id="salary" value="58240" step="1" min="0"></div>
+      <div class="field"><label class="flabel" for="hours">Hours per week</label>
+        <input class="input-dark input-mono" type="number" id="hours" value="40" step="0.5" min="0"></div>
+      <div class="field"><label class="flabel" for="weeks">Weeks worked per year</label>
+        <input class="input-dark input-mono" type="number" id="weeks" value="52" step="1" min="0"></div>
+    </div>
+    <button class="btn" id="calcBtn" type="button" style="margin-top:18px">Calculate &rarr;</button>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Annual pay = hourly wage × hours per week × weeks per year. Gross pay, before tax — use the paycheck calculator for take-home pay.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How hourly pay converts to salary</h2>
+    <p class="sec-lede">The conversion is simple multiplication — the only thing to get right is how many hours you actually work.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Annual pay is hours times rate</h3><p>Annual salary = hourly wage × hours per week × weeks per year. At 40 hours a week for 52 weeks, that is 2,080 hours a year.</p></div>
+      <div class="card"><span class="num">02</span><h3>Divide back down for shorter periods</h3><p>Monthly pay is annual ÷ 12, weekly is annual ÷ 52, and a day's pay is the hourly rate times the hours in that day.</p></div>
+      <div class="card"><span class="num">03</span><h3>Reverse it just as easily</h3><p>Hourly wage = annual salary ÷ (hours per week × weeks per year). A $58,240 salary at 40 hours a week is $28.00 an hour.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">A $28-an-hour job, worked out in full.</p>
+    <div class="formula">Annual salary = hourly wage × hours per week × weeks per year</div>
+    <div class="article">
+<p><strong>Annual:</strong> $28 × 40 hours × 52 weeks = <strong>$58,240 per year</strong>.</p><p><strong>Monthly:</strong> $58,240 ÷ 12 = <strong>$4,853.33 per month</strong>.</p><p><strong>Weekly:</strong> $28 × 40 = <strong>$1,120 per week</strong>; <strong>biweekly:</strong> $1,120 × 2 = <strong>$2,240</strong>.</p><p><strong>Daily (8 hours):</strong> $28 × 8 = <strong>$224 per day</strong>.</p><p><strong>Reverse check:</strong> $58,240 ÷ (40 × 52) = <strong>$28.00 per hour</strong>.</p>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>What is $28 an hour annually?<span>+</span></summary><div class="a">$28 an hour at 40 hours a week, 52 weeks a year is $58,240 a year — $4,853.33 a month and $1,120 a week, before tax.</div></details>
+    <details class="faq"><summary>How many hours is full time for this calculation?<span>+</span></summary><div class="a">The calculator defaults to 40 hours a week and 52 weeks a year (2,080 hours). Change either number if you work part time or take unpaid time off.</div></details>
+    <details class="faq"><summary>Is this gross or take-home pay?<span>+</span></summary><div class="a">Gross pay, before income tax and deductions. Your take-home pay will be lower — tax depends on your state, filing status and deductions.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Hourly to salary calculators, free forever.</span>
+    <span>Sources: Standard pay conversion (annual = hourly × hours/week × weeks/year).</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<!-- VERIFIED-EXAMPLE: $28/hr, 40 hrs/week, 52 weeks/year => annual $58,240; monthly $4,853.33; weekly $1,120; biweekly $2,240; daily (8h) $224; reverse: $58,240 salary => $28.00/hr -->
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  /* CALC-LOGIC-START */
+  function calcHourlyToSalary(rate, hoursPerWeek, weeksPerYear) {
+    var annual = rate * hoursPerWeek * weeksPerYear;
+    return { annual: annual, monthly: annual / 12, weekly: rate * hoursPerWeek, biweekly: rate * hoursPerWeek * 2, daily: rate * 8 };
+  }
+  function calcSalaryToHourly(salary, hoursPerWeek, weeksPerYear) {
+    var denom = hoursPerWeek * weeksPerYear;
+    return denom > 0 ? salary / denom : 0;
+  }
+  /* CALC-LOGIC-END */
+  function fmt2(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function num(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : 0; }
+  function updateHourly() {
+    var mode = document.getElementById('mode').value;
+    var h = num('hours'), w = num('weeks');
+    var r = calcHourlyToSalary(num('rate'), h, w);
+    var hourly = mode === 's2h' ? calcSalaryToHourly(num('salary'), h, w) : num('rate');
+    var annual = mode === 's2h' ? num('salary') : r.annual;
+    var weekly = hourly * h, monthly = annual / 12;
+    document.getElementById('resultsGrid').innerHTML =
+      '<div class="rcard best"><span class="badge gold">Annual salary</span><div class="result-big">' + fmt2(annual) + '</div><p>Gross pay per year, before tax.</p></div>'
+      + '<div class="rcard"><span class="badge">Hourly rate</span><div class="result-big">' + fmt2(hourly) + ' / hr</div></div>'
+      + '<div class="rcard"><span class="badge">Monthly</span><div class="result-big">' + fmt2(monthly) + '</div></div>'
+      + '<div class="rcard"><span class="badge">Weekly</span><div class="result-big">' + fmt2(weekly) + '</div></div>'
+      + '<div class="rcard"><span class="badge">Biweekly</span><div class="result-big">' + fmt2(weekly * 2) + '</div></div>'
+      + '<div class="rcard"><span class="badge">Daily (8 hrs)</span><div class="result-big">' + fmt2(hourly * 8) + '</div></div>';
+    document.getElementById('resultsHint').textContent = (h * w).toLocaleString('en-US') + ' hours per year';
+  }
+  ['mode','rate','salary','hours','weeks'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', updateHourly);
+    document.getElementById(id).addEventListener('change', updateHourly);
+  });
+  document.getElementById('calcBtn').addEventListener('click', updateHourly);
+  updateHourly();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked in the template and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Discount Calculator | MileMoneyStudio</title>
+<meta name="description" content="Discount calculator: sale price and savings after one percentage discount, or two stacked discounts applied one after another.">
+<meta property="og:title" content="Discount Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Discount calculator: sale price and savings after one percentage discount, or two stacked discounts applied one after another.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/discount-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/discount-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Discount Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Discount calculator: sale price and savings after one percentage discount, or two stacked discounts applied one after another.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>What does it <em>really</em> cost after the discount?</h1>
+    <p class="lede">Enter the price and the discount percentage — add a second, stacked discount if there is one — and see the sale price and exactly how much you save.</p>
+    <div class="trust"><span>Stacked discounts done right</span><span>Sale price & savings shown</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Discount Calculator</h2>
+    <p class="sub">Sale price and savings after a discount — or two stacked discounts.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="dcPrice">Original price ($)</label>
+        <input class="input-dark input-mono" type="number" id="dcPrice" value="80" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="dcD1">First discount (%)</label>
+        <input class="input-dark input-mono" type="number" id="dcD1" value="25" min="0" max="100" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="dcD2">Second discount (%)</label>
+        <input class="input-dark input-mono" type="number" id="dcD2" value="10" min="0" max="100" step="any" inputmode="decimal">
+        <div class="hint">Stacked on the sale price. Use 0 for a single discount.</div>
+      </div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your sale price</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Stacked discounts multiply, they do not add: 25% off then 10% off is 32.5% off in total, not 35%.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How discounts work</h2>
+    <p class="sec-lede">A percentage discount means you pay that percentage less than the original price. When two discounts stack, the second one applies to the already-discounted price — not to the original.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>One discount</h3><p>Sale price = price × (1 − discount). At 25% off an $80 item you pay $80 × 0.75 = $60 and save $20.</p></div><div class="card"><span class="num">02</span><h3>Stacked discounts multiply</h3><p>25% off then 10% off: $80 → $60 → $54. That is $26 saved, or 32.5% off — not the 35% you would get by adding the percentages.</p></div><div class="card"><span class="num">03</span><h3>Check the “you save” claim</h3><p>Savings = original price − sale price. If a tag says “35% off” on a stacked 25% + 10% deal, the real saving is 32.5%.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: $80 with 25% off, then 10% off</h2>
+    <div class="formula">After the first discount: $80 × (1 − 0.25) = $60. After the second: $60 × (1 − 0.10) = <b>$54.00</b>. You save $80 − $54 = <b>$26.00</b>, an effective discount of 32.5%.</div>
+    <ol><li>Original price $80, first discount 25%, second discount 10%.</li><li>After 25% off: $80 × 0.75 = <b>$60.00</b>.</li><li>After 10% off the $60: $60 × 0.90 = <b>$54.00</b> final price.</li><li>You save: $80 − $54 = <b>$26.00</b>.</li><li>Effective discount: $26 ÷ $80 = <b>32.5%</b> — not 35%, because the discounts multiply.</li></ol>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>Is 25% off then 10% off the same as 35% off?<span>+</span></summary><div class="a">No. The discounts multiply: you pay 75% then 90% of that, so you pay 0.75 × 0.90 = 67.5% of the original price — a 32.5% saving. On $80 that is $54, not $52.</div></details>
+    <details class="faq"><summary>How do I work out the discount percentage from two prices?<span>+</span></summary><div class="a">Discount % = (original − sale) ÷ original × 100. An item marked down from $80 to $54 is ($80 − $54) ÷ $80 = 32.5% off.</div></details>
+    <details class="faq"><summary>What is the sale price of an $80 item at 25% off?<span>+</span></summary><div class="a">$60. You pay 75% of $80, which is $80 × 0.75 = $60, saving $20.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Discount Calculator calculators, free forever.</span>
+    <span>Sources: Standard percentage arithmetic..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* VERIFIED-EXAMPLE: price $80, discount 25%, stacked discount 10% => final price $54.00, you save $26.00, effective discount 32.5% */
+<!-- VERIFIED-EXAMPLE: price $80, discount 25%, stacked discount 10% => final price $54.00, you save $26.00, effective discount 32.5% -->
+  /* CALC-LOGIC-START */
+  function calcDiscount(price, d1, d2){
+    var afterFirst = price * (1 - d1 / 100);
+    var finalPrice = afterFirst * (1 - d2 / 100);
+    var saved = price - finalPrice;
+    var effPct = price > 0 ? (saved / price) * 100 : 0;
+    return {afterFirst: afterFirst, finalPrice: finalPrice, saved: saved, effPct: effPct, singleSaved: price * d1 / 100};
+  }
+  /* CALC-LOGIC-END */
+
+function $(id){return document.getElementById(id);}
+function num(id,def){var v=parseFloat($(id).value);return isFinite(v)?v:def;}
+function money(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function money0(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function num2(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function card(label,value,sub,best){
+  var d=document.createElement('div');d.className='rcard'+(best?' best':'');
+  d.innerHTML='<span class="badge'+(best?' gold':'')+'">'+label+'</span><div class="time">'+value+'</div>'+(sub?'<div class="cyc">'+sub+'</div>':'');
+  return d;
+}
+function showCards(list){var g=$('resultsGrid');g.innerHTML='';list.forEach(function(c){g.appendChild(card(c[0],c[1],c[2],c[3]));});}
+function setNote(t){$('resultsNote').textContent=t;}
+
+  function render(){
+    var p=num('dcPrice',0), d1=num('dcD1',0), d2=num('dcD2',0);
+    if(!(p>0)){setNote('Enter a price greater than zero to see the sale price.');$('resultsGrid').innerHTML='';$('resultsHint').textContent='';return;}
+    if(d1<0||d1>100||d2<0||d2>100){setNote('Discounts must be between 0% and 100%.');$('resultsGrid').innerHTML='';return;}
+    var r=calcDiscount(p,d1,d2);
+    showCards([
+      ['You pay', money(r.finalPrice), 'final sale price', true],
+      ['You save', money(r.saved), 'effective discount '+r.effPct.toFixed(1)+'%'],
+      ['After first discount', money(r.afterFirst), d1.toFixed(0)+'% off the original'],
+      ['Original price', money(p), 'before any discount']
+    ]);
+    $('resultsHint').textContent=d1.toFixed(0)+'% off'+(d2>0?' then '+d2.toFixed(0)+'% off':'');
+    setNote(d2>0?('Stacked discounts multiply: '+d1.toFixed(0)+'% then '+d2.toFixed(0)+'% is '+r.effPct.toFixed(1)+'% off in total, not '+(d1+d2).toFixed(0)+'%.'):'Sale price = price × (1 − discount).');
+  }
+  ['dcPrice','dcD1','dcD2'].forEach(function(id){$(id).addEventListener('input',render);});
+  $('calcBtn').addEventListener('click',render);
+  render();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

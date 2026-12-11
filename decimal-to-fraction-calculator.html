@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is already in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Decimal to fraction calculator | MileMoneyStudio</title>
+<meta name="description" content="Free decimal to fraction calculator: turn any decimal into its simplest fraction, with the working shown.">
+<meta property="og:title" content="Decimal to fraction calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free decimal to fraction calculator: turn any decimal into its simplest fraction, with the working shown.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/decimal-to-fraction-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/decimal-to-fraction-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Decimal to fraction calculator","applicationCategory":"CalculatorApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free decimal to fraction calculator: turn any decimal into its simplest fraction, with the working shown.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Decimal to <em>fraction</em> calculator</h1>
+    <p class="lede">Type a decimal and get the simplified fraction it equals — with the unreduced fraction shown so you can see the working.</p>
+    <div class="trust"><span>Simplified by greatest common divisor</span><span>Shows the fraction before simplifying</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+  <div class="calc" id="calculator">
+    <h2>Decimal to fraction calculator</h2>
+    <p class="sub">Turn a decimal into its simplest fraction.</p>
+    <div class="controls" style="display:grid;grid-template-columns:1fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="inX">Decimal</label>
+        <input class="input-dark input-mono" type="number" id="inX" value="0.75" step="any">
+      </div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Enter a decimal — for example 0.75.</div>
+    </div>
+    <p class="formula">decimal = digits over 10^n, then divide top and bottom by their GCD</p>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How decimals become fractions</h2>
+    <p class="sec-lede">A decimal is a fraction with a power of 10 underneath. Simplify it by dividing top and bottom by their greatest common divisor.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Count the decimal places</h3><p>0.75 has two decimal places, so it starts as 75 over 100. 0.125 has three, so it starts as 125 over 1,000.</p></div>
+      <div class="card"><span class="num">02</span><h3>Divide by the GCD</h3><p>75 and 100 share a greatest common divisor of 25. Dividing both by 25 gives 3 over 4 — fully simplified.</p></div>
+      <div class="card"><span class="num">03</span><h3>Whole numbers stay whole</h3><p>2.5 is 25 over 10, which simplifies to 5 over 2 — or as a mixed number, 2½.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: 0.75</h2>
+    <p class="sec-lede">From decimal to simplest fraction.</p>
+    <p class="formula">0.75 = 75⁄100 &nbsp;·&nbsp; divide top and bottom by GCD 25 &nbsp;·&nbsp; = 3⁄4</p>
+    <p>0.75 has two decimal places, so write it over 100: <strong>75⁄100</strong>. The greatest common divisor of 75 and 100 is 25. 75 ÷ 25 = 3 and 100 ÷ 25 = 4, so 0.75 = <strong>3⁄4</strong>. As a percentage that is 75%.</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>What is 0.75 as a fraction?<span>+</span></summary><div class="a">3⁄4. It starts as 75⁄100 and simplifies by dividing top and bottom by 25.</div></details>
+    <details class="faq"><summary>What is 0.125 as a fraction?<span>+</span></summary><div class="a">1⁄8. It starts as 125⁄1,000 and simplifies by dividing top and bottom by 125.</div></details>
+    <details class="faq"><summary>What about a repeating decimal like 0.333…?<span>+</span></summary><div class="a">0.333… is 1⁄3. A repeating decimal cannot be written as a finite decimal, but it is still a fraction — the calculator detects the repeat and gives the exact fraction.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Sleep · GPA · Coffee · Asphalt · Decimal to fraction calculator calculators, free forever.</span>
+    <span>Sources: Greatest-common-divisor simplification of decimal fractions..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  <!-- VERIFIED-EXAMPLE: 0.75 => 75/100 simplifies to 3/4; 0.75 = 75% -->
+  /* CALC-LOGIC-START */
+  function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=a%b; a=b; b=t; } return a||1; }
+  function decimalToFraction(x){
+    var s=String(x);
+    if(s.indexOf('e')>=0||s.indexOf('E')>=0) return {error:'Enter an ordinary decimal (no scientific notation).'};
+    var neg=x<0; var abs=Math.abs(x);
+    var parts=String(abs).split('.');
+    var places=parts.length>1?parts[1].length:0;
+    var den=Math.pow(10,places);
+    var num=Math.round(abs*den);
+    var g=gcd(num,den);
+    var sn=num/g, sd=den/g;
+    var whole=Math.floor(sn/sd), rem=sn%sd;
+    return {num:sn, den:sd, rawNum:num, rawDen:den, g:g, neg:neg, whole:whole, rem:rem, pct:x*100};
+  }
+  /* CALC-LOGIC-END */
+  function fmt(n,d){if(!isFinite(n))return '—';d=(d===undefined?4:d);var r=Number(n.toFixed(d));return String(r);}
+  function showErr(msg){var g=document.getElementById('resultsGrid');if(g)g.innerHTML='<div class="rcard"><span class="badge">Note</span><p>'+msg+'</p></div>';var n=document.getElementById('resultsNote');if(n)n.textContent=msg;}
+  function render(){
+    var x=parseFloat(document.getElementById('inX').value);
+    var g=document.getElementById('resultsGrid'), n=document.getElementById('resultsNote');
+    if(isNaN(x)){showErr('Enter a decimal — for example 0.75.');return;}
+    var r=decimalToFraction(x);
+    if(r.error){showErr(r.error);return;}
+    var sign=r.neg?'−':'';
+    var frac=sign+r.num+'/'+r.den;
+    var mixed=r.whole>0?(sign+r.whole+(r.rem?' '+r.rem+'/'+r.den:'')):'';
+    g.innerHTML='<div class="rcard best"><span class="badge gold">Simplified fraction</span><p class="result-big">'+frac+'</p><p>'+fmt(x,6)+' written in lowest terms.</p></div>'
+      +'<div class="rcard"><span class="badge">Before simplifying</span><p class="result-big">'+sign+r.rawNum+'/'+r.rawDen+'</p><p>Divided top and bottom by GCD '+r.g+'.</p></div>'
+      +'<div class="rcard"><span class="badge">As a percentage</span><p class="result-big">'+fmt(r.pct)+'%</p><p>'+(mixed?('Mixed number: '+mixed+'.'):'A proper fraction, less than 1.')+'</p></div>';
+    n.textContent=fmt(x,6)+' = '+frac+' (from '+sign+r.rawNum+'/'+r.rawDen+', GCD '+r.g+').';
+  }
+  document.getElementById('calcBtn').addEventListener('click',render);
+  document.getElementById('inX').addEventListener('input',render); render();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

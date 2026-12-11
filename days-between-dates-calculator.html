@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Days between dates calculator | MileMoneyStudio</title>
+<meta name="description" content="Days between dates calculator: exact days, weeks and calendar months between two dates. Free, instant, no sign-up.">
+<meta property="og:title" content="Days between dates calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Days between dates calculator: exact days, weeks and calendar months between two dates. Free, instant, no sign-up.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/days-between-dates-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/days-between-dates-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Days between dates calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Days between dates calculator: exact days, weeks and calendar months between two dates. Free, instant, no sign-up.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>How many <em>days</em> between two dates?</h1>
+    <p class="lede">Pick any two dates and get the exact gap in days, weeks, and calendar months — computed in UTC, so timezones never shift the answer.</p>
+    <div class="trust"><span>UTC dates — no timezone drift</span><span>Exact days, weeks and months</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Days between dates calculator</h2>
+    <p class="sub">The exact gap between two dates, in days, weeks and months.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:18px">
+<div class="field"><label class="flabel" for="fStart">Start date</label><input class="input-dark input-mono" type="date" id="fStart" value="2026-01-01" min="0" step="any"></div><div class="field"><label class="flabel" for="fEnd">End date</label><input class="input-dark input-mono" type="date" id="fEnd" value="2026-12-11" min="0" step="any"></div>    </div>
+    <div style="margin-top:16px"><button class="btn" id="calcBtn" type="button">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>The gap between your dates</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Dates are compared at midnight UTC, so the count never shifts with your timezone. The order does not matter — the earlier date is always the start.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">Calendar arithmetic</p>
+    <h2 class="sec">How the gap is counted</h2>
+    <p class="sec-lede">The calculator counts whole days between two midnights, then expresses the same gap in weeks and in calendar months.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Days are exact</h3><p>Each date is read at midnight UTC and the difference is divided by 86,400 seconds per day. Using UTC means daylight-saving changes and your timezone can never add or remove a day.</p></div><div class="card"><span class="num">02</span><h3>Weeks are simple division</h3><p>Divide the day count by 7: 344 days is 49 full weeks plus 1 day. Weeks always start from the first date, not from a Monday.</p></div><div class="card"><span class="num">03</span><h3>Months follow the calendar</h3><p>Calendar months count month boundaries: 1 January to 11 December is 11 whole months plus the 10 days left over. A month is not treated as 30 days.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">1 January to 11 December 2026</h2>
+    <p class="sec-lede">From 1 January 2026 to 11 December 2026 — the first and last dates of this site's calculator build.</p>
+    <div class="formula"><p><b>Formula:</b> days = (end − start) in UTC, divided by 86,400 seconds per day.</p><p>11 December 2026 minus 1 January 2026 = <b>344 days</b>. That is 344 / 7 = <b>49 weeks and 1 day</b>. In calendar months it is <b>11 months and 10 days</b> (1 January + 11 months = 1 December, plus 10 days to 11 December).</p></div>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How many days are there between two dates?<span>+</span></summary><div class="a">Subtract the earlier date from the later one at midnight UTC. From 1 January 2026 to 11 December 2026 that is 344 days — use the calculator above for any other pair.</div></details>
+    <details class="faq"><summary>How do I count weeks between dates?<span>+</span></summary><div class="a">Divide the day count by 7. 344 days is 49 weeks and 1 day. The calculator shows both the week count and the leftover days.</div></details>
+    <details class="faq"><summary>Is the start date included in the count?<span>+</span></summary><div class="a">No — this calculator counts the days between the two dates, so the same date twice is 0 days, and consecutive days are 1 day apart. If you need both endpoints counted, add 1 to the result.</div></details>
+      </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Days between dates calculator calculators, free forever.</span>
+    <span>Sources: Gregorian calendar arithmetic (UTC dates).</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  <!-- VERIFIED-EXAMPLE: 2026-01-01 to 2026-12-11 => 344 days, 49 weeks and 1 day, 11 months and 10 days -->
+  /* CALC-LOGIC-START */
+function parseUTC(iso){
+  var p = iso.split('-');
+  return Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+}
+function calcDaysBetween(startISO, endISO){
+  var a = parseUTC(startISO), b = parseUTC(endISO);
+  if(b < a){ var t = a; a = b; b = t; }
+  var days = Math.round((b - a) / 86400000);
+  var weeks = Math.floor(days / 7);
+  var remDays = days % 7;
+  var da = new Date(a), db = new Date(b);
+  var months = (db.getUTCFullYear() - da.getUTCFullYear()) * 12 + (db.getUTCMonth() - da.getUTCMonth());
+  if(db.getUTCDate() < da.getUTCDate()){ months -= 1; }
+  var anchor = new Date(Date.UTC(da.getUTCFullYear(), da.getUTCMonth() + months, da.getUTCDate()));
+  var monthRem = Math.round((b - anchor.getTime()) / 86400000);
+  return {days: days, weeks: weeks, remDays: remDays, months: months, monthRem: monthRem};
+}
+  /* CALC-LOGIC-END */
+  function render(){
+    var s = document.getElementById('fStart').value, e = document.getElementById('fEnd').value;
+    var grid = document.getElementById('resultsGrid');
+    var note = document.getElementById('resultsNote');
+    if(!s || !e){
+      grid.innerHTML = '<div class="rcard"><div class="time">—</div><div class="cyc">Pick both dates</div></div>';
+      note.textContent = 'Choose a start date and an end date to see the gap.';
+      return;
+    }
+    var r = calcDaysBetween(s, e);
+    grid.innerHTML =
+      '<div class="rcard best"><div class="time">' + r.days.toLocaleString() + '</div><div class="cyc">Days between</div></div>'
+      + '<div class="rcard"><div class="time">' + r.weeks + ' w ' + r.remDays + ' d</div><div class="cyc">Weeks and days</div></div>'
+      + '<div class="rcard"><div class="time">' + r.months + ' mo ' + r.monthRem + ' d</div><div class="cyc">Calendar months and days</div></div>'
+      + '<div class="rcard"><div class="time">' + (r.days * 24).toLocaleString() + '</div><div class="cyc">Hours</div></div>';
+    note.textContent = 'Dates are compared at midnight UTC, so the count never shifts with your timezone. The order does not matter — the earlier date is always the start.';
+  }
+  ['fStart','fEnd'].forEach(function(id){ document.getElementById(id).addEventListener('input', render); document.getElementById(id).addEventListener('change', render); });
+  document.getElementById('calcBtn').addEventListener('click', render);
+  render();
+
+})();
+</script>
+  <script src="calculators.js"></script>
+  <script src="search.js"></script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked Date Calculator and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher (already in the head below).
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Date Calculator | MileMoneyStudio</title>
+<meta name="description" content="Free date calculator: add or subtract days, weeks, months or years from any date, with the day of the week. UTC dates — no time-zone drift.">
+<meta property="og:title" content="Date Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free date calculator: add or subtract days, weeks, months or years from any date, with the day of the week. UTC dates — no time-zone drift.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/date-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/date-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Date Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free date calculator: add or subtract days, weeks, months or years from any date, with the day of the week. UTC dates — no time-zone drift.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>What date is <em>45 days</em> from now?</h1>
+    <p class="lede">Add or subtract days, weeks, months or years from any date and get the exact result, including the day of the week. Computed in UTC, so time zones never shift the answer.</p>
+    <div class="trust"><span>UTC dates — no drift</span><span>Day of the week included</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Date Calculator</h2>
+    <p class="sub">Add or subtract days, weeks, months or years from any date — in UTC, so no time-zone drift.</p>
+    <div class="field">
+      <label class="flabel" for="startDate">Start date</label>
+      <input class="input-dark input-mono" type="date" id="startDate" value="2026-01-15">
+    </div>    <div class="field">
+      <label class="flabel" for="direction">Direction</label>
+      <select class="input-dark" id="direction"><option value="add" selected>Add</option><option value="subtract">Subtract</option></select>
+    </div>    <div class="field">
+      <label class="flabel" for="amount">Amount</label>
+      <input class="input-dark input-mono" type="number" id="amount" value="45" step="1" min="0">
+    </div>    <div class="field">
+      <label class="flabel" for="unit">Unit</label>
+      <select class="input-dark" id="unit"><option value="days" selected>Days</option><option value="weeks">Weeks</option><option value="months">Months</option><option value="years">Years</option></select>
+    </div>    <div class="field"><button class="btn" id="calcBtn" type="button" style="width:100%">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">All dates use UTC, so the answer never shifts with your time zone.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+<p class="kicker">How it works</p>
+<h2 class="sec">Date maths, without the off-by-one errors</h2>
+<p class="sec-lede">Adding days to a date sounds trivial until months have different lengths, February appears, or a time zone moves midnight. This calculator does the arithmetic on UTC dates, so the answer is the same wherever you are.</p>
+<div class="cards3">
+<div class="card"><span class="num">01</span><h3>UTC dates, no drift</h3><p>Dates are stored as UTC midnights, so daylight saving and your local time zone can never shift the result by a day.</p></div>
+<div class="card"><span class="num">02</span><h3>Months clamp to the month's end</h3><p>Adding one month to 31 January gives 28 February (29 in a leap year), not 3 March — the day is kept where the month allows it.</p></div>
+<div class="card"><span class="num">03</span><h3>Weeks are just 7 days</h3><p>Weeks, days and years are exact; months are calendar months, which is why the same amount can land on different dates in different months.</p></div>
+</div>
+  </section>
+
+  <section class="block" id="example">
+<p class="kicker">Worked example</p>
+<h2 class="sec">15 January 2026 plus 45 days</h2>
+<p class="sec-lede">Count forward across January and February.</p>
+<div class="formula"><p><b>Start:</b> 2026-01-15 (Thursday)</p><p>15 January + 16 days = 31 January (16 days used, 29 left)</p><p>31 January + 28 days = 28 February — 2026 is not a leap year, so February has 28 days (1 day left)</p><p>28 February + 1 day = <b>2026-03-01, a Sunday</b> — 45 days in total.</p></div>
+  </section>
+
+  <section class="block" id="faq">
+<p class="kicker">Questions</p>
+<h2 class="sec">Frequently asked questions</h2>
+<p class="sec-lede">The searches that bring people here, answered plainly.</p>
+<details class="faq"><summary>What is 45 days from 15 January 2026?<span>+</span></summary><div class="a">1 March 2026, a Sunday. January has 31 days and 2026 is not a leap year, so February has 28 — the count crosses two month ends, which is where hand-counting usually goes wrong.</div></details>
+<details class="faq"><summary>How does adding months work?<span>+</span></summary><div class="a">The day of the month is kept where possible. 31 January plus 1 month becomes 28 February (29 February in a leap year). 15 March plus 3 months is 15 June — the day survives because June has 30 days.</div></details>
+<details class="faq"><summary>Why does the calculator use UTC?<span>+</span></summary><div class="a">A date typed as midnight in one time zone can be the previous evening in another, which shifts day counts by one. Computing on UTC midnights removes that entirely — the answer is the same everywhere.</div></details>
+</section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Date Calculator calculators, free forever.</span>
+    <span>Sources: Gregorian calendar rules; ECMAScript UTC date arithmetic..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: start 2026-01-15 + 45 days => 2026-03-01, Sunday -->
+/* CALC-LOGIC-START */
+function parseUTC(iso){
+  var p = iso.split('-');
+  return new Date(Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10)));
+}
+function fmtUTC(d){
+  var y = d.getUTCFullYear(), m = String(d.getUTCMonth() + 1), day = String(d.getUTCDate());
+  return y + '-' + (m.length < 2 ? '0' + m : m) + '-' + (day.length < 2 ? '0' + day : day);
+}
+function weekdayUTC(d){
+  var names = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  return names[d.getUTCDay()];
+}
+function addToDate(iso, amount, unit){
+  var d = parseUTC(iso);
+  if (unit === 'days') d.setUTCDate(d.getUTCDate() + amount);
+  else if (unit === 'weeks') d.setUTCDate(d.getUTCDate() + amount * 7);
+  else if (unit === 'months') {
+    var day = d.getUTCDate();
+    d.setUTCDate(1);
+    d.setUTCMonth(d.getUTCMonth() + amount);
+    var last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+    d.setUTCDate(Math.min(day, last));
+  } else if (unit === 'years') {
+    var day2 = d.getUTCDate();
+    d.setUTCDate(1);
+    d.setUTCFullYear(d.getUTCFullYear() + amount);
+    var last2 = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+    d.setUTCDate(Math.min(day2, last2));
+  }
+  return { iso: fmtUTC(d), weekday: weekdayUTC(d) };
+}
+function daysBetweenUTC(iso1, iso2){
+  return Math.round((parseUTC(iso2) - parseUTC(iso1)) / 86400000);
+}
+/* CALC-LOGIC-END */
+
+(function(){
+  function num(id, fb){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : fb; }
+  function str(id){ return document.getElementById(id).value; }
+  function money(x){ return '$' + x.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function money0(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
+  function card(label, big, sub, best){
+    return '<div class="rcard' + (best ? ' best' : '') + '"><div class="time">' + big + '</div>'
+      + '<div class="cyc">' + label + '</div>' + (sub ? '<div class="hrs">' + sub + '</div>' : '') + '</div>';
+  }
+  function showError(msg){
+    document.getElementById('resultsGrid').innerHTML = '';
+    document.getElementById('resultsNote').innerHTML = msg;
+  }
+
+  function update(){
+    var start = str('startDate'), amount = num('amount', 45), unit = str('unit'), dir = str('direction');
+    if (!start) { showError('Pick a start date first.'); return; }
+    var signed = dir === 'subtract' ? -amount : amount;
+    var r = addToDate(start, signed, unit);
+    var totalDays = unit === 'days' ? Math.abs(amount) : Math.abs(daysBetweenUTC(start, r.iso));
+    document.getElementById('resultsGrid').innerHTML =
+      card('Result date', r.iso, r.weekday, true)
+      + card('Day of the week', r.weekday, 'for ' + r.iso, false)
+      + card('Days moved', totalDays.toLocaleString() + ' days', (dir === 'subtract' ? 'subtracted from ' : 'added to ') + start, false)
+      + card('In weeks', (totalDays / 7).toFixed(1) + ' weeks', totalDays.toLocaleString() + ' days in total', false);
+    document.getElementById('resultsNote').innerHTML = 'All dates use UTC, so the answer never shifts with your time zone. Adding months keeps the same day of the month where possible — 31 January plus 1 month becomes 28 February (29 in a leap year).';
+  }
+
+  var btn = document.getElementById('calcBtn');
+  if (btn) btn.addEventListener('click', update);
+  document.querySelectorAll('#calculator input, #calculator select').forEach(function(el){
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+  update();
+})();
+
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>
