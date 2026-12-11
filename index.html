@@ -11,6 +11,10 @@
 <meta property="og:title" content="Sleep Cycle Calculator — Wake Up Refreshed" />
 <meta property="og:description" content="Calculate bedtimes and wake times based on 90-minute sleep cycles. Free, instant, no sign-up." />
 <meta property="og:type" content="website" />
+<link rel="canonical" href="https://thaneblackgnoll.github.io/" />
+<meta property="og:url" content="https://thaneblackgnoll.github.io/" />
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -84,8 +88,8 @@
   .results-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
   .results-head h3{margin:0;font-size:16px}
   .results-head span{font-size:13px;color:#93A0C4}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-  @media(max-width:720px){.grid{grid-template-columns:1fr 1fr}}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}
   @media(max-width:420px){.grid{grid-template-columns:1fr}}
   .rcard{background:#1B2450;border:1.5px solid #2E3B73;border-radius:16px;padding:16px;text-align:left}
   .rcard.best{border-color:#F2C14E;background:#26204A}
@@ -192,6 +196,15 @@
   .coffee-input{width:100%;background:#17100A;border:1.5px solid #4A3520;color:#fff;border-radius:12px;padding:13px 14px;font:inherit;font-size:18px;font-weight:700}
   .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
   @media(max-width:720px){.mini-grid{grid-template-columns:1fr}}
+  .suggest-form{display:grid;gap:14px}
+  .suggest-form label{font-size:13px;font-weight:700;display:block}
+  .suggest-form select,.suggest-form input,.suggest-form textarea{width:100%;margin-top:6px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);border-radius:10px;padding:11px 12px;font:inherit;font-size:15px}
+  .suggest-form textarea{min-height:120px;resize:vertical}
+  .suggest-thanks{display:none;background:var(--teal-soft);border-radius:12px;padding:14px 16px;font-size:14.5px}
+  .suggest-thanks.show{display:block}
+  .copy-row{margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .copy-feedback{font-size:13.5px;font-weight:700;color:#8FE3C8}
+  @media(max-width:560px){.quickrow .btn{white-space:normal;text-align:left}}
   .nap-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   @media(max-width:820px){.nap-grid3{grid-template-columns:1fr}}
 </style>
@@ -208,6 +221,7 @@
       <a href="#nap">Nap timer</a>
       <a href="#guides">Guides</a>
       <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
     </nav>
   </div>
 </header>
@@ -282,6 +296,7 @@
     <div class="results" id="results" aria-live="polite">
       <div class="results-head"><h3 id="resultsTitle">Go to bed at one of these times:</h3><span id="resultsHint"></span></div>
       <div class="grid" id="resultsGrid"></div>
+      <div class="copy-row"><button class="btn ghost" id="copyTimesBtn" type="button">Copy my times</button><span class="copy-feedback" id="copyFeedback" aria-live="polite"></span></div>
       <div class="note" id="resultsNote"></div>
     </div>
   </div>
@@ -513,8 +528,8 @@
     <h2 class="sec">About, privacy &amp; contact</h2>
     <div class="cards3">
       <div class="card"><h3>About</h3><p>Three free, no-sign-up calculators — sleep cycles, GPA, and coffee ratio — plus original guides. Everything runs in your browser. Built to answer one question instantly and well, with no account and no paywall.</p></div>
-      <div class="card"><h3>Privacy</h3><p>These calculators collect nothing. Your times, grades and coffee amounts never leave your device — there is no server, no database, and no tracking built into the tools themselves. If display ads are added later, this section will be updated to name the provider and its policy before ads go live.</p></div>
-      <div class="card"><h3>Contact &amp; corrections</h3><p>Spotted a wrong time, grade scale, or ratio? Sleep guidance follows CDC &amp; National Sleep Foundation recommendations; GPA uses the standard US 4.0 scale (your school may vary — check its handbook). Corrections are welcome via the site owner.</p></div>
+      <div class="card"><h3>Privacy</h3><p>These calculators collect nothing. Your times, grades and coffee amounts never leave your device — there is no server and no database behind the tools themselves. This site uses Google AdSense, which may use cookies to serve personalised ads based on your visits to this and other sites. You can opt out of personalised advertising at <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>.</p></div>
+      <div class="card"><h3>Contact &amp; corrections</h3><p>Spotted a wrong time, grade scale, or ratio? Sleep guidance follows CDC &amp; National Sleep Foundation recommendations; GPA uses the standard US 4.0 scale (your school may vary — check its handbook). Corrections are welcome — email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a>, use the <a href="#suggest">suggestion box</a> below, or see the site’s public code on <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io" target="_blank" rel="noopener">GitHub</a>.</p></div>
     </div>
   </section>
 
@@ -533,6 +548,41 @@
     <details class="faq"><summary>How is GPA calculated?<span>+</span></summary><div class="a">Multiply each grade’s points (A=4.0, B=3.0…) by its credits, add them all, divide by total credits. Try it live in the <a href="#gpa">GPA calculator</a> above — add or remove courses and it updates instantly.</div></details>
     <details class="faq"><summary>What is the best coffee-to-water ratio?<span>+</span></summary><div class="a">Start at <strong>1:16</strong> (e.g. 30g coffee to 480ml water) for pour over. Go stronger at 1:12–1:13 for French press / AeroPress, lighter at 1:17 for drip, and 1:2 for espresso. Adjust one step at a time in the <a href="#coffee">coffee ratio calculator</a>.</div></details>
     <details class="faq"><summary>Can I change the 90-minute cycle length?<span>+</span></summary><div class="a">Yes — that’s new. Use the “Your cycle length” slider (80–110 min) in the sleep calculator. If 7½ hours at 90 min never feels right, your personal cycle may run shorter or longer.</div></details>
+  </section>
+
+
+  <!-- SUGGESTION BOX -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong time, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong time</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div>
+          <button class="btn" type="submit" style="background:var(--teal);color:#fff">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
   </section>
 
   <!-- PLAYBOOK (owner-facing, transparent) -->
@@ -574,6 +624,7 @@
   <footer>
     <span>🌙🎓☕ Sleep · GPA · Coffee calculators — free forever. Educational tools, not medical advice.</span>
     <span>Sources: CDC &amp; National Sleep Foundation (sleep) · Standard US 4.0 scale (GPA) · 1:16 golden ratio (coffee).</span>
+    <span>Last updated: December 10, 2026</span>
   </footer>
 </div>
 
@@ -787,6 +838,55 @@
       });
     });
     calcCoffee();
+  }
+
+  /* ---- Copy sleep times ---- */
+  var copyBtn = document.getElementById('copyTimesBtn');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var cards = grid.querySelectorAll('.rcard');
+      var lines = [title.textContent];
+      cards.forEach(function(card){
+        var t = card.querySelector('.time').textContent;
+        var c = card.querySelector('.cyc').textContent;
+        var h = card.querySelector('.hrs').textContent;
+        lines.push(t + ' — ' + c + ' (' + h + ')');
+      });
+      var text = lines.join('\n');
+      var feedback = document.getElementById('copyFeedback');
+      function done(){ if(feedback) feedback.textContent = 'Copied!'; }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch(e){ if(feedback) feedback.textContent = 'Copy failed — select the times above instead.'; }
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    });
+  }
+
+  /* ---- Suggestion box (mailto, no backend) ---- */
+  var suggestForm = document.getElementById('suggestForm');
+  if(suggestForm){
+    suggestForm.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var topic = document.getElementById('suggestTopic').value;
+      var message = document.getElementById('suggestMessage').value.trim();
+      var name = document.getElementById('suggestName').value.trim();
+      if(!message) return;
+      var subject = 'Everyday Figure suggestion: ' + topic;
+      var body = message + (name ? '\n\n— ' + name : '');
+      document.getElementById('suggestThanks').classList.add('show');
+      var mailLink = document.createElement('a');
+      mailLink.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      document.body.appendChild(mailLink);
+      mailLink.click();
+      mailLink.remove();
+    });
   }
 
   render();
