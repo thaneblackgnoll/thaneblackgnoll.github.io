@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is in the head below — do not remove it.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Mortgage Payoff Calculator | MileMoneyStudio</title>
+<meta name="description" content="Free mortgage payoff calculator: see how much interest and time extra monthly payments save on your mortgage — and when you would be debt-free.">
+<meta property="og:title" content="Mortgage Payoff Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free mortgage payoff calculator: see how much interest and time extra monthly payments save on your mortgage — and when you would be debt-free.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/mortgage-payoff-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/mortgage-payoff-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Mortgage Payoff Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free mortgage payoff calculator: see how much interest and time extra monthly payments save on your mortgage — and when you would be debt-free.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Pay your mortgage off <em>early</em></h1>
+    <p class="lede">Every extra dollar goes straight to principal, which shrinks every future interest charge. See exactly how many months — and how much interest — extra payments save you.</p>
+    <div class="trust"><span>Interest saved</span><span>Months saved</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+  <div class="calc" id="calculator">
+    <h2>Mortgage Payoff Calculator</h2>
+    <p class="sub">Enter your loan and an extra monthly payment to see the payoff difference.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field"><label class="flabel" for="balance">Mortgage balance ($)</label>
+        <input class="input-dark input-mono" type="number" id="balance" value="300000" step="100" min="0"></div>
+      <div class="field"><label class="flabel" for="rate">Interest rate (% per year)</label>
+        <input class="input-dark input-mono" type="number" id="rate" value="6" step="0.01" min="0"></div>
+      <div class="field"><label class="flabel" for="term">Loan term (years)</label>
+        <input class="input-dark input-mono" type="number" id="term" value="30" step="1" min="1"></div>
+      <div class="field"><label class="flabel" for="extra">Extra payment per month ($)</label>
+        <input class="input-dark input-mono" type="number" id="extra" value="200" step="10" min="0"></div>
+    </div>
+    <button class="btn" id="calcBtn" type="button" style="margin-top:18px">Calculate &rarr;</button>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Monthly payment M = P·r(1+r)^n ÷ ((1+r)^n − 1), with r the monthly rate and n the number of months. Extra payments go entirely to principal. This is an estimate — it ignores taxes, insurance and rate changes.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How extra payments shorten a mortgage</h2>
+    <p class="sec-lede">Interest is charged on the balance each month, so anything that cuts the balance faster cuts every interest charge after it.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>The payment formula sets the baseline</h3><p>Monthly payment M = P·r(1+r)^n ÷ ((1+r)^n − 1). On a $300,000 loan at 6% over 30 years, that is $1,798.65 a month.</p></div>
+      <div class="card"><span class="num">02</span><h3>Extra payments attack principal directly</h3><p>Your regular payment is fixed; the extra amount goes straight to the balance. A smaller balance means less interest next month, and the effect compounds.</p></div>
+      <div class="card"><span class="num">03</span><h3>The savings are large and front-loaded</h3><p>An extra $200 a month on that loan clears it 81 months early and saves $91,173.43 of interest — the earlier you start, the bigger the saving.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">A $300,000 mortgage at 6% over 30 years, with $200 extra a month.</p>
+    <div class="formula">M = P·r(1+r)^n ÷ ((1+r)^n − 1); extra payments reduce the balance each month</div>
+    <div class="article">
+<p><strong>Regular payment:</strong> $300,000 at 6% over 360 months gives M = <strong>$1,798.65 per month</strong>.</p><p><strong>Without extra payments:</strong> paid off in <strong>360 months (30 years)</strong>, total interest <strong>$347,514.57</strong>.</p><p><strong>With $200 extra a month:</strong> paid off in <strong>279 months (23.25 years)</strong>, total interest <strong>$256,341.13</strong>.</p><p><strong>You save:</strong> <strong>81 months (6.75 years)</strong> and <strong>$91,173.43</strong> of interest.</p>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How much does $200 extra a month save on a $300,000 mortgage?<span>+</span></summary><div class="a">At 6% over 30 years, $200 extra a month pays the loan off 81 months (6.75 years) early and saves $91,173.43 in interest — total interest falls from $347,514.57 to $256,341.13.</div></details>
+    <details class="faq"><summary>Do extra payments go to principal or interest?<span>+</span></summary><div class="a">To principal, once the month's interest is covered. That is why they are so powerful: a lower balance means less interest charged every month after.</div></details>
+    <details class="faq"><summary>Is paying off a mortgage early always the best move?<span>+</span></summary><div class="a">Not always. If your mortgage rate is low and you have higher-interest debt, or no emergency fund, those usually come first. This calculator shows the mortgage saving only — it is not financial advice.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Mortgage payoff calculators, free forever.</span>
+    <span>Sources: Standard amortisation formula M = P·r(1+r)^n/((1+r)^n−1).</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* VERIFIED-EXAMPLE: balance $300,000, rate 6%, term 30 years, extra $200/month => regular payment $1,798.65; without extra: 360 months, interest $347,514.57; with extra: 279 months, interest $256,341.13; saved 81 months (6.75 years) and $91,173.43 interest */
+  /* CALC-LOGIC-START */
+  function calcMortgagePayment(principal, annualRatePct, years) {
+    var r = annualRatePct / 100 / 12;
+    var n = Math.round(years * 12);
+    if (r === 0) return principal / n;
+    return principal * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+  }
+  function calcPayoff(principal, annualRatePct, years, extraPerMonth) {
+    var r = annualRatePct / 100 / 12;
+    var payment = calcMortgagePayment(principal, annualRatePct, years);
+    var bal = principal, months = 0, totalInterest = 0;
+    while (bal > 0.005 && months < 1200) {
+      var interest = bal * r;
+      var pay = Math.min(payment + extraPerMonth, bal + interest);
+      totalInterest += interest;
+      bal = bal + interest - pay;
+      months++;
+    }
+    return { payment: payment, months: months, totalInterest: totalInterest };
+  }
+  function calcMortgagePayoff(principal, annualRatePct, years, extraPerMonth) {
+    var base = calcPayoff(principal, annualRatePct, years, 0);
+    var extra = calcPayoff(principal, annualRatePct, years, extraPerMonth);
+    return { payment: base.payment, baseMonths: base.months, baseInterest: base.totalInterest,
+      extraMonths: extra.months, extraInterest: extra.totalInterest,
+      monthsSaved: base.months - extra.months, interestSaved: base.totalInterest - extra.totalInterest };
+  }
+  /* CALC-LOGIC-END */
+  function fmt$(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function fmt2(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function num(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : 0; }
+  function updatePayoff() {
+    var bal = num('balance'), rate = num('rate'), term = num('term'), extra = num('extra');
+    if(!(bal > 0) || !(term >= 1) || rate < 0 || extra < 0){
+      document.getElementById('resultsGrid').innerHTML = '<div class="rcard"><span>Enter a loan balance over $0 and a term of at least 1 year.</span></div>';
+      return;
+    }
+    var r = calcMortgagePayoff(bal, rate, term, extra);
+    document.getElementById('resultsGrid').innerHTML =
+      '<div class="rcard best"><span class="badge gold">Interest saved</span><div class="result-big">' + fmt$(r.interestSaved) + '</div><p>' + r.monthsSaved + ' months (' + (r.monthsSaved / 12).toFixed(2) + ' years) sooner debt-free.</p></div>'
+      + '<div class="rcard"><span class="badge">Regular monthly payment</span><div class="result-big">' + fmt2(r.payment) + '</div></div>'
+      + '<div class="rcard"><span class="badge">Payoff without extra</span><div class="result-big">' + r.baseMonths + ' mo</div><p>Interest ' + fmt$(r.baseInterest) + '.</p></div>'
+      + '<div class="rcard"><span class="badge">Payoff with extra</span><div class="result-big">' + r.extraMonths + ' mo</div><p>Interest ' + fmt$(r.extraInterest) + '.</p></div>';
+    document.getElementById('resultsHint').textContent = 'Extra $' + num('extra') + ' / month';
+  }
+  ['balance','rate','term','extra'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', updatePayoff);
+  });
+  document.getElementById('calcBtn').addEventListener('click', updatePayoff);
+  updatePayoff();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

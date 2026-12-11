@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked the tool name and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher already in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Pregnancy Weight Gain Calculator | MileMoneyStudio</title>
+<meta name="description" content="Recommended pregnancy weight gain by pre-pregnancy BMI and week, using the Institute of Medicine (IOM) guidelines.">
+<meta property="og:title" content="Pregnancy Weight Gain Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Recommended pregnancy weight gain by pre-pregnancy BMI and week, using the Institute of Medicine (IOM) guidelines.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/pregnancy-weight-gain-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/pregnancy-weight-gain-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Pregnancy Weight Gain Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Recommended pregnancy weight gain by pre-pregnancy BMI and week, using the Institute of Medicine (IOM) guidelines.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Healthy gain, <em>week by week</em></h1>
+    <p class="lede">Enter your pre-pregnancy height and weight and your current week to see the recommended total gain, the weekly rate, and how much gain is expected by now.</p>
+    <div class="trust"><span>IOM / National Academy guidelines</span><span>By pre-pregnancy BMI</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Pregnancy Weight Gain Calculator</h2>
+    <p class="sub">Recommended gain by pre-pregnancy BMI and week (IOM).</p>
+<div class="controls" style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0"><label class="flabel" for="height">Height (cm)</label><input class="input-dark input-mono" type="number" id="height" value="165" min="130" max="210"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="weight">Pre-pregnancy weight (kg)</label><input class="input-dark input-mono" type="number" id="weight" value="60" min="30" max="200"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="week">Current week</label><input class="input-dark input-mono" type="number" id="week" value="20" min="1" max="42"></div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Recommended weight gain</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"><!-- result cards go here, class="rcard" --></div>
+      <div class="note" id="resultsNote">A guide, not a prescription: individual needs vary, and twins or medical conditions change the targets. This is general information, not medical advice — your clinician's guidance comes first.</div>
+    </div>
+  </div>
+
+    <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The IOM guidelines</p>
+    <h2 class="sec">How pregnancy weight gain is guided</h2>
+    <p class="sec-lede">The Institute of Medicine sets a total gain range and a second/third-trimester weekly rate for each pre-pregnancy BMI band.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>BMI sets the range</h3><p>Underweight (BMI under 18.5): 12.5–18 kg. Healthy weight (18.5–24.9): 11.5–16 kg. Overweight (25–29.9): 7–11.5 kg. Obese (30+): 5–9 kg.</p></div><div class="card"><span class="num">02</span><h3>Most gain comes later</h3><p>The first trimester typically adds 0.5–2 kg. After week 13, gain runs at a steady weekly rate — about 0.42 kg per week at a healthy BMI.</p></div><div class="card"><span class="num">03</span><h3>Expected gain by now is a range, not a single number</h3><p>At week 20 with a healthy BMI, expected gain is 0.5–2 kg from the first trimester plus 0.42 × 7 weeks — 3.4–4.9 kg in total.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">The example below was hand-computed and verified — try the same inputs in the calculator above and you will get the same answers.</p>
+    <div class="toolbox">
+    <p>Height 165 cm, pre-pregnancy weight 60 kg, at week 20.</p><p class="formula">BMI = 60 ÷ 1.65² = <b>22.0</b> — healthy weight, so total recommended gain is <b>11.5–16 kg</b> (25–35 lb)</p><p>Weekly rate after week 13: <b>0.42 kg/week</b>. Expected gain by week 20: 0.5–2 kg + 0.42 × 7 = <b>3.4–4.9 kg</b> (midpoint about 4.2 kg).</p>
+    </div>
+  </section>
+
+    <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How much weight should I gain in pregnancy?<span>+</span></summary><div class="a">It depends on pre-pregnancy BMI. At a healthy BMI of 22.0 the IOM range is 11.5–16 kg in total — the calculator shows your band.</div></details>
+    <details class="faq"><summary>Is it bad to gain more than the range?<span>+</span></summary><div class="a">Gaining above the range is common and not a verdict on its own, but it is linked to higher risks, so it is worth discussing with your clinician rather than dieting alone.</div></details>
+    <details class="faq"><summary>What if I am carrying twins?<span>+</span></summary><div class="a">Targets are higher — for example 17–25 kg at a healthy BMI. This calculator is for singleton pregnancies; ask your clinician for twin targets.</div></details>
+    </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Pregnancy Weight Gain Calculator calculator, free forever.</span>
+    <span>Sources: Institute of Medicine (2009) Weight Gain During Pregnancy guidelines; BMI = kg ÷ m².</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* Calculator logic is in the separate script before the closing body tag. */
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: Height 165 cm, pre-pregnancy weight 60 kg, week 20 => BMI 22.0 (healthy); total recommended gain 11.5-16 kg; weekly rate 0.42 kg/week; expected gain by week 20: 3.4-4.9 kg -->
+/* CALC-LOGIC-START */
+function calcPregnancyGain(heightCm, weightKg, week){
+  var bmi = weightKg / Math.pow(heightCm/100, 2);
+  var band;
+  if(bmi < 18.5) band = {name:'Underweight', totalLo:12.5, totalHi:18, rate:0.51};
+  else if(bmi < 25) band = {name:'Healthy weight', totalLo:11.5, totalHi:16, rate:0.42};
+  else if(bmi < 30) band = {name:'Overweight', totalLo:7, totalHi:11.5, rate:0.28};
+  else band = {name:'Obese', totalLo:5, totalHi:9, rate:0.22};
+  var weeksAfter = Math.max(0, week - 13);
+  var soFarLo = 0.5 + band.rate * weeksAfter;
+  var soFarHi = 2 + band.rate * weeksAfter;
+  return {bmi: bmi, band: band.name, totalLo: band.totalLo, totalHi: band.totalHi, rate: band.rate,
+    soFarLo: soFarLo, soFarHi: soFarHi, soFarMid: (soFarLo+soFarHi)/2,
+    totalLoLb: band.totalLo*2.20462, totalHiLb: band.totalHi*2.20462};
+}
+/* CALC-LOGIC-END */
+(function(){
+function update(){
+    var h = parseFloat(document.getElementById('height').value);
+    var w = parseFloat(document.getElementById('weight').value);
+    var week = parseFloat(document.getElementById('week').value);
+    var grid = document.getElementById('resultsGrid');
+    if(!(h>0) || !(w>0) || !(week>=1 && week<=42)){ grid.innerHTML='<div class="rcard"><span>Enter height, pre-pregnancy weight and week (1–42).</span></div>'; return; }
+    var r = calcPregnancyGain(h, w, week);
+    grid.innerHTML =
+      '<div class="rcard best"><span>Pre-pregnancy BMI</span><b>'+r.bmi.toFixed(1)+'</b><span>'+r.band+'</span></div>'
+      +'<div class="rcard"><span>Total recommended gain</span><b>'+r.totalLo.toFixed(1)+'–'+r.totalHi.toFixed(1)+' kg</b><span>'+r.totalLoLb.toFixed(0)+'–'+r.totalHiLb.toFixed(0)+' lb</span></div>'
+      +'<div class="rcard"><span>Weekly rate (2nd/3rd trimester)</span><b>'+r.rate.toFixed(2)+' kg/week</b><span>after week 13</span></div>'
+      +'<div class="rcard"><span>Expected gain by week '+week+'</span><b>'+r.soFarLo.toFixed(1)+'–'+r.soFarHi.toFixed(1)+' kg</b><span>midpoint '+r.soFarMid.toFixed(1)+' kg</span></div>';
+  }
+  document.getElementById('calcBtn').addEventListener('click', update);
+  ['height','weight','week'].forEach(function(id){ document.getElementById(id).addEventListener('input', update); });
+  update();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is already in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Recipe scaler | MileMoneyStudio</title>
+<meta name="description" content="Free recipe scaler: rescale every ingredient to a new serving count — double it, halve it, or scale to any number of servings.">
+<meta property="og:title" content="Recipe scaler | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free recipe scaler: rescale every ingredient to a new serving count — double it, halve it, or scale to any number of servings.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/recipe-scaler.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/recipe-scaler.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Recipe scaler","applicationCategory":"CalculatorApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free recipe scaler: rescale every ingredient to a new serving count — double it, halve it, or scale to any number of servings.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Recipe <em>scaler</em></h1>
+    <p class="lede">Cooking for a different number of people? Enter the original servings and the new count, and every ingredient is rescaled by the same factor.</p>
+    <div class="trust"><span>One factor for every ingredient</span><span>Works for doubling, halving, any count</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+  <div class="calc" id="calculator">
+    <h2>Recipe scaler</h2>
+    <p class="sub">Rescale every ingredient to a new serving count.</p>
+    <div class="controls" style="display:grid;grid-template-columns:1fr 1fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="inOrig">Original servings</label>
+        <input class="input-dark input-mono" type="number" id="inOrig" value="4" step="any" min="0">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="inNew">New servings</label>
+        <input class="input-dark input-mono" type="number" id="inNew" value="12" step="any" min="0">
+      </div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="controls" style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:14px;align-items:end">
+      <div class="field" style="margin-top:0"><label class="flabel" for="ing1n">Ingredient 1</label><input class="input-dark" type="text" id="ing1n" value="Flour"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="ing1a">Amount</label><input class="input-dark input-mono" type="number" id="ing1a" value="2" step="any"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="ing1u">Unit</label><input class="input-dark" type="text" id="ing1u" value="cups"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="ing2n">Ingredient 2</label><input class="input-dark" type="text" id="ing2n" value="Sugar"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="ing2a">Amount</label><input class="input-dark input-mono" type="number" id="ing2a" value="1" step="any"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="ing2u">Unit</label><input class="input-dark" type="text" id="ing2u" value="cup"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="ing3n">Ingredient 3</label><input class="input-dark" type="text" id="ing3n" value="Butter"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="ing3a">Amount</label><input class="input-dark input-mono" type="number" id="ing3a" value="0.5" step="any"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="ing3u">Unit</label><input class="input-dark" type="text" id="ing3u" value="cup"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="ing4n">Ingredient 4</label><input class="input-dark" type="text" id="ing4n" value="Eggs"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="ing4a">Amount</label><input class="input-dark input-mono" type="number" id="ing4a" value="2" step="any"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="ing4u">Unit</label><input class="input-dark" type="text" id="ing4u" value=""></div>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your scaled recipe</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Enter servings and ingredient amounts.</div>
+    </div>
+    <p class="formula">Scale factor = new servings ÷ original servings &nbsp;·&nbsp; new amount = old amount × factor</p>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How recipe scaling works</h2>
+    <p class="sec-lede">Every ingredient is multiplied by the same scale factor: new servings ÷ original servings. Ratios stay exactly the same, so the dish tastes the same.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>One factor, every ingredient</h3><p>4 servings to 12 servings is a factor of 3: 2 cups of flour becomes 6 cups, 1 cup of sugar becomes 3 cups, and so on.</p></div>
+      <div class="card"><span class="num">02</span><h3>Halving works the same way</h3><p>6 servings down to 3 is a factor of 0.5 — halve everything, including eggs (use 1 whole egg plus half a beaten egg, or round sensibly).</p></div>
+      <div class="card"><span class="num">03</span><h3>What scaling cannot fix</h3><p>Cooking time and pan size do not scale the same way. A tripled cake needs a bigger tin and often a little extra time — check doneness, not the clock.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: 4 servings to 12</h2>
+    <p class="sec-lede">A factor of 3, applied to every ingredient.</p>
+    <p class="formula">Scale factor = new servings ÷ original servings = 12 ÷ 4 = 3</p>
+    <p>Flour: 2 cups × 3 = <strong>6 cups</strong>. Sugar: 1 cup × 3 = <strong>3 cups</strong>. Butter: 0.5 cup × 3 = <strong>1.5 cups</strong>. Eggs: 2 × 3 = <strong>6 eggs</strong>. Every ingredient triples, so the ratios — and the flavour — stay exactly the same.</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How do I scale a recipe from 4 to 12 servings?<span>+</span></summary><div class="a">Multiply every ingredient by 3 (12 ÷ 4). Flour 2 cups becomes 6 cups, sugar 1 cup becomes 3 cups, butter 0.5 cup becomes 1.5 cups, eggs 2 become 6.</div></details>
+    <details class="faq"><summary>How do I halve a recipe?<span>+</span></summary><div class="a">Multiply every ingredient by 0.5. A recipe for 6 becomes a recipe for 3; awkward amounts like half an egg can be beaten and split, or rounded up.</div></details>
+    <details class="faq"><summary>Does cooking time scale too?<span>+</span></summary><div class="a">No — cooking time does not scale with servings. A tripled batch cooks in roughly the same time as the original; use a bigger pan and check for doneness, do not multiply the minutes.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Sleep · GPA · Coffee · Asphalt · Recipe scaler calculators, free forever.</span>
+    <span>Sources: Proportional scaling: new amount = old amount × (new servings / original servings)..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  <!-- VERIFIED-EXAMPLE: 4 servings to 12 servings => factor 3; flour 2 cups => 6 cups; sugar 1 cup => 3 cups; butter 0.5 cup => 1.5 cups; eggs 2 => 6 -->
+  /* CALC-LOGIC-START */
+  function calcScaleFactor(orig, next){
+    if(!(orig>0)) return {error:'Original servings must be more than 0.'};
+    if(!(next>0)) return {error:'New servings must be more than 0.'};
+    return {factor:next/orig};
+  }
+  function scaleAmount(amount, factor){ return amount*factor; }
+  /* CALC-LOGIC-END */
+  function fmt(n,d){if(!isFinite(n))return '—';d=(d===undefined?4:d);var r=Number(n.toFixed(d));return String(r);}
+  function showErr(msg){var g=document.getElementById('resultsGrid');if(g)g.innerHTML='<div class="rcard"><span class="badge">Note</span><p>'+msg+'</p></div>';var n=document.getElementById('resultsNote');if(n)n.textContent=msg;}
+  function render(){
+    var orig=parseFloat(document.getElementById('inOrig').value);
+    var next=parseFloat(document.getElementById('inNew').value);
+    var g=document.getElementById('resultsGrid'), n=document.getElementById('resultsNote');
+    if(isNaN(orig)||isNaN(next)){showErr('Enter the original and new serving counts — for example 4 and 12.');return;}
+    var r=calcScaleFactor(orig,next);
+    if(r.error){showErr(r.error);return;}
+    var rows=[];
+    for(var i=1;i<=4;i++){
+      var nm=document.getElementById('ing'+i+'n').value.trim();
+      var am=parseFloat(document.getElementById('ing'+i+'a').value);
+      var un=document.getElementById('ing'+i+'u').value.trim();
+      if(nm&&!isNaN(am)) rows.push({name:nm, old:am, scaled:scaleAmount(am,r.factor), unit:un});
+    }
+    if(!rows.length){showErr('Enter at least one ingredient amount.');return;}
+    var html='<div class="rcard best"><span class="badge gold">Scale factor</span><p class="result-big">× '+fmt(r.factor)+'</p><p>'+fmt(next,0)+' servings ÷ '+fmt(orig,0)+' servings. Every ingredient is multiplied by this.</p></div>';
+    rows.forEach(function(row){
+      html+='<div class="rcard"><span class="badge">'+row.name+'</span><p class="result-big">'+fmt(row.scaled)+' '+row.unit+'</p><p>Was '+fmt(row.old)+' '+row.unit+'.</p></div>';
+    });
+    g.innerHTML=html;
+    n.textContent='Scale factor ×'+fmt(r.factor)+' — flour 2 cups becomes '+fmt(scaleAmount(2,r.factor))+' cups at this factor.';
+  }
+  document.getElementById('calcBtn').addEventListener('click',render);
+  ['inOrig','inNew','ing1n','ing1a','ing1u','ing2n','ing2a','ing2u','ing3n','ing3a','ing3u','ing4n','ing4a','ing4u'].forEach(function(id){document.getElementById(id).addEventListener('input',render);}); render();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

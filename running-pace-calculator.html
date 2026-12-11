@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked the tool name and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher already in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Running Pace Calculator | MileMoneyStudio</title>
+<meta name="description" content="Work out your running pace per km or per mile, your speed, and your finish time from distance and time run.">
+<meta property="og:title" content="Running Pace Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Work out your running pace per km or per mile, your speed, and your finish time from distance and time run.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/running-pace-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/running-pace-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Running Pace Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Work out your running pace per km or per mile, your speed, and your finish time from distance and time run.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Your pace, <em>decoded</em></h1>
+    <p class="lede">Enter a distance and a time to get your pace per kilometre and per mile, your average speed, and what that pace means over other distances.</p>
+    <div class="trust"><span>Pace per km &amp; per mile</span><span>Speed &amp; finish-time maths</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Running Pace Calculator</h2>
+    <p class="sub">Pace, speed and finish time from distance and time.</p>
+<div class="controls" style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0"><label class="flabel" for="dist">Distance</label><input class="input-dark input-mono" type="number" id="dist" value="10" min="0.1" step="0.1"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="unit">Unit</label><select class="input-dark" id="unit"><option value="km" selected>Kilometres</option><option value="mi">Miles</option></select></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="mins">Minutes</label><input class="input-dark input-mono" type="number" id="mins" value="50" min="0"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="secs">Seconds</label><input class="input-dark input-mono" type="number" id="secs" value="0" min="0" max="59"></div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your pace</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"><!-- result cards go here, class="rcard" --></div>
+      <div class="note" id="resultsNote">Pace is time divided by distance. Speed is distance divided by time. A 5:00/km pace is the same effort as 8:03/mile — the numbers differ only because a mile is longer than a kilometre.</div>
+    </div>
+  </div>
+
+    <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How running pace works</h2>
+    <p class="sec-lede">Pace and speed are two views of the same run: pace is minutes per unit of distance, speed is distance per hour. One determines the other.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Pace = time ÷ distance</h3><p>Run 10 km in 50 minutes and your pace is 50 ÷ 10 = 5 minutes per kilometre. Divide the same 50 minutes by 6.21 miles and you get 8:03 per mile.</p></div><div class="card"><span class="num">02</span><h3>Speed = distance ÷ time</h3><p>The same run is 10 km in 50 minutes = 12 km/h, or 7.46 mph. Faster pace means a smaller number; faster speed means a bigger one.</p></div><div class="card"><span class="num">03</span><h3>Finish time from pace</h3><p>Multiply your pace by a new distance to predict a finish time: 5:00/km over a marathon (42.195 km) is about 3 hours 31 minutes — if you could hold the pace.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">The example below was hand-computed and verified — try the same inputs in the calculator above and you will get the same answers.</p>
+    <div class="toolbox">
+    <p>Run 10 km in 50 minutes.</p><p class="formula">Pace = 50 min ÷ 10 km = <b>5:00 per km</b></p><p>10 km = 6.214 miles, so pace per mile = 50 ÷ 6.214 = 8.05 min = <b>8:03 per mile</b>. Speed = 10 km ÷ (50/60 h) = <b>12.00 km/h</b> (7.46 mph).</p>
+    </div>
+  </section>
+
+    <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>What is a good running pace?<span>+</span></summary><div class="a">It depends on the runner. 5:00/km (8:03/mile) is a solid recreational pace for 10 km; elite runners hold under 3:00/km. Compare against your own past runs, not strangers.</div></details>
+    <details class="faq"><summary>How do I convert pace per km to per mile?<span>+</span></summary><div class="a">Multiply the pace per km by 1.60934. 5:00/km × 1.60934 = 8:03/mile. The calculator does this for you.</div></details>
+    <details class="faq"><summary>Why is my pace slower on hills?<span>+</span></summary><div class="a">Pace is an average over the whole run. Hills, wind and heat all slow you down, so the same effort can give a slower pace — that is normal, not a fitness loss.</div></details>
+    </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Running Pace Calculator calculator, free forever.</span>
+    <span>Sources: Standard pace arithmetic (pace = time ÷ distance); 1 mile = 1.60934 km.</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* Calculator logic is in the separate script before the closing body tag. */
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: 10 km in 50 minutes => pace 5:00 per km; pace 8:03 per mile; speed 12.00 km/h (7.46 mph) -->
+/* CALC-LOGIC-START */
+function calcRunningPace(dist, unit, totalSec){
+  var km = unit === 'mi' ? dist * 1.60934 : dist;
+  var miles = km / 1.60934;
+  var paceKmSec = totalSec / km;
+  var paceMileSec = totalSec / miles;
+  var kmh = km / (totalSec / 3600);
+  var mph = miles / (totalSec / 3600);
+  return {km: km, miles: miles, paceKmSec: paceKmSec, paceMileSec: paceMileSec, kmh: kmh, mph: mph,
+    marathonSec: paceKmSec * 42.195, halfSec: paceKmSec * 21.0975, fiveKSec: paceKmSec * 5};
+}
+/* CALC-LOGIC-END */
+(function(){
+function fmtPace(sec){ var m = Math.floor(sec/60); var s = Math.round(sec - m*60); if(s===60){ m+=1; s=0; } return m + ":" + (s<10?"0":"") + s; }
+  function fmtHMS(sec){ var h = Math.floor(sec/3600); var m = Math.floor((sec-h*3600)/60); var s = Math.round(sec-h*3600-m*60); return h + "h " + (m<10?"0":"") + m + "m"; }
+  function update(){
+    var dist = parseFloat(document.getElementById('dist').value);
+    var unit = document.getElementById('unit').value;
+    var mins = parseFloat(document.getElementById('mins').value)||0;
+    var secs = parseFloat(document.getElementById('secs').value)||0;
+    var grid = document.getElementById('resultsGrid');
+    var total = mins*60 + secs;
+    if(!(dist>0) || !(total>0)){ grid.innerHTML='<div class="rcard"><span>Enter a distance and a time to see your pace.</span></div>'; return; }
+    var r = calcRunningPace(dist, unit, total);
+    grid.innerHTML =
+      '<div class="rcard best"><span>Pace per km</span><b>'+fmtPace(r.paceKmSec)+' /km</b><span>'+r.km.toFixed(2)+' km</span></div>'
+      +'<div class="rcard"><span>Pace per mile</span><b>'+fmtPace(r.paceMileSec)+' /mi</b><span>'+r.miles.toFixed(2)+' miles</span></div>'
+      +'<div class="rcard"><span>Speed</span><b>'+r.kmh.toFixed(2)+' km/h</b><span>'+r.mph.toFixed(2)+' mph</span></div>'
+      +'<div class="rcard"><span>5K at this pace</span><b>'+fmtPace(r.fiveKSec)+'</b><span>finish time</span></div>'
+      +'<div class="rcard"><span>Half marathon</span><b>'+fmtHMS(r.halfSec)+'</b><span>at this pace</span></div>'
+      +'<div class="rcard"><span>Marathon</span><b>'+fmtHMS(r.marathonSec)+'</b><span>at this pace</span></div>';
+  }
+  document.getElementById('calcBtn').addEventListener('click', update);
+  ['dist','unit','mins','secs'].forEach(function(id){ document.getElementById(id).addEventListener('input', update); document.getElementById(id).addEventListener('change', update); });
+  update();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

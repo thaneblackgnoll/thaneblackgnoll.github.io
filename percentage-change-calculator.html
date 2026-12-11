@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is already in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Percentage change calculator | MileMoneyStudio</title>
+<meta name="description" content="Free percentage change calculator: the % increase or decrease between two values, or a value raised or lowered by a %.">
+<meta property="og:title" content="Percentage change calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free percentage change calculator: the % increase or decrease between two values, or a value raised or lowered by a %.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/percentage-change-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/percentage-change-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Percentage change calculator","applicationCategory":"CalculatorApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free percentage change calculator: the % increase or decrease between two values, or a value raised or lowered by a %.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Percentage <em>change</em> calculator</h1>
+    <p class="lede">Find the percentage increase or decrease between two values — or take a value and raise or lower it by a percentage.</p>
+    <div class="trust"><span>Increase and decrease</span><span>Apply a % to a value too</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+  <div class="calc" id="calculator">
+    <h2>Percentage change calculator</h2>
+    <p class="sub">% increase or decrease between two values — or apply a % to a value.</p>
+    <div class="controls" style="display:grid;grid-template-columns:1fr 1fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="inOld">Old value</label>
+        <input class="input-dark input-mono" type="number" id="inOld" value="80" step="any">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="inNew">New value</label>
+        <input class="input-dark input-mono" type="number" id="inNew" value="100" step="any">
+      </div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="controls" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;align-items:end">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="inPct">Apply this % to the old value</label>
+        <input class="input-dark input-mono" type="number" id="inPct" value="25" step="any">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="inDir">Direction</label>
+        <select class="input-dark" id="inDir"><option value="up">Increase by %</option><option value="down">Decrease by %</option></select>
+      </div>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Enter an old and a new value — for example 80 and 100.</div>
+    </div>
+    <p class="formula">% change = (new − old) ÷ old × 100</p>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How percentage change works</h2>
+    <p class="sec-lede">Percentage change compares the difference to where you started: (new − old) ÷ old × 100. A rise gives a positive answer, a fall gives a negative one.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>The formula</h3><p>(New − old) ÷ old × 100. From 80 to 100: (100 − 80) ÷ 80 × 100 = 25% — a 25% increase.</p></div>
+      <div class="card"><span class="num">02</span><h3>Increase vs decrease</h3><p>A positive answer is an increase; a negative answer is a decrease. From 100 to 80 is a 20% decrease, not 25% — the starting point matters.</p></div>
+      <div class="card"><span class="num">03</span><h3>Applying a percentage</h3><p>To raise a value by p%, multiply by (1 + p÷100). Raising 80 by 25% gives 80 × 1.25 = 100.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: 80 to 100</h2>
+    <p class="sec-lede">A 25% increase, step by step.</p>
+    <p class="formula">% change = (new − old) ÷ old × 100 &nbsp;·&nbsp; (100 − 80) ÷ 80 × 100 = 25%</p>
+    <p>Difference: 100 − 80 = 20. Divide by the starting value: 20 ÷ 80 = 0.25. Multiply by 100: <strong>+25%</strong> — a 25% increase. The other way round, 100 down to 80 is a 20% decrease (20 ÷ 100). The calculator also shows 80 raised by 25% = <strong>100</strong>.</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>What is the percentage increase from 80 to 100?<span>+</span></summary><div class="a">25%. The difference is 20, and 20 is a quarter of the starting value 80.</div></details>
+    <details class="faq"><summary>Why is 100 to 80 a 20% decrease, not 25%?<span>+</span></summary><div class="a">Because the starting point changed. The difference is still 20, but now it is measured against 100, and 20 ÷ 100 = 20%.</div></details>
+    <details class="faq"><summary>How do I raise a number by 25%?<span>+</span></summary><div class="a">Multiply by 1.25. 80 × 1.25 = 100. Lowering by 25% is the mirror image: multiply by 0.75, so 80 becomes 60.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Sleep · GPA · Coffee · Asphalt · Percentage change calculator calculators, free forever.</span>
+    <span>Sources: Standard percentage-change formula (new − old) / old × 100..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  <!-- VERIFIED-EXAMPLE: 80 to 100 => +25% increase (difference 20); 80 raised by 25% => 100; 80 lowered by 25% => 60 -->
+  /* CALC-LOGIC-START */
+  function calcPctChange(oldV, newV){
+    if(oldV===0) return {error:'The old value cannot be 0 — percentage change is measured against it.'};
+    var diff=newV-oldV;
+    return {pct:diff/oldV*100, diff:diff, direction:(diff>0?'increase':(diff<0?'decrease':'no change'))};
+  }
+  function applyPct(value, pct, dir){
+    return dir==='down'?value*(1-pct/100):value*(1+pct/100);
+  }
+  /* CALC-LOGIC-END */
+  function fmt(n,d){if(!isFinite(n))return '—';d=(d===undefined?4:d);var r=Number(n.toFixed(d));return String(r);}
+  function showErr(msg){var g=document.getElementById('resultsGrid');if(g)g.innerHTML='<div class="rcard"><span class="badge">Note</span><p>'+msg+'</p></div>';var n=document.getElementById('resultsNote');if(n)n.textContent=msg;}
+  function render(){
+    var oldV=parseFloat(document.getElementById('inOld').value);
+    var newV=parseFloat(document.getElementById('inNew').value);
+    var g=document.getElementById('resultsGrid'), n=document.getElementById('resultsNote');
+    if(isNaN(oldV)||isNaN(newV)){showErr('Enter an old and a new value — for example 80 and 100.');return;}
+    var r=calcPctChange(oldV,newV);
+    if(r.error){showErr(r.error);return;}
+    var pct=parseFloat(document.getElementById('inPct').value);
+    var dir=document.getElementById('inDir').value;
+    var applied=isNaN(pct)?null:applyPct(oldV,pct,dir);
+    var sign=r.pct>0?'+':'';
+    g.innerHTML='<div class="rcard best"><span class="badge gold">Percentage change</span><p class="result-big">'+sign+fmt(r.pct)+'%</p><p>A '+r.direction+' of '+fmt(Math.abs(r.diff))+' from '+fmt(oldV,6)+' to '+fmt(newV,6)+'.</p></div>'
+      +'<div class="rcard"><span class="badge">Difference</span><p class="result-big">'+fmt(r.diff)+'</p><p>New minus old: '+fmt(newV,6)+' − '+fmt(oldV,6)+'.</p></div>'
+      +(applied!==null?'<div class="rcard"><span class="badge">Apply %</span><p class="result-big">'+fmt(oldV,6)+' '+(dir==='down'?'−':'+')+' '+fmt(pct,6)+'% = '+fmt(applied)+'</p><p>'+fmt(oldV,6)+' × '+(dir==='down'?fmt(1-pct/100,4):fmt(1+pct/100,4))+'.</p></div>':'');
+    n.textContent='From '+fmt(oldV,6)+' to '+fmt(newV,6)+': '+sign+fmt(r.pct)+'% ('+r.direction+').';
+  }
+  document.getElementById('calcBtn').addEventListener('click',render);
+  ['inOld','inNew','inPct','inDir'].forEach(function(id){document.getElementById(id).addEventListener('input',render);document.getElementById(id).addEventListener('change',render);}); render();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

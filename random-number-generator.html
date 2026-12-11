@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked  and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense code is in the head below — keep it on every page.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Random number generator | MileMoneyStudio</title>
+<meta name="description" content="Free random number generator: generate one or many random numbers in any range, with or without repeats. Uses crypto-grade randomness.">
+<meta property="og:title" content="Random number generator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free random number generator: generate one or many random numbers in any range, with or without repeats. Uses crypto-grade randomness.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/random-number-generator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/random-number-generator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Random number generator","applicationCategory":"CalculatorApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free random number generator: generate one or many random numbers in any range, with or without repeats. Uses crypto-grade randomness.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Truly random numbers, <em>instantly</em></h1>
+    <p class="lede">Pick a range and how many numbers you want. Each number is drawn with your browser's cryptographic random source — never a predictable pattern.</p>
+    <div class="trust"><span>crypto.getRandomValues</span><span>Repeats optional</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Random number generator</h2>
+    <p class="sub">Generate N random numbers in a range of your choice.</p>
+    <div class="controls" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field" style="margin-top:0"><label class="flabel" for="rngMin">Minimum</label><input class="input-dark input-mono" type="number" id="rngMin" value="1" step="1"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="rngMax">Maximum</label><input class="input-dark input-mono" type="number" id="rngMax" value="100" step="1"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="rngCount">How many numbers</label><input class="input-dark input-mono" type="number" id="rngCount" value="5" min="1" max="100" step="1"></div>
+    </div>
+    <div style="display:flex;gap:14px;align-items:center;margin-top:14px;flex-wrap:wrap">
+      <label style="color:#fff;display:flex;gap:8px;align-items:center"><input type="checkbox" id="rngUnique"> No repeats (unique numbers)</label>
+      <button class="btn" id="calcBtn" type="button">Generate →</button>
+    </div>
+    <div class="results" aria-live="polite"><div class="results-head"><h3>Your random numbers</h3><span id="resultsHint"></span></div><div class="grid" id="resultsGrid"></div><div class="note" id="resultsNote">Drawn with crypto.getRandomValues when available, with a Math.random fallback.</div></div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+<section class="block" id="how">
+    <p class="kicker">How it works</p>
+    <h2 class="sec">How this calculator works</h2>
+    <p class="sec-lede">Three things to know before you trust the number.</p>
+    <div class="cards3"><div class="card"><span class="num">01</span><h3>Cryptographic randomness</h3><p>Numbers are drawn with crypto.getRandomValues, the browser's cryptographic source — the same one used for security tokens — with Math.random as a fallback on older browsers.</p></div><div class="card"><span class="num">02</span><h3>Every number equally likely</h3><p>Each draw is uniform over the whole range, endpoints included, so 1 and 100 are exactly as likely as any number in between.</p></div><div class="card"><span class="num">03</span><h3>Unique mode for draws</h3><p>Tick “No repeats” for raffles and lotteries: the generator re-draws until every number is different, and tells you if you asked for more unique numbers than the range holds.</p></div></div>
+  </section>
+
+<section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Try it: 5 numbers from 1 to 100</h2>
+    <p class="sec-lede">One example, worked through step by step, so you can check the maths yourself.</p>
+    <div class="formula">Set minimum 1, maximum 100, count 5 and press Generate. You get five whole numbers, each between 1 and 100 inclusive, endpoints included.<br>Every run is different — that is the point. A seeded check of the same range/count logic in Python (seed 42) produced 82, 15, 4, 95, 36, confirming each value lands inside the range.<br>Tick “No repeats” and the five numbers are guaranteed different (only possible when the count fits inside the range).</div>
+  </section>
+
+<section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How do I generate 5 random numbers between 1 and 100?<span>+</span></summary><div class="a">Set minimum 1, maximum 100 and count 5, then press Generate. You get five integers in that range; click again for a fresh set.</div></details><details class="faq"><summary>Are the numbers really random?<span>+</span></summary><div class="a">Yes — they come from crypto.getRandomValues, your browser's cryptographic random source, not a simple predictable sequence. Do not use them for cryptography or gambling; they are for games, draws and sampling.</div></details><details class="faq"><summary>Can I get the same number twice?<span>+</span></summary><div class="a">Yes, unless you tick “No repeats”. With repeats allowed, each draw is independent, so duplicates are normal — just as in real dice.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Random number generator calculators, free forever.</span>
+    <span>Sources: Web Crypto API (crypto.getRandomValues), with Math.random fallback..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* Calculator JS is in the script block before </body>. */
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: min=1, max=100, count=5 => 5 integers, each between 1 and 100 inclusive (outputs vary each run; seeded Python check with seed 42 gives 82, 15, 4, 95, 36) -->
+/* CALC-LOGIC-START */
+function cryptoRandInt(min, max){
+  var span = max - min + 1;
+  if(window.crypto && window.crypto.getRandomValues){
+    var arr = new Uint32Array(1);
+    var limit = Math.floor(4294967296 / span) * span;
+    var x;
+    do { window.crypto.getRandomValues(arr); x = arr[0]; } while(x >= limit);
+    return min + (x % span);
+  }
+  return min + Math.floor(Math.random() * span);
+}
+function generateRandomNumbers(min, max, count, unique, randInt){
+  if(!isFinite(min)||!isFinite(max)||!isFinite(count)) return null;
+  min = Math.floor(min); max = Math.floor(max); count = Math.floor(count);
+  if(max < min || count < 1 || count > 100) return null;
+  if(unique && count > (max - min + 1)) return { error: "You asked for " + count + " unique numbers but the range only holds " + (max - min + 1) + "." };
+  var out = [], seen = {};
+  var guard = 0;
+  while(out.length < count && guard < 10000){
+    guard++;
+    var n = randInt(min, max);
+    if(unique){ if(seen[n]) continue; seen[n] = true; }
+    out.push(n);
+  }
+  return { numbers: out, min: min, max: max, count: count };
+}
+/* CALC-LOGIC-END */
+function rngNum(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : NaN; }
+function rngShow(){
+  var grid = document.getElementById('resultsGrid'), note = document.getElementById('resultsNote');
+  var r = generateRandomNumbers(rngNum('rngMin'), rngNum('rngMax'), rngNum('rngCount'), document.getElementById('rngUnique').checked, cryptoRandInt);
+  if(!r){ grid.innerHTML=''; note.textContent='Enter a minimum, a maximum (at least the minimum) and a count from 1 to 100.'; return; }
+  if(r.error){ grid.innerHTML=''; note.textContent=r.error; return; }
+  var chips = r.numbers.map(function(n){ return '<span class="chip">' + n + '</span>'; }).join(' ');
+  grid.innerHTML = '<div class="rcard best"><span class="badge gold">' + r.count + ' number' + (r.count>1?'s':'') + ' from ' + r.min + ' to ' + r.max + '</span><strong>' + r.numbers.join(', ') + '</strong><span>every number is equally likely; each click is a fresh draw</span></div>';
+  note.textContent = 'Drawn with crypto.getRandomValues when available, with a Math.random fallback. Numbers are whole integers, endpoints included.';
+}
+document.getElementById('calcBtn').addEventListener('click', rngShow);
+['rngMin','rngMax','rngCount'].forEach(function(id){ document.getElementById(id).addEventListener('input', rngShow); });
+document.getElementById('rngUnique').addEventListener('change', rngShow);
+rngShow();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is in the head below — do not remove it.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Protein Intake Calculator | MileMoneyStudio</title>
+<meta name="description" content="Free protein intake calculator: how many grams of protein you need per day from your body weight and your goal — maintain, build muscle or train hard.">
+<meta property="og:title" content="Protein Intake Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free protein intake calculator: how many grams of protein you need per day from your body weight and your goal — maintain, build muscle or train hard.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/protein-intake-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/protein-intake-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Protein Intake Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free protein intake calculator: how many grams of protein you need per day from your body weight and your goal — maintain, build muscle or train hard.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>How much protein do you <em>need?</em></h1>
+    <p class="lede">Protein needs are set by body weight and by what you are asking your body to do. Pick your goal and get a daily gram target — plus the range most research supports.</p>
+    <div class="trust"><span>Weight-based grams</span><span>Goal-matched targets</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+  <div class="calc" id="calculator">
+    <h2>Protein Intake Calculator</h2>
+    <p class="sub">Enter your weight and goal — your daily protein target updates instantly.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field"><label class="flabel" for="weight">Body weight (kg)</label>
+        <input class="input-dark input-mono" type="number" id="weight" value="80" step="0.5" min="0"></div>
+      <div class="field"><label class="flabel" for="goal">Your goal</label>
+        <select class="input-dark" id="goal"><option value="sedentary">Sedentary — general health (0.8 g/kg)</option><option value="maintain">Active — maintain muscle (1.2 g/kg)</option><option value="muscle" selected>Build muscle (1.8 g/kg)</option><option value="athlete">Serious athlete (2.2 g/kg)</option></select></div>
+    </div>
+    <button class="btn" id="calcBtn" type="button" style="margin-top:18px">Calculate &rarr;</button>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Daily protein = body weight × grams per kilogram for your goal. The widely supported range for active people is 1.6–2.2 g/kg/day. General information, not personal nutrition advice — people with kidney disease should ask a clinician.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How daily protein is worked out</h2>
+    <p class="sec-lede">Multiply your weight in kilograms by the per-kilo figure for your goal — the research range is 1.6 to 2.2 g/kg for active people.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Weight is the starting point</h3><p>Protein is dosed per kilogram of body weight, not as a flat number — a 100 kg person needs more than a 60 kg person at the same goal.</p></div>
+      <div class="card"><span class="num">02</span><h3>The goal sets the per-kilo figure</h3><p>General health: 0.8 g/kg. Staying active: 1.2 g/kg. Building muscle: 1.8 g/kg. Serious athletes: up to 2.2 g/kg.</p></div>
+      <div class="card"><span class="num">03</span><h3>Spread it across the day</h3><p>The total matters most, but splitting it into 3–5 meals of 25–40 g each uses it better than one huge serving.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">An 80 kg person aiming to build muscle.</p>
+    <div class="formula">Daily protein = weight (kg) × g/kg for your goal</div>
+    <div class="article">
+<p><strong>Target:</strong> 80 kg × 1.8 g/kg = <strong>144 g of protein per day</strong>.</p><p><strong>Research range (1.6–2.2 g/kg):</strong> 80 × 1.6 = 128 g to 80 × 2.2 = 176 g, so <strong>128–176 g per day</strong>.</p><p><strong>Calories from protein:</strong> 144 g × 4 kcal/g = <strong>576 kcal</strong>.</p>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How much protein does an 80 kg person need to build muscle?<span>+</span></summary><div class="a">144 g per day at 1.8 g/kg — inside the research-supported range of 128–176 g per day (1.6–2.2 g/kg).</div></details>
+    <details class="faq"><summary>Is 0.8 g/kg enough protein?<span>+</span></summary><div class="a">0.8 g/kg is the recommended dietary allowance for sedentary adults — the minimum to avoid deficiency, not the amount that best supports muscle. Active people generally need 1.2 g/kg or more.</div></details>
+    <details class="faq"><summary>Can you eat too much protein?<span>+</span></summary><div class="a">For healthy adults, intakes up to 2.2 g/kg a day are well studied and considered safe. People with kidney disease should follow their clinician's advice, not a calculator.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Protein intake calculators, free forever.</span>
+    <span>Sources: Protein intake ranges 0.8–2.2 g/kg/day (RDA and sports-nutrition guidance).</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* VERIFIED-EXAMPLE: weight 80 kg, goal build muscle (1.8 g/kg) => 144 g/day; range 1.6-2.2 g/kg => 128-176 g/day; 576 kcal from protein */
+  /* CALC-LOGIC-START */
+  function calcProteinIntake(weightKg, gPerKg) {
+    return { targetG: weightKg * gPerKg, lowG: weightKg * 1.6, highG: weightKg * 2.2,
+      kcal: weightKg * gPerKg * 4 };
+  }
+  /* CALC-LOGIC-END */
+  var GOAL_G = { sedentary: 0.8, maintain: 1.2, muscle: 1.8, athlete: 2.2 };
+  function num(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : 0; }
+  function updateProtein() {
+    var g = GOAL_G[document.getElementById('goal').value] || 1.2;
+    var r = calcProteinIntake(num('weight'), g);
+    document.getElementById('resultsGrid').innerHTML =
+      '<div class="rcard best"><span class="badge gold">Daily protein target</span><div class="result-big">' + r.targetG.toFixed(0) + ' g / day</div><p>At ' + g + ' g per kg of body weight.</p></div>'
+      + '<div class="rcard"><span class="badge">Research range (1.6–2.2 g/kg)</span><div class="result-big">' + r.lowG.toFixed(0) + '–' + r.highG.toFixed(0) + ' g</div></div>'
+      + '<div class="rcard"><span class="badge">Calories from protein</span><div class="result-big">' + Math.round(r.kcal) + ' kcal</div><p>Protein has 4 kcal per gram.</p></div>';
+    document.getElementById('resultsHint').textContent = g + ' g/kg for your goal';
+  }
+  ['weight','goal'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', updateProtein);
+    document.getElementById(id).addEventListener('change', updateProtein);
+  });
+  document.getElementById('calcBtn').addEventListener('click', updateProtein);
+  updateProtein();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

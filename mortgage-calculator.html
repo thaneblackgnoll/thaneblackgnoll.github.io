@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked with placeholders and the calculator block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher code is in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Mortgage calculator | MileMoneyStudio</title>
+<meta name="description" content="Free mortgage calculator: work out your monthly payment, total interest and total cost for a fixed-rate home loan in seconds.">
+<meta property="og:title" content="Mortgage calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free mortgage calculator: work out your monthly payment, total interest and total cost for a fixed-rate home loan in seconds.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/mortgage-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/mortgage-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Mortgage calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free mortgage calculator: work out your monthly payment, total interest and total cost for a fixed-rate home loan in seconds.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Your monthly <em>mortgage</em>, worked out</h1>
+    <p class="lede">Enter the loan amount, interest rate and term to see your monthly principal-and-interest payment — and add property tax, insurance and PMI to see the full monthly cost.</p>
+    <div class="trust"><span>Standard amortisation formula</span><span>P&I, tax, insurance & PMI</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+<div class="calc" id="calculator">
+    <h2>Mortgage calculator</h2>
+    <p class="sub">Monthly mortgage payment (principal + interest, plus tax, insurance and PMI) and total interest.</p>
+    <div class="controls" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field" style="margin-top:0"><label class="flabel" for="loan">Loan amount ($)</label><input class="input-dark input-mono" type="number" id="loan" value="300000" min="0" step="any" inputmode="decimal"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="rate">Annual interest rate (%)</label><input class="input-dark input-mono" type="number" id="rate" value="6.5" min="0" step="any" inputmode="decimal"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="years">Term (years)</label><input class="input-dark input-mono" type="number" id="years" value="30" min="1" step="any" inputmode="decimal"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="tax">Annual property tax ($)</label><input class="input-dark input-mono" type="number" id="tax" value="0" min="0" step="any" inputmode="decimal"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="ins">Annual home insurance ($)</label><input class="input-dark input-mono" type="number" id="ins" value="0" min="0" step="any" inputmode="decimal"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="pmi">Monthly PMI ($)</label><input class="input-dark input-mono" type="number" id="pmi" value="0" min="0" step="any" inputmode="decimal"></div>
+      <div class="field" style="margin-top:0;display:flex;align-items:end"><button class="btn" id="calcBtn" type="button">Calculate →</button></div>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your monthly payment</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">This is an estimate for a fixed-rate loan. Your lender's figure may differ with fees, escrow and rate changes.</div>
+    </div>
+  </div>
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The formula</p>
+    <h2 class="sec">How a mortgage payment works</h2>
+    <p class="sec-lede">A fixed-rate mortgage payment is worked out with the amortisation formula: M = P·r(1+r)ⁿ ÷ ((1+r)ⁿ − 1), where P is the loan, r the monthly rate and n the number of payments.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>The payment formula</h3><p>With a $300,000 loan at 6.5% over 30 years, the monthly rate is 0.065 ÷ 12 = 0.0054167 and there are 360 payments, giving $1,896.20 a month of principal and interest.</p></div>
+      <div class="card"><span class="num">02</span><h3>What changes the payment</h3><p>A higher rate, a bigger loan or a shorter term all raise the monthly payment. A longer term lowers the payment but adds a lot of total interest.</p></div>
+      <div class="card"><span class="num">03</span><h3>Beyond principal & interest</h3><p>Most monthly bills also include property tax and home insurance (each divided by 12) and, with a small down payment, PMI. Add them above for the full monthly figure.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: $300,000 at 6.5% for 30 years</h2>
+    <div class="formula"><p><strong>$300,000 loan, 6.5% annual rate, 30 years, no tax, insurance or PMI.</strong> Monthly rate r = 0.065 ÷ 12 = 0.0054167; payments n = 360. M = 300,000 × 0.0054167 × (1.0054167)³⁶⁰ ÷ ((1.0054167)³⁶⁰ − 1) = <strong>$1,896.20 a month</strong>. Total paid over 360 payments: <strong>$682,633.47</strong>. Total interest: $682,633.47 − $300,000 = <strong>$382,633.47</strong>.</p></div>
+  </section>
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How is the monthly mortgage payment calculated?<span>+</span></summary><div class="a">With the amortisation formula M = P·r(1+r)ⁿ ÷ ((1+r)ⁿ − 1). For a $300,000 loan at 6.5% over 30 years that gives $1,896.20 a month of principal and interest.</div></details>
+    <details class="faq"><summary>Does a longer term save money?<span>+</span></summary><div class="a">It lowers the monthly payment but costs much more interest overall. The $300,000 example at 6.5% costs $382,633.47 in interest over 30 years — most of it in the early years, when payments are mostly interest.</div></details>
+    <details class="faq"><summary>What is PMI?<span>+</span></summary><div class="a">Private mortgage insurance, usually required when the down payment is under 20% of the home price. It protects the lender, not you, and is added to the monthly payment until you have enough equity to drop it.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Mortgage calculator calculators, free forever.</span>
+    <span>Sources: Consumer Financial Protection Bureau mortgage guidance; standard amortisation formula..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+<!-- VERIFIED-EXAMPLE: $300,000 loan, 6.5% APR, 30 years, $0 tax/insurance/PMI => monthly payment $1,896.20, total interest $382,633.47, total paid $682,633.47 -->
+  /* CALC-LOGIC-START */
+  function calcMortgage(loan, annualRatePct, years, annualTax, annualIns, monthlyPmi){
+    var r = annualRatePct / 100 / 12;
+    var n = Math.round(years * 12);
+    var pi = r === 0 ? loan / n : loan * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+    var extras = annualTax / 12 + annualIns / 12 + monthlyPmi;
+    return { pi: pi, monthly: pi + extras, totalPaid: (pi + extras) * n, totalInterest: pi * n - loan };
+  }
+  /* CALC-LOGIC-END */
+  function money(n){ return '$' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function runMortgage(){
+    var g = function(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : NaN; };
+    var loan = g('loan'), rate = g('rate'), years = g('years'), tax = g('tax'), ins = g('ins'), pmi = g('pmi');
+    var grid = document.getElementById('resultsGrid'), hint = document.getElementById('resultsHint');
+    if(!isFinite(loan) || !isFinite(rate) || !isFinite(years) || !isFinite(tax) || !isFinite(ins) || !isFinite(pmi) || loan <= 0 || years <= 0 || rate < 0){ hint.textContent = 'Enter a loan amount, rate and term above zero.'; grid.innerHTML = ''; return; }
+    var r = calcMortgage(loan, rate, years, tax, ins, pmi);
+    hint.textContent = '';
+    grid.innerHTML = '<div class="rcard best"><span class="badge gold">Monthly payment</span><div class="result-big">' + money(r.monthly) + '</div><p>Principal & interest plus tax, insurance and PMI.</p></div>'
+      + '<div class="rcard"><span class="badge">Principal & interest</span><div class="result-big">' + money(r.pi) + '</div><p>Per month, before tax, insurance and PMI.</p></div>'
+      + '<div class="rcard"><span class="badge">Total interest</span><div class="result-big">' + money(r.totalInterest) + '</div><p>Interest paid over the life of the loan.</p></div>'
+      + '<div class="rcard"><span class="badge">Total paid</span><div class="result-big">' + money(r.totalPaid) + '</div><p>All monthly payments added up.</p></div>';
+  }
+  ['loan','rate','years','tax','ins','pmi'].forEach(function(id){ document.getElementById(id).addEventListener('input', runMortgage); });
+  document.getElementById('calcBtn').addEventListener('click', runMortgage);
+  runMortgage();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked with placeholders and the calculator block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher code is in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Retirement calculator | MileMoneyStudio</title>
+<meta name="description" content="Free retirement calculator: project your savings at retirement and the monthly income that nest egg can support.">
+<meta property="og:title" content="Retirement calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free retirement calculator: project your savings at retirement and the monthly income that nest egg can support.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/retirement-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/retirement-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Retirement calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free retirement calculator: project your savings at retirement and the monthly income that nest egg can support.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>What will your <em>retirement</em> look like?</h1>
+    <p class="lede">Enter your age, current savings, monthly contributions and an assumed return to see what your nest egg could be worth at retirement — and the monthly income it could support.</p>
+    <div class="trust"><span>Compound growth, monthly</span><span>4% rule income estimate</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+<div class="calc" id="calculator">
+    <h2>Retirement calculator</h2>
+    <p class="sub">Savings value at retirement and the monthly income it supports.</p>
+    <div class="controls" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field" style="margin-top:0"><label class="flabel" for="age">Current age</label><input class="input-dark input-mono" type="number" id="age" value="35" min="18" max="99" step="1" inputmode="numeric"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="retire">Retirement age</label><input class="input-dark input-mono" type="number" id="retire" value="65" min="19" max="100" step="1" inputmode="numeric"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="saved">Current savings ($)</label><input class="input-dark input-mono" type="number" id="saved" value="50000" min="0" step="any" inputmode="decimal"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="pmt">Monthly contribution ($)</label><input class="input-dark input-mono" type="number" id="pmt" value="500" min="0" step="any" inputmode="decimal"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="rate">Annual return (%)</label><input class="input-dark input-mono" type="number" id="rate" value="7" min="0" step="any" inputmode="decimal"></div>
+      <div class="field" style="margin-top:0;display:flex;align-items:end"><button class="btn" id="calcBtn" type="button">Calculate →</button></div>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your retirement</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">An illustration, not a promise: returns vary, and this figure is in future dollars — inflation is not deducted. Not financial advice.</div>
+    </div>
+  </div>
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The formula</p>
+    <h2 class="sec">How retirement savings grow</h2>
+    <p class="sec-lede">Your savings grow by compound interest on the balance plus the future value of your monthly contributions. The 4% rule then turns the final balance into a sustainable yearly income.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Starting early wins</h3><p>Money saved early compounds longest. Starting at 35 instead of 45 can more than double the final balance at the same monthly contribution.</p></div>
+      <div class="card"><span class="num">02</span><h3>Contributions add up</h3><p>At $500 a month for 30 years you put in $180,000 — and in the example below the balance reaches $1,015,810.37, so growth adds far more than the contributions.</p></div>
+      <div class="card"><span class="num">03</span><h3>The 4% rule</h3><p>A common rule of thumb: withdraw 4% of the balance in the first year of retirement, then adjust for inflation. $1,015,810.37 supports about $3,386.03 a month.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: 35 to 65, $50,000 saved, $500 a month, 7%</h2>
+    <div class="formula"><p><strong>Age 35 to 65 (30 years), $50,000 saved, $500 a month, 7% annual return compounded monthly.</strong> Savings growth: 50,000 × (1 + 0.07/12)³⁶⁰ = $405,824.87. Contributions: 500 × (((1 + 0.07/12)³⁶⁰ − 1) ÷ (0.07/12)) = $609,985.50. Balance at 65: <strong>$1,015,810.37</strong>. Total contributed: $50,000 + $180,000 = $230,000. Monthly income at 4% a year: 1,015,810.37 × 0.04 ÷ 12 = <strong>$3,386.03</strong>.</p></div>
+  </section>
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How much will I have at retirement?<span>+</span></summary><div class="a">It depends on your savings, contributions, return and time. Saving $50,000 at age 35 and adding $500 a month at 7% grows to $1,015,810.37 by age 65.</div></details>
+    <details class="faq"><summary>What is the 4% rule?<span>+</span></summary><div class="a">A rule of thumb that you can withdraw 4% of your balance in the first retirement year, then adjust for inflation each year, with a good chance the money lasts 30 years. On $1,015,810.37 that is about $3,386.03 a month.</div></details>
+    <details class="faq"><summary>What return should I assume?<span>+</span></summary><div class="a">A common planning figure is 7% a year before inflation (roughly the long-run US stock market average). It is not guaranteed — use a lower figure if you want a more cautious plan.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Retirement calculator calculators, free forever.</span>
+    <span>Sources: Standard future-value formula; 4% rule (Trinity study, 1998)..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+<!-- VERIFIED-EXAMPLE: Age 35 to 65, $50,000 saved, $500/month, 7% annual, monthly compounding => balance at retirement $1,015,810.37, total contributed $230,000.00, monthly income (4% rule) $3,386.03 -->
+  /* CALC-LOGIC-START */
+  function calcRetirement(currentAge, retireAge, saved, monthlyPmt, annualRatePct){
+    var months = (retireAge - currentAge) * 12;
+    var r = annualRatePct / 100 / 12;
+    var growth = Math.pow(1 + r, months);
+    var fv = r === 0 ? saved + monthlyPmt * months : saved * growth + monthlyPmt * ((growth - 1) / r);
+    return { balance: fv, contributed: saved + monthlyPmt * months, monthlyIncome: fv * 0.04 / 12, years: retireAge - currentAge };
+  }
+  /* CALC-LOGIC-END */
+  function money(n){ return '$' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function runRet(){
+    var g = function(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : NaN; };
+    var age = g('age'), ret = g('retire'), saved = g('saved'), pmt = g('pmt'), rate = g('rate');
+    var grid = document.getElementById('resultsGrid'), hint = document.getElementById('resultsHint');
+    if(!isFinite(age) || !isFinite(ret) || !isFinite(saved) || !isFinite(pmt) || !isFinite(rate) || ret <= age || saved < 0 || pmt < 0 || rate < 0){ hint.textContent = 'Enter ages with retirement after today, and amounts of $0 or more.'; grid.innerHTML = ''; return; }
+    var r = calcRetirement(age, ret, saved, pmt, rate);
+    hint.textContent = '';
+    grid.innerHTML = '<div class="rcard best"><span class="badge gold">Balance at ' + ret + '</span><div class="result-big">' + money(r.balance) + '</div><p>After ' + r.years + ' years of saving and growth.</p></div>'
+      + '<div class="rcard"><span class="badge">Total contributed</span><div class="result-big">' + money(r.contributed) + '</div><p>Your savings plus monthly contributions.</p></div>'
+      + '<div class="rcard"><span class="badge">Monthly income (4% rule)</span><div class="result-big">' + money(r.monthlyIncome) + '</div><p>Sustainable withdrawal, before tax.</p></div>';
+  }
+  ['age','retire','saved','pmt','rate'].forEach(function(id){ document.getElementById(id).addEventListener('input', runRet); });
+  document.getElementById('calcBtn').addEventListener('click', runRet);
+  runRet();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

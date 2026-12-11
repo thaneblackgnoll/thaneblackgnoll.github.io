@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked in the template and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Rent vs Buy Calculator | MileMoneyStudio</title>
+<meta name="description" content="Rent vs buy calculator: compare the total cost of renting with buying a home over the years, and find the break-even year.">
+<meta property="og:title" content="Rent vs Buy Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Rent vs buy calculator: compare the total cost of renting with buying a home over the years, and find the break-even year.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/rent-vs-buy-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/rent-vs-buy-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Rent vs Buy Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Rent vs buy calculator: compare the total cost of renting with buying a home over the years, and find the break-even year.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Should you <em>rent</em> or buy?</h1>
+    <p class="lede">Enter the rent, the home price, your mortgage terms and a few growth assumptions, and see year by year when buying starts to cost less than renting — if it ever does.</p>
+    <div class="trust"><span>Year-by-year comparison</span><span>Break-even year shown</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Rent vs Buy Calculator</h2>
+    <p class="sub">Total cost of renting vs buying, year by year, and the break-even year.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="rbRent">Monthly rent ($)</label>
+        <input class="input-dark input-mono" type="number" id="rbRent" value="2000" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="rbPrice">Home price ($)</label>
+        <input class="input-dark input-mono" type="number" id="rbPrice" value="400000" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="rbDownPct">Down payment (%)</label>
+        <input class="input-dark input-mono" type="number" id="rbDownPct" value="20" min="0" max="100" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="rbRate">Mortgage rate (%)</label>
+        <input class="input-dark input-mono" type="number" id="rbRate" value="6.5" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="rbYears">Mortgage term (years)</label>
+        <input class="input-dark input-mono" type="number" id="rbYears" value="30" min="1" step="1" inputmode="numeric">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="rbTaxIns">Taxes + insurance ($/mo)</label>
+        <input class="input-dark input-mono" type="number" id="rbTaxIns" value="500" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="rbMaint">Maintenance (% of value/yr)</label>
+        <input class="input-dark input-mono" type="number" id="rbMaint" value="1" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="rbRentGrowth">Rent growth (%/yr)</label>
+        <input class="input-dark input-mono" type="number" id="rbRentGrowth" value="3" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="rbAppr">Home appreciation (%/yr)</label>
+        <input class="input-dark input-mono" type="number" id="rbAppr" value="3" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="rbOpp">Return on down payment (%/yr)</label>
+        <input class="input-dark input-mono" type="number" id="rbOpp" value="5" min="0" step="any" inputmode="decimal">
+        <div class="hint">What the down payment could earn invested.</div>
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="rbClosing">Buying closing costs ($)</label>
+        <input class="input-dark input-mono" type="number" id="rbClosing" value="8000" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="rbHorizon">Compare over (years)</label>
+        <input class="input-dark input-mono" type="number" id="rbHorizon" value="10" min="1" max="30" step="1" inputmode="numeric">
+      </div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Rent vs buy</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">This is an estimate, not financial advice. It compares costs only — not the lifestyle, flexibility or risk differences between renting and owning.</div>
+    </div>
+    <div class="tablewrap" style="margin-top:18px;max-height:340px;overflow:auto">
+      <table>
+        <thead><tr><th>Year</th><th>Rent that year</th><th>Buy cost that year</th><th>Total rent so far</th><th>Total buy so far</th><th>Cheaper so far</th></tr></thead>
+        <tbody id="rbTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How rent vs buy is compared</h2>
+    <p class="sec-lede">Renting and buying are compared by adding up the true yearly cost of each. Buying is not just the mortgage: interest, taxes, insurance, maintenance and the return you give up on the down payment all count — but so does the home gaining value.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>The cost of renting</h3><p>Just the rent, growing each year. At $2,000 a month growing 3% a year, renting costs $24,000 in year 1 and $31,315 in year 10.</p></div><div class="card"><span class="num">02</span><h3>The cost of buying</h3><p>Mortgage interest + taxes + insurance + maintenance + the return forgone on the down payment, minus the home’s appreciation. On a $400,000 home at 6.5%, that is $22,695 in year 1 and falls as the interest shrinks.</p></div><div class="card"><span class="num">03</span><h3>The break-even year</h3><p>Buying starts behind because of closing costs, then catches up as rent rises and interest falls. In the example the totals cross in year 4.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: $2,000 rent vs a $400,000 home, 20% down, 6.5%, 30 years</h2>
+    <div class="formula">Mortgage P&amp;I on $320,000 at 6.5% over 30 years = $2,022.62/mo. Year 1 buying cost = interest $20,694.69 + taxes/insurance $6,000 + maintenance $4,000 + forgone return $4,000 − appreciation $12,000 = $22,694.69, plus $8,000 closing costs. Rent year 1 = $24,000. Cumulative totals cross in <b>year 4</b>.</div>
+    <ol><li>Rent $2,000/month, home $400,000, 20% down ($80,000), loan $320,000 at 6.5% over 30 years, taxes + insurance $500/month, maintenance 1%/year, rent growth 3%, appreciation 3%, forgone return on the down payment 5%, closing costs $8,000.</li><li>Mortgage payment (principal + interest): <b>$2,022.62 a month</b>.</li><li>Year 1: rent costs $24,000. Buying costs $22,694.69 (interest $20,694.69 + $6,000 taxes/insurance + $4,000 maintenance + $4,000 forgone return − $12,000 appreciation), plus $8,000 closing costs = $30,694.69 in total. Renting is ahead.</li><li>Year 3: cumulative rent $74,182 vs cumulative buying $74,622 — renting still ahead, by $440.</li><li>Year 4: cumulative rent $100,407 vs cumulative buying $95,807 — buying is now ahead. <b>Break-even year: 4</b>.</li><li>Over 10 years: renting costs $275,133 in total; buying costs $210,287.</li></ol>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>When does buying beat renting in the example?<span>+</span></summary><div class="a">In year 4. Renting costs $24,000 in year 1 against $30,695 for buying (including $8,000 closing costs), but by year 4 the cumulative totals cross: $100,407 for renting vs $95,807 for buying.</div></details>
+    <details class="faq"><summary>What counts as the cost of buying?<span>+</span></summary><div class="a">Mortgage interest (not the principal part, which builds equity), property taxes, insurance, maintenance, the return you give up by tying up the down payment, and closing costs — minus the home’s appreciation.</div></details>
+    <details class="faq"><summary>Why does the answer depend so much on how long I stay?<span>+</span></summary><div class="a">Closing costs hit in year 1 and the mortgage is mostly interest early on, so short stays favour renting. The longer you stay, the more rent rises and the more of each payment goes to principal.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Rent vs Buy Calculator calculators, free forever.</span>
+    <span>Sources: Standard rent-vs-buy cost model; mortgage payment formula M = P·r(1+r)^n/((1+r)^n−1)..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* VERIFIED-EXAMPLE: rent $2,000/mo, home $400,000, down 20%, rate 6.5%, 30 years, taxes+insurance $500/mo, maintenance 1%/yr, rent growth 3%/yr, appreciation 3%/yr, opportunity cost 5%/yr, closing $8,000 => break-even year 4; 10-year totals: rent $275,133, buy $210,287 */
+<!-- VERIFIED-EXAMPLE: rent $2,000/mo, home $400,000, down 20%, rate 6.5%, 30 years, taxes+insurance $500/mo, maintenance 1%/yr, rent growth 3%/yr, appreciation 3%/yr, opportunity cost 5%/yr, closing $8,000 => break-even year 4; 10-year totals: rent $275,133, buy $210,287 -->
+  /* CALC-LOGIC-START */
+  function calcRentVsBuy(o){
+    var loan = o.price * (1 - o.downPct / 100);
+    var down = o.price * o.downPct / 100;
+    var r = o.ratePct / 100 / 12;
+    var n = Math.round(o.termYears * 12);
+    var payment = r === 0 ? loan / n : loan * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+    var balance = loan, homeValue = o.price, rentMonthly = o.rentMonthly;
+    var cumRent = 0, cumBuy = o.closingCosts, breakeven = null, rows = [];
+    for(var y = 1; y <= o.horizonYears; y++){
+      var rentYear = rentMonthly * 12;
+      var interestYear = 0;
+      for(var m = 0; m < 12; m++){
+        var interest = balance * r;
+        interestYear += interest;
+        balance -= (payment - interest);
+      }
+      var appreciation = homeValue * o.apprPct / 100;
+      var buyYear = interestYear + o.taxInsMonthly * 12 + homeValue * o.maintPct / 100 + down * o.oppPct / 100 - appreciation;
+      cumRent += rentYear;
+      cumBuy += buyYear;
+      if(breakeven === null && cumBuy < cumRent){ breakeven = y; }
+      rows.push({year: y, rentYear: rentYear, buyYear: buyYear, cumRent: cumRent, cumBuy: cumBuy});
+      rentMonthly *= (1 + o.rentGrowthPct / 100);
+      homeValue *= (1 + o.apprPct / 100);
+    }
+    return {payment: payment, loan: loan, down: down, breakeven: breakeven, rows: rows,
+            totalRent: cumRent, totalBuy: cumBuy};
+  }
+  /* CALC-LOGIC-END */
+
+function $(id){return document.getElementById(id);}
+function num(id,def){var v=parseFloat($(id).value);return isFinite(v)?v:def;}
+function money(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function money0(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function num2(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function card(label,value,sub,best){
+  var d=document.createElement('div');d.className='rcard'+(best?' best':'');
+  d.innerHTML='<span class="badge'+(best?' gold':'')+'">'+label+'</span><div class="time">'+value+'</div>'+(sub?'<div class="cyc">'+sub+'</div>':'');
+  return d;
+}
+function showCards(list){var g=$('resultsGrid');g.innerHTML='';list.forEach(function(c){g.appendChild(card(c[0],c[1],c[2],c[3]));});}
+function setNote(t){$('resultsNote').textContent=t;}
+
+  function render(){
+    var o = {
+      rentMonthly: num('rbRent', 0), price: num('rbPrice', 0), downPct: num('rbDownPct', 0),
+      ratePct: num('rbRate', 0), termYears: num('rbYears', 0), taxInsMonthly: num('rbTaxIns', 0),
+      maintPct: num('rbMaint', 0), rentGrowthPct: num('rbRentGrowth', 0), apprPct: num('rbAppr', 0),
+      oppPct: num('rbOpp', 0), closingCosts: num('rbClosing', 0), horizonYears: Math.max(1, Math.min(30, Math.round(num('rbHorizon', 10))))
+    };
+    if(!(o.rentMonthly > 0) || !(o.price > 0) || !(o.termYears > 0)){ setNote('Enter a rent, a home price and a mortgage term to compare.'); $('resultsGrid').innerHTML=''; $('rbTable').innerHTML=''; $('resultsHint').textContent=''; return; }
+    if(o.ratePct < 0 || o.downPct < 0 || o.downPct > 100){ setNote('Check your rate and down payment percentage.'); $('resultsGrid').innerHTML=''; $('rbTable').innerHTML=''; return; }
+    var r = calcRentVsBuy(o);
+    var beText = r.breakeven === null ? 'Not within ' + o.horizonYears + ' years' : 'Year ' + r.breakeven;
+    var winner = r.totalBuy < r.totalRent ? 'Buying wins' : 'Renting wins';
+    showCards([
+      ['Break-even year', beText, winner + ' over ' + o.horizonYears + ' years', true],
+      ['Renting total', money0(r.totalRent), 'over ' + o.horizonYears + ' years'],
+      ['Buying total', money0(r.totalBuy), 'over ' + o.horizonYears + ' years'],
+      ['Mortgage P&I', money(r.payment) + '/mo', 'on a ' + money0(r.loan) + ' loan']
+    ]);
+    $('resultsHint').textContent = money0(o.rentMonthly) + '/mo rent vs ' + money0(o.price) + ' home';
+    setNote(r.breakeven === null ? 'Buying never catches up within the comparison period at these assumptions — try a longer stay, a lower rate or slower rent growth.' : 'Buying starts behind because of closing costs, then catches up as rent rises and the interest share of each payment falls. This is an estimate, not financial advice.');
+    var tb = $('rbTable'); tb.innerHTML = '';
+    r.rows.forEach(function(row){
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + row.year + '</td><td>' + money0(row.rentYear) + '</td><td>' + money0(row.buyYear) + '</td><td>' + money0(row.cumRent) + '</td><td>' + money0(row.cumBuy) + '</td><td>' + (row.cumBuy < row.cumRent ? 'Buy' : 'Rent') + '</td>';
+      tb.appendChild(tr);
+    });
+  }
+  ['rbRent','rbPrice','rbDownPct','rbRate','rbYears','rbTaxIns','rbMaint','rbRentGrowth','rbAppr','rbOpp','rbClosing','rbHorizon'].forEach(function(id){ $(id).addEventListener('input', render); });
+  $('calcBtn').addEventListener('click', render);
+  render();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

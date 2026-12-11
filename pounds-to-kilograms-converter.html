@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Pounds to kilograms converter | MileMoneyStudio</title>
+<meta name="description" content="Convert pounds to kilograms (and kg back to lb) instantly — with grams, ounces and stone shown alongside the exact result.">
+<meta property="og:title" content="Pounds to kilograms converter | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Convert pounds to kilograms (and kg back to lb) instantly — with grams, ounces and stone shown alongside the exact result.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/pounds-to-kilograms-converter.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/pounds-to-kilograms-converter.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Pounds to kilograms converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert pounds to kilograms (and kg back to lb) instantly — with grams, ounces and stone shown alongside the exact result.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Pounds to <em>kilograms</em></h1>
+    <p class="lede">Type a weight in pounds and get kilograms instantly — plus grams and stone, so the number reads naturally wherever you are.</p>
+    <div class="trust"><span>1 lb = 0.45359237 kg exactly</span><span>Also shows grams & stone</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Pounds to kilograms converter</h2>
+    <p class="sub">Pounds to kilograms, or kilograms back to pounds.</p>
+    <div class="controls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px">
+<div class="field" style="margin-top:0"><label class="flabel" for="pVal">Weight</label><input class="input-dark input-mono" type="number" id="pVal" value="150" min="0" step="any" inputmode="decimal" ></div><div class="field" style="margin-top:0"><label class="flabel" for="pDir">Direction</label><select class="input-dark" id="pDir"><option value="lb-kg" selected>Pounds → kilograms</option><option value="kg-lb">Kilograms → pounds</option></select></div>
+    </div>
+    <div style="margin-top:16px"><button class="btn" id="calcBtn" type="button">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Converted weight</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">1 lb = 0.45359237 kg exactly.</div>
+    </div>
+    <p class="formula">Formula: kilograms = pounds × 0.45359237. Reverse: pounds = kilograms ÷ 0.45359237.</p>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The conversion</p>
+    <h2 class="sec">Multiply by 0.45359237</h2>
+    <p class="sec-lede">The pound is defined as an exact fraction of a kilogram, so this conversion is exact — the only rounding is how many decimals you show.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Exact by definition</h3><p>The international avoirdupois pound is defined as exactly 0.45359237 kilograms. No approximation is involved.</p></div>
+      <div class="card"><span class="num">02</span><h3>Grams for small weights</h3><p>A kilogram is 1,000 grams, so the same result is shown in grams for recipes, postage and luggage scales.</p></div>
+      <div class="card"><span class="num">03</span><h3>Stone for the UK</h3><p>Britain still weighs people in stone: 1 stone is 14 lb, or 6.35029 kg — 150 lb is 10.71 stone.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="worked">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: 150 lb to kilograms</h2>
+    <p class="sec-lede">The page opens on this exact example — 150 lb is 68.04 kg.</p>
+    <p class="formula">150 lb × 0.45359237 = 68.0388555 kg ≈ <b>68.04 kg</b></p><p>Step 1: 1 lb = 0.45359237 kg. Step 2: multiply 150 × 0.45359237 = 68.0388555. Step 3: round to two decimals, 68.04 kg. In grams that is 68,039 g, and in stone it is 68.04 ÷ 6.35029 = 10.71 st.</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How many kg is 150 lb?<span>+</span></summary><div class="a">150 lb is 68.04 kg (68.0388555 exactly). Multiply pounds by 0.45359237.</div></details>
+    <details class="faq"><summary>How many pounds is 1 kg?<span>+</span></summary><div class="a">1 kg is 2.20462 lb. Divide kilograms by 0.45359237, or multiply by 2.20462.</div></details>
+    <details class="faq"><summary>What is 150 lb in stone?<span>+</span></summary><div class="a">150 lb is 10.71 stone (150 ÷ 14 = 10.714). A stone is 14 lb.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Pounds to kilograms converter calculators, free forever.</span>
+    <span>Sources: NIST: 1 avoirdupois pound is defined as exactly 0.45359237 kg..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+<!-- VERIFIED-EXAMPLE: 150 lb => 68.0389 kg (68.04 kg rounded) = 68,039 g = 10.71 st -->
+/* CALC-LOGIC-START */
+function lbToKg(lb){ return lb * 0.45359237; }
+function kgToLb(kg){ return kg / 0.45359237; }
+/* CALC-LOGIC-END */
+
+function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:NaN;}
+function fmt(n,d){if(d===undefined)d=2;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function card(label,value,sub,best){return '<div class="rcard'+(best?' best':'')+'"><span class="badge">'+label+'</span><div class="result-big">'+value+'</div>'+(sub?'<div class="note">'+sub+'</div>':'')+'</div>';}
+function showCards(html,note){document.getElementById('resultsGrid').innerHTML=html;var n=document.getElementById('resultsNote');if(n&&note!==undefined)n.textContent=note;}
+function bad(msg){showCards('<div class="rcard"><span class="badge">Enter a value</span><div class="note">'+msg+'</div></div>','Enter positive numbers to see your result.');}
+
+function render91(){
+  var v = num('pVal'), dir = document.getElementById('pDir').value;
+  if(!isFinite(v) || v < 0){ bad('Enter a weight of 0 or more.'); return; }
+  if(dir === 'lb-kg'){
+    var kg = lbToKg(v);
+    showCards(
+      card('Kilograms', fmt(kg, 2) + ' kg', v + ' lb × 0.45359237 = ' + fmt(kg, 4) + ' kg', true) +
+      card('Grams', fmt(kg * 1000, 0) + ' g', '1 kg = 1,000 g.') +
+      card('Stone', fmt(kg / 6.35029, 2) + ' st', '1 stone = 6.35029 kg (UK).'),
+      '1 lb is exactly 0.45359237 kg by international definition.');
+  } else {
+    var lb = kgToLb(v);
+    showCards(
+      card('Pounds', fmt(lb, 2) + ' lb', v + ' kg ÷ 0.45359237 = ' + fmt(lb, 4) + ' lb', true) +
+      card('Ounces', fmt(lb * 16, 1) + ' oz', '1 lb = 16 oz.') +
+      card('Stone', fmt(v / 6.35029, 2) + ' st', '1 stone = 6.35029 kg (UK).'),
+      '1 lb is exactly 0.45359237 kg by international definition.');
+  }
+}
+['pVal','pDir'].forEach(function(id){ document.getElementById(id).addEventListener('input', render91); document.getElementById(id).addEventListener('change', render91); });
+document.getElementById('calcBtn').addEventListener('click', render91);
+render91();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

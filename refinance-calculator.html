@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked in the template and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Refinance Calculator | MileMoneyStudio</title>
+<meta name="description" content="Refinance calculator: compare your current mortgage payment with a new one, see the monthly saving and the break-even month.">
+<meta property="og:title" content="Refinance Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Refinance calculator: compare your current mortgage payment with a new one, see the monthly saving and the break-even month.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/refinance-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/refinance-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Refinance Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Refinance calculator: compare your current mortgage payment with a new one, see the monthly saving and the break-even month.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Is refinancing <em>worth it</em>?</h1>
+    <p class="lede">Enter your current loan and the new rate you have been offered. See the new payment, how much you save each month, and how many months it takes for the savings to cover the closing costs.</p>
+    <div class="trust"><span>New payment vs old</span><span>Break-even month shown</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Refinance Calculator</h2>
+    <p class="sub">New payment, monthly saving and break-even month.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="rfBalance">Current balance ($)</label>
+        <input class="input-dark input-mono" type="number" id="rfBalance" value="300000" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="rfOldRate">Current rate (%)</label>
+        <input class="input-dark input-mono" type="number" id="rfOldRate" value="7.5" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="rfOldYears">Years left on current loan</label>
+        <input class="input-dark input-mono" type="number" id="rfOldYears" value="25" min="1" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="rfNewRate">New rate (%)</label>
+        <input class="input-dark input-mono" type="number" id="rfNewRate" value="5.5" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="rfNewYears">New term (years)</label>
+        <input class="input-dark input-mono" type="number" id="rfNewYears" value="30" min="1" step="1" inputmode="numeric">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="rfCosts">Closing costs ($)</label>
+        <input class="input-dark input-mono" type="number" id="rfCosts" value="6000" min="0" step="any" inputmode="decimal">
+      </div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your refinance</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Break-even is when the monthly savings have covered the closing costs. This is an estimate, not financial advice; it compares principal and interest only.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How refinancing pays off</h2>
+    <p class="sec-lede">Refinancing swaps your loan for a new one, usually at a lower rate. The monthly saving is real, but the closing costs are paid up front — so the deal only wins if you stay in the home past the break-even month.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>The new payment</h3><p>Both payments use the same formula: M = P · r(1+r)ⁿ / ((1+r)ⁿ − 1). On $300,000, 7.5% over 25 years is $2,216.97 a month; 5.5% over 30 years is $1,703.37.</p></div><div class="card"><span class="num">02</span><h3>The monthly saving</h3><p>Old payment minus new payment: $2,216.97 − $1,703.37 = $513.61 a month. That is the saving that has to repay the closing costs.</p></div><div class="card"><span class="num">03</span><h3>The break-even month</h3><p>Closing costs ÷ monthly saving: $6,000 ÷ $513.61 = 11.7 months. Stay longer than that and the refinance is ahead; move sooner and it loses money.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: $300,000 at 7.5% (25 years left) refinanced to 5.5% over 30 years, $6,000 costs</h2>
+    <div class="formula">Old payment: $300,000 at 7.5% over 300 months = <b>$2,216.97</b>. New payment: $300,000 at 5.5% over 360 months = <b>$1,703.37</b>. Monthly saving $513.61. Break-even: $6,000 ÷ $513.61 = <b>11.7 months</b>.</div>
+    <ol><li>Current balance $300,000, current rate 7.5% with 25 years (300 payments) left, new rate 5.5% over 30 years (360 payments), closing costs $6,000.</li><li>Current payment: $300,000 × 0.00625 × 1.00625³⁰⁰ / (1.00625³⁰⁰ − 1) = <b>$2,216.97 a month</b>.</li><li>New payment: $300,000 × 0.0045833 × 1.0045833³⁶⁰ / (1.0045833³⁶⁰ − 1) = <b>$1,703.37 a month</b>.</li><li>Monthly saving: $2,216.97 − $1,703.37 = <b>$513.61</b>.</li><li>Break-even: $6,000 ÷ $513.61 = <b>11.7 months</b> — just under a year.</li><li>Total interest: $365,092.06 on the old loan vs $313,212.12 on the new one, a saving of $51,879.94 over the full terms.</li></ol>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How much would I save refinancing $300,000 from 7.5% to 5.5%?<span>+</span></summary><div class="a">$513.61 a month: the payment falls from $2,216.97 (25 years left) to $1,703.37 (new 30-year term). With $6,000 of closing costs the break-even is 11.7 months.</div></details>
+    <details class="faq"><summary>What is the break-even point on a refinance?<span>+</span></summary><div class="a">Closing costs divided by the monthly saving. If costs are $6,000 and you save $513.61 a month, break-even is 11.7 months — after that, every month is pure saving.</div></details>
+    <details class="faq"><summary>Does a longer new term always save money?<span>+</span></summary><div class="a">No. A longer term cuts the monthly payment but stretches the interest: compare total interest as well as the monthly figure. In the example the new loan still wins on total interest ($313,212 vs $365,092), but that is not guaranteed.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Refinance Calculator calculators, free forever.</span>
+    <span>Sources: Standard mortgage payment formula M = P·r(1+r)^n/((1+r)^n−1)..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* VERIFIED-EXAMPLE: balance $300,000, current rate 7.5%, 25 years left, new rate 5.5%, 30 years, closing costs $6,000 => old payment $2,216.97, new payment $1,703.37, monthly saving $513.61, break-even 11.7 months */
+<!-- VERIFIED-EXAMPLE: balance $300,000, current rate 7.5%, 25 years left, new rate 5.5%, 30 years, closing costs $6,000 => old payment $2,216.97, new payment $1,703.37, monthly saving $513.61, break-even 11.7 months -->
+  /* CALC-LOGIC-START */
+  function mortgagePayment(principal, annualRatePct, months){
+    var r = annualRatePct / 100 / 12;
+    if(r === 0){ return principal / months; }
+    return principal * r * Math.pow(1 + r, months) / (Math.pow(1 + r, months) - 1);
+  }
+  function calcRefinance(balance, oldRatePct, oldYearsLeft, newRatePct, newYears, closingCosts){
+    var oldMonths = Math.round(oldYearsLeft * 12);
+    var newMonths = Math.round(newYears * 12);
+    var oldPayment = mortgagePayment(balance, oldRatePct, oldMonths);
+    var newPayment = mortgagePayment(balance, newRatePct, newMonths);
+    var saving = oldPayment - newPayment;
+    var breakeven = saving > 0 ? closingCosts / saving : null;
+    return {oldPayment: oldPayment, newPayment: newPayment, saving: saving, breakeven: breakeven,
+            oldTotalInterest: oldPayment * oldMonths - balance, newTotalInterest: newPayment * newMonths - balance};
+  }
+  /* CALC-LOGIC-END */
+
+function $(id){return document.getElementById(id);}
+function num(id,def){var v=parseFloat($(id).value);return isFinite(v)?v:def;}
+function money(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function money0(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function num2(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function card(label,value,sub,best){
+  var d=document.createElement('div');d.className='rcard'+(best?' best':'');
+  d.innerHTML='<span class="badge'+(best?' gold':'')+'">'+label+'</span><div class="time">'+value+'</div>'+(sub?'<div class="cyc">'+sub+'</div>':'');
+  return d;
+}
+function showCards(list){var g=$('resultsGrid');g.innerHTML='';list.forEach(function(c){g.appendChild(card(c[0],c[1],c[2],c[3]));});}
+function setNote(t){$('resultsNote').textContent=t;}
+
+  function render(){
+    var bal=num('rfBalance',0), or=num('rfOldRate',0), oy=num('rfOldYears',0), nr=num('rfNewRate',0), ny=num('rfNewYears',0), cc=num('rfCosts',0);
+    if(!(bal>0)||!(oy>0)||!(ny>0)){setNote('Enter your loan balance and both loan terms to compare the payments.');$('resultsGrid').innerHTML='';$('resultsHint').textContent='';return;}
+    if(or<0||nr<0||cc<0){setNote('Rates and closing costs cannot be negative.');$('resultsGrid').innerHTML='';return;}
+    var r=calcRefinance(bal,or,oy,nr,ny,cc);
+    var be = r.breakeven === null ? 'No saving' : r.breakeven.toFixed(1)+' months';
+    showCards([
+      ['New payment', money(r.newPayment)+'/mo', 'was '+money(r.oldPayment)+'/mo', true],
+      ['You save', money(Math.max(0,r.saving))+'/mo', r.saving>0?'every month':'the new payment is higher'],
+      ['Break-even', be, r.breakeven!==null?('after '+money0(cc)+' of closing costs'):''],
+      ['Total interest', money0(r.newTotalInterest), 'new loan vs '+money0(r.oldTotalInterest)+' old']
+    ]);
+    $('resultsHint').textContent=money0(bal)+' at '+or+'% → '+nr+'%';
+    setNote(r.breakeven!==null?('Break-even is when the monthly savings have covered the '+money0(cc)+' closing costs — about '+r.breakeven.toFixed(1)+' months. Stay longer and the refinance is ahead.'):'The new payment is not lower, so there is no break-even point on payment alone.');
+  }
+  ['rfBalance','rfOldRate','rfOldYears','rfNewRate','rfNewYears','rfCosts'].forEach(function(id){$(id).addEventListener('input',render);});
+  $('calcBtn').addEventListener('click',render);
+  render();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

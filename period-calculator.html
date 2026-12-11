@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked the tool name and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher already in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Period Calculator | MileMoneyStudio</title>
+<meta name="description" content="Predict your next period dates, your current cycle day and your fertile window from your last period and cycle length.">
+<meta property="og:title" content="Period Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Predict your next period dates, your current cycle day and your fertile window from your last period and cycle length.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/period-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/period-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Period Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Predict your next period dates, your current cycle day and your fertile window from your last period and cycle length.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Know your <em>next</em> period</h1>
+    <p class="lede">Enter the first day of your last period and your usual cycle length to predict your next periods, ovulation day and fertile window.</p>
+    <div class="trust"><span>Next 3 periods predicted</span><span>Fertile window &amp; ovulation</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Period Calculator</h2>
+    <p class="sub">Next period dates, cycle day and fertile window — an estimate.</p>
+<div class="controls" style="display:grid;grid-template-columns:1fr 1fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0"><label class="flabel" for="lmp">First day of last period</label><input class="input-dark input-mono" type="date" id="lmp" value="2026-11-01"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="cycle">Cycle length (days)</label><input class="input-dark input-mono" type="number" id="cycle" value="28" min="21" max="35"></div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your cycle forecast</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"><!-- result cards go here, class="rcard" --></div>
+      <div class="note" id="resultsNote">An estimate: cycles vary, and stress, illness or contraception can shift dates by days. This is not a contraceptive method and not medical advice — see a clinician if cycles are very irregular or a period is missed.</div>
+    </div>
+  </div>
+
+    <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The cycle method</p>
+    <h2 class="sec">How period prediction works</h2>
+    <p class="sec-lede">A cycle runs from the first day of one period to the day before the next. Add your cycle length to the last start date and you get the next one.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Next period = last start + cycle length</h3><p>A last period starting 1 November with a 28-day cycle predicts the next period on 29 November, then 27 December.</p></div><div class="card"><span class="num">02</span><h3>Ovulation is about 14 days before the next period</h3><p>With a 28-day cycle that is day 14 — 15 November here. Longer cycles push ovulation later; shorter cycles bring it earlier.</p></div><div class="card"><span class="num">03</span><h3>The fertile window is the 5 days before ovulation, plus ovulation day</h3><p>Sperm can survive up to 5 days, so the window here is 10–15 November. Pregnancy is most likely in the 2–3 days before ovulation.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">The example below was hand-computed and verified — try the same inputs in the calculator above and you will get the same answers.</p>
+    <div class="toolbox">
+    <p>Last period started 1 November 2026, cycle length 28 days.</p><p class="formula">Next period = 1 Nov + 28 days = <b>29 November 2026</b>; the one after is <b>27 December 2026</b></p><p>Ovulation = next period − 14 days = <b>15 November 2026</b>. Fertile window = ovulation − 5 days to ovulation = <b>10–15 November 2026</b>.</p>
+    </div>
+  </section>
+
+    <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How accurate is a period calculator?<span>+</span></summary><div class="a">It is an estimate based on your average cycle. Most cycles vary by a few days, so treat each predicted date as a window of about ±3 days rather than a promise.</div></details>
+    <details class="faq"><summary>What if my cycle is not 28 days?<span>+</span></summary><div class="a">Enter your usual length. Ovulation is counted back 14 days from the next predicted period, so a 32-day cycle puts ovulation around day 18, not day 14.</div></details>
+    <details class="faq"><summary>Can I use this to avoid pregnancy?<span>+</span></summary><div class="a">No. This is not a contraceptive method — ovulation can shift without warning. Use reliable contraception and talk to a clinician for family-planning advice.</div></details>
+    </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Period Calculator calculator, free forever.</span>
+    <span>Sources: Standard 28-day-cycle method with cycle-length input; ovulation ≈ 14 days before the next period.</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* Calculator logic is in the separate script before the closing body tag. */
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: Last period 2026-11-01, cycle 28 days => next period 2026-11-29; following period 2026-12-27; ovulation 2026-11-15; fertile window 2026-11-10 to 2026-11-15 -->
+/* CALC-LOGIC-START */
+function calcPeriod(lmpISO, cycleLen){
+  function parseISO(s){ var p = s.split('-'); return Date.UTC(+p[0], +p[1]-1, +p[2]); }
+  function fmt(ms){ var d = new Date(ms); return d.toISOString().slice(0,10); }
+  var day = 86400000;
+  var lmp = parseISO(lmpISO);
+  var next1 = lmp + cycleLen*day;
+  var ovulation = next1 - 14*day;
+  return {next1: fmt(next1), next2: fmt(next1 + cycleLen*day), next3: fmt(next1 + 2*cycleLen*day),
+    ovulation: fmt(ovulation), fertileStart: fmt(ovulation - 5*day), fertileEnd: fmt(ovulation),
+    cycleDayToday: Math.floor((Date.now() - lmp)/day) + 1};
+}
+/* CALC-LOGIC-END */
+(function(){
+function fmtDate(iso){ var p = iso.split('-'); var d = new Date(Date.UTC(+p[0], +p[1]-1, +p[2])); return d.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric', timeZone:'UTC'}); }
+  function update(){
+    var lmp = document.getElementById('lmp').value;
+    var cycle = parseInt(document.getElementById('cycle').value, 10);
+    var grid = document.getElementById('resultsGrid');
+    if(!lmp){ grid.innerHTML='<div class="rcard"><span>Enter your last period start date and cycle length.</span></div>'; return; }
+    if(!(cycle>=21 && cycle<=35)){ grid.innerHTML='<div class="rcard"><span>Cycle length is usually 21–35 days — please check it.</span></div>'; return; }
+    var r = calcPeriod(lmp, cycle);
+    grid.innerHTML =
+      '<div class="rcard best"><span>Next period</span><b>'+fmtDate(r.next1)+'</b><span>in '+cycle+'-day cycle</span></div>'
+      +'<div class="rcard"><span>Following period</span><b>'+fmtDate(r.next2)+'</b><span>then '+fmtDate(r.next3)+'</span></div>'
+      +'<div class="rcard"><span>Ovulation day</span><b>'+fmtDate(r.ovulation)+'</b><span>14 days before next period</span></div>'
+      +'<div class="rcard"><span>Fertile window</span><b>'+fmtDate(r.fertileStart)+' – '+fmtDate(r.fertileEnd)+'</b><span>6 days</span></div>'
+      +'<div class="rcard"><span>Cycle day today</span><b>Day '+r.cycleDayToday+'</b><span>since last period started</span></div>';
+  }
+  document.getElementById('calcBtn').addEventListener('click', update);
+  document.getElementById('lmp').addEventListener('input', update);
+  document.getElementById('lmp').addEventListener('change', update);
+  document.getElementById('cycle').addEventListener('input', update);
+  update();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

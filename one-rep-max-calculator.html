@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked the tool name and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher already in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>One-Rep Max Calculator | MileMoneyStudio</title>
+<meta name="description" content="Estimate your one-rep max (1RM) from a sub-maximal lift using the Epley and Brzycki formulas, with training percentages.">
+<meta property="og:title" content="One-Rep Max Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Estimate your one-rep max (1RM) from a sub-maximal lift using the Epley and Brzycki formulas, with training percentages.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/one-rep-max-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/one-rep-max-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"One-Rep Max Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate your one-rep max (1RM) from a sub-maximal lift using the Epley and Brzycki formulas, with training percentages.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>How strong is <em>one</em> rep?</h1>
+    <p class="lede">Lifted a weight for a few reps? Enter the weight and reps to estimate the heaviest weight you could lift once — without actually attempting it.</p>
+    <div class="trust"><span>Epley &amp; Brzycki formulas</span><span>Training % table included</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>One-Rep Max Calculator</h2>
+    <p class="sub">Estimated heaviest single lift from a sub-maximal set.</p>
+<div class="controls" style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0"><label class="flabel" for="weight">Weight lifted</label><input class="input-dark input-mono" type="number" id="weight" value="100" min="1" step="0.5"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="unit">Unit</label><select class="input-dark" id="unit"><option value="kg" selected>kg</option><option value="lb">lb</option></select></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="reps">Reps completed</label><input class="input-dark input-mono" type="number" id="reps" value="5" min="1" max="30"></div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your estimated 1RM</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"><!-- result cards go here, class="rcard" --></div>
+      <div class="note" id="resultsNote">An estimate, not a measured max — most accurate for sets of 1–10 reps. Epley and Brzycki usually differ by a few percent; the gap grows above 10 reps. Never attempt a true max without a spotter.</div>
+    </div>
+  </div>
+
+    <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The formulas</p>
+    <h2 class="sec">How a one-rep max is estimated</h2>
+    <p class="sec-lede">Two classic formulas turn a weight you lifted for several reps into the weight you could probably lift once.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Epley: weight × (1 + reps/30)</h3><p>Lift 100 kg for 5 reps and Epley gives 100 × (1 + 5/30) = 116.7 kg. Simple, widely used, and the calculator's headline figure.</p></div><div class="card"><span class="num">02</span><h3>Brzycki: weight × 36 ÷ (37 − reps)</h3><p>The same lift gives 100 × 36 ÷ 32 = 112.5 kg. Brzycki is usually a little lower than Epley and is popular in strength programmes.</p></div><div class="card"><span class="num">03</span><h3>Train by percentage</h3><p>Once you have a 1RM, training loads are set as percentages of it: 90% for heavy strength work, 80% for volume, 70% for technique. The calculator lists them.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">The example below was hand-computed and verified — try the same inputs in the calculator above and you will get the same answers.</p>
+    <div class="toolbox">
+    <p>Lift 100 kg for 5 reps.</p><p class="formula">Epley: 100 × (1 + 5/30) = 100 × 1.1667 = <b>116.7 kg</b></p><p>Brzycki: 100 × 36 ÷ (37 − 5) = 3600 ÷ 32 = <b>112.5 kg</b>. Training loads from the Epley figure: 90% = <b>105.0 kg</b>, 80% = <b>93.3 kg</b>.</p>
+    </div>
+  </section>
+
+    <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>Which formula is more accurate?<span>+</span></summary><div class="a">Both are estimates. Epley (116.7 kg here) and Brzycki (112.5 kg) bracket the likely true value for a 5-rep set. For sets under 10 reps they usually agree within about 5%.</div></details>
+    <details class="faq"><summary>Can I use this for any lift?<span>+</span></summary><div class="a">Yes for barbell lifts like squat, bench press and deadlift. It is least reliable for lifts limited by technique or balance, and for very high-rep sets.</div></details>
+    <details class="faq"><summary>Should I test my real 1RM?<span>+</span></summary><div class="a">Only with a spotter, a proper warm-up and good technique — and only if your programme needs it. For most training, the estimate is enough.</div></details>
+    </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — One-Rep Max Calculator calculator, free forever.</span>
+    <span>Sources: Epley (1985) 1RM formula; Brzycki (1993) 1RM formula.</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* Calculator logic is in the separate script before the closing body tag. */
+})();
+</script>
+<script>
+<!-- VERIFIED-EXAMPLE: 100 kg for 5 reps => Epley 1RM 116.7 kg; Brzycki 1RM 112.5 kg; 90% = 105.0 kg; 80% = 93.3 kg -->
+/* CALC-LOGIC-START */
+function calcOneRepMax(weight, reps){
+  var epley = weight * (1 + reps/30);
+  var brzycki = weight * 36 / (37 - reps);
+  return {epley: epley, brzycki: brzycki, pct90: epley*0.90, pct85: epley*0.85, pct80: epley*0.80, pct70: epley*0.70, pct60: epley*0.60};
+}
+/* CALC-LOGIC-END */
+(function(){
+function update(){
+    var w = parseFloat(document.getElementById('weight').value);
+    var reps = parseFloat(document.getElementById('reps').value);
+    var unit = document.getElementById('unit').value;
+    var grid = document.getElementById('resultsGrid');
+    if(!(w>0) || !(reps>=1) || reps>36){ grid.innerHTML='<div class="rcard"><span>Enter a weight and 1–36 reps to estimate your 1RM.</span></div>'; return; }
+    var r = calcOneRepMax(w, reps);
+    function f(x){ return x.toFixed(1) + " " + unit; }
+    grid.innerHTML =
+      '<div class="rcard best"><span>Estimated 1RM (Epley)</span><b>'+f(r.epley)+'</b><span>headline estimate</span></div>'
+      +'<div class="rcard"><span>1RM (Brzycki)</span><b>'+f(r.brzycki)+'</b><span>second formula</span></div>'
+      +'<div class="rcard"><span>90% — heavy strength</span><b>'+f(r.pct90)+'</b><span>of Epley 1RM</span></div>'
+      +'<div class="rcard"><span>80% — volume work</span><b>'+f(r.pct80)+'</b><span>of Epley 1RM</span></div>'
+      +'<div class="rcard"><span>70% — technique</span><b>'+f(r.pct70)+'</b><span>of Epley 1RM</span></div>'
+      +'<div class="rcard"><span>60% — warm-up</span><b>'+f(r.pct60)+'</b><span>of Epley 1RM</span></div>';
+  }
+  document.getElementById('calcBtn').addEventListener('click', update);
+  ['weight','unit','reps'].forEach(function(id){ document.getElementById(id).addEventListener('input', update); document.getElementById(id).addEventListener('change', update); });
+  update();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

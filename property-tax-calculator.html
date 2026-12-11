@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- MileMoneyStudio calculator page — see BUILDER_SPEC.md for the build rules. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Property tax calculator | MileMoneyStudio</title>
+<meta name="description" content="Free property tax calculator: annual and monthly property tax from your home value, assessment ratio and tax rate.">
+<meta property="og:title" content="Property tax calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free property tax calculator: annual and monthly property tax from your home value, assessment ratio and tax rate.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/property-tax-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/property-tax-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Property tax calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free property tax calculator: annual and monthly property tax from your home value, assessment ratio and tax rate.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>What your home <em>costs in tax</em></h1>
+    <p class="lede">Property tax is your home's assessed value times your local tax rate. Enter the value, the assessment ratio and the rate to see the annual and monthly bill.</p>
+    <div class="trust"><span>Assessed value x tax rate</span><span>Annual &amp; monthly figures</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Property tax calculator</h2>
+    <p class="sub">Property tax is your home's assessed value times your local tax rate. Enter the value, the assessment ratio and the rate to see the annual and monthly bill.</p>
+<div class="controls" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field" style="margin-top:0"><label class="flabel" for="value">Home market value ($)</label><input class="input-dark input-mono" type="number" id="value" value="350000" min="0" step="5000"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="ratio">Assessment ratio (%)</label><input class="input-dark input-mono" type="number" id="ratio" value="100" min="0" max="100" step="1"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="rate">Tax rate (%)</label><input class="input-dark input-mono" type="number" id="rate" value="1.25" min="0" step="0.01"></div>
+    </div>
+    <button class="btn" id="calcBtn" type="button" style="margin-top:16px">Calculate &rarr;</button>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Enter your numbers above — results update instantly.</div>
+    </div>
+    <p class="note" style="margin-top:14px">This calculator gives an estimate for planning. It is not financial advice — check the exact terms with your lender or adviser.</p>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">How property tax is set</p>
+    <h2 class="sec">How the property tax calculator works</h2>
+    <p class="sec-lede">Your county assesses your home's value (sometimes a percentage of market value), then applies the local tax rate. Multiply the two and you have the yearly bill.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Assessed value is not always market value</h3><p>Many places tax a percentage of market value — the assessment ratio. A $350,000 home at an 80% ratio is assessed at $280,000.</p></div><div class="card"><span class="num">02</span><h3>The rate is local</h3><p>Tax rates are set by counties, cities and school districts and are usually quoted as a percentage or as dollars per $1,000 of value. U.S. rates commonly run 0.3% to over 2%.</p></div><div class="card"><span class="num">03</span><h3>Monthly is the escrow number</h3><p>Lenders usually collect one-twelfth of the annual tax with each mortgage payment and hold it in escrow, so the monthly figure is what actually leaves your account.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">The numbers below were worked out by hand and checked — try them in the calculator above and you will get the same answers.</p>
+    <p>Home market value <strong>$350,000</strong>, assessment ratio <strong>100%</strong>, tax rate <strong>1.25%</strong>.</p>
+    <p>Assessed value = $350,000 &times; 100% = <strong>$350,000.00</strong>.</p>
+    <p>Annual tax = $350,000 &times; 1.25% = <strong>$4,375.00</strong>. Monthly = $4,375 &divide; 12 = <strong>$364.58</strong>.</p>
+    <p class="formula">Annual tax = market value &times; assessment ratio &times; tax rate</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+<details class="faq"><summary>How much property tax is on a $350,000 house?<span>+</span></summary><div class="a">At a 1.25% rate with full assessment, $4,375 a year — $364.58 a month. At a 2% rate the same house would cost $7,000 a year, so the local rate matters more than the house price.</div></details>
+    <details class="faq"><summary>What is an assessment ratio?<span>+</span></summary><div class="a">The share of market value your county actually taxes. If the ratio is 80%, a $350,000 home is assessed at $280,000 and taxed on that lower figure. Some places assess at 100%; others much less.</div></details>
+    <details class="faq"><summary>Why does my tax bill change when my home value doesn't?<span>+</span></summary><div class="a">Because the rate changes, or the assessed value is re-set. Local governments set rates each year to fund schools and services, and reassessments can raise the taxable value even without a sale.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Property tax calculator, free forever.</span>
+    <span>Sources: Standard property-tax formula (assessed value x rate); U.S. Census / Tax Foundation rate ranges.</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  <!-- VERIFIED-EXAMPLE: $350,000 home value, 100% assessment ratio, 1.25% tax rate => assessed value $350,000.00, annual tax $4,375.00, monthly tax $364.58 -->
+  /* CALC-LOGIC-START */
+function calcPropertyTax(marketValue, ratioPct, ratePct){
+  var assessed = marketValue * ratioPct / 100;
+  var annual = assessed * ratePct / 100;
+  return {assessed: assessed, annual: annual, monthly: annual / 12, weekly: annual / 52};
+}
+/* CALC-LOGIC-END */
+  function fmt$(n){ return '$' + n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function update(){
+    var v = function(id){ return parseFloat(document.getElementById(id).value); };
+    var val=v('value'), ratio=v('ratio'), rate=v('rate');
+    var grid = document.getElementById('resultsGrid'), note = document.getElementById('resultsNote');
+    if ([val,ratio,rate].some(function(x){ return isNaN(x) || x < 0; }) || val <= 0 || ratio > 100){
+      grid.innerHTML = ''; note.textContent = 'Enter a home value above $0, an assessment ratio from 0 to 100%, and a tax rate.'; return;
+    }
+    var r = calcPropertyTax(val, ratio, rate);
+    grid.innerHTML =
+      '<div class="rcard best"><span class="badge gold">Annual property tax</span><div class="big">' + fmt$(r.annual) + '</div><p>on an assessed value of ' + fmt$(r.assessed) + '</p></div>' +
+      '<div class="rcard"><span class="badge">Monthly</span><div class="big">' + fmt$(r.monthly) + '</div><p>what escrow collects each month</p></div>' +
+      '<div class="rcard"><span class="badge">Effective rate</span><div class="big">' + (rate * ratio / 100).toFixed(2) + '%</div><p>of market value per year</p></div>';
+    note.textContent = 'Tax = assessed value x rate. Exemptions (such as a homestead exemption) and local levies can change the real bill — check your county assessor for the exact figures.';
+  }
+  ['input','change'].forEach(function(ev){
+    document.querySelectorAll('#calculator input, #calculator select').forEach(function(el){ el.addEventListener(ev, update); });
+  });
+  document.getElementById('calcBtn').addEventListener('click', update);
+  update();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

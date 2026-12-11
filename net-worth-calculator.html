@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is in the head below — do not remove it.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Net Worth Calculator | MileMoneyStudio</title>
+<meta name="description" content="Free net worth calculator: add up your assets, subtract your liabilities, and see your net worth instantly — plus your debt-to-asset ratio.">
+<meta property="og:title" content="Net Worth Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free net worth calculator: add up your assets, subtract your liabilities, and see your net worth instantly — plus your debt-to-asset ratio.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/net-worth-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/net-worth-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Net Worth Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free net worth calculator: add up your assets, subtract your liabilities, and see your net worth instantly — plus your debt-to-asset ratio.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>What are you <em>worth?</em></h1>
+    <p class="lede">Add up everything you own, subtract everything you owe, and the number left over is your net worth — the single clearest snapshot of your financial health.</p>
+    <div class="trust"><span>Assets minus liabilities</span><span>Includes debt-to-asset ratio</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+  <div class="calc" id="calculator">
+    <h2>Net Worth Calculator</h2>
+    <p class="sub">Enter your assets and debts — your net worth updates as you type.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+<div><h3 style="color:var(--accent);margin:0 0 6px">Assets — what you own</h3>      <div class="field"><label class="flabel" for="cash">Cash & bank accounts ($)</label>
+        <input class="input-dark input-mono" type="number" id="cash" value="25000" step="100" min="0"></div>
+      <div class="field"><label class="flabel" for="invest">Investments & retirement ($)</label>
+        <input class="input-dark input-mono" type="number" id="invest" value="80000" step="100" min="0"></div>
+      <div class="field"><label class="flabel" for="home">Home value ($)</label>
+        <input class="input-dark input-mono" type="number" id="home" value="350000" step="100" min="0"></div>
+      <div class="field"><label class="flabel" for="vehicle">Vehicles ($)</label>
+        <input class="input-dark input-mono" type="number" id="vehicle" value="15000" step="100" min="0"></div>
+      <div class="field"><label class="flabel" for="otherA">Other assets ($)</label>
+        <input class="input-dark input-mono" type="number" id="otherA" value="10000" step="100" min="0"></div>
+</div><div><h3 style="color:var(--accent);margin:0 0 6px">Liabilities — what you owe</h3>      <div class="field"><label class="flabel" for="mortgage">Mortgage balance ($)</label>
+        <input class="input-dark input-mono" type="number" id="mortgage" value="220000" step="100" min="0"></div>
+      <div class="field"><label class="flabel" for="carloan">Car loans ($)</label>
+        <input class="input-dark input-mono" type="number" id="carloan" value="8000" step="100" min="0"></div>
+      <div class="field"><label class="flabel" for="cards">Credit cards ($)</label>
+        <input class="input-dark input-mono" type="number" id="cards" value="4500" step="100" min="0"></div>
+      <div class="field"><label class="flabel" for="student">Student loans ($)</label>
+        <input class="input-dark input-mono" type="number" id="student" value="17500" step="100" min="0"></div>
+      <div class="field"><label class="flabel" for="otherL">Other debts ($)</label>
+        <input class="input-dark input-mono" type="number" id="otherL" value="0" step="100" min="0"></div>
+</div>    </div>
+    <button class="btn" id="calcBtn" type="button" style="margin-top:18px">Calculate &rarr;</button>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Net worth = total assets − total liabilities. A negative net worth is common early in life — what matters is the direction it moves.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How net worth works</h2>
+    <p class="sec-lede">Net worth is the simplest honest measure of wealth: everything you own, minus everything you owe.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Add up your assets</h3><p>Cash, savings, investments, retirement accounts, your home's market value, vehicles and anything else you could sell. Use today's realistic values, not what you paid.</p></div>
+      <div class="card"><span class="num">02</span><h3>Add up your liabilities</h3><p>Mortgage, car loans, credit cards, student loans, personal loans and any other debt. The full balance owing, not just the monthly payment.</p></div>
+      <div class="card"><span class="num">03</span><h3>Subtract — and watch the trend</h3><p>Net worth = assets − liabilities. Track it every few months: if it rises steadily, your finances are improving, whatever your income is.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example</h2>
+    <p class="sec-lede">One household, worked through step by step.</p>
+    <div class="formula">Net worth = total assets − total liabilities</div>
+    <div class="article">
+<p><strong>Assets:</strong> cash $25,000 + investments $80,000 + home $350,000 + vehicle $15,000 + other $10,000 = <strong>$480,000</strong>.</p><p><strong>Liabilities:</strong> mortgage $220,000 + car loan $8,000 + credit cards $4,500 + student loan $17,500 = <strong>$250,000</strong>.</p><p><strong>Net worth:</strong> $480,000 − $250,000 = <strong>$230,000</strong>.</p><p><strong>Debt-to-asset ratio:</strong> $250,000 ÷ $480,000 = <strong>52.1%</strong> — just over half of the assets are financed by debt.</p>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>What is a good net worth?<span>+</span></summary><div class="a">There is no universal target — it depends on age, income and cost of living. A useful check is whether yours is rising year over year. Our example household, with $480,000 of assets and $250,000 of debts, has a net worth of $230,000.</div></details>
+    <details class="faq"><summary>Can net worth be negative?<span>+</span></summary><div class="a">Yes. If your debts are larger than your assets, your net worth is negative — common for recent graduates with student loans. Paying down debt and building savings both move it up.</div></details>
+    <details class="faq"><summary>Should I include my home in net worth?<span>+</span></summary><div class="a">Yes, at its current market value, with the mortgage listed as a liability. That is how the example works: a $350,000 home against a $220,000 mortgage adds $130,000 to net worth.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Net worth calculators, free forever.</span>
+    <span>Sources: Standard accounting definition of net worth (assets minus liabilities).</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<!-- VERIFIED-EXAMPLE: assets cash 25000 + investments 80000 + home 350000 + vehicle 15000 + other 10000 = 480000; liabilities mortgage 220000 + car loan 8000 + credit cards 4500 + student loan 17500 = 250000 => net worth $230,000; debt-to-asset ratio 52.1% -->
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  /* CALC-LOGIC-START */
+  function calcNetWorth(a, l) {
+    var assets = a.cash + a.invest + a.home + a.vehicle + a.other;
+    var liab = l.mortgage + l.carloan + l.cards + l.student + l.other;
+    var net = assets - liab;
+    var ratio = assets > 0 ? 100 * liab / assets : 0;
+    return { assets: assets, liabilities: liab, netWorth: net, debtToAssetPct: ratio };
+  }
+  /* CALC-LOGIC-END */
+  function fmt$(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function num(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : 0; }
+  function updateNetWorth() {
+    var r = calcNetWorth({ cash: num('cash'), invest: num('invest'), home: num('home'), vehicle: num('vehicle'), other: num('otherA') },
+      { mortgage: num('mortgage'), carloan: num('carloan'), cards: num('cards'), student: num('student'), other: num('otherL') });
+    document.getElementById('resultsGrid').innerHTML =
+      '<div class="rcard best"><span class="badge gold">Net worth</span><div class="result-big">' + fmt$(r.netWorth) + '</div><p>Total assets ' + fmt$(r.assets) + ' minus total liabilities ' + fmt$(r.liabilities) + '.</p></div>'
+      + '<div class="rcard"><span class="badge">Total assets</span><div class="result-big">' + fmt$(r.assets) + '</div></div>'
+      + '<div class="rcard"><span class="badge">Total liabilities</span><div class="result-big">' + fmt$(r.liabilities) + '</div></div>'
+      + '<div class="rcard"><span class="badge">Debt-to-asset ratio</span><div class="result-big">' + r.debtToAssetPct.toFixed(1) + '%</div><p>Share of your assets financed by debt.</p></div>';
+    document.getElementById('resultsHint').textContent = r.netWorth >= 0 ? 'Positive net worth' : 'Negative net worth — debts exceed assets';
+  }
+  ['cash','invest','home','vehicle','otherA','mortgage','carloan','cards','student','otherL'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', updateNetWorth);
+  });
+  document.getElementById('calcBtn').addEventListener('click', updateNetWorth);
+  updateNetWorth();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

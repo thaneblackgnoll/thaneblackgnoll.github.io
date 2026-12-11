@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked with placeholders and the calculator block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher code is in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Ratio calculator | MileMoneyStudio</title>
+<meta name="description" content="Free ratio calculator: solve a missing term in a proportion A:B = C:D, simplify ratios and check two ratios are equal.">
+<meta property="og:title" content="Ratio calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free ratio calculator: solve a missing term in a proportion A:B = C:D, simplify ratios and check two ratios are equal.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/ratio-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/ratio-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Ratio calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free ratio calculator: solve a missing term in a proportion A:B = C:D, simplify ratios and check two ratios are equal.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Solve any <em>ratio</em> in seconds</h1>
+    <p class="lede">A ratio compares two numbers. Enter three terms of a proportion A : B = C : D and the calculator finds the missing fourth — and simplifies the ratio to lowest terms.</p>
+    <div class="trust"><span>Cross-multiplication</span><span>Simplifies to lowest terms</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+<div class="calc" id="calculator">
+    <h2>Ratio calculator</h2>
+    <p class="sub">Missing term in a proportion A:B = C:D, with the ratio simplified.</p>
+    <div class="controls" style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field" style="margin-top:0"><label class="flabel" for="a">A</label><input class="input-dark input-mono" type="number" id="a" value="3" step="any" inputmode="decimal"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="b">B</label><input class="input-dark input-mono" type="number" id="b" value="4" step="any" inputmode="decimal"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="c">C</label><input class="input-dark input-mono" type="number" id="c" value="12" step="any" inputmode="decimal"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="d">D (leave blank to solve)</label><input class="input-dark input-mono" type="number" id="d" value="" placeholder="?" step="any" inputmode="decimal"></div>
+      <div class="field" style="margin-top:0;display:flex;align-items:end"><button class="btn" id="calcBtn" type="button">Calculate →</button></div>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your proportion</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Leave D blank to solve for it, or fill in all four terms to check whether the proportion holds. A, B and C must be filled in.</div>
+    </div>
+  </div>
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The method</p>
+    <h2 class="sec">How a missing ratio term is found</h2>
+    <p class="sec-lede">In a proportion A : B = C : D, the cross-products are equal: A × D = B × C. So the missing term is found by multiplying the two known terms on one side and dividing by the known term on the other.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Cross-multiplication</h3><p>A : B = C : D means A × D = B × C. With 3 : 4 = 12 : x, cross-multiplying gives 3x = 48, so x = 16.</p></div>
+      <div class="card"><span class="num">02</span><h3>Simplifying a ratio</h3><p>Divide both sides by their greatest common divisor. 12 : 16 shares a GCD of 4, so it simplifies to 3 : 4.</p></div>
+      <div class="card"><span class="num">03</span><h3>Checking a proportion</h3><p>Two ratios are equal when their cross-products match. 3 × 16 = 48 and 4 × 12 = 48, so 3 : 4 really does equal 12 : 16.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: 3 : 4 = 12 : x</h2>
+    <div class="formula"><p><strong>3 : 4 = 12 : x.</strong> Cross-multiply: 3 × x = 4 × 12 = 48, so x = 48 ÷ 3 = <strong>16</strong>. Check: 3 ÷ 4 = 0.75 and 12 ÷ 16 = 0.75 — the ratios are equal. Simplified, 12 : 16 = <strong>3 : 4</strong> (both sides divided by 4).</p></div>
+  </section>
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How do you find the missing term in a ratio?<span>+</span></summary><div class="a">Cross-multiply: in A : B = C : D, A × D = B × C. For 3 : 4 = 12 : x, 3x = 48, so x = 16.</div></details>
+    <details class="faq"><summary>How do you simplify a ratio?<span>+</span></summary><div class="a">Divide both terms by their greatest common divisor. 12 : 16 has a GCD of 4, so it simplifies to 3 : 4.</div></details>
+    <details class="faq"><summary>How do I know two ratios are equal?<span>+</span></summary><div class="a">Their cross-products must match. 3 : 4 and 12 : 16 give 3 × 16 = 48 and 4 × 12 = 48 — equal, so the proportion holds.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Ratio calculator calculators, free forever.</span>
+    <span>Sources: Standard proportion and greatest-common-divisor arithmetic..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+<!-- VERIFIED-EXAMPLE: 3 : 4 = 12 : x => x = 16, simplified ratio 3 : 4, check 3/4 = 12/16 = 0.75 -->
+  /* CALC-LOGIC-START */
+  function gcd(x, y){ x = Math.abs(Math.round(x)); y = Math.abs(Math.round(y)); while(y){ var t = y; y = x % y; x = t; } return x || 1; }
+  function solveRatio(a, b, c){
+    var d = c * b / a;
+    var g = gcd(c, d);
+    return { d: d, simplifiedC: c / g, simplifiedD: d / g, check: a / b === c / d };
+  }
+  function simplifyRatio(a, b){
+    var g = gcd(a, b);
+    return { a: a / g, b: b / g };
+  }
+  /* CALC-LOGIC-END */
+  function fmtNum(n){ return Math.abs(n - Math.round(n)) < 1e-9 ? String(Math.round(n)) : n.toFixed(4).replace(/0+$/, '').replace(/\.$/, ''); }
+  function runRatio(){
+    var g = function(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : NaN; };
+    var a = g('a'), b = g('b'), c = g('c'), d = g('d');
+    var grid = document.getElementById('resultsGrid'), hint = document.getElementById('resultsHint');
+    if(!isFinite(a) || !isFinite(b) || !isFinite(c) || a === 0 || b === 0){ hint.textContent = 'Enter A, B and C (none of them zero) to solve the proportion.'; grid.innerHTML = ''; return; }
+    var r = solveRatio(a, b, c);
+    var s = simplifyRatio(a, b);
+    hint.textContent = '';
+    var dCard = isFinite(d)
+      ? '<div class="rcard"><span class="badge">Proportion check</span><div class="result-big">' + (Math.abs(a * d - b * c) < 1e-9 ? 'Equal' : 'Not equal') + '</div><p>' + fmtNum(a) + ' × ' + fmtNum(d) + ' = ' + fmtNum(a * d) + ' vs ' + fmtNum(b) + ' × ' + fmtNum(c) + ' = ' + fmtNum(b * c) + '.</p></div>'
+      : '<div class="rcard best"><span class="badge gold">Missing term D</span><div class="result-big">' + fmtNum(r.d) + '</div><p>' + fmtNum(a) + ' : ' + fmtNum(b) + ' = ' + fmtNum(c) + ' : ' + fmtNum(r.d) + '</p></div>';
+    grid.innerHTML = dCard
+      + '<div class="rcard"><span class="badge">Simplified A : B</span><div class="result-big">' + fmtNum(s.a) + ' : ' + fmtNum(s.b) + '</div><p>' + fmtNum(a) + ' : ' + fmtNum(b) + ' in lowest terms.</p></div>'
+      + '<div class="rcard"><span class="badge">As decimals</span><div class="result-big">' + (a / b).toFixed(4) + ' = ' + (c / r.d).toFixed(4) + '</div><p>Both sides of the proportion, equal when the proportion holds.</p></div>';
+  }
+  ['a','b','c','d'].forEach(function(id){ document.getElementById(id).addEventListener('input', runRatio); });
+  document.getElementById('calcBtn').addEventListener('click', runRatio);
+  runRatio();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

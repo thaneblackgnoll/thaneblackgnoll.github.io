@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is already in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Quadratic formula calculator | MileMoneyStudio</title>
+<meta name="description" content="Free quadratic formula calculator: roots of ax² + bx + c = 0, including complex roots, with the discriminant and vertex.">
+<meta property="og:title" content="Quadratic formula calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free quadratic formula calculator: roots of ax² + bx + c = 0, including complex roots, with the discriminant and vertex.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/quadratic-formula-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/quadratic-formula-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Quadratic formula calculator","applicationCategory":"CalculatorApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free quadratic formula calculator: roots of ax² + bx + c = 0, including complex roots, with the discriminant and vertex.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Quadratic <em>formula</em> calculator</h1>
+    <p class="lede">Solve ax² + bx + c = 0 in one step. Real roots, complex roots stated plainly, the discriminant and the vertex.</p>
+    <div class="trust"><span>Real and complex roots</span><span>Shows the discriminant and vertex</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+  <div class="calc" id="calculator">
+    <h2>Quadratic formula calculator</h2>
+    <p class="sub">Roots of ax² + bx + c = 0 — real or complex.</p>
+    <div class="controls" style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="inA">a</label>
+        <input class="input-dark input-mono" type="number" id="inA" value="1" step="any">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="inB">b</label>
+        <input class="input-dark input-mono" type="number" id="inB" value="-5" step="any">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="inC">c</label>
+        <input class="input-dark input-mono" type="number" id="inC" value="6" step="any">
+      </div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Enter a, b and c. Note: a cannot be 0.</div>
+    </div>
+    <p class="formula">x = (−b ± √(b² − 4ac)) ÷ 2a</p>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How the quadratic formula works</h2>
+    <p class="sec-lede">Every quadratic has two roots (counting repeats), given by x = (−b ± √(b² − 4ac)) ÷ 2a. The discriminant decides what kind they are.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Positive discriminant</h3><p>b² − 4ac > 0 gives two different real roots — the parabola crosses the x-axis twice.</p></div>
+      <div class="card"><span class="num">02</span><h3>Zero discriminant</h3><p>b² − 4ac = 0 gives one repeated real root — the parabola just touches the x-axis at its vertex.</p></div>
+      <div class="card"><span class="num">03</span><h3>Negative discriminant</h3><p>b² − 4ac < 0 gives two complex roots, a ± bi. They are real answers in complex form, not an error — this calculator writes them out plainly.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="worked-example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: x² − 5x + 6 = 0</h2>
+    <p class="sec-lede">Two real roots, found step by step.</p>
+    <p class="formula">x = (−b ± √(b² − 4ac)) ÷ 2a &nbsp;·&nbsp; Discriminant D = b² − 4ac</p>
+    <p>Here a = 1, b = −5, c = 6. D = (−5)² − 4 × 1 × 6 = 25 − 24 = <strong>1</strong>. So x = (5 ± √1) ÷ 2, giving roots <strong>x = 3</strong> and <strong>x = 2</strong>. Check: (x − 3)(x − 2) = x² − 5x + 6. The vertex is at (2.5, −0.25).</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>What are the roots of x² − 5x + 6 = 0?<span>+</span></summary><div class="a">x = 3 and x = 2. The discriminant is 1, so there are two real roots: (5 ± 1) ÷ 2.</div></details>
+    <details class="faq"><summary>What if the discriminant is negative?<span>+</span></summary><div class="a">The roots are complex: for x² + 2x + 5 = 0 the discriminant is −16 and the roots are −1 + 2i and −1 − 2i. The calculator shows them in that plain form.</div></details>
+    <details class="faq"><summary>What is the vertex?<span>+</span></summary><div class="a">The vertex is at x = −b ÷ 2a. For x² − 5x + 6 it is (2.5, −0.25) — the lowest point of the parabola, since a is positive.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Sleep · GPA · Coffee · Asphalt · Quadratic formula calculator calculators, free forever.</span>
+    <span>Sources: Quadratic formula x = (−b ± √(b² − 4ac)) / 2a..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  <!-- VERIFIED-EXAMPLE: a=1, b=-5, c=6 => discriminant 1; roots x=3 and x=2; vertex (2.5, -0.25) -->
+  /* CALC-LOGIC-START */
+  function calcQuadratic(a,b,c){
+    if(a===0) return {error:'a cannot be 0 — with a = 0 this is a straight line (bx + c = 0), not a quadratic.'};
+    var D=b*b-4*a*c;
+    var vx=-b/(2*a);
+    var vy=a*vx*vx+b*vx+c;
+    if(D>0){ var s=Math.sqrt(D); return {D:D, kind:'two real roots', r1:(-b+s)/(2*a), r2:(-b-s)/(2*a), vx:vx, vy:vy}; }
+    if(D===0){ return {D:D, kind:'one repeated real root', r1:-b/(2*a), r2:-b/(2*a), vx:vx, vy:vy}; }
+    var re=-b/(2*a), im=Math.sqrt(-D)/(2*a);
+    return {D:D, kind:'two complex roots', r1:re+' + '+im.toFixed(4)+'i', r2:re+' − '+im.toFixed(4)+'i', vx:vx, vy:vy};
+  }
+  /* CALC-LOGIC-END */
+  function fmt(n,d){if(!isFinite(n))return '—';d=(d===undefined?4:d);var r=Number(n.toFixed(d));return String(r);}
+  function showErr(msg){var g=document.getElementById('resultsGrid');if(g)g.innerHTML='<div class="rcard"><span class="badge">Note</span><p>'+msg+'</p></div>';var n=document.getElementById('resultsNote');if(n)n.textContent=msg;}
+  function render(){
+    var a=parseFloat(document.getElementById('inA').value);
+    var b=parseFloat(document.getElementById('inB').value);
+    var c=parseFloat(document.getElementById('inC').value);
+    var g=document.getElementById('resultsGrid'), n=document.getElementById('resultsNote');
+    if(isNaN(a)||isNaN(b)||isNaN(c)){showErr('Enter a, b and c — for example 1, −5 and 6.');return;}
+    var r=calcQuadratic(a,b,c);
+    if(r.error){showErr(r.error);return;}
+    var r1=typeof r.r1==='number'?fmt(r.r1):r.r1;
+    var r2=typeof r.r2==='number'?fmt(r.r2):r.r2;
+    g.innerHTML='<div class="rcard best"><span class="badge gold">Roots</span><p class="result-big">x = '+r1+' and x = '+r2+'</p><p>'+r.kind+' (discriminant '+fmt(r.D)+').</p></div>'
+      +'<div class="rcard"><span class="badge">Discriminant</span><p class="result-big">D = '+fmt(r.D)+'</p><p>D = b² − 4ac = '+fmt(b,6)+'² − 4 × '+fmt(a,6)+' × '+fmt(c,6)+'.</p></div>'
+      +'<div class="rcard"><span class="badge">Vertex</span><p class="result-big">('+fmt(r.vx)+', '+fmt(r.vy)+')</p><p>The turning point of the parabola.</p></div>';
+    n.textContent='Discriminant '+fmt(r.D)+' — '+r.kind+': x = '+r1+', x = '+r2+'.';
+  }
+  document.getElementById('calcBtn').addEventListener('click',render);
+  ['inA','inB','inC'].forEach(function(id){document.getElementById(id).addEventListener('input',render);}); render();
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

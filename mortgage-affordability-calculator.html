@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked in the template and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Mortgage Affordability Calculator | MileMoneyStudio</title>
+<meta name="description" content="Mortgage affordability calculator: the maximum house price you can afford from your income, debts, down payment and mortgage rate.">
+<meta property="og:title" content="Mortgage Affordability Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Mortgage affordability calculator: the maximum house price you can afford from your income, debts, down payment and mortgage rate.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/mortgage-affordability-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/mortgage-affordability-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Mortgage Affordability Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Mortgage affordability calculator: the maximum house price you can afford from your income, debts, down payment and mortgage rate.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>How much house can you <em>afford</em>?</h1>
+    <p class="lede">Enter your income, monthly debts, down payment and mortgage rate, and find the maximum loan and house price that fit the standard 28/36 affordability rules.</p>
+    <div class="trust"><span>Standard 28/36 rule</span><span>Loan + house price shown</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Mortgage Affordability Calculator</h2>
+    <p class="sub">Maximum loan and house price from your income, debts and down payment.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="afIncome">Gross annual income ($)</label>
+        <input class="input-dark input-mono" type="number" id="afIncome" value="100000" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="afDebts">Monthly debts ($)</label>
+        <input class="input-dark input-mono" type="number" id="afDebts" value="300" min="0" step="any" inputmode="decimal">
+        <div class="hint">Car, cards, student loans.</div>
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="afDown">Down payment ($)</label>
+        <input class="input-dark input-mono" type="number" id="afDown" value="50000" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="afRate">Mortgage rate (%)</label>
+        <input class="input-dark input-mono" type="number" id="afRate" value="6.5" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="afYears">Term (years)</label>
+        <input class="input-dark input-mono" type="number" id="afYears" value="30" min="1" step="1" inputmode="numeric">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="afTaxIns">Taxes + insurance ($/mo)</label>
+        <input class="input-dark input-mono" type="number" id="afTaxIns" value="400" min="0" step="any" inputmode="decimal">
+      </div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>What you can afford</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">This is an estimate, not a lending decision. Lenders also check credit, employment history and reserves, and may use different ratios.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How affordability is worked out</h2>
+    <p class="sec-lede">Lenders use two ratios. The front-end ratio caps housing costs at 28% of gross monthly income; the back-end ratio caps housing plus all other debts at 36%. The lower of the two sets your limit.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Front-end: 28% of income</h3><p>Housing costs (principal, interest, taxes, insurance) should stay under 28% of gross monthly income. On $100,000 a year that is $2,333.33 a month.</p></div><div class="card"><span class="num">02</span><h3>Back-end: 36% of income</h3><p>Housing plus all other monthly debts should stay under 36% of gross income. On $100,000 with $300 of debts, that allows $2,700 a month for housing.</p></div><div class="card"><span class="num">03</span><h3>From payment to price</h3><p>Subtract taxes and insurance from the allowed payment to get the principal-and-interest budget, then reverse the mortgage formula to find the biggest loan that payment supports.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: $100,000 income, $300 debts, $50,000 down, 6.5%, 30 years</h2>
+    <div class="formula">Front-end limit: $100,000 × 28% ÷ 12 = $2,333.33/mo. Back-end limit: $100,000 × 36% ÷ 12 − $300 = $2,700/mo. The lower limit is $2,333.33; less $400 taxes/insurance = $1,933.33 for principal and interest. That payment supports a loan of <b>$305,874</b>, so the maximum house price is $305,874 + $50,000 = <b>$355,874</b>.</div>
+    <ol><li>Gross income $100,000 a year, monthly debts $300, down payment $50,000, rate 6.5%, 30 years, taxes + insurance $400 a month.</li><li>Front-end (28%): $100,000 × 0.28 ÷ 12 = <b>$2,333.33 a month</b> for all housing costs.</li><li>Back-end (36%): $100,000 × 0.36 ÷ 12 − $300 = <b>$2,700.00 a month</b>.</li><li>The front-end limit is lower, so it governs: $2,333.33 − $400 = <b>$1,933.33 a month</b> for principal and interest.</li><li>Reversing the mortgage formula at 6.5% over 30 years, $1,933.33 a month supports a loan of <b>$305,874</b>.</li><li>Maximum house price: $305,874 + $50,000 down = <b>$355,874</b>.</li></ol>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How much house can I afford on $100,000 a year?<span>+</span></summary><div class="a">Under the 28/36 rule with $300 of monthly debts, a $50,000 down payment and a 6.5% 30-year mortgage, about $355,874 — a loan of $305,874. Your taxes, insurance and credit profile move the number.</div></details>
+    <details class="faq"><summary>What is the 28/36 rule?<span>+</span></summary><div class="a">Housing costs should be no more than 28% of gross monthly income, and housing plus all other debts no more than 36%. Lenders use these ratios as a starting point, not a guarantee.</div></details>
+    <details class="faq"><summary>Does a bigger down payment raise what I can afford?<span>+</span></summary><div class="a">Yes, dollar for dollar: the maximum house price is the maximum loan plus your down payment. A bigger down payment also cuts the loan, the payment and often the need for mortgage insurance.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Mortgage Affordability Calculator calculators, free forever.</span>
+    <span>Sources: Standard 28/36 affordability ratios used by U.S. mortgage lenders; mortgage payment formula M = P·r(1+r)^n/((1+r)^n−1)..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* VERIFIED-EXAMPLE: income $100,000/yr, debts $300/mo, down $50,000, rate 6.5%, 30 years, taxes+insurance $400/mo => max P&I $1,933.33/mo, max loan $305,874, max house price $355,874 */
+<!-- VERIFIED-EXAMPLE: income $100,000/yr, debts $300/mo, down $50,000, rate 6.5%, 30 years, taxes+insurance $400/mo => max P&I $1,933.33/mo, max loan $305,874, max house price $355,874 -->
+  /* CALC-LOGIC-START */
+  function calcAffordability(incomeAnnual, debtsMonthly, down, annualRatePct, years, taxInsMonthly){
+    var monthlyIncome = incomeAnnual / 12;
+    var frontEnd = monthlyIncome * 0.28;
+    var backEnd = monthlyIncome * 0.36 - debtsMonthly;
+    var maxHousing = Math.min(frontEnd, backEnd);
+    var maxPI = maxHousing - taxInsMonthly;
+    var r = annualRatePct / 100 / 12;
+    var n = Math.round(years * 12);
+    var maxLoan = 0;
+    if(maxPI > 0){
+      maxLoan = r === 0 ? maxPI * n : maxPI * (Math.pow(1 + r, n) - 1) / (r * Math.pow(1 + r, n));
+    }
+    return {frontEnd: frontEnd, backEnd: backEnd, maxHousing: maxHousing, maxPI: Math.max(0, maxPI),
+            maxLoan: Math.max(0, maxLoan), maxPrice: Math.max(0, maxLoan) + down,
+            limiting: frontEnd <= backEnd ? 'front-end (28%)' : 'back-end (36%)'};
+  }
+  /* CALC-LOGIC-END */
+
+function $(id){return document.getElementById(id);}
+function num(id,def){var v=parseFloat($(id).value);return isFinite(v)?v:def;}
+function money(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function money0(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function num2(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function card(label,value,sub,best){
+  var d=document.createElement('div');d.className='rcard'+(best?' best':'');
+  d.innerHTML='<span class="badge'+(best?' gold':'')+'">'+label+'</span><div class="time">'+value+'</div>'+(sub?'<div class="cyc">'+sub+'</div>':'');
+  return d;
+}
+function showCards(list){var g=$('resultsGrid');g.innerHTML='';list.forEach(function(c){g.appendChild(card(c[0],c[1],c[2],c[3]));});}
+function setNote(t){$('resultsNote').textContent=t;}
+
+  function render(){
+    var inc=num('afIncome',0), debts=num('afDebts',0), down=num('afDown',0), rate=num('afRate',0), yrs=num('afYears',0), ti=num('afTaxIns',0);
+    if(!(inc>0)||!(yrs>0)){setNote('Enter your annual income and a loan term to see what you can afford.');$('resultsGrid').innerHTML='';$('resultsHint').textContent='';return;}
+    if(rate<0||debts<0||down<0||ti<0){setNote('Income, debts, down payment and rates cannot be negative.');$('resultsGrid').innerHTML='';return;}
+    var r=calcAffordability(inc,debts,down,rate,yrs,ti);
+    showCards([
+      ['Max house price', money0(r.maxPrice), 'loan + your down payment', true],
+      ['Max loan', money0(r.maxLoan), 'at '+rate+'% over '+yrs+' years'],
+      ['Max P&I payment', money(r.maxPI)+'/mo', 'after taxes + insurance'],
+      ['Limiting rule', r.limiting, 'front-end '+money(r.frontEnd)+' vs back-end '+money(r.backEnd)]
+    ]);
+    $('resultsHint').textContent='income '+money0(inc)+'/yr, debts '+money0(debts)+'/mo, down '+money0(down);
+    setNote('This is an estimate, not a lending decision. Lenders also check credit, employment history and reserves, and may use different ratios.');
+  }
+  ['afIncome','afDebts','afDown','afRate','afYears','afTaxIns'].forEach(function(id){$(id).addEventListener('input',render);});
+  $('calcBtn').addEventListener('click',render);
+  render();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

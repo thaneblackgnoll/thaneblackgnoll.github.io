@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked placeholders and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  AdSense publisher ID is in the head below.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Mulch calculator | MileMoneyStudio</title>
+<meta name="description" content="How much mulch for a garden bed? Enter the bed size and depth — get cubic feet, cubic yards and the number of bags to buy.">
+<meta property="og:title" content="Mulch calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="How much mulch for a garden bed? Enter the bed size and depth — get cubic feet, cubic yards and the number of bags to buy.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/mulch-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/mulch-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Mulch calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"How much mulch for a garden bed? Enter the bed size and depth — get cubic feet, cubic yards and the number of bags to buy.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try &ldquo;mortgage&rdquo;&hellip;" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>How much mulch for <em>your bed?</em></h1>
+    <p class="lede">Enter the bed’s length and width and how deep the mulch should be, and get the volume in cubic feet and yards — plus the bags to buy.</p>
+    <div class="trust"><span>Bags & bulk cubic yards</span><span>3 in is the usual depth</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <!-- Replace this whole .calc block with the tool. Keep the class names:
+       .calc / .seg / .field / .input-dark / .slider-row / .btn / .results /
+       .grid / .rcard / .badge / .note — they are the shared system. -->
+<div class="calc" id="calculator">
+    <h2>Mulch calculator</h2>
+    <p class="sub">Mulch volume and bags for a bed, from area and depth.</p>
+    <div class="controls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px">
+<div class="field" style="margin-top:0"><label class="flabel" for="muLen">Bed length (ft)</label><input class="input-dark input-mono" type="number" id="muLen" value="10" min="0" step="any" inputmode="decimal" ></div><div class="field" style="margin-top:0"><label class="flabel" for="muWid">Bed width (ft)</label><input class="input-dark input-mono" type="number" id="muWid" value="4" min="0" step="any" inputmode="decimal" ></div><div class="field" style="margin-top:0"><label class="flabel" for="muDepth">Depth (in)</label><input class="input-dark input-mono" type="number" id="muDepth" value="3" min="0" step="any" inputmode="decimal" ></div><div class="field" style="margin-top:0"><label class="flabel" for="muBag">Bag size</label><select class="input-dark" id="muBag"><option value="2" selected>2 cu ft bag</option><option value="3">3 cu ft bag</option><option value="1.5">1.5 cu ft bag</option></select></div>
+    </div>
+    <div style="margin-top:16px"><button class="btn" id="calcBtn" type="button">Calculate &rarr;</button></div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Mulch needed</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Round up to whole bags.</div>
+    </div>
+    <p class="formula">Formula: cubic feet = length × width × (depth in inches ÷ 12); cubic yards = cubic feet ÷ 27; bags = cubic feet ÷ bag size, rounded up.</p>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">How mulch is worked out</p>
+    <h2 class="sec">Area times depth</h2>
+    <p class="sec-lede">Mulch is a volume: bed area times depth. The only trick is the units — depth is usually given in inches, so it is divided by 12 to get feet first.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Depth in inches, area in feet</h3><p>A 10 × 4 ft bed at 3 inches deep is 10 × 4 × 0.25 ft = 10 cubic feet. The 3 inches becomes a quarter of a foot.</p></div>
+      <div class="card"><span class="num">02</span><h3>Bags or bulk</h3><p>Small beds buy bags (usually 2 cu ft each); big jobs buy bulk by the cubic yard — 27 cubic feet per yard.</p></div>
+      <div class="card"><span class="num">03</span><h3>3 inches is the sweet spot</h3><p>Deep enough to smother weeds and hold moisture, shallow enough for water and air to reach the soil. Top up each year as it breaks down.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="worked">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: a 10 × 4 ft bed, 3 in deep</h2>
+    <p class="sec-lede">The page opens on this exact example — a 10 × 4 ft bed at 3 inches deep needs 5 bags.</p>
+    <p class="formula">Volume = 10 × 4 × (3 ÷ 12) = 10 cu ft = 10 ÷ 27 = 0.3704 cu yd; bags = 10 ÷ 2 = <b>5 bags</b></p><p>Step 1: depth 3 in = 0.25 ft. Step 2: volume = 10 × 4 × 0.25 = <b>10 cu ft</b>, which is 0.37 cu yd. Step 3: at 2 cu ft per bag, 10 ÷ 2 = <b>5 bags</b> exactly.</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How many bags of mulch for a 10x10 bed?<span>+</span></summary><div class="a">A 10 × 10 ft bed at 3 in deep is 25 cu ft — 13 bags of 2 cu ft, or just under 1 cubic yard (0.93 cu yd).</div></details>
+    <details class="faq"><summary>How deep should mulch be?<span>+</span></summary><div class="a">3 inches is the usual depth for garden beds — 2 inches for paths, up to 4 inches around trees (kept away from the trunk).</div></details>
+    <details class="faq"><summary>How many cubic feet in a cubic yard of mulch?<span>+</span></summary><div class="a">27 cubic feet. A cubic yard covers about 100 sq ft at 3 inches deep.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Mulch calculator calculators, free forever.</span>
+    <span>Sources: Standard garden practice: 3 in mulch depth; 27 cu ft = 1 cu yd; bag sizes 1.5–3 cu ft..</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+<!-- VERIFIED-EXAMPLE: 10x4 ft bed, 3 in deep, 2 cu ft bags => 10 cu ft, 0.37 cu yd, 5 bags -->
+/* CALC-LOGIC-START */
+function calcMulch(lenFt, widFt, depthIn, bagCuFt){
+  var cuFt = lenFt * widFt * (depthIn / 12);
+  var cuYd = cuFt / 27;
+  return {cuFt: cuFt, cuYd: cuYd, bags: Math.ceil(cuFt / bagCuFt)};
+}
+/* CALC-LOGIC-END */
+
+function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:NaN;}
+function fmt(n,d){if(d===undefined)d=2;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function card(label,value,sub,best){return '<div class="rcard'+(best?' best':'')+'"><span class="badge">'+label+'</span><div class="result-big">'+value+'</div>'+(sub?'<div class="note">'+sub+'</div>':'')+'</div>';}
+function showCards(html,note){document.getElementById('resultsGrid').innerHTML=html;var n=document.getElementById('resultsNote');if(n&&note!==undefined)n.textContent=note;}
+function bad(msg){showCards('<div class="rcard"><span class="badge">Enter a value</span><div class="note">'+msg+'</div></div>','Enter positive numbers to see your result.');}
+
+function render99(){
+  var L = num('muLen'), W = num('muWid'), D = num('muDepth');
+  var bag = parseFloat(document.getElementById('muBag').value);
+  if(![L,W,D].every(isFinite) || L<=0 || W<=0 || D<=0){ bad('Enter the bed length, width and mulch depth.'); return; }
+  var r = calcMulch(L, W, D, bag);
+  showCards(
+    card('Bags to buy', r.bags + ' bags', fmt(r.cuFt, 1) + ' cu ft (' + fmt(r.cuYd, 2) + ' cu yd) at ' + bag + ' cu ft per bag', true) +
+    card('Cubic yards', fmt(r.cuYd, 2) + ' cu yd', 'Bulk mulch is sold by the cubic yard (27 cu ft).') +
+    card('Cubic feet', fmt(r.cuFt, 1) + ' cu ft', 'Length × width × depth, in feet.'),
+    '3 inches is the usual mulch depth for beds — deep enough to smother weeds, shallow enough to let water through. Top up yearly as it breaks down.');
+}
+['muLen','muWid','muDepth','muBag'].forEach(function(id){ document.getElementById(id).addEventListener('input', render99); document.getElementById(id).addEventListener('change', render99); });
+document.getElementById('calcBtn').addEventListener('click', render99);
+render99();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>
