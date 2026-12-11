@@ -89,7 +89,7 @@
   h1 em{font-style:italic;color:var(--accent-text)}
   .lede{font-size:17.5px;color:var(--muted);max-width:56ch;margin:0 0 8px}
   .trust{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px;font-weight:600;color:var(--muted)}
-  .trust span::before{content:"✓ ";color:var(--teal);font-weight:800}
+  .trust span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:8px;vertical-align:2px}
 
   /* tool hub cards */
   .hub{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
@@ -335,10 +335,10 @@
     <p class="lede">It’s not just how long you sleep — it’s <strong>when you wake up inside the cycle</strong>. This calculator works backwards (or forwards) in 90-minute sleep cycles so your alarm lands in light sleep, when waking feels easy.</p>
     <div class="trust"><span>Adjustable cycle length</span><span>Age-based recommendations</span><span>100% free, forever</span></div>
     <div class="hub" aria-label="All calculators">
-      <a href="#calculator"><span class="tag">01 · Sleep</span><strong>Sleep Cycle Calculator</strong><span class="desc">Bedtimes &amp; wake times in full cycles, tuned to your age and cycle length.</span><em>Use the flagship tool ↓</em></a>
-      <a href="#gpa"><span class="tag">02 · Grades</span><strong>GPA Calculator</strong><span class="desc">Weighted GPA from your courses &amp; credits, plus what you need for your target GPA.</span><em>Calculate my GPA ↓</em></a>
-      <a href="#coffee"><span class="tag">03 · Coffee</span><strong>Coffee Ratio Calculator</strong><span class="desc">Perfect coffee-to-water ratio for pour over, French press, espresso &amp; more.</span><em>Brew better coffee ↓</em></a>
-      <a href="https://thaneblackgnoll.github.io/asphalt.html"><span class="tag">04 · Driveway</span><strong>Asphalt Calculator</strong><span class="desc">Work out how many tons of asphalt, the cost and truckloads for a driveway or lot.</span><em>Estimate my asphalt →</em></a>
+      <a href="#calculator"><span class="tag">01 · Sleep</span><strong>Sleep Cycle Calculator</strong><span class="desc">Bedtimes &amp; wake times in full cycles, tuned to your age and cycle length.</span><em>Use the flagship tool</em></a>
+      <a href="#gpa"><span class="tag">02 · Grades</span><strong>GPA Calculator</strong><span class="desc">Weighted GPA from your courses &amp; credits, plus what you need for your target GPA.</span><em>Calculate my GPA</em></a>
+      <a href="#coffee"><span class="tag">03 · Coffee</span><strong>Coffee Ratio Calculator</strong><span class="desc">Perfect coffee-to-water ratio for pour over, French press, espresso &amp; more.</span><em>Brew better coffee</em></a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html"><span class="tag">04 · Driveway</span><strong>Asphalt Calculator</strong><span class="desc">Work out how many tons of asphalt, the cost and truckloads for a driveway or lot.</span><em>Estimate my asphalt</em></a>
     </div>
   </div>
 
@@ -364,7 +364,7 @@
           <span class="slider-val" id="fallVal">15 min</span>
         </div>
       </div>
-      <button class="btn" id="calcBtn">Calculate →</button>
+      <button class="btn" id="calcBtn">Calculate</button>
     </div>
 
     <div class="controls-extra">
@@ -443,7 +443,7 @@
           <tr><td class="strong">Infants (4–12 mo)</td><td>12–16 hours</td><td>Incl. naps</td></tr>
           <tr><td class="strong">Children (6–12 yrs)</td><td>9–12 hours</td><td>6–8 cycles</td></tr>
           <tr><td class="strong">Teenagers (13–18 yrs)</td><td>8–10 hours</td><td>5–6 cycles</td></tr>
-          <tr class="hl"><td class="strong">Adults (18–64 yrs) ← most readers</td><td>7–9 hours</td><td>5–6 cycles</td></tr>
+          <tr class="hl"><td class="strong">Adults (18–64 yrs) (most readers)</td><td>7–9 hours</td><td>5–6 cycles</td></tr>
           <tr><td class="strong">Older adults (65+)</td><td>7–8 hours</td><td>5 cycles</td></tr>
         </tbody>
       </table>
@@ -475,7 +475,7 @@
         <div class="nap-out" id="nap90">Wake at —</div>
       </div>
     </div>
-    <p class="nap-note">Nap times above are calculated from the current time and update when you reload or press a button below. <button id="napRefresh" class="nap-refresh" type="button">↻ Recalculate from now</button></p>
+    <p class="nap-note">Nap times above are calculated from the current time and update when you reload or press a button below. <button id="napRefresh" class="nap-refresh" type="button">Recalculate from now</button></p>
   </section>
 
   <!-- GPA CALCULATOR -->
@@ -548,7 +548,7 @@
   <section class="block" id="guides">
     <p class="kicker">Sleep guides</p>
     <h2 class="sec">Read &amp; sleep better</h2>
-    <p class="sec-lede">Original, practical guides written for the questions people actually search at 1am. Tap any guide to read it in full — no sign-up, no pop-ups.</p>
+    <p class="sec-lede">Original, practical guides written for the questions people actually search at 1am. Tap any guide to read it in full — no sign-up.</p>
 
     <details class="article">
       <summary><div><span class="meta">Guide 1 · 4 min read</span><h3>Why you wake up tired even after 8 hours</h3><p>The mid-cycle problem, sleep debt, and 5 fixes that work this week.</p></div><span class="chev">+</span></summary>
@@ -642,7 +642,7 @@
 
     <details class="faq"><summary>How long is a sleep cycle?<span>+</span></summary><div class="a">About 90 minutes on average, moving through light sleep (N1–N2), deep sleep (N3), and REM dream sleep. Individual cycles range from roughly 70 to 120 minutes and get longer later in the night.</div></details>
     <details class="faq"><summary>Is 6 hours of sleep enough?<span>+</span></summary><div class="a">6 hours is 4 full cycles — better timed than a mid-cycle 6½ hours, but below the 7–9 hours most adults need. Occasionally it’s fine; chronically it accumulates as sleep debt affecting mood, focus, and immunity.</div></details>
-    <details class="faq"><summary>If I go to bed at 11pm, when should I wake up?<span>+</span></summary><div class="a">Add ~15 minutes to fall asleep, then count cycles: 5 cycles → <strong>6:45am</strong> (7h 30m asleep), 6 cycles → <strong>8:15am</strong> (9h asleep). Try it in the calculator above with your own times.</div></details>
+    <details class="faq"><summary>If I go to bed at 11pm, when should I wake up?<span>+</span></summary><div class="a">Add ~15 minutes to fall asleep, then count cycles: 5 cycles: <strong>6:45am</strong> (7h 30m asleep), 6 cycles: <strong>8:15am</strong> (9h asleep). Try it in the calculator above with your own times.</div></details>
     <details class="faq"><summary>What’s the best time to wake up?<span>+</span></summary><div class="a">There’s no universal best clock time — the best wake time is at the end of a complete cycle, at a consistent time daily, after 5–6 cycles. A 6:00am wake-up after 5 full cycles beats a 7:00am wake-up that cuts a cycle in half.</div></details>
     <details class="faq"><summary>Should I count the time it takes to fall asleep?<span>+</span></summary><div class="a">Yes — that’s why this calculator has the slider. Most people take 10–20 minutes. If you regularly take over 30 minutes, or fall asleep instantly every night (a sign of exhaustion), adjust and look at the habits guide above.</div></details>
     <details class="faq"><summary>Is this calculator medical advice?<span>+</span></summary><div class="a">No. It’s an educational tool based on average sleep-cycle lengths. Persistent insomnia, loud snoring, or daytime sleepiness despite enough time in bed deserves a conversation with a clinician.</div></details>
@@ -678,7 +678,7 @@
           <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
         </div>
         <div class="full">
-          <button class="btn teal" type="submit">Send suggestion →</button>
+          <button class="btn teal" type="submit">Send suggestion</button>
         </div>
         <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
       </form>
@@ -705,7 +705,7 @@
         </div>
         <div>
           <h3>How this free site is supported</h3>
-          <p class="tight">This site is free to use, supported by Google AdSense advertising. The AdSense verification is already in place, and ads will show once the site is approved — beside the content, never over the calculator.</p>
+          <p class="tight">This site is free to use and supported by Google AdSense advertising. Verification is in place, and ads will show once the site is approved — beside the content, never over the calculator.</p>
           <h3 class="spaced">Kept fresh, automatically</h3>
           <ul>
             <li>Nap &amp; “sleep now” times compute live from the visitor’s clock — content never goes stale</li>
@@ -807,7 +807,7 @@
     var isBest = getBest().indexOf(cycles) !== -1;
     var isShort = (cycles === 3);
     div.className = 'rcard' + (isBest ? ' best' : '');
-    var badge = isBest ? '<span class="badge gold">★ Recommended for you</span>'
+    var badge = isBest ? '<span class="badge gold">Recommended for you</span>'
               : isShort ? '<span class="badge short">Short night</span>'
               : '<span class="badge">Minimum</span>';
     div.innerHTML = '<div class="time">' + fmt(t) + '</div>' +
@@ -863,7 +863,7 @@
   function gpaRow(name, credits, grade){
     var row = document.createElement('div'); row.className='gpa-row';
     var opts = GRADE_KEYS.map(function(g){ return '<option value="'+g+'"'+(g===grade?' selected':'')+'>'+g+' ('+GRADE_POINTS[g].toFixed(1)+')</option>'; }).join('');
-    row.innerHTML = '<input type="text" placeholder="Course name" value="'+(name||'')+'" aria-label="Course name"><input type="number" min="0" step="0.5" value="'+credits+'" aria-label="Credits"><select aria-label="Grade">'+opts+'</select><button class="rm" aria-label="Remove course">×</button>';
+    row.innerHTML = '<input type="text" placeholder="Course name" value="'+(name||'')+'" aria-label="Course name"><input type="number" min="0" step="0.5" value="'+credits+'" aria-label="Credits"><select aria-label="Grade">'+opts+'</select><button class="rm" aria-label="Remove course">x</button>';
     row.querySelector('.rm').addEventListener('click', function(){ row.remove(); calcGpa(); });
     row.querySelectorAll('input,select').forEach(function(el){ el.addEventListener('input', calcGpa); el.addEventListener('change', calcGpa); });
     return row;
