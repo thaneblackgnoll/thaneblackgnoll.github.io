@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Tile Calculator | MileMoneyStudio</title>
+<title>Tile Calculator: Tiles, Boxes &amp; Cost | MileMoneyStudio</title>
 <meta name="description" content="Free tile calculator: exact tiles, tiles to buy with layout waste, boxes, grout pounds, thinset bags and tile cost for floors, backsplashes and showers.">
-<meta property="og:title" content="Tile Calculator | MileMoneyStudio">
+<meta property="og:title" content="Tile Calculator: Tiles, Boxes &amp; Cost | MileMoneyStudio">
 <meta property="og:site_name" content="MileMoneyStudio">
-<meta property="og:description" content="Work out exact tiles, tiles to buy with layout-aware waste, boxes, grout, thinset and cost — for one room or several walls.">
+<meta property="og:description" content="Free tile calculator: exact tiles, tiles to buy with layout waste, boxes, grout pounds, thinset bags and tile cost for floors, backsplashes and showers.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/tile.html">
 <meta property="og:url" content="https://thaneblackgnoll.github.io/tile.html">
@@ -506,6 +506,9 @@ body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px
 .prose{color:var(--muted);max-width:72ch;font-size:15.5px}
 .prose p{margin:0 0 14px}
 .prose strong{color:var(--ink)}
+a.more-card{display:block;text-decoration:none}
+a.more-card:hover{border-color:var(--accent)}
+a.more-card h3{color:var(--accent-text)}
 @media (max-width:560px){
   .eyebrow{flex-wrap:wrap;border-radius:16px;line-height:1.35}
   .seg button{font-size:13px;padding:11px 4px}
@@ -517,6 +520,70 @@ body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Tile Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate exact tiles, tiles to buy with layout waste, boxes, grout, thinset and tile cost for floors, backsplashes and showers.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many tiles do I need for a 10×12 ft room with 12×12 tiles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "120 exact tiles — 10 along the 10 ft side and 12 along the 12 ft side with a 1/8 in joint. Add 10% waste for a straight layout and buy 132 tiles, which is 14 boxes of 10, leaving 8 spare. At $3.00 per tile that is $396.00, plus about 15.6 lb of grout (one 25 lb bag) and two 50 lb bags of thinset."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much extra tile should I buy for waste?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "10% for straight and offset layouts, 15% for diagonal, and 20% for herringbone. Angled patterns cut a triangle off nearly every edge tile, and herringbone cuts at both ends of the pattern, so the allowance grows with the pattern. Add more for irregular rooms, borders, or pattern matching — the custom waste field overrides the preset."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why not just divide the room area by the tile area?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because tiles are laid in whole rows. A room that is 10 ft 6 in wide needs 11 rows of 12 in tile, not 10.5 rows' worth — the part-row is cut from whole tiles. Dividing areas ignores that rounding and the grout joint, and it undercounts most on small rooms and large tiles. This calculator counts rows along each side, which is how the tile is actually laid."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much grout do I need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on joint width, tile thickness and tile size, which is why the calculator counts it from the joint: exact tiles × 2 × (tile length + tile width) × joint width × joint depth, converted at 100 lb per cubic foot. For the 10×12 ft example with 12×12 in tile and a 1/8 in joint, that is about 15.6 lb — one 25 lb bag. Small tiles and wide joints push the number up quickly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many bags of thinset should I buy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Allow one 50 lb bag per 85 sq ft as a starting point — two bags for a 120 sq ft room. Large-format tile, a bigger trowel notch, back-buttering, or levelling an uneven floor all reduce coverage, so treat the result as a minimum in those cases and keep an unopened spare bag returnable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this for a backsplash or shower?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Add one area per wall — each wall is counted on its own, part-rows and all, and the totals are summed. A shower is typically three areas (back wall and two sides); a backsplash is usually one long, low rectangle. The same tile, joint, layout and waste settings apply across all areas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the cost include grout, thinset and labour?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — the cost line is tiles only: tiles to buy multiplied by your price per tile. Grout and thinset are shown as bag counts so you can price them locally, and labour, backer board, waterproofing and trim vary too much by job to fold into one number honestly."
+      }
+    }
+  ]
+}
 </script>
 </head>
 <body>
@@ -678,8 +745,8 @@ body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px
   <!-- ================= TILE SIZES ================= -->
   <section class="block" id="sizes">
     <p class="kicker">Reference</p>
-    <h2 class="sec">Common tile sizes at a glance</h2>
-    <p class="sec-lede">Nominal sizes and the rough count per 100 sq ft before waste and grout joints. Use the calculator above for a real count — joints and part-rows move these numbers.</p>
+    <h2 class="sec">Common tile sizes and tiles per square foot</h2>
+    <p class="sec-lede">Nominal sizes and the rough count per 100 sq ft before waste and grout joints — a 12 × 12 in tile works out to one tile per square foot. Use the tile calculator above for a real count — joints and part-rows move these numbers.</p>
     <div class="tablewrap">
       <table>
         <thead><tr><th>Tile size</th><th>Typical use</th><th class="num">Tiles per 100 sq ft</th></tr></thead>
@@ -717,7 +784,7 @@ body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px
     <p class="kicker">Questions</p>
     <h2 class="sec">Frequently asked questions</h2>
     <p class="sec-lede">The questions that come up on almost every tiling job, answered with the same numbers the calculator uses.</p>
-    <details class="faq"><summary>How many 12×12 tiles do I need for a 10×12 ft room?<span>+</span></summary><div class="a">120 exact tiles — 10 along the 10 ft side and 12 along the 12 ft side with a 1/8 in joint. Add 10% waste for a straight layout and buy 132 tiles, which is 14 boxes of 10, leaving 8 spare. At $3.00 per tile that is $396.00, plus about 15.6 lb of grout (one 25 lb bag) and two 50 lb bags of thinset.</div></details>
+    <details class="faq"><summary>How many tiles do I need for a 10×12 ft room with 12×12 tiles?<span>+</span></summary><div class="a">120 exact tiles — 10 along the 10 ft side and 12 along the 12 ft side with a 1/8 in joint. Add 10% waste for a straight layout and buy 132 tiles, which is 14 boxes of 10, leaving 8 spare. At $3.00 per tile that is $396.00, plus about 15.6 lb of grout (one 25 lb bag) and two 50 lb bags of thinset.</div></details>
     <details class="faq"><summary>How much extra tile should I buy for waste?<span>+</span></summary><div class="a">10% for straight and offset layouts, 15% for diagonal, and 20% for herringbone. Angled patterns cut a triangle off nearly every edge tile, and herringbone cuts at both ends of the pattern, so the allowance grows with the pattern. Add more for irregular rooms, borders, or pattern matching — the custom waste field overrides the preset.</div></details>
     <details class="faq"><summary>Why not just divide the room area by the tile area?<span>+</span></summary><div class="a">Because tiles are laid in whole rows. A room that is 10 ft 6 in wide needs 11 rows of 12 in tile, not 10.5 rows' worth — the part-row is cut from whole tiles. Dividing areas ignores that rounding and the grout joint, and it undercounts most on small rooms and large tiles. This calculator counts rows along each side, which is how the tile is actually laid.</div></details>
     <details class="faq"><summary>How much grout do I need?<span>+</span></summary><div class="a">It depends on joint width, tile thickness and tile size, which is why the calculator counts it from the joint: exact tiles × 2 × (tile length + tile width) × joint width × joint depth, converted at 100 lb per cubic foot. For the 10×12 ft example with 12×12 in tile and a 1/8 in joint, that is about 15.6 lb — one 25 lb bag. Small tiles and wide joints push the number up quickly.</div></details>
@@ -733,6 +800,18 @@ body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px
     <div class="prose">
       <p>MileMoneyStudio is a small set of free calculators — sleep cycles, GPA, coffee ratios, asphalt tonnage, and now tile. This site is free to use and supported by Google AdSense advertising, which is what keeps the tools free without sign-ups or paywalls. Every calculation runs in your browser; the numbers you type are never sent anywhere.</p>
       <p>The defaults on this page — 10/15/20% layout waste, grout at 100 lb per cubic foot in 25 lb bags, thinset at 85 sq ft per 50 lb bag — are stated openly above so you can check them against your tile manufacturer's guidance and adjust the inputs to match. Estimates are for planning a purchase; always confirm coverage and joint recommendations on the packaging of the products you buy.</p>
+    </div>
+  </section>
+
+  <!-- ================= MORE CALCULATORS ================= -->
+  <section class="block" id="more-calculators">
+    <p class="kicker">More tools</p>
+    <h2 class="sec">More calculators</h2>
+    <p class="sec-lede">Planning the rest of the job? These MileMoneyStudio calculators cover the materials around a tiling project and beyond.</p>
+    <div class="cards3">
+      <a class="card more-card" href="https://thaneblackgnoll.github.io/asphalt.html"><h3>Asphalt Calculator: tons, bags and cost</h3><p>Work out how much asphalt you need for a driveway, path or patch, in tons and bags, with the material cost.</p></a>
+      <a class="card more-card" href="https://thaneblackgnoll.github.io/cubic-yard.html"><h3>Cubic Yard Calculator: volume, cost and truckloads</h3><p>Convert length, width and depth into cubic yards for concrete, gravel, mulch and fill, with cost and truckloads.</p></a>
+      <a class="card more-card" href="https://thaneblackgnoll.github.io/"><h3>All MileMoneyStudio calculators</h3><p>Browse the full hub of free calculators, including sleep cycles, GPA, coffee ratios, asphalt and tile.</p></a>
     </div>
   </section>
 

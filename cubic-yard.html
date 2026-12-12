@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Cubic Yard Calculator — Volume, Cost &amp; Truckloads | MileMoneyStudio</title>
+<title>Cubic Yard Calculator — Volume &amp; Cost | MileMoneyStudio</title>
 <meta name="description" content="Work out how many cubic yards of gravel, mulch, soil, sand or concrete you need from length, width and depth — with waste, cost, bags and truckloads.">
-<meta property="og:title" content="Cubic Yard Calculator — Volume, Cost &amp; Truckloads | MileMoneyStudio">
+<meta property="og:title" content="Cubic Yard Calculator — Volume &amp; Cost | MileMoneyStudio">
 <meta property="og:site_name" content="MileMoneyStudio">
 <meta property="og:description" content="Work out how many cubic yards of gravel, mulch, soil, sand or concrete you need from length, width and depth — with waste, cost, bags and truckloads.">
 <meta property="og:type" content="website">
@@ -20,6 +20,86 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Cubic Yard Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Work out how many cubic yards of gravel, mulch, soil, sand or concrete you need from length, width and depth, with waste, cost, bags and truckloads.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate how many cubic yards of gravel, mulch or soil I need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply length × width × depth, with every measurement in feet, then divide by 27. Depth in inches must be divided by 12 first. Example: 10 ft × 12 ft × (4 ÷ 12) ft = 40 cubic feet, and 40 ÷ 27 = 1.48 cubic yards. For a circle, use π × radius² for the area instead of length × width."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many cubic feet are in a cubic yard?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "27. A cubic yard is 3 ft × 3 ft × 3 ft. That is also why a 2 cubic foot bag takes about 13–14 bags to equal one cubic yard."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much area does a cubic yard cover?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 1 inch deep, about 324 square feet. At 3 inches, about 108 square feet. At 4 inches, about 81 square feet. At 6 inches, about 54 square feet. Double the depth and you halve the coverage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much waste should I add?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "10% is a sensible default for most jobs. Use 15–20% if the ground is uneven or soft, the material will be compacted, or running short would mean paying a second delivery fee. Running slightly over is usually cheaper than a second trip."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many bags equal a cubic yard?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For common 2 cubic foot bags of mulch or soil, about 13.5 bags — so buy 14. Smaller 1.5 cubic foot bags take 18 to a yard. Check the volume printed on the bag, not the weight, because materials differ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does a cubic yard of gravel, mulch or soil weigh?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends entirely on the material. Roughly: mulch 500 lb, topsoil about 2,200 lb, gravel or sand about 2,700 lb, and concrete about 4,050 lb per cubic yard. Wet material weighs more. The calculator estimates weight from the material you select."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many cubic yards fit in a dump truck?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A large dump truck typically holds 10–14 cubic yards by volume, a small one about 5. Weight limits often bite first with gravel and soil, so a truck may carry fewer yards of stone than of mulch. The truck capacity field is editable — put in your supplier's figure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a cubic yard in cubic metres?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One cubic yard is about 0.765 cubic metres, and one cubic metre is about 1.31 cubic yards. Switch the calculator to metres and centimetres if your supplier works in metric; the results show both either way."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did my delivered pile look smaller than I ordered?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Loose material settles, and a cone-shaped pile is hard to judge by eye. Gravel and soil also compact once spread and watered. If the shortfall is large, ask the supplier how they measure — by level scoop, heaped scoop, or weight converted to volume."
+      }
+    }
+  ]
+}
 </script>
 <style>
 :root{
@@ -431,12 +511,12 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var
     <p class="kicker">Questions</p>
     <h2 class="sec">Frequently asked questions</h2>
     <p class="sec-lede">The searches that bring people here, answered plainly.</p>
-    <details class="faq"><summary>How do I calculate cubic yards?<span>+</span></summary><div class="a">Multiply length × width × depth, with every measurement in feet, then divide by 27. Depth in inches must be divided by 12 first. Example: 10 ft × 12 ft × (4 ÷ 12) ft = 40 cubic feet, and 40 ÷ 27 = 1.48 cubic yards. For a circle, use π × radius² for the area instead of length × width.</div></details>
+    <details class="faq"><summary>How do I calculate how many cubic yards of gravel, mulch or soil I need?<span>+</span></summary><div class="a">Multiply length × width × depth, with every measurement in feet, then divide by 27. Depth in inches must be divided by 12 first. Example: 10 ft × 12 ft × (4 ÷ 12) ft = 40 cubic feet, and 40 ÷ 27 = 1.48 cubic yards. For a circle, use π × radius² for the area instead of length × width.</div></details>
     <details class="faq"><summary>How many cubic feet are in a cubic yard?<span>+</span></summary><div class="a">27. A cubic yard is 3 ft × 3 ft × 3 ft. That is also why a 2 cubic foot bag takes about 13–14 bags to equal one cubic yard.</div></details>
     <details class="faq"><summary>How much area does a cubic yard cover?<span>+</span></summary><div class="a">At 1 inch deep, about 324 square feet. At 3 inches, about 108 square feet. At 4 inches, about 81 square feet. At 6 inches, about 54 square feet. Double the depth and you halve the coverage.</div></details>
     <details class="faq"><summary>How much waste should I add?<span>+</span></summary><div class="a">10% is a sensible default for most jobs. Use 15–20% if the ground is uneven or soft, the material will be compacted, or running short would mean paying a second delivery fee. Running slightly over is usually cheaper than a second trip.</div></details>
     <details class="faq"><summary>How many bags equal a cubic yard?<span>+</span></summary><div class="a">For common 2 cubic foot bags of mulch or soil, about 13.5 bags — so buy 14. Smaller 1.5 cubic foot bags take 18 to a yard. Check the volume printed on the bag, not the weight, because materials differ.</div></details>
-    <details class="faq"><summary>How much does a cubic yard weigh?<span>+</span></summary><div class="a">It depends entirely on the material. Roughly: mulch 500 lb, topsoil about 2,200 lb, gravel or sand about 2,700 lb, and concrete about 4,050 lb per cubic yard. Wet material weighs more. The calculator estimates weight from the material you select.</div></details>
+    <details class="faq"><summary>How much does a cubic yard of gravel, mulch or soil weigh?<span>+</span></summary><div class="a">It depends entirely on the material. Roughly: mulch 500 lb, topsoil about 2,200 lb, gravel or sand about 2,700 lb, and concrete about 4,050 lb per cubic yard. Wet material weighs more. The calculator estimates weight from the material you select.</div></details>
     <details class="faq"><summary>How many cubic yards fit in a dump truck?<span>+</span></summary><div class="a">A large dump truck typically holds 10–14 cubic yards by volume, a small one about 5. Weight limits often bite first with gravel and soil, so a truck may carry fewer yards of stone than of mulch. The truck capacity field is editable — put in your supplier's figure.</div></details>
     <details class="faq"><summary>What is a cubic yard in cubic metres?<span>+</span></summary><div class="a">One cubic yard is about 0.765 cubic metres, and one cubic metre is about 1.31 cubic yards. Switch the calculator to metres and centimetres if your supplier works in metric; the results show both either way.</div></details>
     <details class="faq"><summary>Why did my delivered pile look smaller than I ordered?<span>+</span></summary><div class="a">Loose material settles, and a cone-shaped pile is hard to judge by eye. Gravel and soil also compact once spread and watered. If the shortfall is large, ask the supplier how they measure — by level scoop, heaped scoop, or weight converted to volume.</div></details>

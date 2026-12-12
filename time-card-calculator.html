@@ -33,6 +33,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Time card calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Time card calculator: weekly hours, overtime and gross pay from clock-in and clock-out times. Free, instant, no sign-up.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is overtime calculated on a time card?", "acceptedAnswer": {"@type": "Answer", "text": "Add up the week's hours, then split them: hours up to 40 are regular time, hours past 40 are overtime at 1.5x the rate. A 44-hour week at $20 an hour pays 40 x $20 + 4 x $30 = $920.00 gross."}}, {"@type": "Question", "name": "Do lunch breaks count as work hours?", "acceptedAnswer": {"@type": "Answer", "text": "Unpaid lunch breaks do not count \u2014 an 08:00 to 17:00 shift with a 60-minute lunch is 8 paid hours. Paid rest breaks do count. Enter your unpaid lunch minutes above so the calculator deducts them."}}, {"@type": "Question", "name": "What if my shift crosses midnight?", "acceptedAnswer": {"@type": "Answer", "text": "This calculator assumes clock-out is later the same day. For an overnight shift, enter the hours directly: for example, a 22:00 to 06:00 shift is 8 hours before lunch, which you can enter as 00:00 to 08:00."}}]}
+</script>
 </head>
 <body>
 
@@ -110,6 +113,13 @@
     <details class="faq"><summary>Do lunch breaks count as work hours?<span>+</span></summary><div class="a">Unpaid lunch breaks do not count — an 08:00 to 17:00 shift with a 60-minute lunch is 8 paid hours. Paid rest breaks do count. Enter your unpaid lunch minutes above so the calculator deducts them.</div></details>
     <details class="faq"><summary>What if my shift crosses midnight?<span>+</span></summary><div class="a">This calculator assumes clock-out is later the same day. For an overnight shift, enter the hours directly: for example, a 22:00 to 06:00 shift is 8 hours before lunch, which you can enter as 00:00 to 08:00.</div></details>
       </section>
+
+  
+  <section class="block" id="more">
+    <p class="kicker">Keep going</p>
+    <h2 class="sec">More calculators</h2>
+    <p>Related: <a href="age-calculator.html">Age calculator</a> · <a href="date-calculator.html">Date calculator</a> · <a href="hours-calculator.html">Hours calculator / time calculator</a></p>
+  </section>
 
   <!-- ================= SUGGESTION BOX (same on every page) ================= -->
   <section class="block" id="suggest">
