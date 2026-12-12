@@ -34,6 +34,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Random number generator","applicationCategory":"CalculatorApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free random number generator: generate one or many random numbers in any range, with or without repeats. Uses crypto-grade randomness.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I generate 5 random numbers between 1 and 100?", "acceptedAnswer": {"@type": "Answer", "text": "Set minimum 1, maximum 100 and count 5, then press Generate. You get five integers in that range; click again for a fresh set."}}, {"@type": "Question", "name": "Are the numbers really random?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 they come from crypto.getRandomValues, your browser's cryptographic random source, not a simple predictable sequence. Do not use them for cryptography or gambling; they are for games, draws and sampling."}}, {"@type": "Question", "name": "Can I get the same number twice?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, unless you tick \u201cNo repeats\u201d. With repeats allowed, each draw is independent, so duplicates are normal \u2014 just as in real dice."}}]}
+</script>
 </head>
 <body>
 
@@ -112,6 +115,13 @@
     <h2 class="sec">Frequently asked questions</h2>
     <p class="sec-lede">The searches that bring people here, answered plainly.</p>
     <details class="faq"><summary>How do I generate 5 random numbers between 1 and 100?<span>+</span></summary><div class="a">Set minimum 1, maximum 100 and count 5, then press Generate. You get five integers in that range; click again for a fresh set.</div></details><details class="faq"><summary>Are the numbers really random?<span>+</span></summary><div class="a">Yes — they come from crypto.getRandomValues, your browser's cryptographic random source, not a simple predictable sequence. Do not use them for cryptography or gambling; they are for games, draws and sampling.</div></details><details class="faq"><summary>Can I get the same number twice?<span>+</span></summary><div class="a">Yes, unless you tick “No repeats”. With repeats allowed, each draw is independent, so duplicates are normal — just as in real dice.</div></details>
+  </section>
+
+  
+  <section class="block" id="more">
+    <p class="kicker">Keep going</p>
+    <h2 class="sec">More calculators</h2>
+    <p>Related: <a href="ratio-calculator.html">Ratio calculator</a> · <a href="scientific-calculator.html">Scientific calculator</a> · <a href="percentage-calculator.html">Percentage calculator</a></p>
   </section>
 
   <!-- ================= SUGGESTION BOX (same on every page) ================= -->
