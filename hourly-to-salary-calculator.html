@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
 <!-- ========================================================================
-  MileMoneyStudio — base page template (v1)
+  MoneyMileStudio — base page template (v1)
   Copy this file to start a new calculator page, then replace everything
   marked placeholders and the <!-- CALCULATOR --> block. See README.md.
 
-  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Brand: MoneyMileStudio. Do NOT use the old brand name — it is dead.
   AdSense publisher ID is in the head below — do not remove it.
-  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  Keep the stylesheet link; all shared styling lives in moneymilestudio.css.
   ======================================================================== -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>Hourly to Salary Calculator | MileMoneyStudio</title>
+<title>Hourly to Salary Calculator | MoneyMileStudio</title>
 <meta name="description" content="Free hourly to salary calculator: convert an hourly wage to annual, monthly, weekly and daily pay — or work backwards from a salary to an hourly rate.">
-<meta property="og:title" content="Hourly to Salary Calculator | MileMoneyStudio">
-<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:title" content="Hourly to Salary Calculator | MoneyMileStudio">
+<meta property="og:site_name" content="MoneyMileStudio">
 <meta property="og:description" content="Free hourly to salary calculator: convert an hourly wage to annual, monthly, weekly and daily pay — or work backwards from a salary to an hourly rate.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/hourly-to-salary-calculator.html">
@@ -30,9 +30,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <!-- Shared design system — one file for all pages -->
-<link rel="stylesheet" href="milemoneystudio.css">
+<link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Hourly to Salary Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free hourly to salary calculator: convert an hourly wage to annual, monthly, weekly and daily pay — or work backwards from a salary to an hourly rate.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Hourly to Salary Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free hourly to salary calculator: convert an hourly wage to annual, monthly, weekly and daily pay — or work backwards from a salary to an hourly rate.","publisher":{"@type":"Organization","name":"MoneyMileStudio"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is $28 an hour annually?", "acceptedAnswer": {"@type": "Answer", "text": "$28 an hour at 40 hours a week, 52 weeks a year is $58,240 a year \u2014 $4,853.33 a month and $1,120 a week, before tax."}}, {"@type": "Question", "name": "How many hours is full time for this calculation?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator defaults to 40 hours a week and 52 weeks a year (2,080 hours). Change either number if you work part time or take unpaid time off."}}, {"@type": "Question", "name": "Is this gross or take-home pay?", "acceptedAnswer": {"@type": "Answer", "text": "Gross pay, before income tax and deductions. Your take-home pay will be lower \u2014 tax depends on your state, filing status and deductions."}}]}
@@ -43,7 +43,7 @@
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MoneyMileStudio</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -67,7 +67,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">MoneyMileStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>Hourly wage, <em>annual</em> pay</h1>
     <p class="lede">One hourly rate, multiplied out over the hours you actually work, is your salary. This calculator converts both ways — hourly to salary, and salary to hourly.</p>
     <div class="trust"><span>Both directions</span><span>Weekly, monthly & annual pay</span><span>100% free, forever</span></div>
@@ -178,7 +178,7 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>MileMoneyStudio — Hourly to salary calculators, free forever.</span>
+    <span>MoneyMileStudio — Hourly to salary calculators, free forever.</span>
     <span>Sources: Standard pay conversion (annual = hourly × hours/week × weeks/year).</span>
     <span>Last updated: 2026-12-11</span>
   </footer>
@@ -187,7 +187,7 @@
 <!-- VERIFIED-EXAMPLE: $28/hr, 40 hrs/week, 52 weeks/year => annual $58,240; monthly $4,853.33; weekly $1,120; biweekly $2,240; daily (8h) $224; reverse: $58,240 salary => $28.00/hr -->
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "MileMoneyStudio suggestion: <topic>". */
+   Subject is "MoneyMileStudio suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -197,7 +197,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var subject = 'MoneyMileStudio suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');

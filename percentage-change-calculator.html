@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
 <!-- ========================================================================
-  MileMoneyStudio — base page template (v1)
+  MoneyMileStudio — base page template (v1)
   Copy this file to start a new calculator page, then replace everything
   marked placeholders and the <!-- CALCULATOR --> block. See README.md.
 
-  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Brand: MoneyMileStudio. Do NOT use the old brand name — it is dead.
   AdSense publisher ID is already in the head below.
-  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  Keep the stylesheet link; all shared styling lives in moneymilestudio.css.
   ======================================================================== -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>Percentage change calculator | MileMoneyStudio</title>
+<title>Percentage change calculator | MoneyMileStudio</title>
 <meta name="description" content="Free percentage change calculator: the % increase or decrease between two values, or a value raised or lowered by a %. Find the percentage increase or">>
-<meta property="og:title" content="Percentage change calculator | MileMoneyStudio">
-<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:title" content="Percentage change calculator | MoneyMileStudio">
+<meta property="og:site_name" content="MoneyMileStudio">
 <meta property="og:description" content="Free percentage change calculator: the % increase or decrease between two values, or a value raised or lowered by a %.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/percentage-change-calculator.html">
@@ -30,9 +30,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <!-- Shared design system — one file for all pages -->
-<link rel="stylesheet" href="milemoneystudio.css">
+<link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Percentage change calculator","applicationCategory":"CalculatorApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free percentage change calculator: the % increase or decrease between two values, or a value raised or lowered by a %.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Percentage change calculator","applicationCategory":"CalculatorApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free percentage change calculator: the % increase or decrease between two values, or a value raised or lowered by a %.","publisher":{"@type":"Organization","name":"MoneyMileStudio"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the percentage increase from 80 to 100?", "acceptedAnswer": {"@type": "Answer", "text": "25%. The difference is 20, and 20 is a quarter of the starting value 80."}}, {"@type": "Question", "name": "Why is 100 to 80 a 20% decrease, not 25%?", "acceptedAnswer": {"@type": "Answer", "text": "Because the starting point changed. The difference is still 20, but now it is measured against 100, and 20 \u00f7 100 = 20%."}}, {"@type": "Question", "name": "How do I raise a number by 25%?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply by 1.25. 80 \u00d7 1.25 = 100. Lowering by 25% is the mirror image: multiply by 0.75, so 80 becomes 60."}}]}
@@ -43,7 +43,7 @@
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MoneyMileStudio</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -67,7 +67,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">MoneyMileStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>Percentage <em>change</em> calculator</h1>
     <p class="lede">Find the percentage increase or decrease between two values — or take a value and raise or lower it by a percentage.</p>
     <div class="trust"><span>Increase and decrease</span><span>Apply a % to a value too</span><span>100% free, forever</span></div>
@@ -185,7 +185,7 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>MileMoneyStudio — Sleep · GPA · Coffee · Asphalt · Percentage change calculator calculators, free forever.</span>
+    <span>MoneyMileStudio — Sleep · GPA · Coffee · Asphalt · Percentage change calculator calculators, free forever.</span>
     <span>Sources: Standard percentage-change formula (new − old) / old × 100..</span>
     <span>Last updated: 2026-12-11</span>
   </footer>
@@ -193,7 +193,7 @@
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "MileMoneyStudio suggestion: <topic>". */
+   Subject is "MoneyMileStudio suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -203,7 +203,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var subject = 'MoneyMileStudio suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');

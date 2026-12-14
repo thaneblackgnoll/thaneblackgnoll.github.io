@@ -1,4 +1,4 @@
-/* MileMoneyStudio calculator search index — 111 new + 9 existing.
+/* MoneyMileStudio calculator search index — 111 new + 9 existing.
    Generated from manifest.json. Do not hand-edit; regenerate. */
 window.MMS_CALCULATORS = [
   {

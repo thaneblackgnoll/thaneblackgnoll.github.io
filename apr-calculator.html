@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
-<!-- MileMoneyStudio calculator page — see BUILDER_SPEC.md for the build rules. -->
+<!-- MoneyMileStudio calculator page — see BUILDER_SPEC.md for the build rules. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>APR calculator | MileMoneyStudio</title>
+<title>APR calculator | MoneyMileStudio</title>
 <meta name="description" content="Free APR calculator: the true annual percentage rate of a loan from the amount borrowed, fees, term and payment. A loan&#x27;s advertised rate ignores fees.">>
-<meta property="og:title" content="APR calculator | MileMoneyStudio">
-<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:title" content="APR calculator | MoneyMileStudio">
+<meta property="og:site_name" content="MoneyMileStudio">
 <meta property="og:description" content="Free APR calculator: the true annual percentage rate of a loan from the amount borrowed, fees, term and payment.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/apr-calculator.html">
@@ -22,9 +22,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <!-- Shared design system — one file for all pages -->
-<link rel="stylesheet" href="milemoneystudio.css">
+<link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"APR calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free APR calculator: the true annual percentage rate of a loan from the amount borrowed, fees, term and payment.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"APR calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free APR calculator: the true annual percentage rate of a loan from the amount borrowed, fees, term and payment.","publisher":{"@type":"Organization","name":"MoneyMileStudio"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is APR, in plain words?", "acceptedAnswer": {"@type": "Answer", "text": "APR is the yearly cost of borrowing as one rate, including interest and most upfront fees. It answers: what rate would make my payments exactly repay the money I actually received? A loan with a 6% rate and $400 in fees has an APR of 6.84% in the example above."}}, {"@type": "Question", "name": "Why is APR higher than the interest rate?", "acceptedAnswer": {"@type": "Answer", "text": "Because fees shrink the amount you receive without shrinking the payments. You repay based on $20,000 but only got $19,600 in hand, so the true rate is higher than the advertised one."}}, {"@type": "Question", "name": "Can I compare two loans by APR?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 that is what APR is for. For loans with the same term, the lower APR is the cheaper loan overall, fees included. Just make sure both APRs cover the same fees."}}]}
@@ -35,7 +35,7 @@
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MoneyMileStudio</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -58,7 +58,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">MoneyMileStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>The <em>true</em> cost of a loan</h1>
     <p class="lede">A loan's advertised rate ignores fees. Enter the amount borrowed, upfront fees, term and monthly payment to find the APR — the rate that reflects everything you pay.</p>
     <div class="trust"><span>Solved by bisection, exact to 0.01%</span><span>Fees included in the true rate</span><span>100% free, forever</span></div>
@@ -162,7 +162,7 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>MileMoneyStudio — APR calculator, free forever.</span>
+    <span>MoneyMileStudio — APR calculator, free forever.</span>
     <span>Sources: Truth in Lending Act (Regulation Z) APR definition; standard present-value loan maths.</span>
     <span>Last updated: 2026-12-11</span>
   </footer>
@@ -170,7 +170,7 @@
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "MileMoneyStudio suggestion: <topic>". */
+   Subject is "MoneyMileStudio suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -180,7 +180,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var subject = 'MoneyMileStudio suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');

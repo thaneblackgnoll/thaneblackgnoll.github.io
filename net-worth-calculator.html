@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
 <!-- ========================================================================
-  MileMoneyStudio — base page template (v1)
+  MoneyMileStudio — base page template (v1)
   Copy this file to start a new calculator page, then replace everything
   marked placeholders and the <!-- CALCULATOR --> block. See README.md.
 
-  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Brand: MoneyMileStudio. Do NOT use the old brand name — it is dead.
   AdSense publisher ID is in the head below — do not remove it.
-  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  Keep the stylesheet link; all shared styling lives in moneymilestudio.css.
   ======================================================================== -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>Net Worth Calculator | MileMoneyStudio</title>
+<title>Net Worth Calculator | MoneyMileStudio</title>
 <meta name="description" content="Free net worth calculator: add up your assets, subtract your liabilities, and see your net worth instantly — plus your debt-to-asset ratio.">
-<meta property="og:title" content="Net Worth Calculator | MileMoneyStudio">
-<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:title" content="Net Worth Calculator | MoneyMileStudio">
+<meta property="og:site_name" content="MoneyMileStudio">
 <meta property="og:description" content="Free net worth calculator: add up your assets, subtract your liabilities, and see your net worth instantly — plus your debt-to-asset ratio.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/net-worth-calculator.html">
@@ -30,9 +30,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <!-- Shared design system — one file for all pages -->
-<link rel="stylesheet" href="milemoneystudio.css">
+<link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Net Worth Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free net worth calculator: add up your assets, subtract your liabilities, and see your net worth instantly — plus your debt-to-asset ratio.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Net Worth Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free net worth calculator: add up your assets, subtract your liabilities, and see your net worth instantly — plus your debt-to-asset ratio.","publisher":{"@type":"Organization","name":"MoneyMileStudio"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good net worth?", "acceptedAnswer": {"@type": "Answer", "text": "There is no universal target \u2014 it depends on age, income and cost of living. A useful check is whether yours is rising year over year. Our example household, with $480,000 of assets and $250,000 of debts, has a net worth of $230,000."}}, {"@type": "Question", "name": "Can net worth be negative?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. If your debts are larger than your assets, your net worth is negative \u2014 common for recent graduates with student loans. Paying down debt and building savings both move it up."}}, {"@type": "Question", "name": "Should I include my home in net worth?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, at its current market value, with the mortgage listed as a liability. That is how the example works: a $350,000 home against a $220,000 mortgage adds $130,000 to net worth."}}]}
@@ -43,7 +43,7 @@
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MoneyMileStudio</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -67,7 +67,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">MoneyMileStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>What are you <em>worth?</em></h1>
     <p class="lede">Add up everything you own, subtract everything you owe, and the number left over is your net worth — the single clearest snapshot of your financial health.</p>
     <div class="trust"><span>Assets minus liabilities</span><span>Includes debt-to-asset ratio</span><span>100% free, forever</span></div>
@@ -188,7 +188,7 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>MileMoneyStudio — Net worth calculators, free forever.</span>
+    <span>MoneyMileStudio — Net worth calculators, free forever.</span>
     <span>Sources: Standard accounting definition of net worth (assets minus liabilities).</span>
     <span>Last updated: 2026-12-11</span>
   </footer>
@@ -197,7 +197,7 @@
 <!-- VERIFIED-EXAMPLE: assets cash 25000 + investments 80000 + home 350000 + vehicle 15000 + other 10000 = 480000; liabilities mortgage 220000 + car loan 8000 + credit cards 4500 + student loan 17500 = 250000 => net worth $230,000; debt-to-asset ratio 52.1% -->
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "MileMoneyStudio suggestion: <topic>". */
+   Subject is "MoneyMileStudio suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -207,7 +207,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var subject = 'MoneyMileStudio suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');

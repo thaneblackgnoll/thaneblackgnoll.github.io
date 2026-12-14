@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
 <!-- ========================================================================
-  MileMoneyStudio — base page template (v1)
+  MoneyMileStudio — base page template (v1)
   Copy this file to start a new calculator page, then replace everything
   marked placeholders and the <!-- CALCULATOR --> block. See README.md.
 
-  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
-  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  Brand: MoneyMileStudio. Do NOT use the old brand name — it is dead.
+  Keep the stylesheet link; all shared styling lives in moneymilestudio.css.
   ======================================================================== -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>Brick calculator | MileMoneyStudio</title>
+<title>Brick calculator | MoneyMileStudio</title>
 <meta name="description" content="Brick calculator: how many bricks and how much mortar you need for a wall, with waste allowance. Free, instant, no sign-up.">
-<meta property="og:title" content="Brick calculator | MileMoneyStudio">
-<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:title" content="Brick calculator | MoneyMileStudio">
+<meta property="og:site_name" content="MoneyMileStudio">
 <meta property="og:description" content="Brick calculator: how many bricks and how much mortar you need for a wall, with waste allowance. Free, instant, no sign-up.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/brick-calculator.html">
@@ -29,9 +29,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <!-- Shared design system — one file for all pages -->
-<link rel="stylesheet" href="milemoneystudio.css">
+<link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Brick calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Brick calculator: how many bricks and how much mortar you need for a wall, with waste allowance. Free, instant, no sign-up.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Brick calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Brick calculator: how many bricks and how much mortar you need for a wall, with waste allowance. Free, instant, no sign-up.","publisher":{"@type":"Organization","name":"MoneyMileStudio"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many bricks are in a square foot of wall?", "acceptedAnswer": {"@type": "Answer", "text": "For a standard 8 x 2.25 in brick with a 3/8 in mortar joint, 6.55 bricks per sq ft. Larger bricks or wider joints lower the count; the calculator works it out from your exact brick and joint sizes."}}, {"@type": "Question", "name": "How much waste should I allow for bricks?", "acceptedAnswer": {"@type": "Answer", "text": "10% is the usual allowance for a plain wall. Use 5% for a simple straight run with no openings, and 10\u201315% for walls with doors, windows or many corners, where cutting wastes more."}}, {"@type": "Question", "name": "How much mortar do I need per 1,000 bricks?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly 11\u201312 cu ft of dry mortar mix per 1,000 standard bricks (about 19\u201320 80-lb bags). This page's worked example needs 6.03 cu ft of dry mortar for 524 bricks, which scales to about 11.5 cu ft per 1,000."}}]}
@@ -42,7 +42,7 @@
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MoneyMileStudio</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -64,7 +64,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">MoneyMileStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>How many <em>bricks</em> does your wall need?</h1>
     <p class="lede">Enter the wall size and your brick size and get the brick count, mortar volume and bags to buy — with a waste allowance built in.</p>
     <div class="trust"><span>Standard brick + mortar math</span><span>Waste allowance included</span><span>100% free, forever</span></div>
@@ -157,7 +157,7 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>MileMoneyStudio — Brick calculator calculators, free forever.</span>
+    <span>MoneyMileStudio — Brick calculator calculators, free forever.</span>
     <span>Sources: Standard masonry estimating practice (bricks per sq ft from brick + joint size; mortar = wall volume minus brick volume).</span>
     <span>Last updated: 2026-12-11</span>
   </footer>
@@ -165,7 +165,7 @@
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "MileMoneyStudio suggestion: <topic>". */
+   Subject is "MoneyMileStudio suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -175,7 +175,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var subject = 'MoneyMileStudio suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');

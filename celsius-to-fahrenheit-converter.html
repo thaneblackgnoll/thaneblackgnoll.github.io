@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
 <!-- ========================================================================
-  MileMoneyStudio — base page template (v1)
+  MoneyMileStudio — base page template (v1)
   Copy this file to start a new calculator page, then replace everything
   marked in the template and the <!-- CALCULATOR --> block. See README.md.
 
-  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
-  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  Brand: MoneyMileStudio. Do NOT use the old brand name — it is dead.
+  Keep the stylesheet link; all shared styling lives in moneymilestudio.css.
   ======================================================================== -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>Celsius to Fahrenheit Converter | MileMoneyStudio</title>
+<title>Celsius to Fahrenheit Converter | MoneyMileStudio</title>
 <meta name="description" content="Celsius to Fahrenheit converter: convert any temperature between °C and °F instantly, with the formula shown. Type a temperature in °C and get °F instantly —">>
-<meta property="og:title" content="Celsius to Fahrenheit Converter | MileMoneyStudio">
-<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:title" content="Celsius to Fahrenheit Converter | MoneyMileStudio">
+<meta property="og:site_name" content="MoneyMileStudio">
 <meta property="og:description" content="Celsius to Fahrenheit converter: convert any temperature between °C and °F instantly, with the formula shown.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/celsius-to-fahrenheit-converter.html">
@@ -29,9 +29,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <!-- Shared design system — one file for all pages -->
-<link rel="stylesheet" href="milemoneystudio.css">
+<link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Celsius to Fahrenheit Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Celsius to Fahrenheit converter: convert any temperature between °C and °F instantly, with the formula shown.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Celsius to Fahrenheit Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Celsius to Fahrenheit converter: convert any temperature between °C and °F instantly, with the formula shown.","publisher":{"@type":"Organization","name":"MoneyMileStudio"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is 25\u00b0C in Fahrenheit?", "acceptedAnswer": {"@type": "Answer", "text": "77\u00b0F. Multiply by 9/5 and add 32: 25 \u00d7 1.8 = 45, + 32 = 77\u00b0F."}}, {"@type": "Question", "name": "What is 98.6\u00b0F in Celsius?", "acceptedAnswer": {"@type": "Answer", "text": "37\u00b0C. Subtract 32 and multiply by 5/9: (98.6 \u2212 32) \u00d7 5/9 = 37\u00b0C \u2014 normal body temperature."}}, {"@type": "Question", "name": "At what temperature are Celsius and Fahrenheit the same?", "acceptedAnswer": {"@type": "Answer", "text": "At \u221240\u00b0. \u221240\u00b0C = \u221240\u00b0F \u2014 the only temperature where the two scales agree."}}]}
@@ -42,7 +42,7 @@
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MoneyMileStudio</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -65,7 +65,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">MoneyMileStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>Convert <em>Celsius</em> to Fahrenheit</h1>
     <p class="lede">Type a temperature in °C and get °F instantly — or switch direction and convert °F back to °C. The formula is shown with your number.</p>
     <div class="trust"><span>Both directions</span><span>Formula shown with your number</span><span>100% free, forever</span></div>
@@ -169,7 +169,7 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>MileMoneyStudio — Celsius to Fahrenheit Converter calculators, free forever.</span>
+    <span>MoneyMileStudio — Celsius to Fahrenheit Converter calculators, free forever.</span>
     <span>Sources: Standard temperature conversion formulas..</span>
     <span>Last updated: 2026-12-11</span>
   </footer>
@@ -177,7 +177,7 @@
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "MileMoneyStudio suggestion: <topic>". */
+   Subject is "MoneyMileStudio suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -187,7 +187,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var subject = 'MoneyMileStudio suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');

@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
 <!-- ========================================================================
-  MileMoneyStudio — base page template (v1)
+  MoneyMileStudio — base page template (v1)
   Copy this file to start a new calculator page, then replace everything
   marked EMI Calculator and the <!-- CALCULATOR --> block. See README.md.
 
-  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Brand: MoneyMileStudio. Do NOT use the old brand name — it is dead.
   AdSense publisher (already in the head below).
-  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  Keep the stylesheet link; all shared styling lives in moneymilestudio.css.
   ======================================================================== -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>EMI Calculator | MileMoneyStudio</title>
+<title>EMI Calculator | MoneyMileStudio</title>
 <meta name="description" content="Free EMI calculator: equated monthly instalment, total paid and total interest on any loan, from amount, rate and tenure. Instant.">
-<meta property="og:title" content="EMI Calculator | MileMoneyStudio">
-<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:title" content="EMI Calculator | MoneyMileStudio">
+<meta property="og:site_name" content="MoneyMileStudio">
 <meta property="og:description" content="Free EMI calculator: equated monthly instalment, total paid and total interest on any loan, from amount, rate and tenure. Instant.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/emi-calculator.html">
@@ -30,9 +30,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <!-- Shared design system — one file for all pages -->
-<link rel="stylesheet" href="milemoneystudio.css">
+<link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"EMI Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free EMI calculator: equated monthly instalment, total paid and total interest on any loan, from amount, rate and tenure. Instant.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"EMI Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free EMI calculator: equated monthly instalment, total paid and total interest on any loan, from amount, rate and tenure. Instant.","publisher":{"@type":"Organization","name":"MoneyMileStudio"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the EMI on a $200,000 loan at 8% for 20 years?", "acceptedAnswer": {"@type": "Answer", "text": "$1,672.88 a month. The total paid is $401,491.23, so the interest over the loan is $201,491.23 \u2014 slightly more than the amount borrowed."}}, {"@type": "Question", "name": "Is EMI the same as a monthly loan payment?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. EMI is the term used in India and the UK; a US mortgage or auto-loan payment uses the identical formula. This page and the loan calculators on this site agree exactly."}}, {"@type": "Question", "name": "Does a longer tenure always cost more?", "acceptedAnswer": {"@type": "Answer", "text": "The EMI falls, but the total interest rises \u2014 you pay interest for more months. On the example loan, 30 years instead of 20 would cut the EMI to about $1,467.53 but raise total interest to about $328,310."}}]}
@@ -43,7 +43,7 @@
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MoneyMileStudio</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -67,7 +67,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">MoneyMileStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>What is your EMI <em>each month?</em></h1>
     <p class="lede">Enter the loan amount, interest rate and tenure. Get your fixed monthly instalment, the total you will pay, and how much of it is interest.</p>
     <div class="trust"><span>Standard EMI formula</span><span>Total interest shown</span><span>100% free, forever</span></div>
@@ -169,7 +169,7 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>MileMoneyStudio — EMI Calculator calculators, free forever.</span>
+    <span>MoneyMileStudio — EMI Calculator calculators, free forever.</span>
     <span>Sources: Standard fixed-rate amortisation (EMI) formula..</span>
     <span>Last updated: 2026-12-11</span>
   </footer>
@@ -177,7 +177,7 @@
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "MileMoneyStudio suggestion: <topic>". */
+   Subject is "MoneyMileStudio suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -187,7 +187,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var subject = 'MoneyMileStudio suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');

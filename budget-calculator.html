@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
-<!-- MileMoneyStudio calculator page — see BUILDER_SPEC.md for the build rules. -->
+<!-- MoneyMileStudio calculator page — see BUILDER_SPEC.md for the build rules. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>Budget calculator | MileMoneyStudio</title>
+<title>Budget calculator | MoneyMileStudio</title>
 <meta name="description" content="Free budget calculator: split your take-home pay with the 50/30/20 rule and see what&#x27;s left over each month. Enter your monthly take-home pay and what you">>
-<meta property="og:title" content="Budget calculator | MileMoneyStudio">
-<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:title" content="Budget calculator | MoneyMileStudio">
+<meta property="og:site_name" content="MoneyMileStudio">
 <meta property="og:description" content="Free budget calculator: split your take-home pay with the 50/30/20 rule and see what's left over each month.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/budget-calculator.html">
@@ -22,9 +22,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <!-- Shared design system — one file for all pages -->
-<link rel="stylesheet" href="milemoneystudio.css">
+<link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Budget calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free budget calculator: split your take-home pay with the 50/30/20 rule and see what's left over each month.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Budget calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free budget calculator: split your take-home pay with the 50/30/20 rule and see what's left over each month.","publisher":{"@type":"Organization","name":"MoneyMileStudio"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the 50/30/20 budget rule?", "acceptedAnswer": {"@type": "Answer", "text": "Split after-tax pay into 50% needs, 30% wants and 20% savings plus extra debt payments. On $5,000 a month that is $2,500 / $1,500 / $1,000. It is a starting point \u2014 high-rent cities often need a 60/25/15 split instead."}}, {"@type": "Question", "name": "What counts as a need vs a want?", "acceptedAnswer": {"@type": "Answer", "text": "Needs keep you housed, fed, working and insured: rent, utilities, groceries, transport, insurance, minimum debt payments. Wants are everything you could cut without harm: eating out, streaming, holidays, hobbies."}}, {"@type": "Question", "name": "What if my leftover is negative?", "acceptedAnswer": {"@type": "Answer", "text": "You spend more than you earn. Cut wants first \u2014 they are the painless bucket \u2014 then attack the biggest need, usually housing or the car. A negative leftover is also a sign to check for subscriptions you forgot."}}]}
@@ -35,7 +35,7 @@
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MoneyMileStudio</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -58,7 +58,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">MoneyMileStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>A budget that <em>balances</em></h1>
     <p class="lede">Enter your monthly take-home pay and what you spend on needs, wants and savings, and see how your split compares to the 50/30/20 rule — and what's left over.</p>
     <div class="trust"><span>50/30/20 rule built in</span><span>Needs, wants &amp; savings split</span><span>100% free, forever</span></div>
@@ -162,7 +162,7 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>MileMoneyStudio — Budget calculator, free forever.</span>
+    <span>MoneyMileStudio — Budget calculator, free forever.</span>
     <span>Sources: 50/30/20 rule (popularised by Sen. Elizabeth Warren's book All Your Worth); CFPB budgeting guidance.</span>
     <span>Last updated: 2026-12-11</span>
   </footer>
@@ -170,7 +170,7 @@
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "MileMoneyStudio suggestion: <topic>". */
+   Subject is "MoneyMileStudio suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -180,7 +180,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var subject = 'MoneyMileStudio suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');

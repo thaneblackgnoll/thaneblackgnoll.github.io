@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
 <!-- ========================================================================
-  MileMoneyStudio — base page template (v1)
+  MoneyMileStudio — base page template (v1)
   Copy this file to start a new calculator page, then replace everything
   marked  and the <!-- CALCULATOR --> block. See README.md.
 
-  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Brand: MoneyMileStudio. Do NOT use the old brand name — it is dead.
   AdSense code is in the head below — keep it on every page.
-  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  Keep the stylesheet link; all shared styling lives in moneymilestudio.css.
   ======================================================================== -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>Salary calculator | MileMoneyStudio</title>
+<title>Salary calculator | MoneyMileStudio</title>
 <meta name="description" content="Free salary calculator: convert pay between hourly, daily, weekly, monthly and annual. Enter an hourly wage and hours to see the rest instantly.">
-<meta property="og:title" content="Salary calculator | MileMoneyStudio">
-<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:title" content="Salary calculator | MoneyMileStudio">
+<meta property="og:site_name" content="MoneyMileStudio">
 <meta property="og:description" content="Free salary calculator: convert pay between hourly, daily, weekly, monthly and annual. Enter an hourly wage and hours to see the rest instantly.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/salary-calculator.html">
@@ -30,9 +30,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <!-- Shared design system — one file for all pages -->
-<link rel="stylesheet" href="milemoneystudio.css">
+<link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Salary calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free salary calculator: convert pay between hourly, daily, weekly, monthly and annual. Enter an hourly wage and hours to see the rest instantly.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Salary calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free salary calculator: convert pay between hourly, daily, weekly, monthly and annual. Enter an hourly wage and hours to see the rest instantly.","publisher":{"@type":"Organization","name":"MoneyMileStudio"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is $25 an hour annually?", "acceptedAnswer": {"@type": "Answer", "text": "$52,000 a year at 40 hours a week for 52 weeks \u2014 $4,333.33 a month, $1,000 a week, $200 a day (5-day week). All before tax."}}, {"@type": "Question", "name": "How do I convert a salary back to hourly?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the annual salary by (hours per week \u00d7 weeks per year). A $52,000 salary at 40 hours \u00d7 52 weeks is $25 an hour."}}, {"@type": "Question", "name": "Is monthly pay just weekly pay \u00d7 4?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 that understates it. A month averages 4.33 weeks, so monthly pay is annual \u00f7 12, which is weekly \u00d7 4.33."}}]}
@@ -43,7 +43,7 @@
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MoneyMileStudio</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -66,7 +66,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">MoneyMileStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>Salary Calculator</h1>
     <p class="lede">One wage, every pay period. Enter your hourly rate and hours per week and see the same pay as daily, weekly, monthly and annual figures.</p>
     <div class="trust"><span>All five periods</span><span>Hours &amp; weeks adjustable</span><span>100% free, forever</span></div>
@@ -157,7 +157,7 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>MileMoneyStudio — Salary calculator calculators, free forever.</span>
+    <span>MoneyMileStudio — Salary calculator calculators, free forever.</span>
     <span>Sources: Standard pay conversion (hourly × hours/week × weeks/year)..</span>
     <span>Last updated: 2026-12-11</span>
   </footer>
@@ -165,7 +165,7 @@
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "MileMoneyStudio suggestion: <topic>". */
+   Subject is "MoneyMileStudio suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -175,7 +175,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var subject = 'MoneyMileStudio suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');

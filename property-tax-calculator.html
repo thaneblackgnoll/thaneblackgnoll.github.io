@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
-<!-- MileMoneyStudio calculator page — see BUILDER_SPEC.md for the build rules. -->
+<!-- MoneyMileStudio calculator page — see BUILDER_SPEC.md for the build rules. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>Property tax calculator | MileMoneyStudio</title>
+<title>Property tax calculator | MoneyMileStudio</title>
 <meta name="description" content="Free property tax calculator: annual and monthly property tax from your home value, assessment ratio and tax rate. See what your home costs in tax.">>>
-<meta property="og:title" content="Property tax calculator | MileMoneyStudio">
-<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:title" content="Property tax calculator | MoneyMileStudio">
+<meta property="og:site_name" content="MoneyMileStudio">
 <meta property="og:description" content="Free property tax calculator: annual and monthly property tax from your home value, assessment ratio and tax rate.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/property-tax-calculator.html">
@@ -22,9 +22,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <!-- Shared design system — one file for all pages -->
-<link rel="stylesheet" href="milemoneystudio.css">
+<link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Property tax calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free property tax calculator: annual and monthly property tax from your home value, assessment ratio and tax rate.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Property tax calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free property tax calculator: annual and monthly property tax from your home value, assessment ratio and tax rate.","publisher":{"@type":"Organization","name":"MoneyMileStudio"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much property tax is on a $350,000 house?", "acceptedAnswer": {"@type": "Answer", "text": "At a 1.25% rate with full assessment, $4,375 a year \u2014 $364.58 a month. At a 2% rate the same house would cost $7,000 a year, so the local rate matters more than the house price."}}, {"@type": "Question", "name": "What is an assessment ratio?", "acceptedAnswer": {"@type": "Answer", "text": "The share of market value your county actually taxes. If the ratio is 80%, a $350,000 home is assessed at $280,000 and taxed on that lower figure. Some places assess at 100%; others much less."}}, {"@type": "Question", "name": "Why does my tax bill change when my home value doesn't?", "acceptedAnswer": {"@type": "Answer", "text": "Because the rate changes, or the assessed value is re-set. Local governments set rates each year to fund schools and services, and reassessments can raise the taxable value even without a sale."}}]}
@@ -35,7 +35,7 @@
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MoneyMileStudio</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -58,7 +58,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">MoneyMileStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>What your home <em>costs in tax</em></h1>
     <p class="lede">Property tax is your home's assessed value times your local tax rate. Enter the value, the assessment ratio and the rate to see the annual and monthly bill.</p>
     <div class="trust"><span>Assessed value x tax rate</span><span>Annual &amp; monthly figures</span><span>100% free, forever</span></div>
@@ -161,7 +161,7 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>MileMoneyStudio — Property tax calculator, free forever.</span>
+    <span>MoneyMileStudio — Property tax calculator, free forever.</span>
     <span>Sources: Standard property-tax formula (assessed value x rate); U.S. Census / Tax Foundation rate ranges.</span>
     <span>Last updated: 2026-12-11</span>
   </footer>
@@ -169,7 +169,7 @@
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "MileMoneyStudio suggestion: <topic>". */
+   Subject is "MoneyMileStudio suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -179,7 +179,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var subject = 'MoneyMileStudio suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');

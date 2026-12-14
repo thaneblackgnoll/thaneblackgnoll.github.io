@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="en" data-page="mortgage">
 <!-- ========================================================================
-  MileMoneyStudio — base page template (v1)
+  MoneyMileStudio — base page template (v1)
   Copy this file to start a new calculator page, then replace everything
   marked with placeholders and the calculator block. See README.md.
 
-  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Brand: MoneyMileStudio. Do NOT use the old brand name — it is dead.
   AdSense publisher code is in the head below.
-  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  Keep the stylesheet link; all shared styling lives in moneymilestudio.css.
   ======================================================================== -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>Mortgage calculator | MileMoneyStudio</title>
+<title>Mortgage calculator | MoneyMileStudio</title>
 <meta name="description" content="Free mortgage calculator: work out your monthly payment, total interest and total cost for a fixed-rate home loan in seconds.">
-<meta property="og:title" content="Mortgage calculator | MileMoneyStudio">
-<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:title" content="Mortgage calculator | MoneyMileStudio">
+<meta property="og:site_name" content="MoneyMileStudio">
 <meta property="og:description" content="Free mortgage calculator: work out your monthly payment, total interest and total cost for a fixed-rate home loan in seconds.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/mortgage-calculator.html">
@@ -30,9 +30,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <!-- Shared design system — one file for all pages -->
-<link rel="stylesheet" href="milemoneystudio.css">
+<link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Mortgage calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free mortgage calculator: work out your monthly payment, total interest and total cost for a fixed-rate home loan in seconds.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Mortgage calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free mortgage calculator: work out your monthly payment, total interest and total cost for a fixed-rate home loan in seconds.","publisher":{"@type":"Organization","name":"MoneyMileStudio"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the monthly mortgage payment calculated?", "acceptedAnswer": {"@type": "Answer", "text": "With the amortisation formula M = P\u00b7r(1+r)\u207f \u00f7 ((1+r)\u207f \u2212 1). For a $300,000 loan at 6.5% over 30 years that gives $1,896.20 a month of principal and interest."}}, {"@type": "Question", "name": "Does a longer term save money?", "acceptedAnswer": {"@type": "Answer", "text": "It lowers the monthly payment but costs much more interest overall. The $300,000 example at 6.5% costs $382,633.47 in interest over 30 years \u2014 most of it in the early years, when payments are mostly interest."}}, {"@type": "Question", "name": "What is PMI?", "acceptedAnswer": {"@type": "Answer", "text": "Private mortgage insurance, usually required when the down payment is under 20% of the home price. It protects the lender, not you, and is added to the monthly payment until you have enough equity to drop it."}}]}
@@ -43,7 +43,7 @@
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MoneyMileStudio</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -65,7 +65,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">MoneyMileStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>Your monthly <em>mortgage</em>, worked out</h1>
     <p class="lede">Enter the loan amount, interest rate and term to see your monthly principal-and-interest payment — and add property tax, insurance and PMI to see the full monthly cost.</p>
     <div class="trust"><span>Standard amortisation formula</span><span>P&I, tax, insurance & PMI</span><span>100% free, forever</span></div>
@@ -171,7 +171,7 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>MileMoneyStudio — Mortgage calculator calculators, free forever.</span>
+    <span>MoneyMileStudio — Mortgage calculator calculators, free forever.</span>
     <span>Sources: Consumer Financial Protection Bureau mortgage guidance; standard amortisation formula..</span>
     <span>Last updated: 2026-12-11</span>
   </footer>
@@ -179,7 +179,7 @@
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "MileMoneyStudio suggestion: <topic>". */
+   Subject is "MoneyMileStudio suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -189,7 +189,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var subject = 'MoneyMileStudio suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');

@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en" data-page="mpg">
 <!-- ========================================================================
-  MileMoneyStudio — MPG Calculator (mpg-calculator.html)
-  Built 2026-12-11 from templates/milemoneystudio/base.html (v1).
-  Brand: MileMoneyStudio. AdSense publisher ID in the head below.
+  MoneyMileStudio — MPG Calculator (mpg-calculator.html)
+  Built 2026-12-11 from templates/moneymilestudio/base.html (v1).
+  Brand: MoneyMileStudio. AdSense publisher ID in the head below.
   Shared stylesheet is inlined below so this file is self-contained;
-  on publish it may link milemoneystudio.css instead — same rules.
+  on publish it may link moneymilestudio.css instead — same rules.
   VERIFIED NUMBERS (checked by hand + calculator, 2026-12-11):
     320 mi / 10 US gal = 32 MPG; 7.35 L/100km; 13.60 km/L;
     10 gal x $3.50 = $35.00; $35 / 320 mi = $0.11/mi;
@@ -20,10 +20,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>MPG Calculator — Miles per Gallon &amp; Fuel Cost | MileMoneyStudio</title>
+<title>MPG Calculator — Miles per Gallon &amp; Fuel Cost | MoneyMileStudio</title>
 <meta name="description" content="Work out your car's MPG from miles and gallons, or odometer readings. Get L/100km, km/L, trip cost, cost per mile and annual fuel cost — plus a fill-up log.">
-<meta property="og:title" content="MPG Calculator | MileMoneyStudio">
-<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:title" content="MPG Calculator | MoneyMileStudio">
+<meta property="og:site_name" content="MoneyMileStudio">
 <meta property="og:description" content="Work out your car's MPG from miles and gallons, or odometer readings. Get L/100km, km/L, trip cost, cost per mile and annual fuel cost — plus a fill-up log.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/mpg-calculator.html">
@@ -37,9 +37,9 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
-   MileMoneyStudio — shared design system (v1)
+   MoneyMileStudio — shared design system (v1)
    One stylesheet for every calculator page on thaneblackgnoll.github.io.
-   Usage: <link rel="stylesheet" href="milemoneystudio.css">
+   Usage: <link rel="stylesheet" href="moneymilestudio.css">
    Per-page accent: set data-page="sleep" | "asphalt" | "shift" on <html>
    (or <body>). Defaults to the sleep/navy accent.
    No frameworks, no images, no JS required for the styling itself.
@@ -463,7 +463,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .log-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
 /* ===== Top-calculator tailored themes 2026-12-13 (staging, Everett approval) =====
-   Brand retained: MileMoneyStudio layout/type/gold thread. Each top page gets
+   Brand retained: MoneyMileStudio layout/type/gold thread. Each top page gets
    distinct accent, hero panel, header motif. No external assets. */
 [data-page="fence"]{--accent:#C97B2D;--accent-text:#8F5212;--accent-ink:#FFF7EA;--accent-soft:#F7E8D2;--hero-bg:#2B1D10;--hero-bg-2:#3D2A17;--hero-field:#1D130A;--hero-line:#6B4A26}
 [data-page="sqft"]{--accent:#2E7FC2;--accent-text:#17629E;--accent-ink:#FFFFFF;--accent-soft:#DCECF8;--hero-bg:#0F2A44;--hero-bg-2:#173C5F;--hero-field:#0A1E33;--hero-line:#2E5A82}
@@ -503,7 +503,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"MPG Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Work out your car's MPG from miles and gallons, or odometer readings. Get L/100km, km/L, trip cost, cost per mile and annual fuel cost — plus a fill-up log.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"MPG Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Work out your car's MPG from miles and gallons, or odometer readings. Get L/100km, km/L, trip cost, cost per mile and annual fuel cost — plus a fill-up log.","publisher":{"@type":"Organization","name":"MoneyMileStudio"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you calculate MPG?","acceptedAnswer":{"@type":"Answer","text":"MPG = miles driven divided by gallons used. For example, 320 miles on 10 US gallons is 32 MPG. Fill the tank, reset the trip meter, drive, then fill up again and divide the trip miles by the gallons it takes to refill."}},{"@type":"Question","name":"What is a good MPG?","acceptedAnswer":{"@type":"Answer","text":"For a US petrol car, roughly 25 MPG is average, 30-40 MPG is good, and hybrids commonly reach 45-55 MPG. The exact figure depends on the car, the roads, and how you drive."}},{"@type":"Question","name":"How do I convert MPG to L/100km?","acceptedAnswer":{"@type":"Answer","text":"Divide 235.215 by the MPG figure. So 32 MPG is 235.215 / 32 = 7.35 L/100km. To go the other way, divide 235.215 by the L/100km figure."}},{"@type":"Question","name":"Is UK MPG the same as US MPG?","acceptedAnswer":{"@type":"Answer","text":"No. A UK (imperial) gallon is 4.546 litres, while a US gallon is 3.785 litres, so the same car shows a higher number in the UK. A UK 40 MPG is about 33.3 US MPG. This calculator uses US gallons throughout."}},{"@type":"Question","name":"Why does my MPG change from tank to tank?","acceptedAnswer":{"@type":"Answer","text":"Short trips, cold starts, city traffic, air conditioning, roof racks, tyre pressure and even how full the pump clicks off all move the number. One tank is noisy; the running average over several fill-ups in the log below is the figure to trust."}}]}
@@ -514,7 +514,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MoneyMileStudio</a>
     <nav class="site-nav" aria-label="Sections">
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
       <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
@@ -531,7 +531,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">MoneyMileStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>How far does a <em>gallon</em> take you?</h1>
     <p class="lede">One division tells you your miles per gallon — but the number that matters is what it costs you. Enter a trip and a fuel price you type in yourself, and get MPG, metric equivalents, trip cost, cost per mile and your yearly fuel bill in one place.</p>
     <div class="trust"><span>US gallons, stated plainly</span><span>Works with odometer readings too</span><span>100% free, forever</span></div>
@@ -703,7 +703,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   <!-- ================= MORE CALCULATORS ================= -->
   <section class="block" id="more">
     <p class="kicker">Keep calculating</p>
-    <h2 class="sec">More MileMoneyStudio calculators</h2>
+    <h2 class="sec">More MoneyMileStudio calculators</h2>
     <p class="sec-lede">The same free, no-sign-up tools — different jobs.</p>
     <div class="cards3">
       <div class="card"><h3><a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a></h3><p>Tons of asphalt for a driveway or patch, from length, width and depth — with bags and cost.</p></div>
@@ -761,7 +761,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>MileMoneyStudio — <a href="https://thaneblackgnoll.github.io/">Sleep</a> · <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a> · <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a> · <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt</a> · <a href="https://thaneblackgnoll.github.io/tile-calculator.html">Tile</a> · <a href="https://thaneblackgnoll.github.io/cubic-yard-calculator.html">Cubic Yard</a> · MPG calculators, free forever.</span>
+    <span>MoneyMileStudio — <a href="https://thaneblackgnoll.github.io/">Sleep</a> · <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a> · <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a> · <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt</a> · <a href="https://thaneblackgnoll.github.io/tile-calculator.html">Tile</a> · <a href="https://thaneblackgnoll.github.io/cubic-yard-calculator.html">Cubic Yard</a> · MPG calculators, free forever.</span>
     <span>Sources: conversions use 1 US gal = 3.78541 L and 1 mi = 1.60934 km; typical-MPG ranges are approximate combined figures for US petrol cars. Fuel price is entered by you — this page shows no live prices.</span>
     <span>Last updated: 2026-12-11</span>
   </footer>
@@ -769,7 +769,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "MileMoneyStudio suggestion: <topic>". */
+   Subject is "MoneyMileStudio suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(form){
@@ -779,7 +779,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
       var message = document.getElementById('suggestMessage').value.trim();
       var name = document.getElementById('suggestName').value.trim();
       if(!message) return;
-      var subject = 'MileMoneyStudio suggestion: ' + topic;
+      var subject = 'MoneyMileStudio suggestion: ' + topic;
       var body = message + (name ? '\n\n— ' + name : '');
       document.getElementById('suggestThanks').classList.add('show');
       var a = document.createElement('a');
@@ -935,5 +935,5 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   calc();
 })();
 </script>
-<nav aria-label="More calculators"><h2>More calculators</h2><ul><li><a href="fuel-cost-calculator.html">Fuel Cost Calculator</a></li><li><a href="car-payment-calculator.html">Car Payment Calculator</a></li><li><a href="index.html">All MileMoneyStudio calculators</a></li></ul></nav></body>
+<nav aria-label="More calculators"><h2>More calculators</h2><ul><li><a href="fuel-cost-calculator.html">Fuel Cost Calculator</a></li><li><a href="car-payment-calculator.html">Car Payment Calculator</a></li><li><a href="index.html">All MoneyMileStudio calculators</a></li></ul></nav></body>
 </html>

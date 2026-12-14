@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
 <!-- ========================================================================
-  MileMoneyStudio — base page template (v1)
+  MoneyMileStudio — base page template (v1)
   Copy this file to start a new calculator page, then replace everything
   marked placeholders and the <!-- CALCULATOR --> block. See README.md.
 
-  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
-  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  Brand: MoneyMileStudio. Do NOT use the old brand name — it is dead.
+  Keep the stylesheet link; all shared styling lives in moneymilestudio.css.
   ======================================================================== -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>Business days calculator | MileMoneyStudio</title>
+<title>Business days calculator | MoneyMileStudio</title>
 <meta name="description" content="Business days calculator: working days between two dates, weekends excluded. Holidays are not excluded — see the note. Free, instant.">
-<meta property="og:title" content="Business days calculator | MileMoneyStudio">
-<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:title" content="Business days calculator | MoneyMileStudio">
+<meta property="og:site_name" content="MoneyMileStudio">
 <meta property="og:description" content="Business days calculator: working days between two dates, weekends excluded. Holidays are not excluded — see the note. Free, instant.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/business-days-calculator.html">
@@ -29,9 +29,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <!-- Shared design system — one file for all pages -->
-<link rel="stylesheet" href="milemoneystudio.css">
+<link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Business days calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Business days calculator: working days between two dates, weekends excluded. Holidays are not excluded — see the note. Free, instant.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Business days calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Business days calculator: working days between two dates, weekends excluded. Holidays are not excluded — see the note. Free, instant.","publisher":{"@type":"Organization","name":"MoneyMileStudio"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the business days calculator exclude holidays?", "acceptedAnswer": {"@type": "Answer", "text": "No. It excludes Saturdays and Sundays only. Public holidays differ by country and employer, so subtract any holidays in your range from the result by hand \u2014 the calculator says so on the page rather than guessing."}}, {"@type": "Question", "name": "Is the start date counted as a business day?", "acceptedAnswer": {"@type": "Answer", "text": "No. The count starts the day after the start date and includes the end date \u2014 the standard convention for deadlines. From 1 to 11 December 2026 that gives 8 business days."}}, {"@type": "Question", "name": "How many business days are in a year?", "acceptedAnswer": {"@type": "Answer", "text": "A typical year has about 260 weekdays (52 weeks x 5). After public holidays, most full-time workers see roughly 250\u2013252 working days, depending on the country."}}]}
@@ -42,7 +42,7 @@
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MoneyMileStudio</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -64,7 +64,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">MoneyMileStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>How many <em>business days</em> is that?</h1>
     <p class="lede">Count the working days between two dates — Saturdays and Sundays excluded. Public holidays are not excluded, and the page says so.</p>
     <div class="trust"><span>Weekends excluded</span><span>Holidays NOT excluded — stated plainly</span><span>100% free, forever</span></div>
@@ -157,7 +157,7 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>MileMoneyStudio — Business days calculator calculators, free forever.</span>
+    <span>MoneyMileStudio — Business days calculator calculators, free forever.</span>
     <span>Sources: Gregorian calendar arithmetic (UTC dates); Monday–Friday working week.</span>
     <span>Last updated: 2026-12-11</span>
   </footer>
@@ -165,7 +165,7 @@
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "MileMoneyStudio suggestion: <topic>". */
+   Subject is "MoneyMileStudio suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -175,7 +175,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var subject = 'MoneyMileStudio suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');

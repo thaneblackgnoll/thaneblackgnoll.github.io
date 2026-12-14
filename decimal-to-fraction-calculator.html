@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
 <!-- ========================================================================
-  MileMoneyStudio — base page template (v1)
+  MoneyMileStudio — base page template (v1)
   Copy this file to start a new calculator page, then replace everything
   marked placeholders and the <!-- CALCULATOR --> block. See README.md.
 
-  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Brand: MoneyMileStudio. Do NOT use the old brand name — it is dead.
   AdSense publisher ID is already in the head below.
-  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  Keep the stylesheet link; all shared styling lives in moneymilestudio.css.
   ======================================================================== -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>Decimal to fraction calculator | MileMoneyStudio</title>
+<title>Decimal to fraction calculator | MoneyMileStudio</title>
 <meta name="description" content="Free decimal to fraction calculator: turn any decimal into its simplest fraction, with the working shown. Type a decimal and get the simplified fraction it">>
-<meta property="og:title" content="Decimal to fraction calculator | MileMoneyStudio">
-<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:title" content="Decimal to fraction calculator | MoneyMileStudio">
+<meta property="og:site_name" content="MoneyMileStudio">
 <meta property="og:description" content="Free decimal to fraction calculator: turn any decimal into its simplest fraction, with the working shown.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/decimal-to-fraction-calculator.html">
@@ -30,9 +30,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <!-- Shared design system — one file for all pages -->
-<link rel="stylesheet" href="milemoneystudio.css">
+<link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Decimal to fraction calculator","applicationCategory":"CalculatorApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free decimal to fraction calculator: turn any decimal into its simplest fraction, with the working shown.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Decimal to fraction calculator","applicationCategory":"CalculatorApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free decimal to fraction calculator: turn any decimal into its simplest fraction, with the working shown.","publisher":{"@type":"Organization","name":"MoneyMileStudio"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is 0.75 as a fraction?", "acceptedAnswer": {"@type": "Answer", "text": "3\u20444. It starts as 75\u2044100 and simplifies by dividing top and bottom by 25."}}, {"@type": "Question", "name": "What is 0.125 as a fraction?", "acceptedAnswer": {"@type": "Answer", "text": "1\u20448. It starts as 125\u20441,000 and simplifies by dividing top and bottom by 125."}}, {"@type": "Question", "name": "What about a repeating decimal like 0.333\u2026?", "acceptedAnswer": {"@type": "Answer", "text": "0.333\u2026 is 1\u20443. A repeating decimal cannot be written as a finite decimal, but it is still a fraction \u2014 the calculator detects the repeat and gives the exact fraction."}}]}
@@ -43,7 +43,7 @@
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MoneyMileStudio</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -67,7 +67,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">MoneyMileStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>Decimal to <em>fraction</em> calculator</h1>
     <p class="lede">Type a decimal and get the simplified fraction it equals — with the unreduced fraction shown so you can see the working.</p>
     <div class="trust"><span>Simplified by greatest common divisor</span><span>Shows the fraction before simplifying</span><span>100% free, forever</span></div>
@@ -171,7 +171,7 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>MileMoneyStudio — Sleep · GPA · Coffee · Asphalt · Decimal to fraction calculator calculators, free forever.</span>
+    <span>MoneyMileStudio — Sleep · GPA · Coffee · Asphalt · Decimal to fraction calculator calculators, free forever.</span>
     <span>Sources: Greatest-common-divisor simplification of decimal fractions..</span>
     <span>Last updated: 2026-12-11</span>
   </footer>
@@ -179,7 +179,7 @@
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "MileMoneyStudio suggestion: <topic>". */
+   Subject is "MoneyMileStudio suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -189,7 +189,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var subject = 'MoneyMileStudio suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');

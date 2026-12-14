@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
 <!-- ========================================================================
-  MileMoneyStudio — base page template (v1)
+  MoneyMileStudio — base page template (v1)
   Copy this file to start a new calculator page, then replace everything
   marked placeholders and the <!-- CALCULATOR --> block. See README.md.
 
-  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
-  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  Brand: MoneyMileStudio. Do NOT use the old brand name — it is dead.
+  Keep the stylesheet link; all shared styling lives in moneymilestudio.css.
   ======================================================================== -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>Speed calculator | MileMoneyStudio</title>
+<title>Speed calculator | MoneyMileStudio</title>
 <meta name="description" content="Speed calculator: find speed, distance or time from the other two values. Free, instant, no sign-up. Give any two of speed, distance and time, and the">>
-<meta property="og:title" content="Speed calculator | MileMoneyStudio">
-<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:title" content="Speed calculator | MoneyMileStudio">
+<meta property="og:site_name" content="MoneyMileStudio">
 <meta property="og:description" content="Speed calculator: find speed, distance or time from the other two values. Free, instant, no sign-up.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/speed-calculator.html">
@@ -29,9 +29,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <!-- Shared design system — one file for all pages -->
-<link rel="stylesheet" href="milemoneystudio.css">
+<link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Speed calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Speed calculator: find speed, distance or time from the other two values. Free, instant, no sign-up.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Speed calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Speed calculator: find speed, distance or time from the other two values. Free, instant, no sign-up.","publisher":{"@type":"Organization","name":"MoneyMileStudio"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate speed from distance and time?", "acceptedAnswer": {"@type": "Answer", "text": "Divide distance by time: 120 miles in 2 hours is 60 mph. The calculator does it in both directions \u2014 enter any two values and it finds the third."}}, {"@type": "Question", "name": "How long will a 120-mile trip take at 60 mph?", "acceptedAnswer": {"@type": "Answer", "text": "Time = distance / speed, so 120 / 60 = 2 hours. At 40 mph the same trip takes 3 hours."}}, {"@type": "Question", "name": "How do I convert mph to km/h?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply by 1.60934: 60 mph is 96.56 km/h. To go the other way, divide km/h by 1.60934."}}]}
@@ -42,7 +42,7 @@
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MoneyMileStudio</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -64,7 +64,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">MoneyMileStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>Speed, distance or <em>time</em> — solve for any one.</h1>
     <p class="lede">Give any two of speed, distance and time, and the calculator finds the third — in mph and km/h.</p>
     <div class="trust"><span>Solves for any of the three</span><span>mph and km/h together</span><span>100% free, forever</span></div>
@@ -157,7 +157,7 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>MileMoneyStudio — Speed calculator calculators, free forever.</span>
+    <span>MoneyMileStudio — Speed calculator calculators, free forever.</span>
     <span>Sources: Standard speed formula (speed = distance / time).</span>
     <span>Last updated: 2026-12-11</span>
   </footer>
@@ -165,7 +165,7 @@
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "MileMoneyStudio suggestion: <topic>". */
+   Subject is "MoneyMileStudio suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -175,7 +175,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var subject = 'MoneyMileStudio suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');

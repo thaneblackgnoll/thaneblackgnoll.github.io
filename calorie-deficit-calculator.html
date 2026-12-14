@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
 <!-- ========================================================================
-  MileMoneyStudio — base page template (v1)
+  MoneyMileStudio — base page template (v1)
   Copy this file to start a new calculator page, then replace everything
   marked placeholders and the <!-- CALCULATOR --> block. See README.md.
 
-  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Brand: MoneyMileStudio. Do NOT use the old brand name — it is dead.
   AdSense publisher ID is in the head below — do not remove it.
-  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  Keep the stylesheet link; all shared styling lives in moneymilestudio.css.
   ======================================================================== -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>Calorie Deficit Calculator | MileMoneyStudio</title>
+<title>Calorie Deficit Calculator | MoneyMileStudio</title>
 <meta name="description" content="Free calorie deficit calculator: enter your maintenance calories (TDEE) and your target weight-loss pace to get your daily calorie target.">
-<meta property="og:title" content="Calorie Deficit Calculator | MileMoneyStudio">
-<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:title" content="Calorie Deficit Calculator | MoneyMileStudio">
+<meta property="og:site_name" content="MoneyMileStudio">
 <meta property="og:description" content="Free calorie deficit calculator: enter your maintenance calories (TDEE) and your target weight-loss pace to get your daily calorie target.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/calorie-deficit-calculator.html">
@@ -30,9 +30,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <!-- Shared design system — one file for all pages -->
-<link rel="stylesheet" href="milemoneystudio.css">
+<link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Calorie Deficit Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calorie deficit calculator: enter your maintenance calories (TDEE) and your target weight-loss pace to get your daily calorie target.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Calorie Deficit Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calorie deficit calculator: enter your maintenance calories (TDEE) and your target weight-loss pace to get your daily calorie target.","publisher":{"@type":"Organization","name":"MoneyMileStudio"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What calorie deficit do I need to lose 0.5 kg a week?", "acceptedAnswer": {"@type": "Answer", "text": "550 kcal a day \u2014 a weekly deficit of 3,850 kcal. At a 2,500 kcal maintenance, that means eating 1,950 kcal a day."}}, {"@type": "Question", "name": "How do I find my maintenance calories (TDEE)?", "acceptedAnswer": {"@type": "Answer", "text": "Use the calorie calculator on this site: it estimates your BMR from age, sex, height and weight, then multiplies by your activity level. Or track your weight for two weeks at a steady intake."}}, {"@type": "Question", "name": "Is a 1,000-calorie deficit safe?", "acceptedAnswer": {"@type": "Answer", "text": "A 1,000 kcal daily deficit gives about 0.9 kg (2 lb) a week \u2014 the upper end of the commonly recommended range. Go below about 1,200 kcal a day (women) or 1,500 (men) only with a clinician's guidance."}}]}
@@ -43,7 +43,7 @@
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MoneyMileStudio</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -67,7 +67,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">MoneyMileStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>Your daily calorie <em>target</em></h1>
     <p class="lede">Weight loss is maintenance calories minus a deficit — and the deficit is set by how fast you want to lose. Pick your pace and get your daily target.</p>
     <div class="trust"><span>Daily calorie target</span><span>Pace-based deficit</span><span>100% free, forever</span></div>
@@ -172,7 +172,7 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>MileMoneyStudio — Calorie deficit calculators, free forever.</span>
+    <span>MoneyMileStudio — Calorie deficit calculators, free forever.</span>
     <span>Sources: 7,700 kcal per kilogram of body fat (standard energy-balance rule).</span>
     <span>Last updated: 2026-12-11</span>
   </footer>
@@ -180,7 +180,7 @@
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "MileMoneyStudio suggestion: <topic>". */
+   Subject is "MoneyMileStudio suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -190,7 +190,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var subject = 'MoneyMileStudio suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');

@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
 <!-- ========================================================================
-  MileMoneyStudio — base page template (v1)
+  MoneyMileStudio — base page template (v1)
   Copy this file to start a new calculator page, then replace everything
   marked in the template and the <!-- CALCULATOR --> block. See README.md.
 
-  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
-  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  Brand: MoneyMileStudio. Do NOT use the old brand name — it is dead.
+  Keep the stylesheet link; all shared styling lives in moneymilestudio.css.
   ======================================================================== -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>Mortgage Affordability Calculator | MileMoneyStudio</title>
+<title>Mortgage Affordability Calculator | MoneyMileStudio</title>
 <meta name="description" content="Mortgage affordability calculator: the maximum house price you can afford from your income, debts, down payment and mortgage rate.">
-<meta property="og:title" content="Mortgage Affordability Calculator | MileMoneyStudio">
-<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:title" content="Mortgage Affordability Calculator | MoneyMileStudio">
+<meta property="og:site_name" content="MoneyMileStudio">
 <meta property="og:description" content="Mortgage affordability calculator: the maximum house price you can afford from your income, debts, down payment and mortgage rate.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/mortgage-affordability-calculator.html">
@@ -29,9 +29,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <!-- Shared design system — one file for all pages -->
-<link rel="stylesheet" href="milemoneystudio.css">
+<link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Mortgage Affordability Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Mortgage affordability calculator: the maximum house price you can afford from your income, debts, down payment and mortgage rate.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Mortgage Affordability Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Mortgage affordability calculator: the maximum house price you can afford from your income, debts, down payment and mortgage rate.","publisher":{"@type":"Organization","name":"MoneyMileStudio"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much house can I afford on $100,000 a year?", "acceptedAnswer": {"@type": "Answer", "text": "Under the 28/36 rule with $300 of monthly debts, a $50,000 down payment and a 6.5% 30-year mortgage, about $355,874 \u2014 a loan of $305,874. Your taxes, insurance and credit profile move the number."}}, {"@type": "Question", "name": "What is the 28/36 rule?", "acceptedAnswer": {"@type": "Answer", "text": "Housing costs should be no more than 28% of gross monthly income, and housing plus all other debts no more than 36%. Lenders use these ratios as a starting point, not a guarantee."}}, {"@type": "Question", "name": "Does a bigger down payment raise what I can afford?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, dollar for dollar: the maximum house price is the maximum loan plus your down payment. A bigger down payment also cuts the loan, the payment and often the need for mortgage insurance."}}]}
@@ -42,7 +42,7 @@
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MoneyMileStudio</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -65,7 +65,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">MoneyMileStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>How much house can you <em>afford</em>?</h1>
     <p class="lede">Enter your income, monthly debts, down payment and mortgage rate, and find the maximum loan and house price that fit the standard 28/36 affordability rules.</p>
     <div class="trust"><span>Standard 28/36 rule</span><span>Loan + house price shown</span><span>100% free, forever</span></div>
@@ -183,7 +183,7 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>MileMoneyStudio — Mortgage Affordability Calculator calculators, free forever.</span>
+    <span>MoneyMileStudio — Mortgage Affordability Calculator calculators, free forever.</span>
     <span>Sources: Standard 28/36 affordability ratios used by U.S. mortgage lenders; mortgage payment formula M = P·r(1+r)^n/((1+r)^n−1)..</span>
     <span>Last updated: 2026-12-11</span>
   </footer>
@@ -191,7 +191,7 @@
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "MileMoneyStudio suggestion: <topic>". */
+   Subject is "MoneyMileStudio suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -201,7 +201,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var subject = 'MoneyMileStudio suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');

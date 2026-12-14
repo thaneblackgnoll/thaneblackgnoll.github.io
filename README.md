@@ -1,10 +1,12 @@
-# MileMoneyStudio — Free Online Calculators
+# MoneyMileStudio — Free Online Calculators
 
-118 free online calculators for mortgage, BMI, calories, asphalt, fencing,
+111 free online calculators for mortgage, BMI, calories, asphalt, fencing,
 GPA, sleep, and everyday money questions, each with worked examples.
 No sign-up.
 
 Live site: https://thaneblackgnoll.github.io/
+
+Weather: https://thaneblackgnoll.github.io/weather.html
 
 Popular tools:
 
