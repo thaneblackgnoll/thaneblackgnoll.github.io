@@ -704,6 +704,12 @@ window.MMS_CALCULATORS = [
     "keywords": "cubic yard yards material slab footing"
   },
   {
+    "name": "Roofing calculator",
+    "file": "roofing-calculator.html",
+    "category": "construction",
+    "keywords": "roofing roof squares shingles bundles pitch"
+  },
+  {
     "name": "Fence Calculator",
     "file": "fence-calculator.html",
     "category": "construction",

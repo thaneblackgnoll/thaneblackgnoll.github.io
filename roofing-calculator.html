@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" data-page="roofing">
+<!-- ========================================================================
+  MileMoneyStudio — base page template (v1)
+  Copy this file to start a new calculator page, then replace everything
+  marked in the template and the <!-- CALCULATOR --> block. See README.md.
+
+  Brand: MileMoneyStudio. Do NOT use the old brand name — it is dead.
+  Keep the stylesheet link; all shared styling lives in milemoneystudio.css.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" sizes="192x192" href="favicon-192.png">
+<title>Roofing Calculator — Roof Squares, Bundles &amp; Shingles | MileMoneyStudio</title>
+<meta name="description" content="Roofing calculator: roof area, roofing squares, shingle bundles and pitch factor from house length, width and roof pitch.">
+<meta property="og:title" content="Roofing Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Roofing calculator: roof area, roofing squares, shingle bundles and pitch factor from house length, width and roof pitch.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/roofing-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/roofing-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="milemoneystudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Roofing Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Roofing calculator: roof area, roofing squares, shingle bundles and pitch factor from house length, width and roof pitch.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many bundles of shingles for a 1,500 sq ft roof?", "acceptedAnswer": {"@type": "Answer", "text": "A 1,500 sq ft roof is 15 roofing squares. At 3 bundles per square that is 45 bundles, plus about 10% waste \u2014 order roughly 50 bundles."}}, {"@type": "Question", "name": "What is a roofing square?", "acceptedAnswer": {"@type": "Answer", "text": "One roofing square is 100 square feet of roof area. Divide roof area in square feet by 100 to get squares."}}, {"@type": "Question", "name": "How does roof pitch change shingle count?", "acceptedAnswer": {"@type": "Answer", "text": "Steeper roofs have more surface than their footprint. Multiply footprint area by the pitch factor \u2014 about 1.118 for 6/12 pitch \u2014 before converting to squares and bundles."}}]}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mms-search" role="search">
+    <label for="mmsSearch">Find a calculator</label>
+    <input id="mmsSearch" type="search" placeholder="Search all 115 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>How many <em>bundles</em> for that roof?</h1>
+    <p class="lede">Enter house length, width and roof pitch to get roof area, roofing squares and shingle bundles — with waste allowance — before you call a roofer.</p>
+    <div class="trust"><span>Pitch factor included</span><span>Squares & bundles in one go</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Roofing Calculator</h2>
+    <p class="sub">Roof squares and shingle bundles from footprint and pitch.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px;margin-top:18px;align-items:end">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="sqLen">House length (feet)</label>
+        <input class="input-dark input-mono" type="number" id="sqLen" value="40" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="sqWid">House width (feet)</label>
+        <input class="input-dark input-mono" type="number" id="sqWid" value="30" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="sqRooms">Pitch (rise per 12)</label>
+        <input class="input-dark input-mono" type="number" id="sqRooms" value="6" min="0" step="1" inputmode="numeric">
+      </div>
+      <button class="btn" id="calcBtn" type="button">Calculate →</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your roof</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Roof area = footprint × pitch factor. One roofing square = 100 sq ft; standard shingles run 3 bundles per square.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <!-- Pattern per section: <p class="kicker">, <h2 class="sec">, <p class="sec-lede">,
+       then .cards3 / .tablewrap / .faq <details> blocks. Add guides, a worked
+       example, and an FAQ — that prose is what keeps a tool page from being
+       judged "thin content" by AdSense/Google. -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How roofing squares work</h2>
+    <p class="sec-lede">Roofers measure in squares: one square is 100 sq ft of actual sloped roof surface, not footprint.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Footprint first</h3><p>Length × width of the house, including overhangs if you know them. A 40 ft × 30 ft house has a 1,200 sq ft footprint.</p></div><div class="card"><span class="num">02</span><h3>Apply pitch factor</h3><p>Pitch factor = √(1 + (rise÷12)²). At 6/12 pitch it is about 1.118, so roof area is 1,200 × 1.118 ≈ 1,342 sq ft.</p></div><div class="card"><span class="num">03</span><h3>Squares to bundles</h3><p>Divide by 100 for squares (13.4), multiply by 3 bundles per square (about 40 bundles), then add 10% waste.</p></div>
+    </div>
+  </section>
+
+<section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">Worked example: 40 ft × 30 ft house, 6/12 pitch</h2>
+    <div class="formula">Footprint = 40 × 30 = 1,200 sq ft. Pitch factor 6/12 ≈ 1.118. Roof area ≈ <b>1,342 sq ft</b> = <b>13.42 squares</b>. Bundles = 13.42 × 3 ≈ 41, plus 10% waste ≈ <b>45 bundles</b>.</div>
+    <ol><li>Footprint: 1,200 sq ft.</li><li>Roof area with pitch: about 1,342 sq ft.</li><li>Roofing squares: 13.42.</li><li>Shingle bundles: about 41, order about 45 with waste.</li></ol>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How many bundles of shingles for a 1,500 sq ft roof?<span>+</span></summary><div class="a">A 1,500 sq ft roof is 15 roofing squares. At 3 bundles per square that is 45 bundles, plus about 10% waste — order roughly 50 bundles.</div></details>
+    <details class="faq"><summary>What is a roofing square?<span>+</span></summary><div class="a">One roofing square is 100 square feet of roof area. Divide roof area in square feet by 100 to get squares.</div></details>
+    <details class="faq"><summary>How does roof pitch change shingle count?<span>+</span></summary><div class="a">Steeper roofs have more surface than their footprint. Multiply footprint area by the pitch factor — about 1.118 for 6/12 pitch — before converting to squares and bundles.</div></details>
+  </section>
+
+  <section class="block" id="guide">
+    <p class="kicker">Exact answers</p>
+    <h2 class="sec">Roof pitch factor table</h2>
+    <p class="sec-lede">4/12 ≈ 1.054 · 6/12 ≈ 1.118 · 8/12 ≈ 1.202 · 10/12 ≈ 1.302 · 12/12 ≈ 1.414. Multiply footprint by the factor, divide by 100 for squares, multiply by 3 for bundles, add 10% waste.</p>
+    <p>Related: <a href="square-footage-calculator.html">Square footage calculator</a> · <a href="asphalt.html">Asphalt calculator</a> · <a href="fence-calculator.html">Fence calculator</a></p>
+  </section>
+
+  <section class="block" id="more">
+    <p class="kicker">Keep going</p>
+    <h2 class="sec">More calculators</h2>
+    <p>Related: <a href="square-footage-calculator.html">Square footage calculator</a> · <a href="asphalt.html">Asphalt calculator</a> · <a href="fence-calculator.html">Fence calculator</a></p>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Roofing Calculator, free forever.</span>
+    <span>Sources: Standard roofing square (100 sq ft); pitch factor √(1+(rise/12)²); 3 bundles per square typical.</span>
+    <span>Last updated: 2026-12-13</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  /* VERIFIED-EXAMPLE: 40x30, pitch 6 => 1341.6 sq ft, 13.42 squares */
+  /* CALC-LOGIC-START */
+  function calcRoofing(lenFt, widFt, pitch){ var foot=lenFt*widFt; var factor=Math.sqrt(1+Math.pow(pitch/12,2)); var area=foot*factor; var squares=area/100; return {footprint:foot,factor:factor,area:area,squares:squares,bundles:squares*3,bundlesWaste:squares*3*1.10}; }
+  /* CALC-LOGIC-END */
+
+function $(id){return document.getElementById(id);}
+function num(id,def){var v=parseFloat($(id).value);return isFinite(v)?v:def;}
+function money(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function money0(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function num2(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function card(label,value,sub,best){
+  var d=document.createElement('div');d.className='rcard'+(best?' best':'');
+  d.innerHTML='<span class="badge'+(best?' gold':'')+'">'+label+'</span><div class="time">'+value+'</div>'+(sub?'<div class="cyc">'+sub+'</div>':'');
+  return d;
+}
+function showCards(list){var g=$('resultsGrid');g.innerHTML='';list.forEach(function(c){g.appendChild(card(c[0],c[1],c[2],c[3]));});}
+function setNote(t){$('resultsNote').textContent=t;}
+
+  function render(){
+    var len=num('sqLen',0), wid=num('sqWid',0), pitch=Math.max(0,num('sqRooms',0));
+    if(!(len>0)||!(wid>0)){setNote('Enter a house length and width greater than zero.');$('resultsGrid').innerHTML='';$('resultsHint').textContent='';return;}
+    var r=calcRoofing(len,wid,pitch);
+    showCards([
+      ['Roof area', num2(r.area)+' sq ft', 'footprint '+num2(r.footprint)+' × '+r.factor.toFixed(3), true],
+      ['Roofing squares', num2(r.squares), 'sq ft ÷ 100'],
+      ['Shingle bundles', Math.ceil(r.bundles)+' bundles', '3 per square'],
+      ['With 10% waste', Math.ceil(r.bundlesWaste)+' bundles', 'what to order']
+    ]);
+    $('resultsHint').textContent=len+' ft × '+wid+' ft · '+pitch+'/12 pitch';
+    setNote('Roof area = footprint × pitch factor. Add 10% for cuts, valleys and waste; complex roofs need more.');
+  }
+  ['sqLen','sqWid','sqRooms'].forEach(function(id){$(id).addEventListener('input',render);});
+  $('calcBtn').addEventListener('click',render);
+  render();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

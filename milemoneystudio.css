@@ -469,3 +469,6 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
  [data-page="gpa"]{--accent-soft:#2A1E57}[data-page="salestax"]{--accent-soft:#10301E}
  [data-page="mpg"]{--accent-soft:#332A08}
 }
+
+[data-page="roofing"]{--accent:#B5533C;--accent-text:#8C3A26;--accent-ink:#FFF6F0;--accent-soft:#F6DFD6;--hero-bg:#2A1710;--hero-bg-2:#40241A;--hero-field:#1C0F0A;--hero-line:#6E4433}
+[data-page="roofing"] .brand-mark::before{width:16px;height:16px;border-radius:2px;box-shadow:none;transform:none;background:repeating-linear-gradient(0deg,currentColor 0 3px,transparent 3px 6px)}
