@@ -88,6 +88,15 @@ button{background:linear-gradient(135deg,#ffe9a8,#f5b301 60%,#c98a00);box-shadow
 .pill{border:1px solid #ffffff2a}
 .adslot{border-color:#f5b30133;border-radius:22px}
 footer{border-top:1px solid #f5b3012a;padding-top:16px}
+.planner-best{border:1px solid #f5b30166;border-radius:22px;padding:18px 20px;margin:14px 0;background:linear-gradient(135deg,#f5b30126,#7dd3fc14),linear-gradient(160deg,#1a2960,#101b40);box-shadow:0 12px 32px #0007,inset 0 1px 0 #ffffff1a}
+.planner-best b{color:var(--gold2);font-size:20px}
+.rank{display:grid;gap:8px;margin-top:12px}
+.rankrow{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:#0b1434aa;border:1px solid #f5b30122}
+.rankrow.top{border-color:#f5b30188;background:linear-gradient(90deg,#f5b30122,#0b1434aa)}
+.ranknum{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#231a00;background:linear-gradient(135deg,#ffe9a8,#f5b301);box-shadow:0 0 12px #f5b30155}
+.score{font-weight:900;color:var(--gold2);white-space:nowrap}
+.window{color:var(--muted);font-size:13px;line-height:1.45}
+
 </style>
 </head>
 <body>
@@ -112,6 +121,11 @@ footer{border-top:1px solid #f5b3012a;padding-top:16px}
 
 <h2>Project verdicts — next 48 hours</h2>
 <section class="grid" id="verdicts" aria-label="Project weather verdicts"></section>
+
+<h2>Best project day this week</h2>
+<p class="lede">Ranked by dry, calm, workable daylight hours over the next 7 days — pick the day, start in the window, get it done.</p>
+<div id="planner-best"></div>
+<section class="grid" id="planner" aria-label="Best project day planner"></section>
 
 <div class="adslot" aria-label="Advertisement">Advertisement</div>
 
@@ -170,6 +184,44 @@ function verdict(name,hours,score,link){
  const label=bestScore>=2?"GOOD window":bestScore>=1?"WORKABLE":"POOR — wait";
  return `<div class="card verdict ${cls}"><div class="k">${name}</div><p><span class="pill">${label}</span></p><p>Best start: <b>${best?fmtD(best.time.slice(0,10))+" "+fmtH(best.time):"—"}</b><br>${goodHours} good hours in next 48h.</p><a href="${link}">Open calculator →</a></div>`;
 }
+
+const PROJECTS=[
+ {name:"Asphalt",link:"asphalt.html",score:x=>(x.temp>=50&&x.pop<30&&x.precip<0.05)?2:(x.temp>=45&&x.pop<50)?1:0},
+ {name:"Roofing",link:"roofing-calculator.html",score:x=>(x.wind<20&&x.pop<30&&x.precip<0.05)?2:(x.wind<25&&x.pop<50)?1:0},
+ {name:"Fence",link:"fence-calculator.html",score:x=>(x.temp>=40&&x.wind<25&&x.pop<40)?2:(x.temp>=35&&x.pop<60)?1:0},
+ {name:"Paint",link:"square-footage-calculator.html",score:x=>(x.temp>=50&&x.temp<=90&&x.pop<20&&x.rh<85)?2:(x.temp>=45&&x.pop<40)?1:0}
+];
+function bestWindow(dayHours,score){
+ let best=null,run=null;
+ const flush=()=>{if(run&&(!best||run.len>best.len||(run.len===best.len&&run.pts>best.pts)))best=run;run=null};
+ dayHours.forEach(x=>{const sc=score(x);
+  if(sc>=1){if(!run)run={start:x,end:x,len:0,pts:0};run.end=x;run.len++;run.pts+=sc}else flush()});
+ flush();return best;
+}
+function planner(allHours){
+ const byDay={};
+ allHours.forEach(x=>{const d=x.time.slice(0,10),hr=+x.time.slice(11,13);
+  if(hr>=7&&hr<=19){(byDay[d]=byDay[d]||[]).push(x)}});
+ const dates=Object.keys(byDay).sort().slice(0,7);
+ let overall=null;
+ const cards=PROJECTS.map(pr=>{
+  const ranked=dates.map(d=>{const hs=byDay[d];
+   const pts=hs.reduce((a,x)=>a+pr.score(x),0);
+   const good=hs.filter(x=>pr.score(x)>=2).length;
+   const pct=Math.round(pts/(hs.length*2)*100);
+   const win=bestWindow(hs,pr.score);
+   const hi=Math.round(Math.max(...hs.map(x=>x.temp))),lo=Math.round(Math.min(...hs.map(x=>x.temp)));
+   const rain=Math.max(...hs.map(x=>x.pop)),wind=Math.round(Math.max(...hs.map(x=>x.wind)));
+   return {d,pct,good,win,hi,lo,rain,wind};
+  }).sort((a,b)=>b.pct-a.pct||b.good-a.good);
+  if(ranked[0]&&(!overall||ranked[0].pct>overall.pct))overall={...ranked[0],project:pr.name};
+  const rows=ranked.slice(0,3).map((r,i)=>`<div class="rankrow${i===0?" top":""}"><div class="ranknum">${i+1}</div><div><b>${fmtD(r.d)}</b> <span class="window">${r.lo}–${r.hi}°F · rain ≤${r.rain}% · wind ≤${r.wind} mph<br>Best start window: <b>${r.win?fmtH(r.win.start.time)+" – "+fmtH(r.win.end.time):"no workable window"}</b> · ${r.good} good hrs</span></div><div class="score">${r.pct}/100</div></div>`).join("");
+  return `<div class="card verdict ${ranked[0].pct>=60?"good":ranked[0].pct>=35?"ok":"bad"}"><div class="k">${pr.name} — ranked days</div><div class="rank">${rows}</div><p><a href="${pr.link}">Open calculator →</a></p></div>`;
+ }).join("");
+ $("planner").innerHTML=cards;
+ if(overall)$("planner-best").innerHTML=`<div class="planner-best">🪙 <b>Best bet this week: ${overall.project} on ${fmtD(overall.d)}</b> — score ${overall.pct}/100, start ${overall.win?fmtH(overall.win.start.time)+" – "+fmtH(overall.win.end.time):"when it clears"}, ${overall.good} good daylight hours.</div>`;
+}
+
 async function load(lat,lon,label){
  $("status").textContent="Loading forecast for "+label+"…";
  const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,uv_index&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&forecast_days=10&timezone=auto&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch`;
@@ -190,6 +242,8 @@ async function load(lat,lon,label){
   verdict("Roofing",hours,x=>(x.wind<20&&x.pop<30&&x.precip<0.05)?2:(x.wind<25&&x.pop<50)?1:0,"roofing-calculator.html")+
   verdict("Fence",hours,x=>(x.temp>=40&&x.wind<25&&x.pop<40)?2:(x.temp>=35&&x.pop<60)?1:0,"fence-calculator.html")+
   verdict("Paint",hours,x=>(x.temp>=50&&x.temp<=90&&x.pop<20&&x.rh<85)?2:(x.temp>=45&&x.pop<40)?1:0,"square-footage-calculator.html");
+ const weekHours=h.time.slice(nowIdx,nowIdx+7*24).map((t,i)=>({time:t,temp:h.temperature_2m[nowIdx+i],rh:h.relative_humidity_2m[nowIdx+i],pop:h.precipitation_probability[nowIdx+i]??0,precip:h.precipitation[nowIdx+i]??0,code:h.weather_code[nowIdx+i],wind:h.wind_speed_10m[nowIdx+i],uv:h.uv_index[nowIdx+i]}));
+ planner(weekHours);
  const lo=Math.min(...d.temperature_2m_min),hi=Math.max(...d.temperature_2m_max);
  $("days").innerHTML=d.time.map((t,i)=>{const l=((d.temperature_2m_min[i]-lo)/(hi-lo)*100),w=((d.temperature_2m_max[i]-d.temperature_2m_min[i])/(hi-lo)*100);
  return `<div class="day"><div><b>${i===0?"Today":fmtD(t)}</b><br><span style="color:var(--muted)">${icon(d.weather_code[i])} ${cond(d.weather_code[i])}</span></div><div><div class="bar" style="margin-left:${l}%;width:${Math.max(w,8)}%"></div><span style="color:var(--muted);font-size:13px">💧 ${d.precipitation_probability_max[i]??"—"}% · ${d.precipitation_sum[i].toFixed(2)}" · 💨 ${Math.round(d.wind_speed_10m_max[i])} mph · UV ${d.uv_index_max[i]}</span></div><b>${Math.round(d.temperature_2m_min[i])}° / ${Math.round(d.temperature_2m_max[i])}°</b></div>`}).join("");
