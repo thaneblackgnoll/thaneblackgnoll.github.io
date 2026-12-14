@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-page="asphalt">
+<html lang="en" data-page="fence">
 <!-- ========================================================================
   MileMoneyStudio — Fence Calculator
   Built 2026-12-11 from templates/milemoneystudio/base.html + milemoneystudio.css
@@ -453,6 +453,45 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   body{background:#fff}
   .card,.toolbox{box-shadow:none}
 }
+/* ===== Top-calculator tailored themes 2026-12-13 (staging, Everett approval) =====
+   Brand retained: MileMoneyStudio layout/type/gold thread. Each top page gets
+   distinct accent, hero panel, header motif. No external assets. */
+[data-page="fence"]{--accent:#C97B2D;--accent-text:#8F5212;--accent-ink:#FFF7EA;--accent-soft:#F7E8D2;--hero-bg:#2B1D10;--hero-bg-2:#3D2A17;--hero-field:#1D130A;--hero-line:#6B4A26}
+[data-page="sqft"]{--accent:#2E7FC2;--accent-text:#17629E;--accent-ink:#FFFFFF;--accent-soft:#DCECF8;--hero-bg:#0F2A44;--hero-bg-2:#173C5F;--hero-field:#0A1E33;--hero-line:#2E5A82}
+[data-page="mortgage"]{--accent:#D99A26;--accent-text:#96690A;--accent-ink:#1A1430;--accent-soft:#FBF0D3;--hero-bg:#141B33;--hero-bg-2:#232F57;--hero-field:#0E1330;--hero-line:#46538C}
+[data-page="bmi"]{--accent:#0E9C8A;--accent-text:#076B5E;--accent-ink:#FFFFFF;--accent-soft:#D8F3EE;--hero-bg:#0B2E2A;--hero-bg-2:#11423C;--hero-field:#07211E;--hero-line:#1F665C}
+[data-page="calorie"]{--accent:#E4572E;--accent-text:#B23E1B;--accent-ink:#FFFFFF;--accent-soft:#FBE3D9;--hero-bg:#33160C;--hero-bg-2:#47200F;--hero-field:#240E06;--hero-line:#7A3B20}
+[data-page="gpa"]{--accent:#6C4BD8;--accent-text:#4E32A8;--accent-ink:#FFFFFF;--accent-soft:#E7E0FA;--hero-bg:#1D1440;--hero-bg-2:#2B1E5C;--hero-field:#140D30;--hero-line:#4A3796}
+[data-page="sleep"]{--accent:#8FA8E8;--accent-text:#3D55A8;--accent-ink:#101736;--accent-soft:#E2E8FA;--hero-bg:#101736;--hero-bg-2:#1A2450;--hero-field:#0A1028;--hero-line:#39477A}
+[data-page="salestax"]{--accent:#1E9E5A;--accent-text:#0F6E3C;--accent-ink:#FFFFFF;--accent-soft:#DDF3E6;--hero-bg:#0C2B1A;--hero-bg-2:#123E26;--hero-field:#071E11;--hero-line:#216B42}
+[data-page="mpg"]{--accent:#E8B10E;--accent-text:#8A6800;--accent-ink:#241A00;--accent-soft:#FBF0C8;--hero-bg:#26200A;--hero-bg-2:#38300F;--hero-field:#1A1606;--hero-line:#6B5C1E}
+/* Header motifs: CSS shapes in brand mark, emoji-free */
+[data-page="fence"] .brand-mark::before{width:16px;height:14px;border-radius:2px;box-shadow:none;transform:none;background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 6px)}
+[data-page="sqft"] .brand-mark::before{width:14px;height:14px;border-radius:2px;box-shadow:none;transform:none;background:linear-gradient(currentColor,currentColor) 0 0/100% 2px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat,linear-gradient(currentColor,currentColor) 0 0/2px 100% no-repeat,linear-gradient(currentColor,currentColor) 100% 0/2px 100% no-repeat}
+[data-page="mortgage"] .brand-mark::before{width:15px;height:15px;border-radius:3px 3px 2px 2px;box-shadow:none;transform:rotate(45deg) scale(.82);background:transparent;border:3px solid currentColor;border-bottom:none;border-right:none}
+[data-page="bmi"] .brand-mark::before{width:17px;height:4px;border-radius:2px;box-shadow:none;transform:none;background:linear-gradient(90deg,#3E9BE9 0 25%,#2EB872 25% 55%,#F5B301 55% 80%,#E4572E 80%)}
+[data-page="calorie"] .brand-mark::before{width:13px;height:13px;border-radius:50% 50% 50% 4px;box-shadow:none;transform:rotate(-45deg);background:currentColor}
+[data-page="gpa"] .brand-mark::before{width:17px;height:5px;border-radius:1px;box-shadow:0 6px 0 -1px currentColor;transform:none;background:currentColor}
+[data-page="salestax"] .brand-mark::before{content:"%";width:auto;height:auto;border-radius:0;box-shadow:none;transform:none;background:none;font-weight:900;font-size:16px;line-height:1}
+[data-page="mpg"] .brand-mark::before{width:16px;height:9px;border-radius:9px 9px 2px 2px;box-shadow:none;transform:none;background:transparent;border:3px solid currentColor;border-bottom:none}
+/* Hero/calc panel patterns */
+[data-page="asphalt"] .calc{background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(245,179,1,.14) 46px 50px)}
+[data-page="fence"] .calc{background-image:repeating-linear-gradient(90deg,rgba(201,123,45,.10) 0 10px,transparent 10px 34px)}
+[data-page="sqft"] .calc{background-image:linear-gradient(rgba(90,160,220,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(90,160,220,.12) 1px,transparent 1px);background-size:26px 26px}
+[data-page="mortgage"] .calc{background-image:radial-gradient(circle at 88% 12%,rgba(217,154,38,.28),transparent 34%)}
+[data-page="bmi"] .calc{background-image:linear-gradient(90deg,rgba(62,155,233,.16),rgba(46,184,114,.16) 45%,rgba(245,179,1,.16) 75%,rgba(228,87,46,.16));background-size:100% 6px;background-repeat:no-repeat;background-position:top}
+[data-page="calorie"] .calc{background-image:radial-gradient(circle at 12% 0%,rgba(228,87,46,.30),transparent 38%)}
+[data-page="gpa"] .calc{background-image:repeating-linear-gradient(0deg,transparent 0 30px,rgba(150,130,240,.12) 30px 31px)}
+[data-page="sleep"] .calc{background-image:radial-gradient(circle at 86% 14%,rgba(190,205,255,.30),transparent 26%),radial-gradient(circle at 70% 30%,rgba(255,255,255,.35) 0 1.5px,transparent 2px),radial-gradient(circle at 92% 42%,rgba(255,255,255,.3) 0 1.5px,transparent 2px)}
+[data-page="salestax"] .calc{background-image:repeating-linear-gradient(0deg,transparent 0 34px,rgba(46,184,114,.10) 34px 35px)}
+[data-page="mpg"] .calc{background-image:repeating-linear-gradient(115deg,transparent 0 52px,rgba(232,177,14,.13) 52px 56px)}
+@media (prefers-color-scheme:dark){
+ [data-page="fence"]{--accent-soft:#38250F}[data-page="sqft"]{--accent-soft:#12314E}
+ [data-page="bmi"]{--accent-soft:#0E3833}[data-page="calorie"]{--accent-soft:#3D1E10}
+ [data-page="gpa"]{--accent-soft:#2A1E57}[data-page="salestax"]{--accent-soft:#10301E}
+ [data-page="mpg"]{--accent-soft:#332A08}
+}
+
 </style>
 <style>
 /* Page-specific layout (shared system untouched) */
