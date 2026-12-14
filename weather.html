@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
+<title>Weather Forecast — Hourly, 10-Day &amp; Project Weather Windows | MileMoneyStudio</title>
+<meta name="description" content="Free weather forecast: current conditions, 48-hour hourly and 10-day outlook with feels-like, wind, rain chance, UV and sunrise/sunset — plus asphalt, roofing, fence and paint project weather verdicts.">
+<meta property="og:title" content="Weather Forecast &amp; Project Weather Windows | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Current, hourly and 10-day weather with project verdicts: is today good for asphalt, roofing, fence or paint?">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/weather.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/weather.html">
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://api.open-meteo.com">
+<link rel="preconnect" href="https://geocoding-api.open-meteo.com">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"MileMoneyStudio Weather","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free current, hourly and 10-day weather forecast with home-project weather verdicts.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What temperature is good for laying asphalt?","acceptedAnswer":{"@type":"Answer","text":"Most asphalt work wants air temperature at or above about 50°F, a dry surface, and low rain chance during placement and compaction. This page flags asphalt windows using temperature, rain chance and expected precipitation."}},
+{"@type":"Question","name":"What wind speed is too high for roofing?","acceptedAnswer":{"@type":"Answer","text":"Roofing gets risky as sustained wind approaches 20 mph and gusts climb higher. This page marks roofing poor when wind or rain chance is high."}},
+{"@type":"Question","name":"Is this weather forecast free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, no account. Search any city or use your location."}}]}
+</script>
+<style>
+:root{--navy:#0b1226;--navy2:#121c3a;--gold:#f5b301;--gold2:#ffd34d;--ink:#eef1f8;--muted:#a9b3cc;--card:#16214a;--line:#2a3866;--good:#2fbf71;--ok:#f5b301;--bad:#ff6b5e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,var(--navy),var(--navy2) 320px,#0d1530);color:var(--ink)}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 16px 48px}
+header{display:flex;align-items:center;gap:12px;padding:10px 0 18px}
+.coin{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a3,var(--gold) 55%,#b97e00);display:grid;place-items:center;color:#231a00;font-weight:900;font-size:24px;box-shadow:0 0 0 3px #ffffff22,0 6px 18px #0008}
+.brand{font-weight:800;letter-spacing:.02em}.brand small{display:block;color:var(--muted);font-weight:600}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:8px 0}h1 em{color:var(--gold2);font-style:normal}
+.lede{color:var(--muted);max-width:720px;line-height:1.55}
+.search{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 6px;position:relative}
+.search input{flex:1 1 260px;min-height:52px;border-radius:14px;border:1px solid var(--line);background:#0e1838;color:var(--ink);padding:0 16px;font-size:17px}
+button{min-height:52px;border:0;border-radius:14px;padding:0 18px;font-weight:800;cursor:pointer;background:var(--gold);color:#231a00}
+button.ghost{background:#1a2854;color:var(--ink);border:1px solid var(--line)}
+.results{position:absolute;top:58px;left:0;right:0;background:#101b40;border:1px solid var(--line);border-radius:14px;overflow:hidden;z-index:20}
+.results button{display:block;width:100%;text-align:left;background:none;color:var(--ink);border-radius:0;border-top:1px solid var(--line);font-weight:600}
+.results button:first-child{border-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.card{background:linear-gradient(160deg,#182653,#111c42);border:1px solid var(--line);border-radius:18px;padding:18px}
+.big{font-size:64px;font-weight:850;line-height:1}.unit{font-size:28px;color:var(--gold2)}
+.k{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #ffffff14}
+.scroll{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory}
+.hour{min-width:86px;scroll-snap-align:start;text-align:center;background:#111c42;border:1px solid var(--line);border-radius:16px;padding:12px 8px}
+.hour b{font-size:20px}.hour span{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.days{display:grid;gap:10px}.day{display:grid;grid-template-columns:92px 1fr auto;gap:12px;align-items:center;background:#111c42;border:1px solid var(--line);border-radius:16px;padding:13px 16px}
+.bar{height:8px;border-radius:99px;background:linear-gradient(90deg,#4da3ff,var(--gold));position:relative;opacity:.9}
+.verdict{border-left:6px solid var(--ok)}.verdict.good{border-left-color:var(--good)}.verdict.bad{border-left-color:var(--bad)}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-weight:800;font-size:13px;background:#ffffff18}
+.good .pill{background:#2fbf7133;color:#7ee6ae}.bad .pill{background:#ff6b5e33;color:#ffb0a8}.ok .pill{background:#f5b30133;color:var(--gold2)}
+a{color:var(--gold2)} .links{display:flex;flex-wrap:wrap;gap:10px}.links a{background:#16214a;border:1px solid var(--line);padding:10px 14px;border-radius:12px;text-decoration:none;font-weight:700}
+.adslot{min-height:90px;border:1px dashed #ffffff2a;border-radius:16px;display:grid;place-items:center;color:var(--muted);margin:22px 0;font-size:13px}
+footer{color:var(--muted);font-size:14px;line-height:1.6;margin-top:28px}
+.status{color:var(--gold2);min-height:22px;font-weight:650}
+@media(max-width:560px){.day{grid-template-columns:74px 1fr auto}.big{font-size:52px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="coin" aria-hidden="true">M</div><div class="brand">MileMoneyStudio<small>111 free calculators · weather for real projects</small></div></header>
+<h1>Weather, plus the answer other apps skip: <em>can I do the project today?</em></h1>
+<p class="lede">Current conditions, 48-hour hourly and 10-day forecast — with asphalt, roofing, fence and paint verdicts and the best upcoming work windows. Free, no sign-up, no account wall.</p>
+
+<div class="search" role="search">
+<input id="q" type="search" placeholder="Search city — try Phoenix, Oregon…" autocomplete="off" aria-label="Search city">
+<button id="go">Search</button>
+<button id="loc" class="ghost">Use my location</button>
+<div id="results" class="results" hidden></div>
+</div>
+<p class="status" id="status" aria-live="polite">Loading weather…</p>
+
+<section class="grid" aria-label="Current weather">
+<div class="card"><div class="k" id="place">—</div><div class="big"><span id="temp">--</span><span class="unit">°F</span></div><div id="cond">—</div><div class="row"><span>Feels like</span><b id="feels">--</b></div><div class="row"><span>Humidity</span><b id="hum">--</b></div></div>
+<div class="card"><div class="k">Wind &amp; rain</div><div class="row"><span>Wind</span><b id="wind">--</b></div><div class="row"><span>Gusts</span><b id="gust">--</b></div><div class="row"><span>Precipitation now</span><b id="precip">--</b></div><div class="row"><span>Pressure</span><b id="press">--</b></div></div>
+<div class="card"><div class="k">Sun &amp; UV</div><div class="row"><span>Sunrise</span><b id="sunrise">--</b></div><div class="row"><span>Sunset</span><b id="sunset">--</b></div><div class="row"><span>UV max today</span><b id="uv">--</b></div><div class="row"><span>Rain chance today</span><b id="rainchance">--</b></div></div>
+</section>
+
+<h2>Project verdicts — next 48 hours</h2>
+<section class="grid" id="verdicts" aria-label="Project weather verdicts"></section>
+
+<div class="adslot" aria-label="Advertisement">Advertisement</div>
+
+<h2>Hourly — next 48 hours</h2>
+<div class="scroll" id="hourly" aria-label="Hourly forecast"></div>
+
+<h2>10-day forecast</h2>
+<div class="days" id="days"></div>
+
+<h2>Plan the project</h2>
+<div class="links">
+<a href="asphalt.html">Asphalt calculator</a><a href="roofing-calculator.html">Roofing calculator</a>
+<a href="fence-calculator.html">Fence calculator</a><a href="square-footage-calculator.html">Square footage</a>
+<a href="concrete-calculator.html">Concrete calculator</a><a href="index.html">All 111 calculators</a>
+</div>
+
+<h2>How the verdicts work</h2>
+<p class="lede"><strong>Asphalt:</strong> good at ≥50°F with rain chance under 30% and little expected precipitation. <strong>Roofing:</strong> good when wind stays under about 20 mph and rain chance is low. <strong>Fence:</strong> tolerates more wind and cooler air. <strong>Paint:</strong> wants 50–90°F, dry air and low rain chance. Always follow your material manufacturer's instructions — verdicts are planning guidance, not a guarantee.</p>
+
+<footer>Weather data: Open-Meteo. Effort. Distance in the right direction. Profit. · <a href="index.html">MileMoneyStudio home</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const codes={0:"Clear sky",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Rime fog",51:"Light drizzle",53:"Drizzle",55:"Dense drizzle",56:"Freezing drizzle",57:"Freezing drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",66:"Freezing rain",67:"Freezing rain",71:"Light snow",73:"Snow",75:"Heavy snow",77:"Snow grains",80:"Light showers",81:"Showers",82:"Violent showers",85:"Snow showers",86:"Snow showers",95:"Thunderstorm",96:"Thunderstorm, hail",99:"Thunderstorm, hail"};
+const icons={0:"☀️",1:"🌤️",2:"⛅",3:"☁️",45:"🌫️",48:"🌫️",51:"🌦️",53:"🌦️",55:"🌦️",61:"🌧️",63:"🌧️",65:"🌧️",71:"🌨️",73:"🌨️",75:"❄️",80:"🌦️",81:"🌧️",82:"⛈️",95:"⛈️",96:"⛈️",99:"⛈️"};
+const icon=c=>icons[c]||"🌡️", cond=c=>codes[c]||"—";
+const fmtT=iso=>new Date(iso).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+const fmtH=iso=>new Date(iso).toLocaleTimeString([],{hour:"numeric"});
+const fmtD=iso=>new Date(iso+"T12:00").toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"});
+const dirs=["N","NE","E","SE","S","SW","W","NW"];
+let timer;
+$("q").addEventListener("input",e=>{clearTimeout(timer);const v=e.target.value.trim();if(v.length<2){$("results").hidden=true;return}timer=setTimeout(()=>search(v),300)});
+$("go").onclick=()=>search($("q").value.trim(),true);
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter")search($("q").value.trim(),true)});
+$("loc").onclick=()=>{if(!navigator.geolocation){$("status").textContent="Geolocation not available — search a city.";return}$("status").textContent="Finding your location…";navigator.geolocation.getCurrentPosition(p=>load(p.coords.latitude,p.coords.longitude,"Your location"),()=>$("status").textContent="Location denied — search a city instead.")};
+async function search(v,first){
+ if(!v)return;$("status").textContent="Searching…";
+ try{const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=6&language=en&format=json&name="+encodeURIComponent(v));const j=await r.json();
+ const list=j.results||[];if(!list.length){$("status").textContent="No place found — try city, state.";return}
+ if(first){pick(list[0]);return}
+ $("results").innerHTML=list.map((p,i)=>`<button data-i="${i}">${p.name}${p.admin1?", "+p.admin1:""}${p.country?", "+p.country:""}</button>`).join("");
+ $("results").hidden=false;
+ $("results").querySelectorAll("button").forEach(b=>b.onclick=()=>pick(list[+b.dataset.i]));
+ }catch(e){$("status").textContent="Search failed — check connection and retry."}
+}
+function pick(p){$("results").hidden=true;$("q").value=p.name+(p.admin1?", "+p.admin1:"");load(p.latitude,p.longitude,p.name+(p.admin1?", "+p.admin1:"")+(p.country?", "+p.country:""))}
+function verdict(name,hours,score,link){
+ let best=null,bestScore=-1,goodHours=0;
+ hours.forEach(h=>{const s=score(h);if(s>=2)goodHours++;if(s>bestScore){bestScore=s;best=h}});
+ const cls=bestScore>=2?"good":bestScore>=1?"ok":"bad";
+ const label=bestScore>=2?"GOOD window":bestScore>=1?"WORKABLE":"POOR — wait";
+ return `<div class="card verdict ${cls}"><div class="k">${name}</div><p><span class="pill">${label}</span></p><p>Best start: <b>${best?fmtD(best.time.slice(0,10))+" "+fmtH(best.time):"—"}</b><br>${goodHours} good hours in next 48h.</p><a href="${link}">Open calculator →</a></div>`;
+}
+async function load(lat,lon,label){
+ $("status").textContent="Loading forecast for "+label+"…";
+ const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,uv_index&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&forecast_days=10&timezone=auto&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch`;
+ try{const r=await fetch(u);const j=await r.json();const c=j.current,d=j.daily,h=j.hourly;
+ $("place").textContent=label;$("temp").textContent=Math.round(c.temperature_2m);
+ $("cond").textContent=icon(c.weather_code)+" "+cond(c.weather_code)+(c.is_day?"":" · Night");
+ $("feels").textContent=Math.round(c.apparent_temperature)+"°F";$("hum").textContent=c.relative_humidity_2m+"%";
+ $("wind").textContent=Math.round(c.wind_speed_10m)+" mph "+dirs[Math.round(c.wind_direction_10m/45)%8];
+ $("gust").textContent=Math.round(c.wind_gusts_10m)+" mph";$("precip").textContent=c.precipitation.toFixed(2)+" in";
+ $("press").textContent=Math.round(c.pressure_msl)+" hPa";
+ $("sunrise").textContent=fmtT(d.sunrise[0]);$("sunset").textContent=fmtT(d.sunset[0]);
+ $("uv").textContent=d.uv_index_max[0];$("rainchance").textContent=(d.precipitation_probability_max[0]??"—")+"%";
+ const nowIdx=Math.max(0,h.time.findIndex(t=>new Date(t)>=new Date(c.time))-1);
+ const hours=h.time.slice(nowIdx,nowIdx+48).map((t,i)=>({time:t,temp:h.temperature_2m[nowIdx+i],rh:h.relative_humidity_2m[nowIdx+i],pop:h.precipitation_probability[nowIdx+i]??0,precip:h.precipitation[nowIdx+i]??0,code:h.weather_code[nowIdx+i],wind:h.wind_speed_10m[nowIdx+i],uv:h.uv_index[nowIdx+i]}));
+ $("hourly").innerHTML=hours.map(x=>`<div class="hour"><span>${fmtD(x.time.slice(0,10))}</span><span>${fmtH(x.time)}</span><div style="font-size:24px">${icon(x.code)}</div><b>${Math.round(x.temp)}°</b><span>💧 ${x.pop}% · ${x.precip.toFixed(2)}"</span><span>💨 ${Math.round(x.wind)} mph</span><span>UV ${x.uv??"—"}</span></div>`).join("");
+ $("verdicts").innerHTML=
+  verdict("Asphalt",hours,x=>(x.temp>=50&&x.pop<30&&x.precip<0.05)?2:(x.temp>=45&&x.pop<50)?1:0,"asphalt.html")+
+  verdict("Roofing",hours,x=>(x.wind<20&&x.pop<30&&x.precip<0.05)?2:(x.wind<25&&x.pop<50)?1:0,"roofing-calculator.html")+
+  verdict("Fence",hours,x=>(x.temp>=40&&x.wind<25&&x.pop<40)?2:(x.temp>=35&&x.pop<60)?1:0,"fence-calculator.html")+
+  verdict("Paint",hours,x=>(x.temp>=50&&x.temp<=90&&x.pop<20&&x.rh<85)?2:(x.temp>=45&&x.pop<40)?1:0,"square-footage-calculator.html");
+ const lo=Math.min(...d.temperature_2m_min),hi=Math.max(...d.temperature_2m_max);
+ $("days").innerHTML=d.time.map((t,i)=>{const l=((d.temperature_2m_min[i]-lo)/(hi-lo)*100),w=((d.temperature_2m_max[i]-d.temperature_2m_min[i])/(hi-lo)*100);
+ return `<div class="day"><div><b>${i===0?"Today":fmtD(t)}</b><br><span style="color:var(--muted)">${icon(d.weather_code[i])} ${cond(d.weather_code[i])}</span></div><div><div class="bar" style="margin-left:${l}%;width:${Math.max(w,8)}%"></div><span style="color:var(--muted);font-size:13px">💧 ${d.precipitation_probability_max[i]??"—"}% · ${d.precipitation_sum[i].toFixed(2)}" · 💨 ${Math.round(d.wind_speed_10m_max[i])} mph · UV ${d.uv_index_max[i]}</span></div><b>${Math.round(d.temperature_2m_min[i])}° / ${Math.round(d.temperature_2m_max[i])}°</b></div>`}).join("");
+ $("status").textContent="Updated "+fmtT(c.time)+" local · "+label;
+ try{localStorage.setItem("mms-weather",JSON.stringify({lat,lon,label}))}catch(e){}
+ }catch(e){$("status").textContent="Forecast failed to load — check connection and retry."}
+}
+try{const s=JSON.parse(localStorage.getItem("mms-weather"));if(s)load(s.lat,s.lon,s.label);else load(42.2765,-122.8184,"Phoenix, Oregon")}catch(e){load(42.2765,-122.8184,"Phoenix, Oregon")}
+</script>
+</body>
+</html>
