@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="en" data-page="asphalt">
+<!-- ========================================================================
+  MileMoneyStudio — Fence Calculator
+  Built 2026-12-11 from templates/milemoneystudio/base.html + milemoneystudio.css
+  (CSS inlined below so the page is self-contained; on GitHub publish it may
+  link milemoneystudio.css instead.)
+  Slug: fence-calculator.html — https://thaneblackgnoll.github.io/fence-calculator.html
+  Brand: MileMoneyStudio. AdSense publisher ID is in the head below.
+  Verified examples (see "Worked examples" section):
+    Ex 1: 100 ft, 6 ft privacy, 8 ft spacing, no gates
+          -> 13 bays, 14 posts, 39 rails, 221 pickets, 42 bags, $1,484.50
+    Ex 2: 60/40/60/40 ft, 6 ft privacy, 8 ft spacing, 1 x 4 ft gate
+          -> 25 bays, 27 posts, 75 rails, 442 pickets, 81 bags, $3,096.50
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" sizes="192x192" href="favicon-192.png">
+<title>Fence Calculator — Posts, Panels, Pickets &amp; Cost per Foot | MileMoneyStudio</title>
+<meta name="description" content="How much fence do I need? Enter up to 4 sides, height and style — get posts, rails, pickets, concrete bags and an estimated cost, with the working shown.">
+<meta property="og:title" content="Fence Calculator — Posts, Panels, Pickets &amp; Cost per Foot | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="How much fence do I need? Enter up to 4 sides, height and style — get posts, rails, pickets, concrete bags and an estimated cost, with the working shown.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/fence-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/fence-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   MileMoneyStudio — shared design system (v1)
+   One stylesheet for every calculator page on thaneblackgnoll.github.io.
+   Usage: <link rel="stylesheet" href="milemoneystudio.css">
+   Per-page accent: set data-page="sleep" | "asphalt" | "shift" on <html>
+   (or <body>). Defaults to the sleep/navy accent.
+   No frameworks, no images, no JS required for the styling itself.
+   ========================================================================== */
+
+/* ---------- Tokens ---------- */
+:root{
+  /* Surfaces & ink (shared) */
+  --bg:#EEF0F6; --bg-2:#E3E7F2;
+  --card:#FFFFFF; --card-2:#F7F8FC;
+  --ink:#141A2E; --muted:#5B6478; --line:#D8DCE9;
+  --shadow:0 10px 30px rgba(20,26,46,.10);
+  --shadow-sm:0 4px 14px rgba(20,26,46,.08);
+
+  /* Accent — swapped per page (see [data-page] below) */
+  --accent:#D99A26;        /* bright amber: fills, large type, borders */
+  --accent-text:#A66E00;    /* dark amber: small text on light backgrounds (contrast-safe) */
+  --accent-ink:#1A1430;     /* text on an accent fill */
+  --accent-soft:#FBF0D3;    /* pale amber wash */
+  --hero-bg:#141B33;        /* dark calculator / hero panel */
+  --hero-bg-2:#1D2748;
+  --hero-ink:#EDF0FA;
+  --hero-muted:#A7B0CC;
+  --hero-line:#39477A;
+  --hero-field:#0E1330;
+
+  /* Supporting colours (shared, do not re-invent per page) */
+  --teal:#0E7C6B; --teal-soft:#DDF2EC; --teal-text:#0B5F53;
+  --good:#177245; --good-soft:#E2F3E9;
+  --bad:#B3261E;  --bad-soft:#FBE7E7;
+  --gold:#D99A26; /* alias kept for legacy class names */
+
+  /* Shape & type */
+  --radius:18px; --radius-sm:12px; --radius-lg:24px; --radius-pill:999px;
+  --font-sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-serif:"DM Serif Display",Georgia,serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  --text-1:clamp(38px,6.5vw,62px);   /* page H1 */
+  --text-2:clamp(27px,4vw,36px);     /* section H2 */
+  --text-3:21px;                     /* calculator panel H2 */
+  --text-body:15.5px;
+  --text-sm:13.5px;
+  --text-xs:12px;
+}
+
+/* Per-page accent swaps — the ONLY thing that changes between pages */
+[data-page="asphalt"]{
+  --accent:#F5B301; --accent-text:#8A6400; --accent-ink:#3A2A00;
+  --accent-soft:#FDF3D0;
+  --hero-bg:#22262B; --hero-bg-2:#31373F;
+  --hero-field:#171B1F;
+}
+[data-page="shift"]{ /* Shift Profit Checker: same family, teal-led */
+  --accent:#0E7C6B; --accent-text:#0B5F53; --accent-ink:#FFFFFF;
+  --accent-soft:#DDF2EC;
+  --hero-bg:#10201B; --hero-bg-2:#16302A;
+  --hero-field:#0A1512;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0B0F1D; --bg-2:#10162A;
+    --card:#151C33; --card-2:#1A2340;
+    --ink:#EEF0F8; --muted:#9AA3BC; --line:#2A3352;
+    --accent-soft:#3A2F14; --teal-soft:#123B34; --bad-soft:#3D1E22;
+    --good-soft:#14352A;
+    --shadow:0 10px 30px rgba(0,0,0,.4);
+    --shadow-sm:0 4px 14px rgba(0,0,0,.3);
+  }
+  [data-page="asphalt"]{
+    --bg:#101215; --card:#1A1E23; --card-2:#21262D;
+    --ink:#F2F4F6; --muted:#A7B0BA; --line:#333B44;
+    --accent-soft:#2E2605;
+  }
+}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-sans); font-size:16px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
+textarea:focus-visible,summary:focus-visible{
+  outline:3px solid var(--accent); outline-offset:2px; border-radius:6px;
+}
+button,input,select,textarea{font:inherit; min-height:44px} /* 44px touch target */
+.wrap{max-width:1060px; margin:0 auto; padding:0 20px 72px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Header / nav (sticky, one pattern everywhere) ---------- */
+.site-header{
+  position:sticky; top:0; z-index:20;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.site-header-inner{
+  max-width:1060px; margin:0 auto; padding:12px 20px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;
+  font-size:17px;text-decoration:none}
+.brand-mark{
+  width:32px;height:32px;border-radius:10px;flex:none;
+  display:grid;place-items:center;
+  background:var(--hero-bg); color:var(--accent); font-size:17px;
+}
+/* No emoji in the mark: a CSS crescent. Swap the glyph per page if wanted. */
+.brand-mark::before{content:"";width:14px;height:14px;border-radius:50%;
+  box-shadow:4px -3px 0 0 currentColor; transform:rotate(-20deg)}
+[data-page="asphalt"] .brand-mark::before{ /* road dash instead of a moon */
+  width:16px;height:5px;border-radius:3px;box-shadow:none;background:currentColor;transform:none}
+.site-nav{display:flex;gap:4px;flex-wrap:wrap}
+.site-nav a{
+  text-decoration:none;font-size:13.5px;font-weight:600;color:var(--muted);
+  padding:7px 11px;border-radius:var(--radius-pill);white-space:nowrap;
+}
+.site-nav a:hover{color:var(--ink);background:var(--card)}
+.site-nav a[aria-current="page"]{color:var(--ink);background:var(--card)}
+@media (max-width:720px){
+  .site-header-inner{flex-wrap:wrap}
+  .site-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+    margin:0 -20px;padding:0 20px 2px}
+  .site-nav::-webkit-scrollbar{display:none}
+}
+
+/* ---------- Hero ---------- */
+.hero{padding:44px 0 8px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius-pill);
+  padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--muted);
+}
+.eyebrow b{color:var(--teal-text)}
+h1{
+  font-family:var(--font-serif);font-weight:400;
+  font-size:var(--text-1);line-height:1.04;letter-spacing:-.01em;
+  margin:18px 0 14px;max-width:14ch;
+}
+h1 em{font-style:italic;color:var(--accent-text)}
+.lede{font-size:17.5px;color:var(--muted);max-width:56ch;margin:0 0 8px}
+.trust{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;
+  font-size:13px;font-weight:600;color:var(--muted)}
+.trust span::before{content:"✓ ";color:var(--teal);font-weight:800}
+
+/* ---------- Tool hub cards (the 4-card grid on the home page) ---------- */
+.hub{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+@media (max-width:900px){.hub{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.hub{grid-template-columns:1fr}}
+.hub a{
+  text-decoration:none;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:16px;display:block;box-shadow:var(--shadow-sm);
+}
+.hub a:hover{border-color:var(--accent)}
+.hub a strong{display:block;font-size:16px;margin-bottom:4px}
+.hub a span{font-size:13.5px;color:var(--muted)}
+.hub a em{font-style:normal;color:var(--teal-text);font-weight:800;font-size:13px}
+
+/* ---------- Calculator panel (dark panel, same on every page) ---------- */
+.calc{
+  margin-top:28px;background:var(--hero-bg);color:var(--hero-ink);
+  border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.calc h2{margin:0 0 4px;font-size:var(--text-3);letter-spacing:-.01em;color:var(--hero-ink)}
+.calc p.sub{margin:0 0 20px;color:var(--hero-muted);font-size:14px;max-width:60ch}
+.calc .flabel{color:#93A0C4} /* overridden per page where needed */
+
+/* Segmented control */
+.seg{display:flex;background:var(--hero-bg-2);border-radius:14px;padding:5px;gap:5px;max-width:520px}
+.seg button{
+  flex:1;border:0;background:transparent;color:#B9C1DC;
+  font-weight:700;font-size:14px;padding:11px 8px;border-radius:10px;cursor:pointer;
+}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+/* Fields inside the dark panel */
+.field{margin-top:14px;min-width:0}
+.field label,.flabel{
+  display:block;font-size:12px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:8px;
+}
+.field .hint{color:var(--muted);font-size:12.5px;margin:6px 2px 0}
+.calc .field .hint{color:var(--hero-muted)}
+.input-dark{
+  width:100%;background:var(--hero-field);border:1.5px solid var(--hero-line);
+  color:#fff;border-radius:var(--radius-sm);padding:13px 14px;
+  font-size:18px;font-weight:700;
+}
+.input-dark:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);outline:none}
+.input-mono{font-family:var(--font-mono);font-size:22px}
+select.input-dark{font-size:15px;font-weight:600}
+.slider-row{
+  display:flex;align-items:center;gap:12px;background:var(--hero-field);
+  border:1.5px solid var(--hero-line);border-radius:var(--radius-sm);padding:12px 14px;
+}
+input[type="range"]{flex:1;accent-color:var(--accent);min-height:0}
+.slider-val{font-family:var(--font-mono);font-weight:700;font-size:15px;white-space:nowrap;color:var(--accent)}
+
+/* Fields on light cards */
+.input-light{
+  width:100%;border:1.5px solid var(--line);background:var(--card-2);color:var(--ink);
+  border-radius:10px;padding:11px 12px;font-size:15px;
+}
+.input-light:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);outline:none}
+
+/* Input with a unit chip (asphalt style, now shared) */
+.inputwrap{display:flex;align-items:stretch;border:1.5px solid var(--line);
+  border-radius:11px;overflow:hidden;background:var(--card)}
+.inputwrap:focus-within{border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent)}
+.inputwrap input{
+  flex:1;min-width:0;width:100%;border:0;background:transparent;color:var(--ink);
+  padding:10px 12px;font-size:1.12rem;font-weight:650;outline:none;
+}
+.inputwrap .unit{
+  display:flex;align-items:center;padding:0 12px;background:var(--card-2);
+  color:var(--muted);font-size:.88rem;font-weight:600;
+  border-left:1px solid var(--line);white-space:nowrap;
+}
+
+/* ---------- Buttons (one set, everywhere) ---------- */
+.btn{
+  border:0;border-radius:var(--radius-sm);padding:15px 22px;
+  font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap;
+  background:var(--accent);color:var(--accent-ink);text-decoration:none;
+  display:inline-block;text-align:center;
+}
+.btn:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.calc .btn.ghost{color:#C9D2EE;border-color:var(--hero-line)}
+.btn.teal{background:var(--teal);color:#fff}
+.btn-sm{padding:11px 18px;font-size:14px}
+
+/* Chips / presets */
+.chip{
+  border:1.5px solid var(--line);background:var(--card-2);color:var(--ink);
+  border-radius:var(--radius-pill);padding:8px 14px;cursor:pointer;
+  font-size:.9rem;font-weight:600;
+}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* ---------- Results ---------- */
+.results{margin-top:22px}
+.results-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.results-head h3{margin:0;font-size:16px;color:var(--hero-ink)}
+.results-head span{font-size:13px;color:var(--hero-muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+@media (max-width:860px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.grid{grid-template-columns:1fr}}
+.rcard{background:var(--hero-bg-2);border:1.5px solid var(--hero-line);
+  border-radius:16px;padding:16px;text-align:left}
+.rcard.best{border-color:var(--accent)}
+.rcard .time{font-family:var(--font-mono);font-size:25px;font-weight:700;letter-spacing:-.02em}
+.rcard .cyc{font-size:13px;color:var(--hero-muted);margin-top:2px}
+.rcard .hrs{font-size:13px;font-weight:700;margin-top:8px}
+.badge{
+  display:inline-block;margin-top:10px;font-size:11px;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;
+  border-radius:var(--radius-pill);background:var(--hero-line);color:#C9D2EE;
+}
+.badge.gold{background:var(--accent);color:var(--accent-ink)}
+.badge.short{background:#5A2B33;color:#F3B8B8}
+.note{
+  margin-top:16px;background:var(--hero-field);border:1px dashed var(--hero-line);
+  border-radius:var(--radius-sm);padding:12px 14px;font-size:13.5px;color:#B9C1DC;
+}
+.note b{color:var(--accent)}
+
+/* Result hero (asphalt's big-number panel, now a shared component) */
+.result-hero{
+  background:linear-gradient(160deg,var(--hero-bg-2),var(--hero-bg));
+  color:#fff;border-radius:14px;padding:20px;text-align:left;
+}
+.result-hero .label{font-size:.85rem;letter-spacing:.07em;text-transform:uppercase;
+  color:#c8d0d8;font-weight:700}
+.result-hero .big{font-size:clamp(2.6rem,8vw,3.6rem);font-weight:800;
+  line-height:1.05;letter-spacing:-.02em;margin:4px 0}
+.result-hero .big small{font-size:1.2rem;font-weight:700;color:var(--accent)}
+.result-hero .note{color:#d5dbe1;font-size:.95rem;margin:0}
+
+/* Stat tiles */
+.stat{background:var(--card-2);border:1px solid var(--line);border-radius:13px;padding:14px}
+.stat .k{font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);font-weight:700}
+.stat .v{font-size:1.45rem;font-weight:800;letter-spacing:-.01em;margin-top:2px;
+  font-variant-numeric:tabular-nums}
+.stat .v small{font-size:.9rem;color:var(--muted);font-weight:650}
+.stat .d{font-size:.85rem;color:var(--muted)}
+
+/* Formula / callout */
+.formula{margin-top:14px;border:1.5px dashed var(--line);border-radius:13px;
+  padding:14px 16px;font-size:.95rem}
+.formula code{font-family:var(--font-mono);font-size:.92rem;background:var(--card-2);
+  padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+.callout{
+  border-left:5px solid var(--accent);background:var(--card);
+  border-radius:0 13px 13px 0;padding:16px 18px;margin:20px 0;box-shadow:var(--shadow-sm);
+}
+.callout p{margin:0}
+.error{
+  display:none;margin-top:14px;background:var(--bad-soft);border:1px solid var(--bad);
+  color:var(--bad);border-radius:11px;padding:10px 14px;font-weight:600;
+}
+.error.show{display:block}
+
+/* ---------- Sections ---------- */
+section.block{margin-top:56px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent-text);margin:0 0 8px}
+h2.sec{font-family:var(--font-serif);font-weight:400;
+  font-size:var(--text-2);margin:0 0 10px;letter-spacing:-.01em}
+.sec-lede{color:var(--muted);max-width:64ch;margin:0 0 22px;font-size:15.5px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:820px){.cards3{grid-template-columns:1fr}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow-sm);
+}
+.card h3{margin:0 0 8px;font-size:16.5px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.card .num{font-family:var(--font-mono);font-size:12px;font-weight:700;
+  color:var(--accent-text);display:block;margin-bottom:10px}
+
+/* Light tool panel (GPA / coffee / results on a light card) */
+.toolbox{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:24px;box-shadow:var(--shadow-sm);
+}
+.result-strip{
+  display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  background:var(--teal-soft);border-radius:14px;padding:18px;margin-top:16px;
+}
+.result-big{font-family:var(--font-serif);font-size:52px;line-height:1}
+
+/* Tables */
+.tablewrap{background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:13px 16px;text-align:left}
+th{background:var(--card-2);font-size:12px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--muted)}
+tr+tr td{border-top:1px solid var(--line)}
+td.strong{font-weight:700}
+tr.hl td{background:var(--accent-soft)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){th:nth-child(3),td:nth-child(3){display:none}}
+
+/* FAQ + guides (shared <details> pattern) */
+.faq{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.faq summary{
+  cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;font-size:15.5px;
+  display:flex;justify-content:space-between;gap:12px;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq .a{padding:0 18px 16px;color:var(--muted);font-size:14.5px;max-width:70ch}
+.article{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow-sm);
+}
+.article summary{list-style:none;cursor:pointer;padding:20px 22px;
+  display:flex;gap:16px;align-items:flex-start}
+.article summary::-webkit-details-marker{display:none}
+.article .meta{font-size:12px;font-weight:700;color:var(--accent-text);
+  letter-spacing:.08em;text-transform:uppercase}
+.article h3{margin:4px 0 6px;font-size:19px;font-family:var(--font-serif);font-weight:400}
+.article summary p{margin:0;color:var(--muted);font-size:14px}
+.article .chev{margin-left:auto;font-size:20px;color:var(--muted);flex:none;transition:transform .2s}
+.article[open] .chev{transform:rotate(45deg)}
+.article .body{padding:0 22px 22px;color:var(--muted);font-size:15px;max-width:72ch}
+.article .body p{margin:0 0 12px}
+.article .body strong{color:var(--ink)}
+.article .body ul{margin:0 0 12px;padding-left:20px}
+.article .body li{margin-bottom:6px}
+
+/* ---------- Suggestion box (one layout on every page) ---------- */
+.suggest-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.suggest-form{grid-template-columns:1fr}}
+.suggest-form .full{grid-column:1/-1}
+.suggest-form label{font-size:13px;font-weight:700;display:block}
+.suggest-form select,.suggest-form input,.suggest-form textarea{
+  width:100%;margin-top:6px;border:1.5px solid var(--line);background:var(--card-2);
+  color:var(--ink);border-radius:10px;padding:11px 12px;font-size:15px;
+}
+.suggest-form textarea{min-height:120px;resize:vertical}
+.suggest-form select:focus,.suggest-form input:focus,.suggest-form textarea:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);outline:none;
+}
+.suggest-thanks{display:none;background:var(--teal-soft);border-radius:12px;
+  padding:14px 16px;font-size:14.5px}
+.suggest-thanks.show{display:block}
+
+/* ---------- Footer (one pattern: 3-line, muted, wraps) ---------- */
+.site-footer{
+  margin-top:56px;border-top:1px solid var(--line);padding-top:20px;
+  color:var(--muted);font-size:13px;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.site-footer a{color:var(--accent-text);font-weight:600}
+
+/* ---------- Print ---------- */
+@media print{
+  .site-header nav,.actions,.presets{display:none}
+  body{background:#fff}
+  .card,.toolbox{box-shadow:none}
+}
+</style>
+<style>
+/* Page-specific layout (shared system untouched) */
+.side-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+@media (max-width:720px){.side-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.side-grid{grid-template-columns:1fr}}
+.opt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media (max-width:720px){.opt-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.opt-grid{grid-template-columns:1fr}}
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+@media (max-width:720px){.price-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.price-grid{grid-template-columns:1fr}}
+.price-grid .field{margin-top:0}
+.price-grid .field label{color:var(--hero-muted)}
+.price-grid .input-dark{font-size:15px;padding:11px 12px}
+.calc details.prices{margin-top:18px;border-top:1px solid var(--hero-line);padding-top:14px}
+.calc details.prices summary{cursor:pointer;color:#C9D2EE;font-weight:700;font-size:14.5px}
+.calc details.prices p{color:var(--hero-muted);font-size:13px;margin:10px 0 0}
+.calc .tablewrap{margin-top:14px;overflow-x:auto}
+.calc .tablewrap table{min-width:620px}
+.calc .tablewrap th,.calc .tablewrap td{background:transparent;color:var(--hero-ink)}
+.calc .tablewrap th{color:var(--hero-muted);background:var(--hero-bg-2)}
+.calc .tablewrap tr+tr td{border-top:1px solid var(--hero-line)}
+.calc .tablewrap tr.hl td{background:var(--hero-bg-2)}
+.calc .tablewrap td.num,.calc .tablewrap th.num{text-align:right;font-variant-numeric:tabular-nums}
+.steps{margin:14px 0 0;padding-left:22px;color:#C9D2EE;font-size:14px}
+.steps li{margin-bottom:8px}
+.steps b{color:var(--accent)}
+.calc .formula{border-color:var(--hero-line);color:#C9D2EE;margin-top:16px}
+.calc .formula code{background:var(--hero-field);color:#fff}
+.calc .formula b{color:var(--accent)}
+@media (max-width:560px){.calc .tablewrap th:nth-child(3),.calc .tablewrap td:nth-child(3){display:table-cell}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Fence Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"How much fence do I need? Enter up to 4 sides, height and style — get posts, rails, pickets, concrete bags and an estimated cost, with the working shown.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many fence posts do I need for 100 feet?", "acceptedAnswer": {"@type": "Answer", "text": "For a straight 100 ft run with posts every 8 ft, you need 13 sections and 14 posts — one at each end plus one at every section joint. Shorten the spacing to 6 ft and it becomes 17 sections and 18 posts."}}, {"@type": "Question", "name": "How many pickets do I need for a 100 ft privacy fence?", "acceptedAnswer": {"@type": "Answer", "text": "At 6 ft high with 8 ft post spacing, a 100 ft run needs 221 pickets. Each 7 ft 8 in bay takes 17 pickets (5.5 in wide, butted together), and there are 13 bays. Buy a few extra for cuts and defects."}}, {"@type": "Question", "name": "How many bags of concrete per fence post?", "acceptedAnswer": {"@type": "Answer", "text": "Three 50 lb bags per hole for a standard 10 in diameter, 24 in deep hole — the size this calculator uses for fences up to 6 ft high. An 8 ft fence needs a 30 in deep hole, which takes four bags per hole."}}, {"@type": "Question", "name": "How much does a fence cost per foot?", "acceptedAnswer": {"@type": "Answer", "text": "As a rough planning figure, a 6 ft wood privacy fence works out near $15 per foot of fence for materials only with the example prices on this page ($1,484.50 for 100 ft). Get local quotes — lumber prices vary widely by region and season."}}, {"@type": "Question", "name": "Do corner posts count twice?", "acceptedAnswer": {"@type": "Answer", "text": "No — a corner post is shared by the two sides that meet there, so this calculator counts it once. For a closed rectangle it subtracts 4 shared corners; each gate adds 2 gate posts, one on each side of the opening."}}, {"@type": "Question", "name": "How deep should fence post holes be?", "acceptedAnswer": {"@type": "Answer", "text": "A common rule is one-third of the post height underground, with a 24 in minimum. This calculator uses 24 in deep holes for fences up to 6 ft and 30 in for 8 ft fences. In frost country, go below the local frost line."}}]}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="https://thaneblackgnoll.github.io/fence-calculator.html" aria-current="page">Fence Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>How much <em>fence</em> do I need?</h1>
+    <p class="lede">Enter each side of your yard, the height and the style, and get the posts, rails, pickets or panels, concrete bags and an estimated materials cost — with every step of the working shown, including the shared corner posts most calculators get wrong.</p>
+    <div class="trust"><span>Up to 4 sides + gates</span><span>Corner posts counted once</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>Fence Calculator</h2>
+    <p class="sub">Materials and cost for a wood, panel or chain-link fence. Results update as you type.</p>
+
+    <div class="seg" role="group" aria-label="Units">
+      <button type="button" id="unitFt" aria-pressed="true">Imperial (ft / in)</button>
+      <button type="button" id="unitM" aria-pressed="false">Metric (m / mm)</button>
+    </div>
+
+    <div class="side-grid">
+      <div class="field">
+        <label class="flabel" for="sideA">Side A — front (<span class="unit-label">ft</span>)</label>
+        <input class="input-dark input-mono" type="number" id="sideA" min="0" step="any" value="100" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label class="flabel" for="sideB">Side B — right (<span class="unit-label">ft</span>)</label>
+        <input class="input-dark input-mono" type="number" id="sideB" min="0" step="any" value="0" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label class="flabel" for="sideC">Side C — back (<span class="unit-label">ft</span>)</label>
+        <input class="input-dark input-mono" type="number" id="sideC" min="0" step="any" value="0" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label class="flabel" for="sideD">Side D — left (<span class="unit-label">ft</span>)</label>
+        <input class="input-dark input-mono" type="number" id="sideD" min="0" step="any" value="0" inputmode="decimal">
+      </div>
+    </div>
+    <p class="hint" style="color:var(--hero-muted);font-size:12.5px;margin:8px 2px 0">Enter 0 for sides you do not have. A single straight run is just Side A. Opposite sides that never meet (A and C only) share no corner posts.</p>
+
+    <div class="opt-grid">
+      <div class="field">
+        <label class="flabel" for="height">Fence height</label>
+        <select class="input-dark" id="height">
+          <option value="3" data-ft="3">3 ft</option>
+          <option value="4" data-ft="4">4 ft</option>
+          <option value="5" data-ft="5">5 ft</option>
+          <option value="6" data-ft="6" selected>6 ft</option>
+          <option value="8" data-ft="8">8 ft</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="flabel" for="style">Fence style</label>
+        <select class="input-dark" id="style">
+          <option value="privacy" selected>Privacy — solid pickets</option>
+          <option value="picket">Picket — spaced pickets</option>
+          <option value="panel">Panel — pre-built 8 ft panels</option>
+          <option value="chainlink">Chain-link — fabric + top rail</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="flabel" for="spacing">Post spacing (<span class="unit-label">ft</span>)</label>
+        <input class="input-dark input-mono" type="number" id="spacing" min="2" max="12" step="any" value="8" inputmode="decimal">
+        <p class="hint" style="color:var(--hero-muted);font-size:12.5px;margin:6px 2px 0">8 ft is standard. Shorter spacing = more posts, sturdier fence.</p>
+      </div>
+      <div class="field">
+        <label class="flabel" for="gateCount">Gates</label>
+        <input class="input-dark input-mono" type="number" id="gateCount" min="0" max="4" step="1" value="0" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label class="flabel" for="gateWidth">Gate width, each (<span class="unit-label">ft</span>)</label>
+        <input class="input-dark input-mono" type="number" id="gateWidth" min="0" step="any" value="4" inputmode="decimal">
+        <p class="hint" style="color:var(--hero-muted);font-size:12.5px;margin:6px 2px 0">Gates are deducted from Side A and add 2 posts each.</p>
+      </div>
+      <div class="field" style="display:flex;align-items:flex-end">
+        <button class="btn" id="calcBtn" type="button" style="width:100%">Calculate →</button>
+      </div>
+    </div>
+
+    <details class="prices">
+      <summary>Edit material prices (examples — replace with local quotes)</summary>
+      <p>These are example prices in US dollars, not quotes. Lumber and panel prices move a lot by region and season — swap in your local yard's prices before you buy. Prices are per post, per 8 ft rail, per picket, per 8 ft panel, per foot of chain-link fabric, per 8 ft top rail, per 50 lb bag of concrete, and per gate including hardware.</p>
+      <div class="price-grid">
+        <div class="field"><label for="pricePost">Post — $ each</label><input class="input-dark" type="number" id="pricePost" min="0" step="any" value="12"></div>
+        <div class="field"><label for="priceRail">Rail (8 ft) — $ each</label><input class="input-dark" type="number" id="priceRail" min="0" step="any" value="8"></div>
+        <div class="field"><label for="pricePicket">Picket — $ each</label><input class="input-dark" type="number" id="pricePicket" min="0" step="any" value="3.50"></div>
+        <div class="field"><label for="pricePanel">Panel (8 ft) — $ each</label><input class="input-dark" type="number" id="pricePanel" min="0" step="any" value="65"></div>
+        <div class="field"><label for="priceFabric">Chain-link fabric — $ / ft</label><input class="input-dark" type="number" id="priceFabric" min="0" step="any" value="6"></div>
+        <div class="field"><label for="priceTopRail">Top rail (8 ft) — $ each</label><input class="input-dark" type="number" id="priceTopRail" min="0" step="any" value="10"></div>
+        <div class="field"><label for="priceBag">Concrete bag (50 lb) — $ each</label><input class="input-dark" type="number" id="priceBag" min="0" step="any" value="5.50"></div>
+        <div class="field"><label for="priceGate">Gate + hardware — $ each</label><input class="input-dark" type="number" id="priceGate" min="0" step="any" value="180"></div>
+      </div>
+    </details>
+
+    <div class="error" id="calcError" role="alert"></div>
+
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your fence materials</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid">
+        <div class="rcard best"><div class="time" id="rPosts">–</div><div class="cyc">posts (incl. corners &amp; gates)</div><span class="badge gold">Posts</span></div>
+        <div class="rcard"><div class="time" id="rRails">–</div><div class="cyc" id="rRailsLabel">rails</div><span class="badge">Rails</span></div>
+        <div class="rcard"><div class="time" id="rPickets">–</div><div class="cyc" id="rPicketsLabel">pickets</div><span class="badge">Pickets</span></div>
+        <div class="rcard"><div class="time" id="rBags">–</div><div class="cyc">50 lb bags of concrete</div><span class="badge">Concrete</span></div>
+      </div>
+      <div class="result-hero" style="margin-top:14px">
+        <div class="label">Estimated materials cost</div>
+        <div class="big"><small>$</small><span id="rCost">–</span></div>
+        <p class="note" id="rCostNote"></p>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Side</th><th class="num">Length</th><th class="num">Bays</th><th class="num">Actual spacing</th><th class="num">Posts</th><th class="num" id="infillHead">Pickets</th></tr></thead>
+          <tbody id="sideTable"></tbody>
+        </table>
+      </div>
+      <div class="formula" id="formulaBox"></div>
+      <ol class="steps" id="stepsList"></ol>
+      <div class="note" id="resultsNote">Prices are examples — replace them with local quotes before buying. Labour, post caps, screws, stain and removal of an old fence are not included.</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <section class="block" id="how">
+    <p class="kicker">How it works</p>
+    <h2 class="sec">How the fence calculator counts your materials</h2>
+    <p class="sec-lede">A fence is not one long run — it is a set of bays (the spans between two posts), and the posts at the corners belong to two sides at once. This page counts bay by bay, side by side, so nothing is double-counted and nothing is missed.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Split each side into bays</h3><p>Each side is divided into bays of at most your post spacing. A 100 ft side at 8 ft spacing is 13 bays, each 7 ft 8 in long — the spacing is shortened slightly so the bays come out even, instead of leaving a short stub bay at the end.</p></div>
+      <div class="card"><span class="num">02</span><h3>Share the corner posts</h3><p>Posts are counted as one per bay plus one end post per side, then the shared corners are subtracted once each. A closed rectangle loses 4 posts this way; a single straight run loses none. Each gate then adds 2 gate posts, one on each side of the opening.</p></div>
+      <div class="card"><span class="num">03</span><h3>Count the infill bay by bay</h3><p>Pickets are counted per bay and rounded up per bay, because a bay that needs 16.8 pickets still needs 17. Rails are counted per bay too — 2 rails per bay up to 5 ft high, 3 rails at 6 ft and above, where the extra rail stops tall pickets bowing.</p></div>
+    </div>
+    <div class="formula">
+      <b>The formulas, in one place.</b><br>
+      Bays per side = length ÷ post spacing, rounded up. &nbsp; Posts = Σ (bays + 1) − shared corners + 2 × gates.<br>
+      Rails = bays × rails per bay (2 up to 5 ft, 3 at 6 ft+). &nbsp; Pickets per bay = bay length ÷ picket width, rounded up.<br>
+      Concrete bags per hole = hole volume ÷ 0.375 cu ft (one 50 lb bag). &nbsp; Cost = posts × $post + rails × $rail + pickets × $picket + bags × $bag + gates × $gate.
+    </div>
+  </section>
+
+  <section class="block" id="spacing">
+    <p class="kicker">Post spacing</p>
+    <h2 class="sec">What post spacing does to your materials</h2>
+    <p class="sec-lede">Spacing is the biggest lever on the post count. Closer posts make a sturdier fence — and a more expensive one. These figures are for a single straight 100 ft run, 6 ft high, with no gates.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Post spacing</th><th class="num">Bays</th><th class="num">Posts</th><th class="num">Rails (3 per bay)</th><th>When to use it</th></tr></thead>
+        <tbody>
+          <tr><td>6 ft</td><td class="num">17</td><td class="num">18</td><td class="num">51</td><td>Windy sites, tall or heavy fences</td></tr>
+          <tr class="hl"><td><strong>8 ft — standard</strong></td><td class="num"><strong>13</strong></td><td class="num"><strong>14</strong></td><td class="num"><strong>39</strong></td><td><strong>Most wood privacy fences</strong></td></tr>
+          <tr><td>10 ft</td><td class="num">10</td><td class="num">11</td><td class="num">30</td><td>Light fences, flat ground, tight budget</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted);font-size:14.5px;margin-top:14px">Eight feet is the standard because lumber rails come in 8 ft lengths — one rail per bay, no cutting. At 10 ft spacing the rails have to be longer stock or spliced, and the fence sags sooner. At 6 ft spacing you buy about 30% more posts and rails, but the fence stands up to wind far better, which matters for a solid privacy fence that acts like a sail.</p>
+  </section>
+
+  <section class="block" id="styles">
+    <p class="kicker">Styles compared</p>
+    <h2 class="sec">Privacy, picket, panel or chain-link?</h2>
+    <p class="sec-lede">The style changes what you count. Privacy and picket fences are built stick by stick; panels arrive ready-made; chain-link is measured by the foot. The calculator switches its counting to match.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Style</th><th>What is counted</th><th>Rails per bay</th><th>Best for</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Privacy</strong></td><td>Posts, rails, individual pickets</td><td class="num">3 at 6 ft+</td><td>Backyards, blocking neighbours, wind shelter</td></tr>
+          <tr><td><strong>Picket</strong></td><td>Posts, rails, spaced pickets</td><td class="num">2</td><td>Front yards, curb appeal, keeping small children in</td></tr>
+          <tr><td><strong>Panel</strong></td><td>Posts and 8 ft panels (rails built in)</td><td class="num">—</td><td>Fast install on flat, even ground</td></tr>
+          <tr><td><strong>Chain-link</strong></td><td>Posts, top rails, fabric by the foot</td><td class="num">1 top rail</td><td>Pets, large runs, the lowest materials cost</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><p><strong>Pickets, by the numbers.</strong> A standard 1×6 picket is 5.5 in wide once planed. Privacy pickets butt together, so a bay takes its length in inches ÷ 5.5, rounded up. Picket fences leave a gap — this calculator uses a 3.5 in picket with a 2.5 in gap, a 6 in pitch — so a bay takes its length ÷ 6, rounded up. If your pickets are a different width, the per-bay count in the table above tells you exactly where the difference lands.</p></div>
+  </section>
+
+  <section class="block" id="examples">
+    <p class="kicker">Worked examples</p>
+    <h2 class="sec">Two fences, worked out by hand</h2>
+    <p class="sec-lede">Every number below can be checked with a pocket calculator. The calculator above reproduces both exactly — try the inputs yourself.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">Example 1</span><h3>100 ft privacy run, 6 ft high</h3><p><strong>Inputs:</strong> Side A 100 ft, other sides 0, height 6 ft, privacy, 8 ft spacing, no gates.<br><strong>Bays:</strong> 100 ÷ 8 = 12.5 → 13 bays of 7 ft 8 in.<br><strong>Posts:</strong> 13 + 1 = <strong>14</strong>.<br><strong>Rails:</strong> 13 × 3 = <strong>39</strong>.<br><strong>Pickets:</strong> 17 per bay × 13 = <strong>221</strong>.<br><strong>Concrete:</strong> 14 holes × 3 bags = <strong>42 bags</strong>.<br><strong>Cost:</strong> 14 × $12 + 39 × $8 + 221 × $3.50 + 42 × $5.50 = <strong>$1,484.50</strong>.</p></div>
+      <div class="card"><span class="num">Example 2</span><h3>Rectangular yard with a gate</h3><p><strong>Inputs:</strong> Sides 60 / 40 / 60 / 40 ft, height 6 ft, privacy, 8 ft spacing, 1 gate 4 ft wide on Side A.<br><strong>Fence:</strong> Side A loses the gate: 56 ft. Bays: 7 + 5 + 8 + 5 = <strong>25</strong>.<br><strong>Posts:</strong> 29 end-to-end, minus 4 shared corners, plus 2 gate posts = <strong>27</strong>.<br><strong>Rails:</strong> 25 × 3 = <strong>75</strong>. <strong>Pickets: 442</strong> (126 + 90 + 136 + 90).<br><strong>Concrete:</strong> 27 × 3 = <strong>81 bags</strong>.<br><strong>Cost:</strong> $324 + $600 + $1,547 + $445.50 + $180 = <strong>$3,096.50</strong>.</p></div>
+      <div class="card"><span class="num">Example 3</span><h3>100 ft chain-link, 4 ft high</h3><p><strong>Inputs:</strong> Side A 100 ft, height 4 ft, chain-link, 8 ft spacing, no gates.<br><strong>Bays:</strong> 13, <strong>posts: 14</strong>, <strong>top rails: 13</strong>.<br><strong>Fabric:</strong> <strong>100 ft</strong> of chain-link, plus a little extra for the roll.<br><strong>Concrete:</strong> 14 × 3 = <strong>42 bags</strong>.<br><strong>Cost:</strong> 14 × $12 + 13 × $10 + 100 × $6 + 42 × $5.50 = <strong>$1,129</strong> — the cheapest of the three styles for the same run.</p></div>
+    </div>
+    <p style="color:var(--muted);font-size:14.5px;margin-top:14px">Example 2 is the one to study if your yard is a rectangle: the corner-post subtraction is worth 4 posts, and the gate is worth 2 posts plus the gate itself — but the 4 ft of gate opening is 4 ft of fence you do not build. Gates are deducted from Side A on this page; if your gate is on another side, put that side's length in Side A.</p>
+  </section>
+
+  <section class="block" id="concrete">
+    <p class="kicker">Concrete</p>
+    <h2 class="sec">How many bags of concrete per post hole?</h2>
+    <p class="sec-lede">Every post hole on this page is 10 in across. The depth — and therefore the bags — depends on the fence height. One 50 lb bag of ready-mix fills about 0.375 cu ft once mixed.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Fence height</th><th class="num">Hole depth</th><th class="num">Hole volume</th><th class="num">Bags per hole (50 lb)</th></tr></thead>
+        <tbody>
+          <tr><td>3–4 ft</td><td class="num">24 in</td><td class="num">1.09 cu ft</td><td class="num">3</td></tr>
+          <tr><td>5–6 ft</td><td class="num">24 in</td><td class="num">1.09 cu ft</td><td class="num">3</td></tr>
+          <tr class="hl"><td><strong>8 ft</strong></td><td class="num"><strong>30 in</strong></td><td class="num"><strong>1.36 cu ft</strong></td><td class="num"><strong>4</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted);font-size:14.5px;margin-top:14px">The rule of thumb is one-third of the post height underground, with a 24 in minimum — a 6 ft fence gets a 24 in hole, an 8 ft fence gets 30 in. In frost country, dig below the local frost line or the posts will heave in winter. Set the posts in concrete for privacy fences and gate posts; line posts on a light picket fence can be set in compacted gravel instead, which drains better. Buy one spare bag per ten — a hole dug a little wide eats concrete fast.</p>
+  </section>
+
+  <section class="block" id="buying">
+    <p class="kicker">Before you buy</p>
+    <h2 class="sec">Five things to check before ordering</h2>
+    <p class="sec-lede">The calculator counts materials. These five checks stop the order from being wrong.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Measure twice, on the ground</h3><p>Measure along the ground, not from a plan — slopes add length, and a fence that steps down a hill uses more pickets than the flat distance suggests. Walk each side with a tape and write down what you actually measured.</p></div>
+      <div class="card"><span class="num">02</span><h3>Check the boundary and the rules</h3><p>Confirm where your property line is, whether the fence can sit on it, and the local height limit — many areas cap front-yard fences at 3–4 ft and back yards at 6 ft, and some need a permit above 6 ft.</p></div>
+      <div class="card"><span class="num">03</span><h3>Call before you dig</h3><p>Post holes hit gas, water, electric and cable lines. In the US, call 811 before you dig — the utilities mark their lines for free, and it is the law in most states.</p></div>
+      <div class="card"><span class="num">04</span><h3>Add waste, then round up</h3><p>Buy 5–10% extra pickets and one spare panel or roll end. Boards arrive warped or split, cuts at corners and slopes eat length, and a single extra trip to the yard costs more than the spare boards.</p></div>
+      <div class="card"><span class="num">05</span><h3>Price it locally</h3><p>The prices on this page are examples. Get a quote from a local lumber yard for the full list — yards often beat big-box stores on a whole-fence order, and they deliver.</p></div>
+      <div class="card"><span class="num">06</span><h3>Count the gate hardware</h3><p>A gate is more than a frame: hinges, a latch, a drop rod for a double gate, and two heavier gate posts set deeper in concrete. This calculator prices the gate as one line including hardware — check what your gate kit actually includes.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How many fence posts do I need for 100 feet?<span>+</span></summary><div class="a">For a straight 100 ft run with posts every 8 ft, you need 13 sections and 14 posts — one at each end plus one at every section joint. Shorten the spacing to 6 ft and it becomes 17 sections and 18 posts.</div></details>
+    <details class="faq"><summary>How many pickets do I need for a 100 ft privacy fence?<span>+</span></summary><div class="a">At 6 ft high with 8 ft post spacing, a 100 ft run needs 221 pickets. Each 7 ft 8 in bay takes 17 pickets (5.5 in wide, butted together), and there are 13 bays. Buy a few extra for cuts and defects.</div></details>
+    <details class="faq"><summary>How many bags of concrete per fence post?<span>+</span></summary><div class="a">Three 50 lb bags per hole for a standard 10 in diameter, 24 in deep hole — the size this calculator uses for fences up to 6 ft high. An 8 ft fence needs a 30 in deep hole, which takes four bags per hole.</div></details>
+    <details class="faq"><summary>How much does a fence cost per foot?<span>+</span></summary><div class="a">As a rough planning figure, a 6 ft wood privacy fence works out near $15 per foot of fence for materials only with the example prices on this page ($1,484.50 for 100 ft). Get local quotes — lumber prices vary widely by region and season.</div></details>
+    <details class="faq"><summary>Do corner posts count twice?<span>+</span></summary><div class="a">No — a corner post is shared by the two sides that meet there, so this calculator counts it once. For a closed rectangle it subtracts 4 shared corners; each gate adds 2 gate posts, one on each side of the opening.</div></details>
+    <details class="faq"><summary>How deep should fence post holes be?<span>+</span></summary><div class="a">A common rule is one-third of the post height underground, with a 24 in minimum. This calculator uses 24 in deep holes for fences up to 6 ft and 30 in for 8 ft fences. In frost country, go below the local frost line.</div></details>
+  </section>
+
+  <section class="block" id="more">
+    <p class="kicker">Keep going</p>
+    <h2 class="sec">More calculators</h2>
+    <p>Related: <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a> · <a href="https://thaneblackgnoll.github.io/tile-calculator.html">Tile Calculator</a> · <a href="https://thaneblackgnoll.github.io/cubic-yard-calculator.html">Cubic Yard Calculator</a> · <a href="https://thaneblackgnoll.github.io/">all calculators on MileMoneyStudio</a></p>
+    <p style="color:var(--muted);font-size:14.5px">Building the rest of the project? The asphalt calculator works out tons and bags for a driveway apron, the tile calculator counts tiles and grout for a patio, and the cubic yard calculator converts a gravel or soil order into yards, tons and bags.</p>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — Sleep · GPA · Coffee · Asphalt · Fence calculators, free forever. <a href="https://thaneblackgnoll.github.io/">Back to all calculators</a></span>
+    <span>Sources: standard fence-building practice — 8 ft post spacing, 5.5 in pickets, 10 in post holes, 50 lb concrete bags at 0.375 cu ft each. Prices are examples, not quotes.</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Fence Calculator — pure browser math.
+   Model (see "How it works" on the page):
+   - Each side is split into bays of at most the post spacing; bays are evened
+     out so there is no short stub bay. Gates are deducted from Side A.
+   - Posts = sum over sides of (bays + 1) - shared corners + 2 per gate.
+     Shared corners are the adjacencies in the A-B-C-D-A cycle where both
+     neighbouring sides have length > 0 (a closed rectangle shares 4).
+   - Rails: 2 per bay up to 5 ft high, 3 per bay at 6 ft+. Panels: 1 per bay.
+     Chain-link: 1 top rail per bay + fabric by the foot.
+   - Pickets are counted per bay and rounded up per bay: privacy 5.5 in wide
+     (butted), picket style 6 in pitch (3.5 in picket + 2.5 in gap).
+   - Concrete: 10 in diameter hole; 24 in deep up to 6 ft (3 x 50 lb bags),
+     30 in deep at 8 ft (4 bags). One 50 lb bag = 0.375 cu ft.
+   All internal maths is in feet; metric mode converts the length inputs
+   (1 ft = 0.3048 m) and displays lengths in metres. */
+(function(){
+  'use strict';
+  var FT_PER_M = 3.28084;
+  var PICKET_W_IN = 5.5;      /* planed 1x6 picket, privacy (butted) */
+  var PICKET_PITCH_IN = 6;    /* picket style: 3.5 in picket + 2.5 in gap */
+  var BAG_CUFT = 0.375;       /* one 50 lb bag of ready-mix */
+  var HOLE_DIA_FT = 10 / 12;  /* 10 in diameter hole */
+
+  var $ = function(id){ return document.getElementById(id); };
+  var state = { metric: false };
+
+  function num(id, fallback){
+    var v = parseFloat($(id).value);
+    return isFinite(v) ? v : fallback;
+  }
+  function money(n){ return n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function fmtLen(ft){
+    if (state.metric) return (ft / FT_PER_M).toFixed(1) + ' m';
+    if (ft >= 10) return Math.round(ft) + ' ft';
+    return (Math.round(ft * 10) / 10) + ' ft';
+  }
+  function fmtLenPrecise(ft){
+    if (state.metric) return (ft / FT_PER_M).toFixed(2) + ' m';
+    var totalIn = Math.round(ft * 12);
+    var f = Math.floor(totalIn / 12), inch = totalIn % 12;
+    return inch ? f + ' ft ' + inch + ' in' : f + ' ft';
+  }
+
+  /* Pure calculation — inputs in feet, returns everything the page shows. */
+  function calculateFence(inp){
+    var orig = inp.sides.slice();
+    var eff = orig.slice();
+    var gateLen = inp.gates * inp.gateWidth;
+    eff[0] = Math.max(0, eff[0] - gateLen);
+    var sides = [], totalBays = 0, totalFenceLen = 0, totalOrigLen = 0;
+    for (var i = 0; i < 4; i++){
+      var L = eff[i];
+      totalOrigLen += orig[i];
+      totalFenceLen += L;
+      var bays = L > 0 ? Math.ceil(L / inp.spacing - 1e-9) : 0;
+      var bayLen = bays > 0 ? L / bays : 0;
+      var postsSide = bays > 0 ? bays + 1 : 0;
+      var infill = 0;
+      if (bays > 0){
+        if (inp.style === 'privacy') infill = bays * Math.ceil(bayLen * 12 / PICKET_W_IN - 1e-9);
+        else if (inp.style === 'picket') infill = bays * Math.ceil(bayLen * 12 / PICKET_PITCH_IN - 1e-9);
+        else if (inp.style === 'panel') infill = bays;
+      }
+      sides.push({len: L, orig: orig[i], bays: bays, bayLen: bayLen, posts: postsSide, infill: infill});
+      totalBays += bays;
+    }
+    var shared = 0;
+    var pairs = [[0,1],[1,2],[2,3],[3,0]];
+    for (var p = 0; p < 4; p++){
+      if (orig[pairs[p][0]] > 0 && orig[pairs[p][1]] > 0) shared++;
+    }
+    var linePosts = 0, totalInfill = 0;
+    sides.forEach(function(s){ linePosts += s.posts; totalInfill += s.infill; });
+    var posts = linePosts - shared + 2 * inp.gates;
+    var railsPerBay = inp.height >= 6 ? 3 : 2;
+    var rails = (inp.style === 'privacy' || inp.style === 'picket') ? totalBays * railsPerBay : 0;
+    var topRails = inp.style === 'chainlink' ? totalBays : 0;
+    var panels = inp.style === 'panel' ? totalBays : 0;
+    var fabricFt = inp.style === 'chainlink' ? totalFenceLen : 0;
+    var depthFt = inp.height >= 8 ? 2.5 : 2;
+    var holeCuFt = Math.PI * Math.pow(HOLE_DIA_FT / 2, 2) * depthFt;
+    var bagsPerHole = Math.ceil(holeCuFt / BAG_CUFT - 1e-9);
+    var bags = posts * bagsPerHole;
+    var costPosts = posts * inp.prices.post;
+    var costRails = rails * inp.prices.rail + topRails * inp.prices.topRail;
+    var costInfill = (inp.style === 'privacy' || inp.style === 'picket') ? totalInfill * inp.prices.picket
+      : inp.style === 'panel' ? panels * inp.prices.panel
+      : fabricFt * inp.prices.fabric;
+    var costBags = bags * inp.prices.bag;
+    var costGates = inp.gates * inp.prices.gate;
+    var cost = costPosts + costRails + costInfill + costBags + costGates;
+    return {
+      sides: sides, totalBays: totalBays, totalFenceLen: totalFenceLen,
+      totalOrigLen: totalOrigLen, shared: shared, linePosts: linePosts,
+      posts: posts, rails: rails, topRails: topRails, panels: panels,
+      infill: totalInfill, fabricFt: fabricFt, depthFt: depthFt,
+      holeCuFt: holeCuFt, bagsPerHole: bagsPerHole, bags: bags,
+      gateLen: gateLen, railsPerBay: railsPerBay,
+      cost: cost, costPosts: costPosts, costRails: costRails,
+      costInfill: costInfill, costBags: costBags, costGates: costGates
+    };
+  }
+
+  function readInputs(){
+    var factor = state.metric ? FT_PER_M : 1; /* stored values are in display units */
+    var out = {
+      sides: [num('sideA', 0), num('sideB', 0), num('sideC', 0), num('sideD', 0)]
+        .map(function(v){ return Math.max(0, v) * factor; }),
+      height: parseFloat($('height').selectedOptions[0].dataset.ft),
+      style: $('style').value,
+      spacing: Math.max(0.1, num('spacing', 8)) * factor,
+      gates: Math.max(0, Math.floor(num('gateCount', 0))),
+      gateWidth: Math.max(0, num('gateWidth', 0)) * factor,
+      prices: {
+        post: Math.max(0, num('pricePost', 0)), rail: Math.max(0, num('priceRail', 0)),
+        picket: Math.max(0, num('pricePicket', 0)), panel: Math.max(0, num('pricePanel', 0)),
+        fabric: Math.max(0, num('priceFabric', 0)), topRail: Math.max(0, num('priceTopRail', 0)),
+        bag: Math.max(0, num('priceBag', 0)), gate: Math.max(0, num('priceGate', 0))
+      }
+    };
+    out.gateLen = out.gates * out.gateWidth;
+    return out;
+  }
+
+  function showError(msg){
+    var el = $('calcError');
+    if (msg){ el.textContent = msg; el.classList.add('show'); }
+    else { el.textContent = ''; el.classList.remove('show'); }
+  }
+
+  function render(){
+    var inp = readInputs();
+    var err = '';
+    if (inp.sides.every(function(s){ return s <= 0; })) err = 'Enter at least one side length above 0.';
+    else if (inp.spacing > 25) err = 'Post spacing over 25 ft is not realistic — check the spacing value.';
+    else if (inp.gateLen > inp.sides[0] + 1e-9 && inp.sides[0] > 0) err = 'The gates are wider than Side A — widen Side A or narrow the gates.';
+    else if (inp.gates > 0 && inp.sides[0] <= 0) err = 'Gates are deducted from Side A — give Side A a length first.';
+    showError(err);
+    if (err) return;
+    var r = calculateFence(inp);
+    var styleName = {privacy: 'privacy', picket: 'picket', panel: 'panel', chainlink: 'chain-link'}[inp.style];
+    $('rPosts').textContent = r.posts;
+    if (inp.style === 'panel'){ $('rRails').textContent = r.panels; $('rRailsLabel').textContent = '8 ft panels'; }
+    else if (inp.style === 'chainlink'){ $('rRails').textContent = r.topRails; $('rRailsLabel').textContent = 'top rails'; }
+    else { $('rRails').textContent = r.rails; $('rRailsLabel').textContent = 'rails (' + r.railsPerBay + ' per bay)'; }
+    if (inp.style === 'chainlink'){ $('rPickets').textContent = Math.round(r.fabricFt); $('rPicketsLabel').textContent = 'ft of chain-link fabric'; }
+    else if (inp.style === 'panel'){ $('rPickets').textContent = r.panels; $('rPicketsLabel').textContent = 'panels (1 per bay)'; }
+    else { $('rPickets').textContent = r.infill; $('rPicketsLabel').textContent = inp.style === 'privacy' ? 'pickets (5.5 in, butted)' : 'pickets (6 in pitch)'; }
+    $('rBags').textContent = r.bags;
+    $('rCost').textContent = money(r.cost);
+    $('rCostNote').textContent = fmtLen(r.totalFenceLen) + ' of fence (' + fmtLen(r.totalOrigLen) + ' perimeter' +
+      (r.gateLen > 0 ? ', minus ' + fmtLen(r.gateLen) + ' of gate opening' : '') + ') · ' + r.totalBays +
+      ' bays · ' + r.posts + ' posts · $' + money(r.cost / Math.max(1, r.totalFenceLen)) + ' per foot of fence, materials only.';
+    $('resultsHint').textContent = inp.height + ' ft ' + styleName + ' · ' +
+      (state.metric ? (inp.spacing / FT_PER_M).toFixed(1) + ' m spacing' : inp.spacing + ' ft spacing');
+    $('infillHead').textContent = inp.style === 'chainlink' ? 'Fabric' : inp.style === 'panel' ? 'Panels' : 'Pickets';
+    var names = ['A — front', 'B — right', 'C — back', 'D — left'];
+    var rows = '';
+    r.sides.forEach(function(s, i){
+      if (s.orig <= 0 && s.len <= 0) return;
+      rows += '<tr><td>Side ' + names[i] + (i === 0 && r.gateLen > 0 ? ' *' : '') + '</td>' +
+        '<td class="num">' + fmtLen(s.len) + '</td>' +
+        '<td class="num">' + s.bays + '</td>' +
+        '<td class="num">' + (s.bays > 0 ? fmtLenPrecise(s.bayLen) : '—') + '</td>' +
+        '<td class="num">' + s.posts + '</td>' +
+        '<td class="num">' + (inp.style === 'chainlink' ? fmtLen(s.len) : s.infill) + '</td></tr>';
+    });
+    rows += '<tr class="hl"><td><strong>Total</strong></td><td class="num"><strong>' + fmtLen(r.totalFenceLen) + '</strong></td>' +
+      '<td class="num"><strong>' + r.totalBays + '</strong></td><td class="num">—</td>' +
+      '<td class="num"><strong>' + r.linePosts + ' − ' + r.shared + ' corners + ' + (2 * inp.gates) + ' gate = ' + r.posts + '</strong></td>' +
+      '<td class="num"><strong>' + (inp.style === 'chainlink' ? fmtLen(r.fabricFt) : r.infill) + '</strong></td></tr>';
+    $('sideTable').innerHTML = rows;
+    var infillCostLine;
+    if (inp.style === 'privacy' || inp.style === 'picket') infillCostLine = r.infill + ' pickets × $' + money(inp.prices.picket);
+    else if (inp.style === 'panel') infillCostLine = r.panels + ' panels × $' + money(inp.prices.panel);
+    else infillCostLine = Math.round(r.fabricFt) + ' ft fabric × $' + money(inp.prices.fabric);
+    var railCostLine = inp.style === 'chainlink' ? (r.topRails + ' top rails × $' + money(inp.prices.topRail))
+      : inp.style === 'panel' ? 'panels include their rails — no separate rails'
+      : (r.rails + ' rails × $' + money(inp.prices.rail));
+    $('formulaBox').innerHTML = '<b>Your numbers, in the formula.</b><br>' +
+      'Posts = ' + r.linePosts + ' (one per bay end) − ' + r.shared + ' shared corners + ' + (2 * inp.gates) + ' gate posts = <b>' + r.posts + '</b>. &nbsp; ' +
+      'Concrete = ' + r.posts + ' holes × ' + r.bagsPerHole + ' bags = <b>' + r.bags + ' bags</b> (' + r.holeCuFt.toFixed(2) + ' cu ft per hole ÷ 0.375 cu ft per 50 lb bag).<br>' +
+      'Cost = ' + r.posts + ' posts × $' + money(inp.prices.post) + ' + ' + railCostLine + ' + ' + infillCostLine +
+      ' + ' + r.bags + ' bags × $' + money(inp.prices.bag) +
+      (inp.gates > 0 ? ' + ' + inp.gates + ' gate × $' + money(inp.prices.gate) : '') +
+      ' = <b>$' + money(r.cost) + '</b>.';
+    var steps = [];
+    if (r.gateLen > 0) steps.push('<b>Gate opening:</b> ' + inp.gates + ' gate × ' + fmtLen(inp.gateWidth) + ' = ' + fmtLen(r.gateLen) + ' deducted from Side A (' + fmtLen(r.sides[0].orig) + ' → ' + fmtLen(r.sides[0].len) + ' of fence).');
+    var bayBits = [];
+    r.sides.forEach(function(s, i){
+      if (s.bays > 0) bayBits.push('Side ' + 'ABCD'[i] + ' ' + fmtLen(s.len) + ' ÷ ' + fmtLen(inp.spacing) + ' = ' + s.bays + ' bays');
+    });
+    steps.push('<b>Sections:</b> ' + bayBits.join('; ') + ' — ' + r.totalBays + ' bays in total, each bay ' + (r.totalBays ? fmtLenPrecise(r.sides.filter(function(s){ return s.bays > 0; })[0].bayLen) : '—') + ' at most.');
+    steps.push('<b>Posts:</b> ' + r.linePosts + ' end-to-end (one per bay plus one end post per side) − ' + r.shared + ' shared corner' + (r.shared === 1 ? '' : 's') + ' + ' + (2 * inp.gates) + ' gate posts = <b>' + r.posts + '</b>.');
+    if (inp.style === 'panel') steps.push('<b>Panels:</b> 1 panel per bay × ' + r.totalBays + ' bays = <b>' + r.panels + ' panels</b> (rails are built into the panels).');
+    else if (inp.style === 'chainlink') steps.push('<b>Chain-link:</b> ' + r.topRails + ' top rails (1 per bay) and ' + fmtLen(r.fabricFt) + ' of fabric — the full fence length.');
+    else steps.push('<b>' + (inp.style === 'privacy' ? 'Pickets' : 'Pickets') + ':</b> counted bay by bay at ' + (inp.style === 'privacy' ? '5.5 in per picket, butted together' : 'a 6 in pitch (3.5 in picket + 2.5 in gap)') + ', rounded up per bay = <b>' + r.infill + '</b>. Rails: ' + r.totalBays + ' bays × ' + r.railsPerBay + ' = <b>' + r.rails + '</b>.');
+    steps.push('<b>Concrete:</b> ' + r.posts + ' holes × ' + r.bagsPerHole + ' bags per hole (' + (inp.height >= 8 ? '30' : '24') + ' in deep, 10 in across) = <b>' + r.bags + ' bags</b>.');
+    steps.push('<b>Cost:</b> $' + money(r.costPosts) + ' posts + $' + money(r.costRails) + ' rails + $' + money(r.costInfill) + ' ' + (inp.style === 'chainlink' ? 'fabric' : inp.style === 'panel' ? 'panels' : 'pickets') + ' + $' + money(r.costBags) + ' concrete' + (inp.gates > 0 ? ' + $' + money(r.costGates) + ' gate' : '') + ' = <b>$' + money(r.cost) + '</b>.');
+    $('stepsList').innerHTML = steps.map(function(s){ return '<li>' + s + '</li>'; }).join('');
+  }
+
+  function setUnits(metric){
+    state.metric = metric;
+    $('unitFt').setAttribute('aria-pressed', String(!metric));
+    $('unitM').setAttribute('aria-pressed', String(metric));
+    var f = metric ? 1 / FT_PER_M : FT_PER_M;
+    ['sideA','sideB','sideC','sideD','spacing','gateWidth'].forEach(function(id){
+      var el = $(id), v = parseFloat(el.value);
+      if (isFinite(v)) el.value = Math.round(v * f * 100) / 100;
+    });
+    document.querySelectorAll('.unit-label').forEach(function(el){ el.textContent = metric ? 'm' : 'ft'; });
+    var heightLabels = {3: '0.9 m', 4: '1.2 m', 5: '1.5 m', 6: '1.8 m', 8: '2.4 m'};
+    Array.prototype.forEach.call($('height').options, function(opt){
+      opt.textContent = metric ? heightLabels[opt.dataset.ft] : opt.dataset.ft + ' ft';
+    });
+    render();
+  }
+
+  ['sideA','sideB','sideC','sideD','height','style','spacing','gateCount','gateWidth',
+   'pricePost','priceRail','pricePicket','pricePanel','priceFabric','priceTopRail','priceBag','priceGate']
+    .forEach(function(id){
+      $(id).addEventListener('input', render);
+      $(id).addEventListener('change', render);
+    });
+  $('calcBtn').addEventListener('click', render);
+  $('unitFt').addEventListener('click', function(){ if (state.metric) setUnits(false); });
+  $('unitM').addEventListener('click', function(){ if (!state.metric) setUnits(true); });
+
+  /* Suggestion box — mailto, no backend. Keep as-is on every page. */
+  var form = $('suggestForm');
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = $('suggestTopic').value;
+    var message = $('suggestMessage').value.trim();
+    var name = $('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    $('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

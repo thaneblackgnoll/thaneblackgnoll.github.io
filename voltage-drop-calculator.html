@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en" data-page="voltage">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" sizes="192x192" href="favicon-192.png">
+<title>Voltage Drop Calculator — Wire Size &amp; % Drop | MileMoneyStudio</title>
+<meta name="description" content="Free voltage drop calculator: volts lost, % drop and voltage at the load for DC, 1-phase and 3-phase runs, with the smallest AWG size that stays under your target.">
+<meta property="og:title" content="Voltage Drop Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Free voltage drop calculator: volts lost, % drop and voltage at the load for DC, 1-phase and 3-phase runs, with the smallest AWG size that stays under your target.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/voltage-drop-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/voltage-drop-calculator.html">
+<!-- AdSense verification - keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   MileMoneyStudio — shared design system (v1)
+   One stylesheet for every calculator page on thaneblackgnoll.github.io.
+   Usage: <link rel="stylesheet" href="milemoneystudio.css">
+   Per-page accent: set data-page="sleep" | "asphalt" | "shift" on <html>
+   (or <body>). Defaults to the sleep/navy accent.
+   No frameworks, no images, no JS required for the styling itself.
+   ========================================================================== */
+
+/* ---------- Tokens ---------- */
+:root{
+  /* Surfaces & ink (shared) */
+  --bg:#EEF0F6; --bg-2:#E3E7F2;
+  --card:#FFFFFF; --card-2:#F7F8FC;
+  --ink:#141A2E; --muted:#5B6478; --line:#D8DCE9;
+  --shadow:0 10px 30px rgba(20,26,46,.10);
+  --shadow-sm:0 4px 14px rgba(20,26,46,.08);
+
+  /* Accent — swapped per page (see [data-page] below) */
+  --accent:#D99A26;        /* bright amber: fills, large type, borders */
+  --accent-text:#A66E00;    /* dark amber: small text on light backgrounds (contrast-safe) */
+  --accent-ink:#1A1430;     /* text on an accent fill */
+  --accent-soft:#FBF0D3;    /* pale amber wash */
+  --hero-bg:#141B33;        /* dark calculator / hero panel */
+  --hero-bg-2:#1D2748;
+  --hero-ink:#EDF0FA;
+  --hero-muted:#A7B0CC;
+  --hero-line:#39477A;
+  --hero-field:#0E1330;
+
+  /* Supporting colours (shared, do not re-invent per page) */
+  --teal:#0E7C6B; --teal-soft:#DDF2EC; --teal-text:#0B5F53;
+  --good:#177245; --good-soft:#E2F3E9;
+  --bad:#B3261E;  --bad-soft:#FBE7E7;
+  --gold:#D99A26; /* alias kept for legacy class names */
+
+  /* Shape & type */
+  --radius:18px; --radius-sm:12px; --radius-lg:24px; --radius-pill:999px;
+  --font-sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-serif:"DM Serif Display",Georgia,serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  --text-1:clamp(38px,6.5vw,62px);   /* page H1 */
+  --text-2:clamp(27px,4vw,36px);     /* section H2 */
+  --text-3:21px;                     /* calculator panel H2 */
+  --text-body:15.5px;
+  --text-sm:13.5px;
+  --text-xs:12px;
+}
+
+/* Per-page accent swaps — the ONLY thing that changes between pages */
+[data-page="asphalt"]{
+  --accent:#F5B301; --accent-text:#8A6400; --accent-ink:#3A2A00;
+  --accent-soft:#FDF3D0;
+  --hero-bg:#22262B; --hero-bg-2:#31373F;
+  --hero-field:#171B1F;
+}
+[data-page="shift"]{ /* Shift Profit Checker: same family, teal-led */
+  --accent:#0E7C6B; --accent-text:#0B5F53; --accent-ink:#FFFFFF;
+  --accent-soft:#DDF2EC;
+  --hero-bg:#10201B; --hero-bg-2:#16302A;
+  --hero-field:#0A1512;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0B0F1D; --bg-2:#10162A;
+    --card:#151C33; --card-2:#1A2340;
+    --ink:#EEF0F8; --muted:#9AA3BC; --line:#2A3352;
+    --accent-soft:#3A2F14; --teal-soft:#123B34; --bad-soft:#3D1E22;
+    --good-soft:#14352A;
+    --shadow:0 10px 30px rgba(0,0,0,.4);
+    --shadow-sm:0 4px 14px rgba(0,0,0,.3);
+  }
+  [data-page="asphalt"]{
+    --bg:#101215; --card:#1A1E23; --card-2:#21262D;
+    --ink:#F2F4F6; --muted:#A7B0BA; --line:#333B44;
+    --accent-soft:#2E2605;
+  }
+}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-sans); font-size:16px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
+textarea:focus-visible,summary:focus-visible{
+  outline:3px solid var(--accent); outline-offset:2px; border-radius:6px;
+}
+button,input,select,textarea{font:inherit; min-height:44px} /* 44px touch target */
+.wrap{max-width:1060px; margin:0 auto; padding:0 20px 72px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Header / nav (sticky, one pattern everywhere) ---------- */
+.site-header{
+  position:sticky; top:0; z-index:20;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.site-header-inner{
+  max-width:1060px; margin:0 auto; padding:12px 20px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;
+  font-size:17px;text-decoration:none}
+.brand-mark{
+  width:32px;height:32px;border-radius:10px;flex:none;
+  display:grid;place-items:center;
+  background:var(--hero-bg); color:var(--accent); font-size:17px;
+}
+/* No emoji in the mark: a CSS crescent. Swap the glyph per page if wanted. */
+.brand-mark::before{content:"";width:14px;height:14px;border-radius:50%;
+  box-shadow:4px -3px 0 0 currentColor; transform:rotate(-20deg)}
+[data-page="asphalt"] .brand-mark::before{ /* road dash instead of a moon */
+  width:16px;height:5px;border-radius:3px;box-shadow:none;background:currentColor;transform:none}
+.site-nav{display:flex;gap:4px;flex-wrap:wrap}
+.site-nav a{
+  text-decoration:none;font-size:13.5px;font-weight:600;color:var(--muted);
+  padding:7px 11px;border-radius:var(--radius-pill);white-space:nowrap;
+}
+.site-nav a:hover{color:var(--ink);background:var(--card)}
+.site-nav a[aria-current="page"]{color:var(--ink);background:var(--card)}
+@media (max-width:720px){
+  .site-header-inner{flex-wrap:wrap}
+  .site-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+    margin:0 -20px;padding:0 20px 2px}
+  .site-nav::-webkit-scrollbar{display:none}
+}
+
+/* ---------- Hero ---------- */
+.hero{padding:44px 0 8px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius-pill);
+  padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--muted);
+}
+.eyebrow b{color:var(--teal-text)}
+h1{
+  font-family:var(--font-serif);font-weight:400;
+  font-size:var(--text-1);line-height:1.04;letter-spacing:-.01em;
+  margin:18px 0 14px;max-width:14ch;
+}
+h1 em{font-style:italic;color:var(--accent-text)}
+.lede{font-size:17.5px;color:var(--muted);max-width:56ch;margin:0 0 8px}
+.trust{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;
+  font-size:13px;font-weight:600;color:var(--muted)}
+.trust span::before{content:"✓ ";color:var(--teal);font-weight:800}
+
+/* ---------- Tool hub cards (the 4-card grid on the home page) ---------- */
+.hub{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+@media (max-width:900px){.hub{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.hub{grid-template-columns:1fr}}
+.hub a{
+  text-decoration:none;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:16px;display:block;box-shadow:var(--shadow-sm);
+}
+.hub a:hover{border-color:var(--accent)}
+.hub a strong{display:block;font-size:16px;margin-bottom:4px}
+.hub a span{font-size:13.5px;color:var(--muted)}
+.hub a em{font-style:normal;color:var(--teal-text);font-weight:800;font-size:13px}
+
+/* ---------- Calculator panel (dark panel, same on every page) ---------- */
+.calc{
+  margin-top:28px;background:var(--hero-bg);color:var(--hero-ink);
+  border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.calc h2{margin:0 0 4px;font-size:var(--text-3);letter-spacing:-.01em;color:var(--hero-ink)}
+.calc p.sub{margin:0 0 20px;color:var(--hero-muted);font-size:14px;max-width:60ch}
+.calc .flabel{color:#93A0C4} /* overridden per page where needed */
+
+/* Segmented control */
+.seg{display:flex;background:var(--hero-bg-2);border-radius:14px;padding:5px;gap:5px;max-width:520px}
+.seg button{
+  flex:1;border:0;background:transparent;color:#B9C1DC;
+  font-weight:700;font-size:14px;padding:11px 8px;border-radius:10px;cursor:pointer;
+}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+/* Fields inside the dark panel */
+.field{margin-top:14px;min-width:0}
+.field label,.flabel{
+  display:block;font-size:12px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:8px;
+}
+.field .hint{color:var(--muted);font-size:12.5px;margin:6px 2px 0}
+.calc .field .hint{color:var(--hero-muted)}
+.input-dark{
+  width:100%;background:var(--hero-field);border:1.5px solid var(--hero-line);
+  color:#fff;border-radius:var(--radius-sm);padding:13px 14px;
+  font-size:18px;font-weight:700;
+}
+.input-dark:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);outline:none}
+.input-mono{font-family:var(--font-mono);font-size:22px}
+select.input-dark{font-size:15px;font-weight:600}
+.slider-row{
+  display:flex;align-items:center;gap:12px;background:var(--hero-field);
+  border:1.5px solid var(--hero-line);border-radius:var(--radius-sm);padding:12px 14px;
+}
+input[type="range"]{flex:1;accent-color:var(--accent);min-height:0}
+.slider-val{font-family:var(--font-mono);font-weight:700;font-size:15px;white-space:nowrap;color:var(--accent)}
+
+/* Fields on light cards */
+.input-light{
+  width:100%;border:1.5px solid var(--line);background:var(--card-2);color:var(--ink);
+  border-radius:10px;padding:11px 12px;font-size:15px;
+}
+.input-light:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);outline:none}
+
+/* Input with a unit chip (asphalt style, now shared) */
+.inputwrap{display:flex;align-items:stretch;border:1.5px solid var(--line);
+  border-radius:11px;overflow:hidden;background:var(--card)}
+.inputwrap:focus-within{border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent)}
+.inputwrap input{
+  flex:1;min-width:0;width:100%;border:0;background:transparent;color:var(--ink);
+  padding:10px 12px;font-size:1.12rem;font-weight:650;outline:none;
+}
+.inputwrap .unit{
+  display:flex;align-items:center;padding:0 12px;background:var(--card-2);
+  color:var(--muted);font-size:.88rem;font-weight:600;
+  border-left:1px solid var(--line);white-space:nowrap;
+}
+
+/* ---------- Buttons (one set, everywhere) ---------- */
+.btn{
+  border:0;border-radius:var(--radius-sm);padding:15px 22px;
+  font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap;
+  background:var(--accent);color:var(--accent-ink);text-decoration:none;
+  display:inline-block;text-align:center;
+}
+.btn:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.calc .btn.ghost{color:#C9D2EE;border-color:var(--hero-line)}
+.btn.teal{background:var(--teal);color:#fff}
+.btn-sm{padding:11px 18px;font-size:14px}
+
+/* Chips / presets */
+.chip{
+  border:1.5px solid var(--line);background:var(--card-2);color:var(--ink);
+  border-radius:var(--radius-pill);padding:8px 14px;cursor:pointer;
+  font-size:.9rem;font-weight:600;
+}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* ---------- Results ---------- */
+.results{margin-top:22px}
+.results-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.results-head h3{margin:0;font-size:16px;color:var(--hero-ink)}
+.results-head span{font-size:13px;color:var(--hero-muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+@media (max-width:860px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.grid{grid-template-columns:1fr}}
+.rcard{background:var(--hero-bg-2);border:1.5px solid var(--hero-line);
+  border-radius:16px;padding:16px;text-align:left}
+.rcard.best{border-color:var(--accent)}
+.rcard .time{font-family:var(--font-mono);font-size:25px;font-weight:700;letter-spacing:-.02em}
+.rcard .cyc{font-size:13px;color:var(--hero-muted);margin-top:2px}
+.rcard .hrs{font-size:13px;font-weight:700;margin-top:8px}
+.badge{
+  display:inline-block;margin-top:10px;font-size:11px;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;
+  border-radius:var(--radius-pill);background:var(--hero-line);color:#C9D2EE;
+}
+.badge.gold{background:var(--accent);color:var(--accent-ink)}
+.badge.short{background:#5A2B33;color:#F3B8B8}
+.note{
+  margin-top:16px;background:var(--hero-field);border:1px dashed var(--hero-line);
+  border-radius:var(--radius-sm);padding:12px 14px;font-size:13.5px;color:#B9C1DC;
+}
+.note b{color:var(--accent)}
+
+/* Result hero (asphalt's big-number panel, now a shared component) */
+.result-hero{
+  background:linear-gradient(160deg,var(--hero-bg-2),var(--hero-bg));
+  color:#fff;border-radius:14px;padding:20px;text-align:left;
+}
+.result-hero .label{font-size:.85rem;letter-spacing:.07em;text-transform:uppercase;
+  color:#c8d0d8;font-weight:700}
+.result-hero .big{font-size:clamp(2.6rem,8vw,3.6rem);font-weight:800;
+  line-height:1.05;letter-spacing:-.02em;margin:4px 0}
+.result-hero .big small{font-size:1.2rem;font-weight:700;color:var(--accent)}
+.result-hero .note{color:#d5dbe1;font-size:.95rem;margin:0}
+
+/* Stat tiles */
+.stat{background:var(--card-2);border:1px solid var(--line);border-radius:13px;padding:14px}
+.stat .k{font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);font-weight:700}
+.stat .v{font-size:1.45rem;font-weight:800;letter-spacing:-.01em;margin-top:2px;
+  font-variant-numeric:tabular-nums}
+.stat .v small{font-size:.9rem;color:var(--muted);font-weight:650}
+.stat .d{font-size:.85rem;color:var(--muted)}
+
+/* Formula / callout */
+.formula{margin-top:14px;border:1.5px dashed var(--line);border-radius:13px;
+  padding:14px 16px;font-size:.95rem}
+.formula code{font-family:var(--font-mono);font-size:.92rem;background:var(--card-2);
+  padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+.callout{
+  border-left:5px solid var(--accent);background:var(--card);
+  border-radius:0 13px 13px 0;padding:16px 18px;margin:20px 0;box-shadow:var(--shadow-sm);
+}
+.callout p{margin:0}
+.error{
+  display:none;margin-top:14px;background:var(--bad-soft);border:1px solid var(--bad);
+  color:var(--bad);border-radius:11px;padding:10px 14px;font-weight:600;
+}
+.error.show{display:block}
+
+/* ---------- Sections ---------- */
+section.block{margin-top:56px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent-text);margin:0 0 8px}
+h2.sec{font-family:var(--font-serif);font-weight:400;
+  font-size:var(--text-2);margin:0 0 10px;letter-spacing:-.01em}
+.sec-lede{color:var(--muted);max-width:64ch;margin:0 0 22px;font-size:15.5px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:820px){.cards3{grid-template-columns:1fr}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow-sm);
+}
+.card h3{margin:0 0 8px;font-size:16.5px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.card .num{font-family:var(--font-mono);font-size:12px;font-weight:700;
+  color:var(--accent-text);display:block;margin-bottom:10px}
+
+/* Light tool panel (GPA / coffee / results on a light card) */
+.toolbox{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:24px;box-shadow:var(--shadow-sm);
+}
+.result-strip{
+  display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  background:var(--teal-soft);border-radius:14px;padding:18px;margin-top:16px;
+}
+.result-big{font-family:var(--font-serif);font-size:52px;line-height:1}
+
+/* Tables */
+.tablewrap{background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:13px 16px;text-align:left}
+th{background:var(--card-2);font-size:12px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--muted)}
+tr+tr td{border-top:1px solid var(--line)}
+td.strong{font-weight:700}
+tr.hl td{background:var(--accent-soft)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){th:nth-child(3),td:nth-child(3){display:none}}
+
+/* FAQ + guides (shared <details> pattern) */
+.faq{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.faq summary{
+  cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;font-size:15.5px;
+  display:flex;justify-content:space-between;gap:12px;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq .a{padding:0 18px 16px;color:var(--muted);font-size:14.5px;max-width:70ch}
+.article{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow-sm);
+}
+.article summary{list-style:none;cursor:pointer;padding:20px 22px;
+  display:flex;gap:16px;align-items:flex-start}
+.article summary::-webkit-details-marker{display:none}
+.article .meta{font-size:12px;font-weight:700;color:var(--accent-text);
+  letter-spacing:.08em;text-transform:uppercase}
+.article h3{margin:4px 0 6px;font-size:19px;font-family:var(--font-serif);font-weight:400}
+.article summary p{margin:0;color:var(--muted);font-size:14px}
+.article .chev{margin-left:auto;font-size:20px;color:var(--muted);flex:none;transition:transform .2s}
+.article[open] .chev{transform:rotate(45deg)}
+.article .body{padding:0 22px 22px;color:var(--muted);font-size:15px;max-width:72ch}
+.article .body p{margin:0 0 12px}
+.article .body strong{color:var(--ink)}
+.article .body ul{margin:0 0 12px;padding-left:20px}
+.article .body li{margin-bottom:6px}
+
+/* ---------- Suggestion box (one layout on every page) ---------- */
+.suggest-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.suggest-form{grid-template-columns:1fr}}
+.suggest-form .full{grid-column:1/-1}
+.suggest-form label{font-size:13px;font-weight:700;display:block}
+.suggest-form select,.suggest-form input,.suggest-form textarea{
+  width:100%;margin-top:6px;border:1.5px solid var(--line);background:var(--card-2);
+  color:var(--ink);border-radius:10px;padding:11px 12px;font-size:15px;
+}
+.suggest-form textarea{min-height:120px;resize:vertical}
+.suggest-form select:focus,.suggest-form input:focus,.suggest-form textarea:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);outline:none;
+}
+.suggest-thanks{display:none;background:var(--teal-soft);border-radius:12px;
+  padding:14px 16px;font-size:14.5px}
+.suggest-thanks.show{display:block}
+
+/* ---------- Footer (one pattern: 3-line, muted, wraps) ---------- */
+.site-footer{
+  margin-top:56px;border-top:1px solid var(--line);padding-top:20px;
+  color:var(--muted);font-size:13px;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.site-footer a{color:var(--accent-text);font-weight:600}
+
+/* ---------- Print ---------- */
+@media print{
+  .site-header nav,.actions,.presets{display:none}
+  body{background:#fff}
+  .card,.toolbox{box-shadow:none}
+}
+
+/* --- voltage-drop page overrides (kept in-page, shared CSS untouched) --- */
+[data-page="voltage"]{
+  --accent:#F5B301; --accent-text:#8A6400; --accent-ink:#3A2A00;
+  --accent-soft:#FDF3D0;
+  --hero-bg:#1E2436; --hero-bg-2:#2A3352;
+  --hero-field:#141A2E;
+}
+[data-page="voltage"] .brand-mark::before{ /* lightning bolt, CSS only */
+  width:16px;height:16px;border-radius:0;box-shadow:none;background:currentColor;
+  transform:none;
+  clip-path:polygon(60% 0,20% 55%,45% 55%,35% 100%,80% 42%,52% 42%);
+}
+.vd-tablewrap{overflow-x:auto}
+.vd-tablewrap table{min-width:560px}
+.vd-tablewrap th:nth-child(3),.vd-tablewrap td:nth-child(3){display:table-cell}
+.vd-tablewrap td.num,.vd-tablewrap th.num{text-align:right}
+.pass{color:var(--good);font-weight:700}
+.fail{color:var(--bad);font-weight:700}
+.safety{
+  border-left:5px solid var(--bad);background:var(--bad-soft);
+  border-radius:0 13px 13px 0;padding:16px 18px;margin:20px 0;
+  box-shadow:var(--shadow-sm);
+}
+.safety p{margin:0;font-size:15px}
+.safety strong{color:var(--bad)}
+.calc .safety{background:rgba(179,38,30,.14);border-left-color:#E57373}
+.calc .safety p{color:#F3D9D7}
+.calc .safety strong{color:#FFB4AB}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Voltage Drop Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free voltage drop calculator: volts lost, % drop and voltage at the load for DC, 1-phase and 3-phase runs, with the smallest AWG size that stays under your target.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What voltage drop is acceptable?","acceptedAnswer":{"@type":"Answer","text":"A common guideline is 3% or less for branch circuits and 5% or less total for feeder plus branch, per NEC informational notes. Always follow local code."}},{"@type":"Question","name":"How is voltage drop calculated?","acceptedAnswer":{"@type":"Answer","text":"Voltage drop equals current times conductor resistance over the round-trip length. Longer runs, higher current, and smaller wire all increase drop."}}]}</script></head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt-calculator.html">Asphalt Calculator</a>
+      <a href="https://thaneblackgnoll.github.io/tile-calculator.html">Tile Calculator</a>
+      <a href="https://thaneblackgnoll.github.io/cubic-yard-calculator.html">Cubic Yard Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio &middot; <b>Free tools</b> &middot; No sign-up &middot; Works instantly</span>
+    <h1>How much voltage drop in this wire run?</h1>
+    <p class="lede">Work out how many volts a cable run loses, what voltage actually arrives at the load, and the smallest wire size that keeps the drop under your target &mdash; for DC, single-phase and three-phase runs, in copper or aluminium.</p>
+    <div class="trust"><span>NEC Ch. 9, Table 8 resistances</span><span>AWG comparison table</span><span>100% free, forever</span></div>
+  </div>
+
+  <div class="safety" role="note">
+    <p><strong>Planning estimate only &mdash; not electrical advice.</strong> This calculator estimates voltage drop from conductor resistance. It does <strong>not</strong> check ampacity, breaker sizing, temperature rating, conduit fill, or any other NEC rule, and its result is <strong>not</strong> code-compliant advice. Always verify against the NEC and your local code, and <strong>hire a licensed electrician</strong> for actual wiring work. If you are unsure, stop and ask a professional.</p>
+  </div>
+
+  <div class="calc" id="calculator">
+    <h2>Voltage Drop Calculator</h2>
+    <p class="sub">Enter your run. The calculator checks every AWG size from 14 to 4/0 and picks the smallest that stays under your target drop.</p>
+
+    <div class="seg" role="group" aria-label="Phase" style="margin-bottom:6px">
+      <button type="button" id="phDC" aria-pressed="false">DC</button>
+      <button type="button" id="ph1" aria-pressed="true">1-phase AC</button>
+      <button type="button" id="ph3" aria-pressed="false">3-phase AC</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px" class="grid2">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="voltage">Supply voltage (V)</label>
+        <input class="input-dark input-mono" type="number" id="voltage" value="120" min="12" max="1000" step="1" inputmode="decimal">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="amps">Load current (amps)</label>
+        <input class="input-dark input-mono" type="number" id="amps" value="15" min="0.1" max="400" step="0.1" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label class="flabel" for="length">One-way length</label>
+        <div style="display:flex;gap:8px">
+          <input class="input-dark input-mono" type="number" id="length" value="100" min="1" max="10000" step="1" inputmode="decimal" style="flex:1;min-width:0">
+          <select class="input-dark" id="lengthUnit" style="width:92px;flex:none" aria-label="Length unit">
+            <option value="ft" selected>feet</option>
+            <option value="m">metres</option>
+          </select>
+        </div>
+        <p class="hint" id="lengthHint">One-way distance &mdash; the calculator doubles it for the out-and-back path. 100 ft = 30.5 m.</p>
+      </div>
+      <div class="field">
+        <label class="flabel" for="conductor">Conductor</label>
+        <select class="input-dark" id="conductor">
+          <option value="cu" selected>Copper</option>
+          <option value="al">Aluminium</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="flabel" for="sizeMode">Wire size to check</label>
+        <select class="input-dark" id="sizeMode">
+          <option value="auto" selected>Auto &mdash; smallest size that passes</option>
+          <option value="14">14 AWG</option><option value="12">12 AWG</option>
+          <option value="10">10 AWG</option><option value="8">8 AWG</option>
+          <option value="6">6 AWG</option><option value="4">4 AWG</option>
+          <option value="3">3 AWG</option><option value="2">2 AWG</option>
+          <option value="1">1 AWG</option><option value="1/0">1/0 AWG</option>
+          <option value="2/0">2/0 AWG</option><option value="3/0">3/0 AWG</option>
+          <option value="4/0">4/0 AWG</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="flabel" for="target">Target drop: <span id="targetVal" style="color:var(--accent)">3%</span></label>
+        <div class="slider-row">
+          <input type="range" id="target" min="1" max="10" step="0.5" value="3">
+          <span class="slider-val" id="targetVal2">3%</span>
+        </div>
+        <p class="hint">The NEC suggests 3% for a branch circuit (see below). 5% is the usual combined feeder + branch figure.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button class="btn" id="calcBtn" type="button">Calculate &rarr;</button>
+      <span style="font-size:13.5px;color:var(--hero-muted)">Try:</span>
+      <button class="chip" type="button" data-preset="120,15,100,1,cu" style="background:var(--hero-bg-2);color:#C9D2EE;border-color:var(--hero-line)">120 V &middot; 15 A &middot; 100 ft</button>
+      <button class="chip" type="button" data-preset="240,20,100,1,cu" style="background:var(--hero-bg-2);color:#C9D2EE;border-color:var(--hero-line)">240 V &middot; 20 A &middot; 100 ft</button>
+      <button class="chip" type="button" data-preset="208,30,200,3,cu" style="background:var(--hero-bg-2);color:#C9D2EE;border-color:var(--hero-line)">208 V 3-ph &middot; 30 A &middot; 200 ft</button>
+    </div>
+
+    <div class="error" id="calcError" role="alert"></div>
+
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your result</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="formula" id="liveFormula" style="background:var(--hero-field);border-color:var(--hero-line);color:#C9D2EE"></div>
+      <div class="note" id="resultsNote"></div>
+    </div>
+  </div>
+
+  <section class="block" id="compare">
+    <p class="kicker">Compare every size</p>
+    <h2 class="sec">AWG comparison table for your run</h2>
+    <p class="sec-lede">Same run, every wire size from 14 AWG to 4/0. The highlighted row is the smallest size that stays under your target. Bigger wire always drops fewer volts &mdash; the question is how much bigger you need to go.</p>
+    <div class="tablewrap vd-tablewrap">
+      <table id="compareTable">
+        <thead><tr><th>Wire size</th><th class="num">Resistance (&Omega;/1,000 ft)</th><th class="num">Volts dropped</th><th class="num">% drop</th><th class="num">Volts at load</th><th>Meets target?</th></tr></thead>
+        <tbody id="compareBody"></tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted);font-size:13.5px;margin-top:12px">Resistances are the DC resistances at 75&deg;C from NEC Chapter 9, Table 8 (uncoated copper and aluminium). Aluminium has no 14 AWG entry in Table 8, so the aluminium table starts at 12 AWG. Resistance rises with temperature, so a hot run drops slightly more than these 75&deg;C figures.</p>
+  </section>
+
+  <section class="block" id="how">
+    <p class="kicker">How it works</p>
+    <h2 class="sec">Why voltage drops along a wire</h2>
+    <p class="sec-lede">Every wire is a small resistor. Push current through it and some voltage is spent warming the wire instead of reaching the load. Long runs, heavy loads and thin wire all make the drop bigger.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Longer run, bigger drop</h3><p>Drop grows in direct proportion to length. Double a 100 ft run to 200 ft and the volts lost double too. Measure the one-way distance &mdash; the calculator accounts for the return path itself.</p></div>
+      <div class="card"><span class="num">02</span><h3>More current, bigger drop</h3><p>Drop grows in direct proportion to load current. A 15 A load loses half as many volts as a 30 A load on the same wire. This is why a circuit that is fine at half load can sag when everything switches on.</p></div>
+      <div class="card"><span class="num">03</span><h3>Thicker wire, smaller drop</h3><p>Each step up in wire size cuts resistance by roughly a fifth to a quarter. Going from 12 AWG to 10 AWG cuts the drop by about 37%; 10 to 8 AWG cuts it by another 37%. That is why upsizing one or two sizes usually fixes a long run.</p></div>
+    </div>
+    <div class="formula">
+      <strong>The formula, with your numbers:</strong> <span id="formulaPlain"></span><br>
+      <code id="formulaCode"></code>
+      <p style="margin:10px 0 0;color:var(--muted)">For DC and single-phase AC the factor is 2 (out and back). For three-phase it is &radic;3 (&asymp; 1.732), because the three conductors share the return. <em>R</em> is the resistance per 1,000 ft from NEC Chapter 9, Table 8; <em>L</em> is the one-way length in feet. The percentage is simply volts dropped &divide; supply voltage &times; 100.</p>
+    </div>
+  </section>
+
+  <section class="block" id="example">
+    <p class="kicker">Worked example</p>
+    <h2 class="sec">A 120 V, 100 ft run &mdash; worked out in plain English</h2>
+    <p class="sec-lede">Say you are running a 15 A load &mdash; a typical 120 V branch circuit &mdash; 100 ft (30.5 m) from the panel, in copper, and you want the drop under 3% (3.6 V). Which wire do you need?</p>
+    <div class="tablewrap vd-tablewrap">
+      <table>
+        <thead><tr><th>Wire size</th><th class="num">Resistance (&Omega;/1,000 ft)</th><th class="num">Volts dropped</th><th class="num">% drop</th><th class="num">Volts at load</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">12 AWG</td><td class="num">1.98</td><td class="num">5.94 V</td><td class="num">4.95%</td><td class="num">114.06 V</td><td class="fail">Fails 3%</td></tr>
+          <tr><td class="strong">10 AWG</td><td class="num">1.24</td><td class="num">3.72 V</td><td class="num">3.10%</td><td class="num">116.28 V</td><td class="fail">Fails 3% &mdash; only just</td></tr>
+          <tr class="hl"><td class="strong">8 AWG</td><td class="num">0.778</td><td class="num">2.33 V</td><td class="num">1.95%</td><td class="num">117.67 V</td><td class="pass">Passes &mdash; smallest that does</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted);max-width:72ch;margin-top:16px">Here is the arithmetic for the 12 AWG row, so you can check it: drop = 2 &times; 1.98 &Omega;/1,000 ft &times; 15 A &times; 100 ft &divide; 1,000 = <strong style="color:var(--ink)">5.94 V</strong>. As a percentage that is 5.94 &divide; 120 &times; 100 = <strong style="color:var(--ink)">4.95%</strong>, and 120 &minus; 5.94 = <strong style="color:var(--ink)">114.06 V</strong> arrives at the load. The surprise is 10 AWG: most people expect it to pass, but at 3.72 V (3.10%) it misses the 3% target by a hair. You need 8 AWG, which drops only 2.33 V (1.95%) and leaves 117.67 V at the load. In aluminium the same run needs 6 AWG (2.39 V, 1.99%), because aluminium resists more than copper &mdash; 10 AWG aluminium drops 6.00 V (5.00%).</p>
+    <div class="cards3" style="margin-top:18px">
+      <div class="card"><span class="num">EXAMPLE 2</span><h3>240 V, 20 A, 100 ft, copper</h3><p>12 AWG drops 7.92 V (3.30%, 232.08 V at the load) and fails. <strong>10 AWG is the smallest that passes</strong>: 4.96 V, 2.07%, leaving 235.04 V. Higher voltage is forgiving &mdash; the same 100 ft run that needed 8 AWG at 120 V only needs 10 AWG at 240 V.</p></div>
+      <div class="card"><span class="num">EXAMPLE 3</span><h3>208 V three-phase, 30 A, 200 ft, copper</h3><p>With the &radic;3 factor: 12 AWG drops 20.58 V (9.89%), 10 AWG 12.89 V (6.20%), 8 AWG 8.09 V (3.89%) &mdash; all fail 3%. <strong>6 AWG is the smallest that passes</strong>: 5.10 V, 2.45%, leaving 202.90 V at the load.</p></div>
+      <div class="card"><span class="num">RULE OF THUMB</span><h3>When in doubt, go one size up</h3><p>If the calculator says you are within a few tenths of a percent of your target, upsize anyway. Real runs are longer than the tape says once you allow for bends, terminations and the route taken &mdash; and a cooler, lower-drop wire is cheap insurance against dim lights and motors that struggle to start.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="nec">
+    <p class="kicker">The 3% figure, explained</p>
+    <h2 class="sec">Is 3% a code requirement?</h2>
+    <p class="sec-lede">No &mdash; and that distinction matters. The 3% number comes from the NEC&rsquo;s own guidance, not from a rule you can be cited for breaking.</p>
+    <div class="article">
+      <div class="body" style="padding-top:18px">
+        <p><strong>NEC 210.19(A)(1), Informational Note No. 4</strong> (and the matching note for feeders, 215.2(A)(1)) recommends sizing conductors so voltage drop does not exceed 3% on a branch circuit, and 5% overall from service to the farthest outlet. Informational notes are guidance, not enforceable requirements &mdash; your local code and your inspector&rsquo;s interpretation are what count, and some equipment (motors, sensitive electronics) wants a tighter limit than 3%.</p>
+        <p><strong>What low voltage actually does:</strong> lights dim and flicker, motors draw more current to make the same power (and run hotter), heaters put out less heat, and electronics can reset or misbehave. A 5% drop on a 120 V circuit leaves 114 V at the load &mdash; most equipment tolerates it, but it is a sign the wire is working harder than it should.</p>
+        <p><strong>What this calculator does not check:</strong> ampacity (how much current a wire can safely carry before it overheats), breaker and fuse sizing, temperature ratings of terminations, conduit fill and derating, ground-fault and short-circuit protection, and anything specific to your local code. A wire can pass the voltage-drop test and still be the wrong wire. That is why the disclaimer at the top of this page is not boilerplate.</p>
+      </div>
+    </div>
+    <div class="tablewrap vd-tablewrap">
+      <table>
+        <thead><tr><th>AWG size</th><th class="num">Copper (&Omega;/1,000 ft)</th><th class="num">Aluminium (&Omega;/1,000 ft)</th><th class="num">Copper area (circular mils)</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">14</td><td class="num">3.14</td><td class="num">&mdash; *</td><td class="num">4,110</td></tr>
+          <tr><td class="strong">12</td><td class="num">1.98</td><td class="num">3.18</td><td class="num">6,530</td></tr>
+          <tr><td class="strong">10</td><td class="num">1.24</td><td class="num">2.00</td><td class="num">10,380</td></tr>
+          <tr><td class="strong">8</td><td class="num">0.778</td><td class="num">1.26</td><td class="num">16,510</td></tr>
+          <tr><td class="strong">6</td><td class="num">0.491</td><td class="num">0.795</td><td class="num">26,240</td></tr>
+          <tr><td class="strong">4</td><td class="num">0.308</td><td class="num">0.501</td><td class="num">41,740</td></tr>
+          <tr><td class="strong">3</td><td class="num">0.245</td><td class="num">0.397</td><td class="num">52,620</td></tr>
+          <tr><td class="strong">2</td><td class="num">0.194</td><td class="num">0.315</td><td class="num">66,360</td></tr>
+          <tr><td class="strong">1</td><td class="num">0.154</td><td class="num">0.250</td><td class="num">83,690</td></tr>
+          <tr><td class="strong">1/0</td><td class="num">0.122</td><td class="num">0.198</td><td class="num">105,600</td></tr>
+          <tr><td class="strong">2/0</td><td class="num">0.0967</td><td class="num">0.157</td><td class="num">133,100</td></tr>
+          <tr><td class="strong">3/0</td><td class="num">0.0766</td><td class="num">0.125</td><td class="num">167,800</td></tr>
+          <tr><td class="strong">4/0</td><td class="num">0.0608</td><td class="num">0.0991</td><td class="num">211,600</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted);font-size:13.5px;margin-top:12px">Source: NEC Chapter 9, Table 8 &mdash; conductor properties, DC resistance at 75&deg;C, ohms per 1,000 ft (uncoated copper, aluminium). * Table 8 lists no 14 AWG aluminium conductor. Circular-mil areas are from the same table.</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>What wire size do I need for a 100 ft run at 120 V?<span>+</span></summary><div class="a">It depends on the load. At 15 A in copper, 12 AWG drops 5.94 V (4.95%) and 10 AWG drops 3.72 V (3.10%) &mdash; both miss a 3% target &mdash; so you need <strong>8 AWG</strong> (2.33 V, 1.95%). At a lighter 10 A load on the same run, 12 AWG drops 3.96 V (3.30%, still a fail) and 10 AWG drops 2.48 V (2.07%, a pass). Enter your own amps above for the exact answer.</div></details>
+    <details class="faq"><summary>What is an acceptable voltage drop?<span>+</span></summary><div class="a">The NEC&rsquo;s guidance (210.19(A)(1) Informational Note No. 4) is 3% maximum on a branch circuit and 5% maximum overall from the service to the farthest outlet. It is a recommendation, not an enforceable rule. Motors and sensitive electronics often want 3% or less; a resistive heater will tolerate more. This calculator defaults to 3% and lets you change it.</div></details>
+    <details class="faq"><summary>How do you calculate voltage drop?<span>+</span></summary><div class="a">Multiply the conductor resistance by the current and by the round-trip length. For DC and single-phase AC: Vd = 2 &times; R &times; I &times; L &divide; 1,000, where R is ohms per 1,000 ft from NEC Table 8 and L is the one-way length in feet. For three-phase, replace the 2 with &radic;3 (&asymp; 1.732). Then % drop = Vd &divide; supply voltage &times; 100.</div></details>
+    <details class="faq"><summary>Is the length one-way or round-trip?<span>+</span></summary><div class="a">One-way. Enter the distance from the panel to the load; the calculator doubles it (or applies the three-phase factor) for you. A common mistake is entering the round-trip distance and getting double the real drop &mdash; if your answer looks twice as bad as you expected, check which length you entered.</div></details>
+    <details class="faq"><summary>Does aluminium need a bigger wire than copper?<span>+</span></summary><div class="a">Yes &mdash; aluminium resists about 60% more than copper at the same size, so you typically go up one or two AWG sizes. On the worked 120 V / 15 A / 100 ft example, copper needs 8 AWG but aluminium needs 6 AWG (2.39 V, 1.99%). Aluminium also needs terminations rated for it and proper antioxidant practice &mdash; another reason to involve a licensed electrician.</div></details>
+    <details class="faq"><summary>Does voltage drop matter for low-voltage (12 V / 24 V) runs?<span>+</span></summary><div class="a">It matters more, not less. 3% of 12 V is only 0.36 V, so even a short run in ordinary wire can eat the whole allowance. A 12 V, 10 A, 25 ft run in 14 AWG copper drops 1.57 V (13.1%). Low-voltage lighting, RV and solar runs usually need much thicker wire than people expect &mdash; run the numbers above before buying cable.</div></details>
+    <details class="faq"><summary>Can I use this calculator to pick a breaker?<span>+</span></summary><div class="a">No. Breaker sizing is about ampacity and protection, which this calculator does not check. A wire that passes the voltage-drop test can still be too small for the breaker protecting it. Breaker, ampacity and termination decisions belong to a licensed electrician working from the NEC and local code.</div></details>
+  </section>
+
+  <section class="block" id="more">
+    <p class="kicker">More free tools</p>
+    <h2 class="sec">Keep measuring</h2>
+    <p class="sec-lede">Voltage drop is one measurement among many on a job. These MileMoneyStudio tools cover the rest of the tape measure.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">DIY</span><h3><a href="https://thaneblackgnoll.github.io/cubic-yard-calculator.html">Cubic Yard Calculator</a></h3><p>How many cubic yards of gravel, soil or mulch a job needs, with bag counts and weight.</p></div>
+      <div class="card"><span class="num">DIY</span><h3><a href="https://thaneblackgnoll.github.io/tile-calculator.html">Tile Calculator</a></h3><p>Tiles, boxes, grout and thinset for a room, with waste built in for the layout you choose.</p></div>
+      <div class="card"><span class="num">DIY</span><h3><a href="https://thaneblackgnoll.github.io/asphalt-calculator.html">Asphalt Calculator</a></h3><p>Tons of asphalt for a driveway or patch, from area and depth, with a cost estimate.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over &mdash; submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful&hellip;"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion &rarr;</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send &mdash; just press send there and we&rsquo;ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>MileMoneyStudio &mdash; <a href="https://thaneblackgnoll.github.io/">Sleep</a> &middot; GPA &middot; Coffee &middot; <a href="https://thaneblackgnoll.github.io/asphalt-calculator.html">Asphalt</a> &middot; <a href="https://thaneblackgnoll.github.io/tile-calculator.html">Tile</a> &middot; <a href="https://thaneblackgnoll.github.io/cubic-yard-calculator.html">Cubic Yard</a> &middot; Voltage Drop calculators, free forever.</span>
+    <span>Sources: NEC Chapter 9, Table 8 (conductor resistance at 75&deg;C); NEC 210.19(A)(1) and 215.2(A)(1) Informational Notes.</span>
+    <span>Last updated: December 2026</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  /* NEC Ch. 9, Table 8 - DC resistance at 75C, ohms per 1,000 ft.
+     Aluminium has no 14 AWG entry in Table 8 (null). */
+  var SIZES = [
+    {awg:'14',  cu:3.14,   al:null,  cm:4110},
+    {awg:'12',  cu:1.98,   al:3.18,  cm:6530},
+    {awg:'10',  cu:1.24,   al:2.00,  cm:10380},
+    {awg:'8',   cu:0.778,  al:1.26,  cm:16510},
+    {awg:'6',   cu:0.491,  al:0.795, cm:26240},
+    {awg:'4',   cu:0.308,  al:0.501, cm:41740},
+    {awg:'3',   cu:0.245,  al:0.397, cm:52620},
+    {awg:'2',   cu:0.194,  al:0.315, cm:66360},
+    {awg:'1',   cu:0.154,  al:0.250, cm:83690},
+    {awg:'1/0', cu:0.122,  al:0.198, cm:105600},
+    {awg:'2/0', cu:0.0967, al:0.157, cm:133100},
+    {awg:'3/0', cu:0.0766, al:0.125, cm:167800},
+    {awg:'4/0', cu:0.0608, al:0.0991,cm:211600}
+  ];
+  var phase = '1'; /* 'dc' | '1' | '3' */
+  var $ = function(id){ return document.getElementById(id); };
+
+  function factor(){ return phase === '3' ? Math.sqrt(3) : 2; }
+  function factorLabel(){ return phase === '3' ? '\u221A3 (\u2248 1.732)' : '2'; }
+  function phaseLabel(){ return phase === 'dc' ? 'DC' : phase === '3' ? '3-phase AC' : '1-phase AC'; }
+  function num(v, d){ return v.toFixed(d); }
+  function fmtV(v){ return num(v, 2) + ' V'; }
+
+  function readInputs(){
+    var V = parseFloat($('voltage').value);
+    var I = parseFloat($('amps').value);
+    var L = parseFloat($('length').value);
+    var unit = $('lengthUnit').value;
+    var target = parseFloat($('target').value);
+    var cond = $('conductor').value;
+    if(!(V > 0) || !(I > 0) || !(L > 0) || !(target > 0)){
+      return {error:'Please enter a voltage above 0 V, a load above 0 A, a length above 0, and a target drop above 0%.'};
+    }
+    if(V > 1000 || I > 400 || L > 10000){
+      return {error:'That is outside this calculator\u2019s range (max 1,000 V, 400 A, 10,000 ft / 3,048 m). For larger runs, ask a licensed electrician.'};
+    }
+    var Lft = unit === 'm' ? L * 3.28084 : L;
+    return {V:V, I:I, Lft:Lft, Lraw:L, unit:unit, target:target, cond:cond};
+  }
+
+  function dropFor(R, inp){
+    var vd = factor() * R * inp.I * inp.Lft / 1000;
+    return {vd:vd, pct:vd / inp.V * 100, atLoad:inp.V - vd};
+  }
+
+  function calc(){
+    var err = $('calcError');
+    err.classList.remove('show'); err.textContent = '';
+    var inp = readInputs();
+    if(inp.error){ err.textContent = inp.error; err.classList.add('show'); return; }
+    var Rkey = inp.cond === 'al' ? 'al' : 'cu';
+    var rows = [];
+    SIZES.forEach(function(s){
+      var R = s[Rkey];
+      if(R === null) return;
+      var d = dropFor(R, inp);
+      rows.push({awg:s.awg, R:R, cm:s.cm, vd:d.vd, pct:d.pct, atLoad:d.atLoad,
+                 pass:d.pct <= inp.target});
+    });
+    var mode = $('sizeMode').value;
+    var chosen;
+    if(mode === 'auto'){
+      chosen = null;
+      for(var i = 0; i < rows.length; i++){ if(rows[i].pass){ chosen = rows[i]; break; } }
+    } else {
+      for(var j = 0; j < rows.length; j++){ if(rows[j].awg === mode){ chosen = rows[j]; break; } }
+      if(!chosen) chosen = rows[0];
+    }
+    var grid = $('resultsGrid');
+    var condName = inp.cond === 'al' ? 'Aluminium' : 'Copper';
+    if(chosen){
+      var pass = chosen.pct <= inp.target;
+      var minRow = null;
+      for(var k = 0; k < rows.length; k++){ if(rows[k].pass){ minRow = rows[k]; break; } }
+      var sizeLine = mode === 'auto'
+        ? (minRow ? 'Smallest size that passes' : 'No size in the table passes')
+        : (pass ? 'Your chosen size passes' : 'Your chosen size fails');
+      grid.innerHTML =
+        '<div class="rcard best"><div class="time">' + fmtV(chosen.vd) + '</div><div class="cyc">volts dropped</div><div class="hrs">' + num(chosen.pct, 2) + '% of ' + num(inp.V, 0) + ' V</div><span class="badge ' + (pass ? 'gold' : 'short') + '">' + (pass ? 'Within target' : 'Over target') + '</span></div>' +
+        '<div class="rcard"><div class="time">' + num(chosen.pct, 2) + '%</div><div class="cyc">voltage drop</div><div class="hrs">Target: ' + num(inp.target, 1) + '% (' + fmtV(inp.V * inp.target / 100) + ' max)</div></div>' +
+        '<div class="rcard"><div class="time">' + fmtV(chosen.atLoad) + '</div><div class="cyc">voltage at the load</div><div class="hrs">' + num(inp.V, 0) + ' V supply &minus; ' + fmtV(chosen.vd) + '</div></div>' +
+        '<div class="rcard best"><div class="time">' + chosen.awg + ' AWG</div><div class="cyc">' + condName + ' &middot; ' + sizeLine + '</div><div class="hrs">' + (minRow ? 'Minimum passing size: ' + minRow.awg + ' AWG' : 'Even 4/0 AWG drops ' + num(rows[rows.length-1].pct, 2) + '%') + '</div><span class="badge gold">' + (mode === 'auto' ? 'Minimum size' : 'Checked size') + '</span></div>';
+      $('resultsHint').textContent = phaseLabel() + ' &middot; ' + condName + ' &middot; ' + num(inp.Lft, 0) + ' ft one-way' + (inp.unit === 'm' ? ' (' + num(inp.Lraw, 1) + ' m)' : ' (' + num(inp.Lft * 0.3048, 1) + ' m)');
+      var f = factorLabel();
+      $('liveFormula').innerHTML = '<strong>With your numbers (' + chosen.awg + ' AWG ' + condName.toLowerCase() + ', R = ' + chosen.R + ' &Omega;/1,000 ft):</strong><br><code>Vd = ' + f + ' &times; ' + chosen.R + ' &times; ' + inp.I + ' A &times; ' + num(inp.Lft, 0) + ' ft &divide; 1,000 = ' + fmtV(chosen.vd) + '</code> &nbsp;&middot;&nbsp; ' + num(chosen.pct, 2) + '% of ' + num(inp.V, 0) + ' V, leaving ' + fmtV(chosen.atLoad) + ' at the load.';
+      $('formulaPlain').textContent = 'Vd = ' + f + ' \u00D7 R \u00D7 I \u00D7 L \u00F7 1,000, and % drop = Vd \u00F7 supply voltage \u00D7 100.';
+      $('formulaCode').textContent = 'Vd = ' + f + ' \u00D7 ' + chosen.R + ' \u03A9/1,000 ft \u00D7 ' + inp.I + ' A \u00D7 ' + num(inp.Lft, 0) + ' ft \u00F7 1,000 = ' + fmtV(chosen.vd);
+      $('resultsNote').innerHTML = minRow
+        ? '<b>' + minRow.awg + ' AWG ' + condName.toLowerCase() + '</b> is the smallest size that keeps this run under ' + num(inp.target, 1) + '%. ' + (pass ? 'The size shown passes.' : 'The size shown does not pass &mdash; use ' + minRow.awg + ' AWG or larger, shorten the run, or raise the supply voltage.') + ' This is a voltage-drop estimate only: it does not check ampacity, breaker sizing or local code. Verify against the NEC and hire a licensed electrician for real work.'
+        : '<b>No size from 14 AWG to 4/0 AWG keeps this run under ' + num(inp.target, 1) + '%.</b> Even 4/0 AWG drops ' + num(rows[rows.length-1].pct, 2) + '%. Shorten the run, raise the supply voltage, split the load, or ask a licensed electrician about parallel conductors and other options. This is a voltage-drop estimate only &mdash; not code-compliant advice.';
+    }
+    /* Comparison table */
+    var minAwg = null;
+    for(var m = 0; m < rows.length; m++){ if(rows[m].pass){ minAwg = rows[m].awg; break; } }
+    var html = '';
+    rows.forEach(function(r){
+      var hl = (r.awg === minAwg) ? ' class="hl"' : '';
+      html += '<tr' + hl + '><td class="strong">' + r.awg + ' AWG</td><td class="num">' + r.R + '</td><td class="num">' + num(r.vd, 2) + ' V</td><td class="num">' + num(r.pct, 2) + '%</td><td class="num">' + num(r.atLoad, 2) + ' V</td><td class="' + (r.pass ? 'pass' : 'fail') + '">' + (r.pass ? 'Pass' : 'Fail') + (r.awg === minAwg ? ' &mdash; smallest that passes' : '') + '</td></tr>';
+    });
+    $('compareBody').innerHTML = html;
+    $('lengthHint').textContent = inp.unit === 'm'
+      ? 'One-way distance \u2014 the calculator doubles it for the out-and-back path. ' + num(inp.Lraw, 1) + ' m = ' + num(inp.Lft, 0) + ' ft.'
+      : 'One-way distance \u2014 the calculator doubles it for the out-and-back path. ' + num(inp.Lft, 0) + ' ft = ' + num(inp.Lft * 0.3048, 1) + ' m.';
+  }
+
+  function setPhase(p){
+    phase = p;
+    $('phDC').setAttribute('aria-pressed', p === 'dc' ? 'true' : 'false');
+    $('ph1').setAttribute('aria-pressed', p === '1' ? 'true' : 'false');
+    $('ph3').setAttribute('aria-pressed', p === '3' ? 'true' : 'false');
+    calc();
+  }
+  $('phDC').addEventListener('click', function(){ setPhase('dc'); });
+  $('ph1').addEventListener('click', function(){ setPhase('1'); });
+  $('ph3').addEventListener('click', function(){ setPhase('3'); });
+  ['voltage','amps','length','lengthUnit','conductor','sizeMode'].forEach(function(id){
+    $(id).addEventListener('input', calc);
+    $(id).addEventListener('change', calc);
+  });
+  $('target').addEventListener('input', function(){
+    $('targetVal').textContent = this.value + '%';
+    $('targetVal2').textContent = this.value + '%';
+    calc();
+  });
+  $('calcBtn').addEventListener('click', calc);
+  document.querySelectorAll('[data-preset]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var p = b.getAttribute('data-preset').split(',');
+      $('voltage').value = p[0]; $('amps').value = p[1]; $('length').value = p[2];
+      $('lengthUnit').value = 'ft'; $('conductor').value = p[4]; $('sizeMode').value = 'auto';
+      setPhase(p[3]); calc();
+      document.getElementById('calculator').scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  /* Suggestion box - mailto, no backend. Keep as-is on every page. */
+  var form = document.getElementById('suggestForm');
+  if(form) form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'MileMoneyStudio suggestion: ' + topic;
+    var body = message + (name ? '\n\n\u2014 ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  calc();
+})();
+</script>
+<nav aria-label="More calculators"><h2>More calculators</h2><ul><li><a href="square-footage-calculator.html">Square Footage Calculator</a></li><li><a href="fence-calculator.html">Fence Calculator</a></li><li><a href="index.html">All MileMoneyStudio calculators</a></li></ul></nav></body>
+</html>

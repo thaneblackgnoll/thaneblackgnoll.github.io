@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en" data-page="mpg">
+<!-- ========================================================================
+  MileMoneyStudio — MPG Calculator (mpg-calculator.html)
+  Built 2026-12-11 from templates/milemoneystudio/base.html (v1).
+  Brand: MileMoneyStudio. AdSense publisher ID in the head below.
+  Shared stylesheet is inlined below so this file is self-contained;
+  on publish it may link milemoneystudio.css instead — same rules.
+  VERIFIED NUMBERS (checked by hand + calculator, 2026-12-11):
+    320 mi / 10 US gal = 32 MPG; 7.35 L/100km; 13.60 km/L;
+    10 gal x $3.50 = $35.00; $35 / 320 mi = $0.11/mi;
+    12,000 mi/yr / 32 MPG x $3.50 = $1,312.50/yr.
+    Fill-up log: 32.0 + 30.0 + 31.25 MPG tanks; totals 955 mi / 30.7 gal;
+    running average 31.11 MPG (NOT the simple mean 31.08).
+    Metric check: 500 km / 40 L = 12.5 km/L = 8.00 L/100km = 29.40 MPG.
+  Gas price is USER-ENTERED ONLY — never presented as a live price.
+  ======================================================================== -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" sizes="192x192" href="favicon-192.png">
+<title>MPG Calculator — Miles per Gallon &amp; Fuel Cost | MileMoneyStudio</title>
+<meta name="description" content="Work out your car's MPG from miles and gallons, or odometer readings. Get L/100km, km/L, trip cost, cost per mile and annual fuel cost — plus a fill-up log.">
+<meta property="og:title" content="MPG Calculator | MileMoneyStudio">
+<meta property="og:site_name" content="MileMoneyStudio">
+<meta property="og:description" content="Work out your car's MPG from miles and gallons, or odometer readings. Get L/100km, km/L, trip cost, cost per mile and annual fuel cost — plus a fill-up log.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/mpg-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/mpg-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   MileMoneyStudio — shared design system (v1)
+   One stylesheet for every calculator page on thaneblackgnoll.github.io.
+   Usage: <link rel="stylesheet" href="milemoneystudio.css">
+   Per-page accent: set data-page="sleep" | "asphalt" | "shift" on <html>
+   (or <body>). Defaults to the sleep/navy accent.
+   No frameworks, no images, no JS required for the styling itself.
+   ========================================================================== */
+
+/* ---------- Tokens ---------- */
+:root{
+  /* Surfaces & ink (shared) */
+  --bg:#EEF0F6; --bg-2:#E3E7F2;
+  --card:#FFFFFF; --card-2:#F7F8FC;
+  --ink:#141A2E; --muted:#5B6478; --line:#D8DCE9;
+  --shadow:0 10px 30px rgba(20,26,46,.10);
+  --shadow-sm:0 4px 14px rgba(20,26,46,.08);
+
+  /* Accent — swapped per page (see [data-page] below) */
+  --accent:#D99A26;        /* bright amber: fills, large type, borders */
+  --accent-text:#A66E00;    /* dark amber: small text on light backgrounds (contrast-safe) */
+  --accent-ink:#1A1430;     /* text on an accent fill */
+  --accent-soft:#FBF0D3;    /* pale amber wash */
+  --hero-bg:#141B33;        /* dark calculator / hero panel */
+  --hero-bg-2:#1D2748;
+  --hero-ink:#EDF0FA;
+  --hero-muted:#A7B0CC;
+  --hero-line:#39477A;
+  --hero-field:#0E1330;
+
+  /* Supporting colours (shared, do not re-invent per page) */
+  --teal:#0E7C6B; --teal-soft:#DDF2EC; --teal-text:#0B5F53;
+  --good:#177245; --good-soft:#E2F3E9;
+  --bad:#B3261E;  --bad-soft:#FBE7E7;
+  --gold:#D99A26; /* alias kept for legacy class names */
+
+  /* Shape & type */
+  --radius:18px; --radius-sm:12px; --radius-lg:24px; --radius-pill:999px;
+  --font-sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-serif:"DM Serif Display",Georgia,serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  --text-1:clamp(38px,6.5vw,62px);   /* page H1 */
+  --text-2:clamp(27px,4vw,36px);     /* section H2 */
+  --text-3:21px;                     /* calculator panel H2 */
+  --text-body:15.5px;
+  --text-sm:13.5px;
+  --text-xs:12px;
+}
+
+/* Per-page accent swaps — the ONLY thing that changes between pages */
+[data-page="asphalt"]{
+  --accent:#F5B301; --accent-text:#8A6400; --accent-ink:#3A2A00;
+  --accent-soft:#FDF3D0;
+  --hero-bg:#22262B; --hero-bg-2:#31373F;
+  --hero-field:#171B1F;
+}
+[data-page="shift"]{ /* Shift Profit Checker: same family, teal-led */
+  --accent:#0E7C6B; --accent-text:#0B5F53; --accent-ink:#FFFFFF;
+  --accent-soft:#DDF2EC;
+  --hero-bg:#10201B; --hero-bg-2:#16302A;
+  --hero-field:#0A1512;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0B0F1D; --bg-2:#10162A;
+    --card:#151C33; --card-2:#1A2340;
+    --ink:#EEF0F8; --muted:#9AA3BC; --line:#2A3352;
+    --accent-soft:#3A2F14; --teal-soft:#123B34; --bad-soft:#3D1E22;
+    --good-soft:#14352A;
+    --shadow:0 10px 30px rgba(0,0,0,.4);
+    --shadow-sm:0 4px 14px rgba(0,0,0,.3);
+  }
+  [data-page="asphalt"]{
+    --bg:#101215; --card:#1A1E23; --card-2:#21262D;
+    --ink:#F2F4F6; --muted:#A7B0BA; --line:#333B44;
+    --accent-soft:#2E2605;
+  }
+}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-sans); font-size:16px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
+textarea:focus-visible,summary:focus-visible{
+  outline:3px solid var(--accent); outline-offset:2px; border-radius:6px;
+}
+button,input,select,textarea{font:inherit; min-height:44px} /* 44px touch target */
+.wrap{max-width:1060px; margin:0 auto; padding:0 20px 72px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Header / nav (sticky, one pattern everywhere) ---------- */
+.site-header{
+  position:sticky; top:0; z-index:20;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.site-header-inner{
+  max-width:1060px; margin:0 auto; padding:12px 20px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;
+  font-size:17px;text-decoration:none}
+.brand-mark{
+  width:32px;height:32px;border-radius:10px;flex:none;
+  display:grid;place-items:center;
+  background:var(--hero-bg); color:var(--accent); font-size:17px;
+}
+/* No emoji in the mark: a CSS crescent. Swap the glyph per page if wanted. */
+.brand-mark::before{content:"";width:14px;height:14px;border-radius:50%;
+  box-shadow:4px -3px 0 0 currentColor; transform:rotate(-20deg)}
+[data-page="asphalt"] .brand-mark::before{ /* road dash instead of a moon */
+  width:16px;height:5px;border-radius:3px;box-shadow:none;background:currentColor;transform:none}
+.site-nav{display:flex;gap:4px;flex-wrap:wrap}
+.site-nav a{
+  text-decoration:none;font-size:13.5px;font-weight:600;color:var(--muted);
+  padding:7px 11px;border-radius:var(--radius-pill);white-space:nowrap;
+}
+.site-nav a:hover{color:var(--ink);background:var(--card)}
+.site-nav a[aria-current="page"]{color:var(--ink);background:var(--card)}
+@media (max-width:720px){
+  .site-header-inner{flex-wrap:wrap}
+  .site-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+    margin:0 -20px;padding:0 20px 2px}
+  .site-nav::-webkit-scrollbar{display:none}
+}
+
+/* ---------- Hero ---------- */
+.hero{padding:44px 0 8px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius-pill);
+  padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--muted);
+}
+.eyebrow b{color:var(--teal-text)}
+h1{
+  font-family:var(--font-serif);font-weight:400;
+  font-size:var(--text-1);line-height:1.04;letter-spacing:-.01em;
+  margin:18px 0 14px;max-width:14ch;
+}
+h1 em{font-style:italic;color:var(--accent-text)}
+.lede{font-size:17.5px;color:var(--muted);max-width:56ch;margin:0 0 8px}
+.trust{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;
+  font-size:13px;font-weight:600;color:var(--muted)}
+.trust span::before{content:"✓ ";color:var(--teal);font-weight:800}
+
+/* ---------- Tool hub cards (the 4-card grid on the home page) ---------- */
+.hub{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+@media (max-width:900px){.hub{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.hub{grid-template-columns:1fr}}
+.hub a{
+  text-decoration:none;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:16px;display:block;box-shadow:var(--shadow-sm);
+}
+.hub a:hover{border-color:var(--accent)}
+.hub a strong{display:block;font-size:16px;margin-bottom:4px}
+.hub a span{font-size:13.5px;color:var(--muted)}
+.hub a em{font-style:normal;color:var(--teal-text);font-weight:800;font-size:13px}
+
+/* ---------- Calculator panel (dark panel, same on every page) ---------- */
+.calc{
+  margin-top:28px;background:var(--hero-bg);color:var(--hero-ink);
+  border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.calc h2{margin:0 0 4px;font-size:var(--text-3);letter-spacing:-.01em;color:var(--hero-ink)}
+.calc p.sub{margin:0 0 20px;color:var(--hero-muted);font-size:14px;max-width:60ch}
+.calc .flabel{color:#93A0C4} /* overridden per page where needed */
+
+/* Segmented control */
+.seg{display:flex;background:var(--hero-bg-2);border-radius:14px;padding:5px;gap:5px;max-width:520px}
+.seg button{
+  flex:1;border:0;background:transparent;color:#B9C1DC;
+  font-weight:700;font-size:14px;padding:11px 8px;border-radius:10px;cursor:pointer;
+}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+/* Fields inside the dark panel */
+.field{margin-top:14px;min-width:0}
+.field label,.flabel{
+  display:block;font-size:12px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:8px;
+}
+.field .hint{color:var(--muted);font-size:12.5px;margin:6px 2px 0}
+.calc .field .hint{color:var(--hero-muted)}
+.input-dark{
+  width:100%;background:var(--hero-field);border:1.5px solid var(--hero-line);
+  color:#fff;border-radius:var(--radius-sm);padding:13px 14px;
+  font-size:18px;font-weight:700;
+}
+.input-dark:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);outline:none}
+.input-mono{font-family:var(--font-mono);font-size:22px}
+select.input-dark{font-size:15px;font-weight:600}
+.slider-row{
+  display:flex;align-items:center;gap:12px;background:var(--hero-field);
+  border:1.5px solid var(--hero-line);border-radius:var(--radius-sm);padding:12px 14px;
+}
+input[type="range"]{flex:1;accent-color:var(--accent);min-height:0}
+.slider-val{font-family:var(--font-mono);font-weight:700;font-size:15px;white-space:nowrap;color:var(--accent)}
+
+/* Fields on light cards */
+.input-light{
+  width:100%;border:1.5px solid var(--line);background:var(--card-2);color:var(--ink);
+  border-radius:10px;padding:11px 12px;font-size:15px;
+}
+.input-light:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);outline:none}
+
+/* Input with a unit chip (asphalt style, now shared) */
+.inputwrap{display:flex;align-items:stretch;border:1.5px solid var(--line);
+  border-radius:11px;overflow:hidden;background:var(--card)}
+.inputwrap:focus-within{border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent)}
+.inputwrap input{
+  flex:1;min-width:0;width:100%;border:0;background:transparent;color:var(--ink);
+  padding:10px 12px;font-size:1.12rem;font-weight:650;outline:none;
+}
+.inputwrap .unit{
+  display:flex;align-items:center;padding:0 12px;background:var(--card-2);
+  color:var(--muted);font-size:.88rem;font-weight:600;
+  border-left:1px solid var(--line);white-space:nowrap;
+}
+
+/* ---------- Buttons (one set, everywhere) ---------- */
+.btn{
+  border:0;border-radius:var(--radius-sm);padding:15px 22px;
+  font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap;
+  background:var(--accent);color:var(--accent-ink);text-decoration:none;
+  display:inline-block;text-align:center;
+}
+.btn:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.calc .btn.ghost{color:#C9D2EE;border-color:var(--hero-line)}
+.btn.teal{background:var(--teal);color:#fff}
+.btn-sm{padding:11px 18px;font-size:14px}
+
+/* Chips / presets */
+.chip{
+  border:1.5px solid var(--line);background:var(--card-2);color:var(--ink);
+  border-radius:var(--radius-pill);padding:8px 14px;cursor:pointer;
+  font-size:.9rem;font-weight:600;
+}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* ---------- Results ---------- */
+.results{margin-top:22px}
+.results-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.results-head h3{margin:0;font-size:16px;color:var(--hero-ink)}
+.results-head span{font-size:13px;color:var(--hero-muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+@media (max-width:860px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.grid{grid-template-columns:1fr}}
+.rcard{background:var(--hero-bg-2);border:1.5px solid var(--hero-line);
+  border-radius:16px;padding:16px;text-align:left}
+.rcard.best{border-color:var(--accent)}
+.rcard .time{font-family:var(--font-mono);font-size:25px;font-weight:700;letter-spacing:-.02em}
+.rcard .cyc{font-size:13px;color:var(--hero-muted);margin-top:2px}
+.rcard .hrs{font-size:13px;font-weight:700;margin-top:8px}
+.badge{
+  display:inline-block;margin-top:10px;font-size:11px;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;
+  border-radius:var(--radius-pill);background:var(--hero-line);color:#C9D2EE;
+}
+.badge.gold{background:var(--accent);color:var(--accent-ink)}
+.badge.short{background:#5A2B33;color:#F3B8B8}
+.note{
+  margin-top:16px;background:var(--hero-field);border:1px dashed var(--hero-line);
+  border-radius:var(--radius-sm);padding:12px 14px;font-size:13.5px;color:#B9C1DC;
+}
+.note b{color:var(--accent)}
+
+/* Result hero (asphalt's big-number panel, now a shared component) */
+.result-hero{
+  background:linear-gradient(160deg,var(--hero-bg-2),var(--hero-bg));
+  color:#fff;border-radius:14px;padding:20px;text-align:left;
+}
+.result-hero .label{font-size:.85rem;letter-spacing:.07em;text-transform:uppercase;
+  color:#c8d0d8;font-weight:700}
+.result-hero .big{font-size:clamp(2.6rem,8vw,3.6rem);font-weight:800;
+  line-height:1.05;letter-spacing:-.02em;margin:4px 0}
+.result-hero .big small{font-size:1.2rem;font-weight:700;color:var(--accent)}
+.result-hero .note{color:#d5dbe1;font-size:.95rem;margin:0}
+
+/* Stat tiles */
+.stat{background:var(--card-2);border:1px solid var(--line);border-radius:13px;padding:14px}
+.stat .k{font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);font-weight:700}
+.stat .v{font-size:1.45rem;font-weight:800;letter-spacing:-.01em;margin-top:2px;
+  font-variant-numeric:tabular-nums}
+.stat .v small{font-size:.9rem;color:var(--muted);font-weight:650}
+.stat .d{font-size:.85rem;color:var(--muted)}
+
+/* Formula / callout */
+.formula{margin-top:14px;border:1.5px dashed var(--line);border-radius:13px;
+  padding:14px 16px;font-size:.95rem}
+.formula code{font-family:var(--font-mono);font-size:.92rem;background:var(--card-2);
+  padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+.callout{
+  border-left:5px solid var(--accent);background:var(--card);
+  border-radius:0 13px 13px 0;padding:16px 18px;margin:20px 0;box-shadow:var(--shadow-sm);
+}
+.callout p{margin:0}
+.error{
+  display:none;margin-top:14px;background:var(--bad-soft);border:1px solid var(--bad);
+  color:var(--bad);border-radius:11px;padding:10px 14px;font-weight:600;
+}
+.error.show{display:block}
+
+/* ---------- Sections ---------- */
+section.block{margin-top:56px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent-text);margin:0 0 8px}
+h2.sec{font-family:var(--font-serif);font-weight:400;
+  font-size:var(--text-2);margin:0 0 10px;letter-spacing:-.01em}
+.sec-lede{color:var(--muted);max-width:64ch;margin:0 0 22px;font-size:15.5px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:820px){.cards3{grid-template-columns:1fr}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow-sm);
+}
+.card h3{margin:0 0 8px;font-size:16.5px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.card .num{font-family:var(--font-mono);font-size:12px;font-weight:700;
+  color:var(--accent-text);display:block;margin-bottom:10px}
+
+/* Light tool panel (GPA / coffee / results on a light card) */
+.toolbox{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:24px;box-shadow:var(--shadow-sm);
+}
+.result-strip{
+  display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  background:var(--teal-soft);border-radius:14px;padding:18px;margin-top:16px;
+}
+.result-big{font-family:var(--font-serif);font-size:52px;line-height:1}
+
+/* Tables */
+.tablewrap{background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:13px 16px;text-align:left}
+th{background:var(--card-2);font-size:12px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--muted)}
+tr+tr td{border-top:1px solid var(--line)}
+td.strong{font-weight:700}
+tr.hl td{background:var(--accent-soft)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){th:nth-child(3),td:nth-child(3){display:none}}
+
+/* FAQ + guides (shared <details> pattern) */
+.faq{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.faq summary{
+  cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;font-size:15.5px;
+  display:flex;justify-content:space-between;gap:12px;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq .a{padding:0 18px 16px;color:var(--muted);font-size:14.5px;max-width:70ch}
+.article{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow-sm);
+}
+.article summary{list-style:none;cursor:pointer;padding:20px 22px;
+  display:flex;gap:16px;align-items:flex-start}
+.article summary::-webkit-details-marker{display:none}
+.article .meta{font-size:12px;font-weight:700;color:var(--accent-text);
+  letter-spacing:.08em;text-transform:uppercase}
+.article h3{margin:4px 0 6px;font-size:19px;font-family:var(--font-serif);font-weight:400}
+.article summary p{margin:0;color:var(--muted);font-size:14px}
+.article .chev{margin-left:auto;font-size:20px;color:var(--muted);flex:none;transition:transform .2s}
+.article[open] .chev{transform:rotate(45deg)}
+.article .body{padding:0 22px 22px;color:var(--muted);font-size:15px;max-width:72ch}
+.article .body p{margin:0 0 12px}
+.article .body strong{color:var(--ink)}
+.article .body ul{margin:0 0 12px;padding-left:20px}
+.article .body li{margin-bottom:6px}
+
+/* ---------- Suggestion box (one layout on every page) ---------- */
+.suggest-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.suggest-form{grid-template-columns:1fr}}
+.suggest-form .full{grid-column:1/-1}
+.suggest-form label{font-size:13px;font-weight:700;display:block}
+.suggest-form select,.suggest-form input,.suggest-form textarea{
+  width:100%;margin-top:6px;border:1.5px solid var(--line);background:var(--card-2);
+  color:var(--ink);border-radius:10px;padding:11px 12px;font-size:15px;
+}
+.suggest-form textarea{min-height:120px;resize:vertical}
+.suggest-form select:focus,.suggest-form input:focus,.suggest-form textarea:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);outline:none;
+}
+.suggest-thanks{display:none;background:var(--teal-soft);border-radius:12px;
+  padding:14px 16px;font-size:14.5px}
+.suggest-thanks.show{display:block}
+
+/* ---------- Footer (one pattern: 3-line, muted, wraps) ---------- */
+.site-footer{
+  margin-top:56px;border-top:1px solid var(--line);padding-top:20px;
+  color:var(--muted);font-size:13px;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.site-footer a{color:var(--accent-text);font-weight:600}
+
+/* ---------- Print ---------- */
+@media print{
+  .site-header nav,.actions,.presets{display:none}
+  body{background:#fff}
+  .card,.toolbox{box-shadow:none}
+}
+/* Page-specific: fill-up log inputs sit on a light card, reuse shared classes. */
+.log-grid{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end}
+@media (max-width:640px){.log-grid{grid-template-columns:1fr 1fr}}
+.log-grid .field{margin-top:0}
+.log-grid .field label{color:var(--muted)}
+.log-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"MPG Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Work out your car's MPG from miles and gallons, or odometer readings. Get L/100km, km/L, trip cost, cost per mile and annual fuel cost — plus a fill-up log.","publisher":{"@type":"Organization","name":"MileMoneyStudio"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you calculate MPG?","acceptedAnswer":{"@type":"Answer","text":"MPG = miles driven divided by gallons used. For example, 320 miles on 10 US gallons is 32 MPG. Fill the tank, reset the trip meter, drive, then fill up again and divide the trip miles by the gallons it takes to refill."}},{"@type":"Question","name":"What is a good MPG?","acceptedAnswer":{"@type":"Answer","text":"For a US petrol car, roughly 25 MPG is average, 30-40 MPG is good, and hybrids commonly reach 45-55 MPG. The exact figure depends on the car, the roads, and how you drive."}},{"@type":"Question","name":"How do I convert MPG to L/100km?","acceptedAnswer":{"@type":"Answer","text":"Divide 235.215 by the MPG figure. So 32 MPG is 235.215 / 32 = 7.35 L/100km. To go the other way, divide 235.215 by the L/100km figure."}},{"@type":"Question","name":"Is UK MPG the same as US MPG?","acceptedAnswer":{"@type":"Answer","text":"No. A UK (imperial) gallon is 4.546 litres, while a US gallon is 3.785 litres, so the same car shows a higher number in the UK. A UK 40 MPG is about 33.3 US MPG. This calculator uses US gallons throughout."}},{"@type":"Question","name":"Why does my MPG change from tank to tank?","acceptedAnswer":{"@type":"Answer","text":"Short trips, cold starts, city traffic, air conditioning, roof racks, tyre pressure and even how full the pump clicks off all move the number. One tank is noisy; the running average over several fill-ups in the log below is the figure to trust."}}]}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MileMoneyStudio</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="https://thaneblackgnoll.github.io/mpg-calculator.html" aria-current="page">MPG</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">MileMoneyStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>How far does a <em>gallon</em> take you?</h1>
+    <p class="lede">One division tells you your miles per gallon — but the number that matters is what it costs you. Enter a trip and a fuel price you type in yourself, and get MPG, metric equivalents, trip cost, cost per mile and your yearly fuel bill in one place.</p>
+    <div class="trust"><span>US gallons, stated plainly</span><span>Works with odometer readings too</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calculator">
+    <h2>MPG Calculator</h2>
+    <p class="sub">Miles per gallon, trip cost and annual fuel cost — from your own numbers, in your browser. Nothing leaves your device.</p>
+
+    <div class="seg" role="group" aria-label="How you want to enter the trip">
+      <button type="button" id="modeTrip" aria-pressed="true">Miles &amp; gallons</button>
+      <button type="button" id="modeOdo" aria-pressed="false">Odometer readings</button>
+    </div>
+
+    <div id="tripFields" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="miles">Miles driven</label>
+        <input class="input-dark input-mono" type="number" id="miles" inputmode="decimal" min="0" step="any" value="320">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="gallons">Gallons used (US gal)</label>
+        <input class="input-dark input-mono" type="number" id="gallons" inputmode="decimal" min="0" step="any" value="10">
+      </div>
+    </div>
+
+    <div id="odoFields" style="display:none;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="odoStart">Odometer at last fill-up</label>
+        <input class="input-dark input-mono" type="number" id="odoStart" inputmode="decimal" min="0" step="any" value="45210">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="odoEnd">Odometer now</label>
+        <input class="input-dark input-mono" type="number" id="odoEnd" inputmode="decimal" min="0" step="any" value="45530">
+      </div>
+      <p class="hint" style="grid-column:1/-1;color:var(--hero-muted);font-size:13px;margin:0">Miles driven = 45,530 &minus; 45,210 = 320 miles. Enter the gallons it took to refill in the field below.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="price">Fuel price — $ per gallon (you enter it)</label>
+        <input class="input-dark input-mono" type="number" id="price" inputmode="decimal" min="0" step="any" value="3.50">
+        <p class="hint">Your price, typed by you. This page has no live fuel prices.</p>
+      </div>
+      <div class="field" style="margin-top:0">
+        <label class="flabel" for="annual">Miles you drive per year</label>
+        <input class="input-dark input-mono" type="number" id="annual" inputmode="decimal" min="0" step="any" value="12000">
+      </div>
+    </div>
+
+    <div class="error" id="calcError" role="alert"></div>
+
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your results</h3><span id="resultsHint">US gallons throughout</span></div>
+      <div class="grid" id="resultsGrid">
+        <div class="rcard best"><div class="time" id="rMpg">&mdash;</div><div class="cyc">Miles per gallon (US)</div><div class="hrs" id="rMpgNote"></div><span class="badge gold">Headline number</span></div>
+        <div class="rcard"><div class="time" id="rL100">&mdash;</div><div class="cyc">Litres per 100 km</div><div class="hrs" id="rKmL"></div></div>
+        <div class="rcard"><div class="time" id="rTrip">&mdash;</div><div class="cyc">Cost of this trip&rsquo;s fuel</div><div class="hrs" id="rTripNote"></div></div>
+        <div class="rcard"><div class="time" id="rPerMile">&mdash;</div><div class="cyc">Fuel cost per mile</div><div class="hrs" id="rPerMileNote"></div></div>
+        <div class="rcard"><div class="time" id="rAnnual">&mdash;</div><div class="cyc">Fuel cost per year</div><div class="hrs" id="rAnnualNote"></div></div>
+        <div class="rcard"><div class="time" id="rGalYear">&mdash;</div><div class="cyc">Gallons per year</div><div class="hrs" id="rGalYearNote"></div></div>
+      </div>
+      <div class="note" id="resultsNote">Live formula with your numbers appears here.</div>
+    </div>
+  </div>
+
+  <!-- ================= FILL-UP LOG ================= -->
+  <section class="block" id="log">
+    <p class="kicker">The differentiator</p>
+    <h2 class="sec">Fill-up log: your real MPG, tank by tank</h2>
+    <p class="sec-lede">One tank is noisy — a short fill, a cold week, a roof box. The number worth trusting is the running average over several fill-ups: total miles divided by total gallons. Log each fill-up here and the average builds itself. It is saved in your browser, so it is still here when you come back.</p>
+    <div class="toolbox">
+      <div class="log-grid">
+        <div class="field">
+          <label for="logMiles">Miles since last fill-up</label>
+          <input class="input-light mono" type="number" id="logMiles" inputmode="decimal" min="0" step="any" placeholder="e.g. 320">
+        </div>
+        <div class="field">
+          <label for="logGallons">Gallons to refill (US gal)</label>
+          <input class="input-light mono" type="number" id="logGallons" inputmode="decimal" min="0" step="any" placeholder="e.g. 10">
+        </div>
+        <div class="field">
+          <label for="logPrice">Price $/gal <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input class="input-light mono" type="number" id="logPrice" inputmode="decimal" min="0" step="any" placeholder="e.g. 3.50">
+        </div>
+        <button class="btn" id="logAdd" type="button">Add fill-up →</button>
+      </div>
+      <div class="error" id="logError" role="alert"></div>
+      <div class="result-strip" id="logSummary" hidden>
+        <div><div style="font-size:13px;font-weight:700;color:var(--muted)">RUNNING AVERAGE</div><div class="result-big" id="logAvg">&mdash;</div><div style="font-size:13.5px;color:var(--muted)" id="logTotals"></div></div>
+        <div style="text-align:right"><div style="font-size:13px;font-weight:700;color:var(--muted)">TOTAL FUEL COST LOGGED</div><div class="result-big" id="logCost" style="font-size:34px">&mdash;</div><div style="font-size:13.5px;color:var(--muted)" id="logCostNote">Add a price per fill-up to track cost.</div></div>
+      </div>
+      <div class="tablewrap" id="logTableWrap" style="margin-top:16px" hidden>
+        <table>
+          <thead><tr><th>#</th><th class="num">Miles</th><th class="num">Gallons</th><th class="num">MPG this tank</th><th class="num">Cost</th><th></th></tr></thead>
+          <tbody id="logBody"></tbody>
+          <tfoot><tr class="hl"><td class="strong">Total</td><td class="num strong" id="logTotMiles"></td><td class="num strong" id="logTotGal"></td><td class="num strong" id="logTotMpg"></td><td class="num strong" id="logTotCost"></td><td></td></tr></tfoot>
+        </table>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin:16px 0 0" id="logEmpty">No fill-ups logged yet. Try the worked example below: 320 miles on 10 gallons, then 285 miles on 9.5 gallons, then 350 miles on 11.2 gallons — the running average comes out at 31.11 MPG.</p>
+      <div class="log-actions">
+        <button class="btn ghost btn-sm" id="logExample" type="button">Load the worked example</button>
+        <button class="btn ghost btn-sm" id="logClear" type="button">Clear log</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How MPG is calculated</h2>
+    <p class="sec-lede">Miles per gallon is a single division. Everything else on this page — the metric figures, the trip cost, the yearly bill — is that one number, reused.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>MPG = miles &divide; gallons</h3><p>Drive, then divide the miles covered by the gallons it takes to refill the tank. 320 miles on 10 gallons is 32 MPG. That is the whole formula — the rest is bookkeeping.</p></div>
+      <div class="card"><span class="num">02</span><h3>US gallons, stated plainly</h3><p>A US gallon is 3.785 litres; a UK (imperial) gallon is 4.546 litres, about 20% bigger. The same car scores roughly 20% higher in UK MPG, so always check which gallon a figure uses. This page uses US gallons throughout.</p></div>
+      <div class="card"><span class="num">03</span><h3>Cost follows from MPG</h3><p>Cost per mile is the fuel price divided by MPG: $3.50 &divide; 32 = $0.11 per mile. Multiply by your annual miles for the yearly bill: 12,000 &divide; 32 &times; $3.50 = $1,312.50 a year.</p></div>
+    </div>
+    <div class="formula"><strong>The conversions, exactly:</strong> 1 US gallon = 3.78541 litres &middot; 1 mile = 1.60934 km &middot; L/100km = 235.215 &divide; MPG &middot; km/L = MPG &times; 0.425144 &middot; US MPG = km/L &times; 2.35215. At 32 MPG that gives 7.35 L/100km and 13.60 km/L.</div>
+  </section>
+
+  <!-- ================= WORKED EXAMPLES ================= -->
+  <section class="block" id="examples">
+    <p class="kicker">Worked examples</p>
+    <h2 class="sec">Check the maths yourself</h2>
+    <p class="sec-lede">Every number below is worked out in full, so you can verify the calculator against it. The defaults in the calculator above are the first example — change nothing and you should see 32 MPG.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Example</th><th class="num">Miles</th><th class="num">Gallons</th><th class="num">MPG</th><th class="num">Trip cost</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td><strong>1 · The commuter week</strong><br><span style="color:var(--muted)">320 mi, $3.50/gal, 12,000 mi/yr</span></td><td class="num">320</td><td class="num">10.0</td><td class="num">32.00</td><td class="num">$35.00</td></tr>
+          <tr><td colspan="5" style="color:var(--muted)">320 &divide; 10 = <strong style="color:var(--ink)">32 MPG</strong>. Metric: 235.215 &divide; 32 = <strong style="color:var(--ink)">7.35 L/100km</strong>; 32 &times; 0.425144 = <strong style="color:var(--ink)">13.60 km/L</strong>. Cost per mile: $3.50 &divide; 32 = <strong style="color:var(--ink)">$0.11</strong>. Annual: 12,000 &divide; 32 = 375 gal &times; $3.50 = <strong style="color:var(--ink)">$1,312.50/year</strong>.</td></tr>
+          <tr><td><strong>2 · Three tanks in the log</strong><br><span style="color:var(--muted)">320 mi / 10 gal, 285 mi / 9.5 gal, 350 mi / 11.2 gal</span></td><td class="num">955</td><td class="num">30.7</td><td class="num">31.11</td><td class="num">$107.45</td></tr>
+          <tr><td colspan="5" style="color:var(--muted)">Per tank: 32.00, 30.00 and 31.25 MPG. The running average is total miles &divide; total gallons: 955 &divide; 30.7 = <strong style="color:var(--ink)">31.11 MPG</strong> — not the simple mean of the three tanks (31.08), because the tanks hold different amounts of fuel. At $3.50/gal the three fill-ups cost 30.7 &times; $3.50 = <strong style="color:var(--ink)">$107.45</strong>.</td></tr>
+          <tr><td><strong>3 · Odometer readings</strong><br><span style="color:var(--muted)">45,210 &rarr; 45,530, refill 10 gal</span></td><td class="num">320</td><td class="num">10.0</td><td class="num">32.00</td><td class="num">$35.00</td></tr>
+          <tr><td colspan="5" style="color:var(--muted)">Miles driven = 45,530 &minus; 45,210 = <strong style="color:var(--ink)">320 miles</strong>. Same division, same answer. Use the odometer mode above when you forgot to reset the trip meter.</td></tr>
+          <tr><td><strong>4 · Metric, for comparison</strong><br><span style="color:var(--muted)">500 km on 40 litres</span></td><td class="num">310.7</td><td class="num">10.57</td><td class="num">29.40</td><td class="num">&mdash;</td></tr>
+          <tr><td colspan="5" style="color:var(--muted)">500 km = 310.69 miles; 40 L = 10.57 US gallons; 310.69 &divide; 10.57 = <strong style="color:var(--ink)">29.40 MPG</strong>. Or directly: 500 &divide; 40 = 12.5 km/L, and 12.5 &times; 2.35215 = <strong style="color:var(--ink)">29.40 MPG</strong>. L/100km is 40 &divide; 5 = <strong style="color:var(--ink)">8.00</strong>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= WHAT IS GOOD / WHAT MOVES IT ================= -->
+  <section class="block" id="guide">
+    <p class="kicker">Context</p>
+    <h2 class="sec">What counts as good MPG — and what moves it</h2>
+    <p class="sec-lede">MPG only means something against a baseline. These are approximate combined figures for typical US petrol cars, to judge your own number against — your exact model, year and driving mix will shift them.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Vehicle type</th><th class="num">Typical MPG (US, combined)</th><th class="num">L/100km</th></tr></thead>
+        <tbody>
+          <tr><td>Small hatchback / compact car</td><td class="num">30&ndash;40</td><td class="num">5.9&ndash;7.8</td></tr>
+          <tr><td>Midsize sedan</td><td class="num">28&ndash;35</td><td class="num">6.7&ndash;8.4</td></tr>
+          <tr><td>Hybrid sedan</td><td class="num">45&ndash;55</td><td class="num">4.3&ndash;5.2</td></tr>
+          <tr><td>Small SUV / crossover</td><td class="num">26&ndash;32</td><td class="num">7.4&ndash;9.0</td></tr>
+          <tr><td>Large SUV</td><td class="num">20&ndash;27</td><td class="num">8.7&ndash;11.8</td></tr>
+          <tr><td>Full-size pickup truck</td><td class="num">17&ndash;24</td><td class="num">9.8&ndash;13.8</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cards3" style="margin-top:14px">
+      <div class="card"><span class="num">01</span><h3>Speed is the biggest lever</h3><p>Aerodynamic drag grows with the square of speed, so most cars are at their most efficient around 45&ndash;55 mph. Steady motorway cruising at 80 mph can cost 20&ndash;30% more fuel per mile than the same trip at 60 mph.</p></div>
+      <div class="card"><span class="num">02</span><h3>Short trips punish MPG</h3><p>A cold engine runs rich until it warms up, so a 2-mile trip can return half the MPG of the same car on a 20-mile run. If your log shows one terrible tank, check whether it was a week of short hops before blaming the car.</p></div>
+      <div class="card"><span class="num">03</span><h3>The cheap fixes work</h3><p>Correct tyre pressure, a clean air filter, removing a roof rack or a boot full of dead weight, and gentler acceleration are the fixes that cost little or nothing. Together they are often worth 5&ndash;10% — on a 12,000-mile year at 32 MPG and $3.50/gal, 10% is about $131 back.</p></div>
+    </div>
+    <div class="callout"><p><strong>How to measure MPG properly.</strong> Fill the tank until the pump clicks off, reset the trip meter (or note the odometer), drive normally until at least half a tank is gone, then fill up at the same station and pump if you can. Divide trip miles by the gallons on the receipt. Do it over three or four tanks and use the running average — a single fill-up can be off by a gallon either way just from where the pump clicks off.</p></div>
+  </section>
+
+  <!-- ================= MORE CALCULATORS ================= -->
+  <section class="block" id="more">
+    <p class="kicker">Keep calculating</p>
+    <h2 class="sec">More MileMoneyStudio calculators</h2>
+    <p class="sec-lede">The same free, no-sign-up tools — different jobs.</p>
+    <div class="cards3">
+      <div class="card"><h3><a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a></h3><p>Tons of asphalt for a driveway or patch, from length, width and depth — with bags and cost.</p></div>
+      <div class="card"><h3><a href="https://thaneblackgnoll.github.io/tile-calculator.html">Tile Calculator</a></h3><p>Tiles, boxes, grout and thinset for a floor or wall, with layout-aware waste.</p></div>
+      <div class="card"><h3><a href="https://thaneblackgnoll.github.io/cubic-yard-calculator.html">Cubic Yard Calculator</a></h3><p>Cubic yards, tons and bags for gravel, mulch and topsoil jobs.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How do you calculate MPG?<span>+</span></summary><div class="a">MPG = miles driven &divide; gallons used. Fill the tank, reset the trip meter, drive, then fill up again and divide the trip miles by the gallons it takes to refill. For example, 320 miles on 10 US gallons is 32 MPG.</div></details>
+    <details class="faq"><summary>What is a good MPG?<span>+</span></summary><div class="a">For a US petrol car, roughly 25 MPG is average, 30&ndash;40 MPG is good, and hybrids commonly reach 45&ndash;55 MPG. A full-size pickup at 20 MPG is normal for its class, while a compact car at 20 MPG would be worth investigating. Compare against the table above, not against other vehicle types.</div></details>
+    <details class="faq"><summary>How do I convert MPG to L/100km?<span>+</span></summary><div class="a">Divide 235.215 by the MPG figure: 32 MPG is 235.215 &divide; 32 = 7.35 L/100km. To go the other way, divide 235.215 by the L/100km figure. For km/L, multiply MPG by 0.425144 — 32 MPG is 13.60 km/L.</div></details>
+    <details class="faq"><summary>Is UK MPG the same as US MPG?<span>+</span></summary><div class="a">No. A UK (imperial) gallon is 4.546 litres, while a US gallon is 3.785 litres, so the same car shows a higher number in the UK: a UK 40 MPG is about 33.3 US MPG (40 &divide; 1.20095). This calculator uses US gallons throughout, so use it with US figures.</div></details>
+    <details class="faq"><summary>Why does my MPG change from tank to tank?<span>+</span></summary><div class="a">Short trips, cold starts, city traffic, air conditioning, roof racks, tyre pressure, and even how full the pump clicks off all move the number. One tank is noisy — the running average over several fill-ups in the log above is the figure to trust. If the average drops suddenly and stays down, check tyre pressure first, then the air filter.</div></details>
+    <details class="faq"><summary>How much does 1 MPG save me per year?<span>+</span></summary><div class="a">At 12,000 miles a year and $3.50 a gallon, going from 25 to 26 MPG saves about $65 a year (480 gal vs 461.5 gal). From 32 to 33 MPG it saves about $40. The saving per MPG shrinks as MPG rises, which is why the jump from 20 to 25 MPG is worth far more than the jump from 40 to 45.</div></details>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>MileMoneyStudio — <a href="https://thaneblackgnoll.github.io/">Sleep</a> · <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a> · <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a> · <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt</a> · <a href="https://thaneblackgnoll.github.io/tile-calculator.html">Tile</a> · <a href="https://thaneblackgnoll.github.io/cubic-yard-calculator.html">Cubic Yard</a> · MPG calculators, free forever.</span>
+    <span>Sources: conversions use 1 US gal = 3.78541 L and 1 mi = 1.60934 km; typical-MPG ranges are approximate combined figures for US petrol cars. Fuel price is entered by you — this page shows no live prices.</span>
+    <span>Last updated: 2026-12-11</span>
+  </footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "MileMoneyStudio suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(form){
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var topic = document.getElementById('suggestTopic').value;
+      var message = document.getElementById('suggestMessage').value.trim();
+      var name = document.getElementById('suggestName').value.trim();
+      if(!message) return;
+      var subject = 'MileMoneyStudio suggestion: ' + topic;
+      var body = message + (name ? '\n\n— ' + name : '');
+      document.getElementById('suggestThanks').classList.add('show');
+      var a = document.createElement('a');
+      a.href = 'mailto:thaneblackgnoll@gmail.com?subject=' + encodeURIComponent(subject)
+             + '&body=' + encodeURIComponent(body);
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+  }
+
+  /* ---------------- MPG calculator ----------------
+     Verified: 320 mi / 10 US gal = 32 MPG; 7.35 L/100km; 13.60 km/L;
+     $35.00 trip at $3.50/gal; $0.11/mi; $1,312.50/yr at 12,000 mi/yr. */
+  var L_PER_US_GAL = 3.78541, KM_PER_MILE = 1.60934, L100K_CONST = 235.215;
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+  function fmt(n, d){ return isFinite(n) ? n.toLocaleString('en-US',{minimumFractionDigits:d, maximumFractionDigits:d}) : '—'; }
+  function money(n){ return isFinite(n) ? '$' + n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}) : '—'; }
+
+  var mode = 'trip';
+  function setMode(m){
+    mode = m;
+    $('modeTrip').setAttribute('aria-pressed', m === 'trip' ? 'true' : 'false');
+    $('modeOdo').setAttribute('aria-pressed', m === 'odo' ? 'true' : 'false');
+    $('tripFields').style.display = m === 'trip' ? 'grid' : 'none';
+    $('odoFields').style.display = m === 'odo' ? 'grid' : 'none';
+    calc();
+  }
+  $('modeTrip').addEventListener('click', function(){ setMode('trip'); });
+  $('modeOdo').addEventListener('click', function(){ setMode('odo'); });
+
+  function calc(){
+    var err = $('calcError'); err.classList.remove('show'); err.textContent = '';
+    var miles, gallons;
+    if(mode === 'trip'){
+      miles = num('miles'); gallons = num('gallons');
+      if(isNaN(miles) || isNaN(gallons)){ showEmpty(); return; }
+      if(miles < 0 || gallons < 0){ showErr('Miles and gallons cannot be negative.'); return; }
+    } else {
+      var s = num('odoStart'), e = num('odoEnd');
+      gallons = num('gallons');
+      if(isNaN(s) || isNaN(e) || isNaN(gallons)){ showEmpty(); return; }
+      if(e <= s){ showErr('The current odometer reading must be higher than the reading at the last fill-up.'); return; }
+      if(gallons < 0){ showErr('Gallons cannot be negative.'); return; }
+      miles = e - s;
+    }
+    var price = num('price'), annual = num('annual');
+    if(isNaN(price) || isNaN(annual)){ showEmpty(); return; }
+    if(gallons === 0){ showErr('Gallons used is zero — enter the gallons it took to refill the tank.'); return; }
+    var mpg = miles / gallons;
+    var l100 = L100K_CONST / mpg;
+    var kml = mpg * (KM_PER_MILE / L_PER_US_GAL);
+    var tripCost = gallons * price;
+    var perMile = price / mpg;
+    var galYear = annual / mpg;
+    var annualCost = galYear * price;
+    $('rMpg').textContent = fmt(mpg, 2) + ' MPG';
+    $('rMpgNote').textContent = fmt(miles, 0) + ' mi ÷ ' + fmt(gallons, 1) + ' gal';
+    $('rL100').textContent = fmt(l100, 2);
+    $('rKmL').textContent = fmt(kml, 2) + ' km/L';
+    $('rTrip').textContent = money(tripCost);
+    $('rTripNote').textContent = fmt(gallons, 1) + ' gal × ' + money(price) + '/gal';
+    $('rPerMile').textContent = money(perMile);
+    $('rPerMileNote').textContent = 'per mile driven';
+    $('rAnnual').textContent = money(annualCost);
+    $('rAnnualNote').textContent = fmt(annual, 0) + ' mi/yr at ' + fmt(mpg, 2) + ' MPG';
+    $('rGalYear').textContent = fmt(galYear, 0) + ' gal';
+    $('rGalYearNote').textContent = 'per year';
+    $('resultsNote').innerHTML = '<b>' + fmt(mpg, 2) + ' MPG</b> = ' + fmt(miles, 0) + ' miles ÷ ' + fmt(gallons, 1) + ' US gallons. ' +
+      'Metric: 235.215 ÷ ' + fmt(mpg, 2) + ' = ' + fmt(l100, 2) + ' L/100km. ' +
+      'Trip cost: ' + fmt(gallons, 1) + ' gal × ' + money(price) + ' = ' + money(tripCost) + '. ' +
+      'At ' + fmt(annual, 0) + ' miles a year you would use ' + fmt(galYear, 0) + ' gallons, costing ' + money(annualCost) + '.';
+  }
+  function showEmpty(){
+    ['rMpg','rL100','rTrip','rPerMile','rAnnual','rGalYear'].forEach(function(id){ $(id).textContent = '—'; });
+    $('rMpgNote').textContent = ''; $('rKmL').textContent = ''; $('rTripNote').textContent = '';
+    $('rPerMileNote').textContent = ''; $('rAnnualNote').textContent = ''; $('rGalYearNote').textContent = '';
+    $('resultsNote').textContent = 'Enter miles and gallons (or two odometer readings) to see your results.';
+  }
+  function showErr(msg){
+    var err = $('calcError'); err.textContent = msg; err.classList.add('show'); showEmpty();
+  }
+  ['miles','gallons','odoStart','odoEnd','price','annual'].forEach(function(id){
+    $(id).addEventListener('input', calc);
+  });
+
+  /* ---------------- Fill-up log ----------------
+     Running average = total miles / total gallons (NOT the mean of per-tank MPG).
+     Verified: 955 mi / 30.7 gal = 31.11 MPG; mean of tanks = 31.08. */
+  var KEY = 'mpgLogV1';
+  var log = [];
+  try { log = JSON.parse(localStorage.getItem(KEY) || '[]'); if(!Array.isArray(log)) log = []; } catch(e){ log = []; }
+  function saveLog(){ try { localStorage.setItem(KEY, JSON.stringify(log)); } catch(e){} }
+  function renderLog(){
+    var body = $('logBody'); body.innerHTML = '';
+    var totMi = 0, totGal = 0, totCost = 0, priced = 0;
+    log.forEach(function(entry, i){
+      totMi += entry.mi; totGal += entry.gal;
+      var mpg = entry.mi / entry.gal;
+      var cost = (typeof entry.price === 'number') ? entry.gal * entry.price : null;
+      if(cost !== null){ totCost += cost; priced++; }
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + (i + 1) + '</td><td class="num">' + fmt(entry.mi, 0) + '</td><td class="num">' +
+        fmt(entry.gal, 1) + '</td><td class="num">' + fmt(mpg, 2) + '</td><td class="num">' +
+        (cost !== null ? money(cost) : '—') + '</td><td class="num"><button type="button" class="chip" data-i="' + i + '" aria-label="Remove fill-up ' + (i + 1) + '">Remove</button></td>';
+      body.appendChild(tr);
+    });
+    var has = log.length > 0;
+    $('logSummary').hidden = !has;
+    $('logTableWrap').hidden = !has;
+    $('logEmpty').style.display = has ? 'none' : '';
+    if(has){
+      var avg = totMi / totGal;
+      $('logAvg').textContent = fmt(avg, 2) + ' MPG';
+      $('logTotals').textContent = fmt(totMi, 0) + ' miles on ' + fmt(totGal, 1) + ' gallons across ' + log.length + (log.length === 1 ? ' fill-up' : ' fill-ups');
+      $('logCost').textContent = priced ? money(totCost) : '—';
+      $('logCostNote').textContent = priced ? ('Across ' + priced + ' fill-up' + (priced === 1 ? '' : 's') + ' with a price entered.') : 'Add a price per fill-up to track cost.';
+      $('logTotMiles').textContent = fmt(totMi, 0);
+      $('logTotGal').textContent = fmt(totGal, 1);
+      $('logTotMpg').textContent = fmt(avg, 2) + ' MPG';
+      $('logTotCost').textContent = priced ? money(totCost) : '—';
+    }
+    body.querySelectorAll('button[data-i]').forEach(function(b){
+      b.addEventListener('click', function(){
+        log.splice(parseInt(b.getAttribute('data-i'), 10), 1);
+        saveLog(); renderLog();
+      });
+    });
+  }
+  $('logAdd').addEventListener('click', function(){
+    var mi = parseFloat($('logMiles').value), gal = parseFloat($('logGallons').value);
+    var pr = parseFloat($('logPrice').value);
+    var err = $('logError'); err.classList.remove('show'); err.textContent = '';
+    if(!isFinite(mi) || !isFinite(gal) || mi <= 0 || gal <= 0){
+      err.textContent = 'Enter miles greater than zero and gallons greater than zero for the fill-up.'; err.classList.add('show'); return;
+    }
+    log.push({mi: mi, gal: gal, price: isFinite(pr) && pr > 0 ? pr : null});
+    saveLog(); renderLog();
+    $('logMiles').value = ''; $('logGallons').value = ''; $('logPrice').value = '';
+    $('logMiles').focus();
+  });
+  $('logExample').addEventListener('click', function(){
+    log = [
+      {mi: 320, gal: 10.0, price: 3.50},
+      {mi: 285, gal: 9.5, price: 3.50},
+      {mi: 350, gal: 11.2, price: 3.50}
+    ];
+    saveLog(); renderLog();
+  });
+  $('logClear').addEventListener('click', function(){
+    log = []; saveLog(); renderLog();
+  });
+  renderLog();
+  calc();
+})();
+</script>
+<nav aria-label="More calculators"><h2>More calculators</h2><ul><li><a href="fuel-cost-calculator.html">Fuel Cost Calculator</a></li><li><a href="car-payment-calculator.html">Car Payment Calculator</a></li><li><a href="index.html">All MileMoneyStudio calculators</a></li></ul></nav></body>
+</html>

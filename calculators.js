@@ -1,4 +1,4 @@
-/* MileMoneyStudio calculator search index — 111 new + 6 existing.
+/* MileMoneyStudio calculator search index — 111 new + 9 existing.
    Generated from manifest.json. Do not hand-edit; regenerate. */
 window.MMS_CALCULATORS = [
   {
@@ -702,5 +702,23 @@ window.MMS_CALCULATORS = [
     "file": "cubic-yard.html",
     "category": "construction",
     "keywords": "cubic yard yards material slab footing"
+  },
+  {
+    "name": "Fence Calculator",
+    "file": "fence-calculator.html",
+    "category": "construction",
+    "keywords": "fence posts panels pickets cost per foot"
+  },
+  {
+    "name": "MPG Calculator",
+    "file": "mpg-calculator.html",
+    "category": "auto",
+    "keywords": "mpg miles per gallon fuel cost"
+  },
+  {
+    "name": "Voltage Drop Calculator",
+    "file": "voltage-drop-calculator.html",
+    "category": "construction",
+    "keywords": "voltage drop wire size electrical"
   }
 ];
