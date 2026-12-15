@@ -134,3 +134,19 @@ body.wx .rankrow{align-items:start}
 body.wx .ranknum{margin-top:2px}
 @media(max-width:560px){body.wx .hero .lede{display:none}body.wx .subhead{font-size:17px}
  body.wx #planner{grid-template-columns:1fr}}
+
+/* Weather niches + live charts 2026-12-15 */
+body.wx .niche-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:16px 0}
+body.wx .niche-grid .card p{color:var(--muted);line-height:1.55;position:relative;z-index:1}
+body.wx .niche-grid .answer{font-size:30px;font-weight:850;color:#fff;margin:8px 0 4px;line-height:1.15}
+body.wx .chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin:16px 0}
+body.wx .wxchart{width:100%;height:auto;display:block;margin-top:10px;position:relative;z-index:1}
+body.wx .wxchart .gridline{stroke:#ffffff22;stroke-width:1}
+body.wx .wxchart .axis{fill:#bcc7e2;font-size:12px;font-family:system-ui,sans-serif}
+body.wx .legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:13px;margin:6px 0 0}
+body.wx .legend i{display:inline-block;width:18px;height:4px;border-radius:99px;margin-right:6px;vertical-align:middle}
+body.wx .niche-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+body.wx .niche-nav a{background:#16214a;border:1px solid #f5b30144;padding:9px 13px;min-height:44px;
+ display:inline-flex;align-items:center;border-radius:99px;text-decoration:none;font-weight:700;font-size:14px}
+body.wx .niche-nav a:hover{border-color:var(--gold)}
+@media(max-width:560px){body.wx .chart-grid{grid-template-columns:1fr}body.wx .niche-grid{grid-template-columns:1fr}}
