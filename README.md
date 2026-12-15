@@ -6,7 +6,9 @@ No sign-up.
 
 Live site: https://thaneblackgnoll.github.io/
 
-Weather: https://thaneblackgnoll.github.io/weather.html
+Weather Atlas: https://thaneblackgnoll.github.io/weather.html
+
+Cost Atlas: https://thaneblackgnoll.github.io/cost.html
 
 Popular tools:
 

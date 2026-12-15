@@ -1,0 +1,7 @@
+function quoteVerdict(q,low,typical,high){if(!(q>0))return"Enter a quote above $0.";if(q<low*0.85)return"LOW — well below the planning range. Check scope, materials, permits and what's excluded before signing.";if(q<=high)return"FAIR — inside the planning range for this exact size. Compare scope and warranty across quotes.";if(q<=high*1.25)return"HIGH — above the planning range. Ask for an itemized breakdown and a second quote.";return"VERY HIGH — far above the planning range. Get competing itemized quotes before signing."}
+if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",()=>{const b=document.getElementById("check");if(!b)return;const base={low:+b.dataset.low,typical:+b.dataset.typical,high:+b.dataset.high};
+function totals(){let add=0;document.querySelectorAll("[data-add]").forEach(c=>{if(c.checked)add+=+c.dataset.add});return{low:base.low+add,typical:base.typical+add,high:base.high+add}}
+function render(){const t=totals();["low","typical","high"].forEach(k=>{const e=document.getElementById(k);if(e)e.textContent="$"+Math.round(t[k]).toLocaleString()})}
+document.querySelectorAll("[data-add]").forEach(c=>c.addEventListener("change",render));render();
+b.addEventListener("click",()=>{const q=parseFloat(document.getElementById("quote").value);const t=totals();document.getElementById("verdict").textContent=quoteVerdict(q,t.low,t.typical,t.high)});});
+if(typeof module!=="undefined")module.exports={quoteVerdict};

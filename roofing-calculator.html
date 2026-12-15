@@ -250,5 +250,5 @@ function setNote(t){$('resultsNote').textContent=t;}
 </script>
 <script src="calculators.js"></script>
 <script src="search.js"></script>
-</body>
+<script>(function(){var q=new URLSearchParams(location.search),size=q.get('size')||'';var m=size.match(/(\d+)\s*sq\s*ft/i);if(m){var a=+m[1],w=40,l=Math.round(a/w);var L=document.getElementById('sqLen'),W=document.getElementById('sqWid');if(L&&W){L.value=l;W.value=w;L.dispatchEvent(new Event('input',{bubbles:true}));W.dispatchEvent(new Event('input',{bubbles:true}));}}})();</script></body>
 </html>
