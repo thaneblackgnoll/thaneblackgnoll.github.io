@@ -1,4 +1,4 @@
-# MoneyMileStudio — Free Online Calculators
+# Life Calculations — Free Online Calculators
 
 111 free online calculators for mortgage, BMI, calories, asphalt, fencing,
 GPA, sleep, and everyday money questions, each with worked examples.

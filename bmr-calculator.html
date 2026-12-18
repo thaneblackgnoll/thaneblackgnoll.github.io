@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
 <!-- ========================================================================
-  MoneyMileStudio — base page template (v1)
+  Life Calculations — base page template (v1)
   Copy this file to start a new calculator page, then replace everything
   marked BMR Calculator and the <!-- CALCULATOR --> block. See README.md.
 
-  Brand: MoneyMileStudio. Do NOT use the old brand name — it is dead.
+  Brand: Life Calculations. Do NOT use the old brand name — it is dead.
   AdSense publisher (already in the head below).
   Keep the stylesheet link; all shared styling lives in moneymilestudio.css.
   ======================================================================== -->
@@ -14,10 +14,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>BMR Calculator | MoneyMileStudio</title>
+<title>BMR Calculator | Life Calculations</title>
 <meta name="description" content="Free BMR calculator: basal metabolic rate by Mifflin-St Jeor and Harris-Benedict, plus TDEE by activity level. Instant, no sign-up.">
-<meta property="og:title" content="BMR Calculator | MoneyMileStudio">
-<meta property="og:site_name" content="MoneyMileStudio">
+<meta property="og:title" content="BMR Calculator | Life Calculations">
+<meta property="og:site_name" content="Life Calculations">
 <meta property="og:description" content="Free BMR calculator: basal metabolic rate by Mifflin-St Jeor and Harris-Benedict, plus TDEE by activity level. Instant, no sign-up.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/bmr-calculator.html">
@@ -32,18 +32,18 @@
 <!-- Shared design system — one file for all pages -->
 <link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"BMR Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free BMR calculator: basal metabolic rate by Mifflin-St Jeor and Harris-Benedict, plus TDEE by activity level. Instant, no sign-up.","publisher":{"@type":"Organization","name":"MoneyMileStudio"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"BMR Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free BMR calculator: basal metabolic rate by Mifflin-St Jeor and Harris-Benedict, plus TDEE by activity level. Instant, no sign-up.","publisher":{"@type":"Organization","name":"Life Calculations"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good BMR?", "acceptedAnswer": {"@type": "Answer", "text": "There is no universal good number \u2014 BMR scales with size, sex and age. A 30-year-old man of 180 cm and 80 kg has a Mifflin-St Jeor BMR of 1,780 kcal/day; a smaller or older person will be lower, and that is normal."}}, {"@type": "Question", "name": "Which formula should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Mifflin-St Jeor is the recommended default \u2014 it was validated against measured resting energy use and beats Harris-Benedict for most adults. This page shows both so you can compare: for our example they differ by about 74 kcal."}}, {"@type": "Question", "name": "How is BMR different from TDEE?", "acceptedAnswer": {"@type": "Answer", "text": "BMR is calories at complete rest. TDEE is BMR times an activity factor (1.2 sedentary up to 1.9 extra active). Our example's TDEE at moderate activity is 2,759 kcal/day \u2014 that, not the BMR, is the maintenance calorie target."}}]}
 </script>
-<meta name="theme-color" content="#141B33"><meta property="og:image" content="https://thaneblackgnoll.github.io/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="BMR Calculator | MoneyMileStudio"><meta name="twitter:description" content="Free BMR calculator: basal metabolic rate by Mifflin-St Jeor and Harris-Benedict, plus TDEE by activity level. Instant, no sign-up."></head>
+<meta name="theme-color" content="#141B33"><meta property="og:image" content="https://thaneblackgnoll.github.io/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="BMR Calculator | Life Calculations"><meta name="twitter:description" content="Free BMR calculator: basal metabolic rate by Mifflin-St Jeor and Harris-Benedict, plus TDEE by activity level. Instant, no sign-up."></head>
 <body>
 
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> MoneyMileStudio</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> Life Calculations</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -67,7 +67,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">MoneyMileStudio · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">Life Calculations · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>How many calories do you burn <em>at rest?</em></h1>
     <p class="lede">Your BMR is the energy your body needs just to stay alive — before a single step. Enter your details and get your BMR and daily calorie needs instantly.</p>
     <div class="trust"><span>Mifflin-St Jeor & Harris-Benedict</span><span>TDEE by activity level</span><span>100% free, forever</span></div>
@@ -178,15 +178,15 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>MoneyMileStudio — BMR Calculator calculators, free forever.</span>
+    <span>Life Calculations — BMR Calculator calculators, free forever.</span>
     <span>Sources: Mifflin et al. (1990); Harris &amp; Benedict (1918), revised Roza &amp; Shizgal (1984)..</span>
     <span>Last updated: 2026-12-11</span>
-  <p class="atlas-links"><a href="weather.html">MoneyMileStudio Weather Atlas — project weather by city</a> · <a href="cost.html">MoneyMileStudio Cost Atlas — fair quote check</a></p></footer>
+  <p class="atlas-links"><a href="weather.html">Life Calculations Weather Atlas — project weather by city</a> · <a href="cost.html">Life Calculations Cost Atlas — fair quote check</a></p></footer>
 </div>
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "MoneyMileStudio suggestion: <topic>". */
+   Subject is "Life Calculations suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -196,7 +196,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'MoneyMileStudio suggestion: ' + topic;
+    var subject = 'Life Calculations suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');
