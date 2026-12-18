@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MileMoneyStudio — shared design system (v1)
+   Life Calculations — shared design system (v1)
    One stylesheet for every calculator page on thaneblackgnoll.github.io.
    Usage: <link rel="stylesheet" href="milemoneystudio.css">
    Per-page accent: set data-page="sleep" | "asphalt" | "shift" on <html>
@@ -432,7 +432,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .mms-search-empty{padding:12px 14px;color:var(--muted);font-size:14.5px}
 
 /* ===== Top-calculator tailored themes 2026-12-13 (staging, Everett approval) =====
-   Brand retained: MileMoneyStudio layout/type/gold thread. Each top page gets
+   Brand retained: Life Calculations layout/type/gold thread. Each top page gets
    distinct accent, hero panel, header motif. No external assets. */
 [data-page="fence"]{--accent:#C97B2D;--accent-text:#8F5212;--accent-ink:#FFF7EA;--accent-soft:#F7E8D2;--hero-bg:#2B1D10;--hero-bg-2:#3D2A17;--hero-field:#1D130A;--hero-line:#6B4A26}
 [data-page="sqft"]{--accent:#2E7FC2;--accent-text:#17629E;--accent-ink:#FFFFFF;--accent-soft:#DCECF8;--hero-bg:#0F2A44;--hero-bg-2:#173C5F;--hero-field:#0A1E33;--hero-line:#2E5A82}
