@@ -1,4 +1,4 @@
-/* MoneyMileStudio universal search — shared by every calculator page.
+/* Life Calculations universal search — shared by every calculator page.
    Requires calculators.js (window.MMS_CALCULATORS) loaded first.
    Behaviour: typing filters the index by name/keywords/category and shows
    up to 8 matches in a dropdown; Enter goes to the first match; Esc closes.
