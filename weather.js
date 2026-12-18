@@ -1,4 +1,4 @@
-/* MoneyMileStudio weather engine — shared by hub + 100 city pages.
+/* Life Calculations weather engine — shared by hub + 100 city pages.
    Free Open-Meteo only, no key. Logic functions are exported for Node QA. */
 (function (root) {
   "use strict";
