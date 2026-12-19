@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="en" data-page="bmi">
 <!-- ========================================================================
-  Life Calculations — base page template (v1)
+  Blackgnoll Atlas — base page template (v1)
   Copy this file to start a new calculator page, then replace everything
   marked with placeholders and the calculator block. See README.md.
 
-  Brand: Life Calculations. Do NOT use the old brand name — it is dead.
+  Brand: Blackgnoll Atlas. Do NOT use the old brand name — it is dead.
   AdSense publisher code is in the head below.
   Keep the stylesheet link; all shared styling lives in moneymilestudio.css.
   ======================================================================== -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>BMI Calculator | Life Calculations</title>
+<title>BMI Calculator | Blackgnoll Atlas</title>
 <meta name="description" content="Free BMI calculator: enter your height and weight to get your body mass index, weight category and healthy weight range instantly.">
-<meta property="og:title" content="BMI Calculator | Life Calculations">
-<meta property="og:site_name" content="Life Calculations">
+<meta property="og:title" content="BMI Calculator | Blackgnoll Atlas">
+<meta property="og:site_name" content="Blackgnoll Atlas">
 <meta property="og:description" content="Free BMI calculator: enter your height and weight to get your body mass index, weight category and healthy weight range instantly.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/bmi-calculator.html">
@@ -32,18 +32,21 @@
 <!-- Shared design system — one file for all pages -->
 <link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"BMI calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free BMI calculator: enter your height and weight to get your body mass index, weight category and healthy weight range instantly.","publisher":{"@type":"Organization","name":"Life Calculations"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"BMI calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free BMI calculator: enter your height and weight to get your body mass index, weight category and healthy weight range instantly.","publisher":{"@type":"Organization","name":"Blackgnoll Atlas"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a healthy BMI?", "acceptedAnswer": {"@type": "Answer", "text": "The World Health Organization puts a healthy BMI at 18.5\u201324.9. Below 18.5 is underweight, 25\u201329.9 is overweight, and 30 or above is in the obesity range."}}, {"@type": "Question", "name": "Is BMI accurate?", "acceptedAnswer": {"@type": "Answer", "text": "BMI is a useful screen, not a full health check. It does not separate muscle from fat, so very muscular people can score high while being lean, and it does not account for age or where fat is carried."}}, {"@type": "Question", "name": "How do I lower my BMI?", "acceptedAnswer": {"@type": "Answer", "text": "BMI falls as weight falls for a fixed height. A steady loss of about 0.5 kg a week \u2014 roughly a 500 kcal daily deficit \u2014 is the usual sustainable pace. For example, at 80 kg and 180 cm your BMI is 24.69, already in the healthy range."}}]}
 </script>
-<meta name="theme-color" content="#141B33"><meta property="og:image" content="https://thaneblackgnoll.github.io/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="BMI Calculator | Life Calculations"><meta name="twitter:description" content="Free BMI calculator: enter your height and weight to get your body mass index, weight category and healthy weight range instantly."></head>
+<meta name="theme-color" content="#141B33"><meta property="og:image" content="https://thaneblackgnoll.github.io/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="BMI Calculator | Blackgnoll Atlas"><meta name="twitter:description" content="Free BMI calculator: enter your height and weight to get your body mass index, weight category and healthy weight range instantly."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="blackgnoll-atlas.css">
+</head>
 <body>
+<div class="ba-topbar"><a class="ba-brand" href="index.html" aria-label="Blackgnoll Atlas — Pages of Destiny, home"><em>BLACKGNOLL</em> ATLAS</a><span class="ba-sub">Pages of Destiny</span><nav aria-label="Chapters"><a href="weather.html">Atlas Weather</a><a href="index.html">Atlas Calculators</a><a href="cost.html">Atlas Cost</a><a href="permit.html">Atlas Permit</a></nav></div>
+
 
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> Life Calculations</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> Blackgnoll Atlas</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -65,7 +68,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">Life Calculations · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">Blackgnoll Atlas · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>Know your <em>BMI</em> in seconds</h1>
     <p class="lede">Body mass index is a quick screen for whether your weight sits in a healthy range for your height. Enter your numbers and get your BMI, your category and the healthy weight range for your height.</p>
     <div class="trust"><span>WHO weight categories</span><span>Metric & imperial</span><span>100% free, forever</span></div>
@@ -171,15 +174,15 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>Life Calculations — BMI calculator calculators, free forever.</span>
+    <span>Blackgnoll Atlas — BMI calculator calculators, free forever.</span>
     <span>Sources: World Health Organization BMI classification; CDC BMI guidance..</span>
     <span>Last updated: 2026-12-11</span>
-  <p class="atlas-links"><a href="weather.html">Atlas Weather — project weather by city</a> · <a href="cost.html">Cost Atlas — fair quote check</a></p></footer>
+  <p class="atlas-links"><a href="weather.html">Atlas Weather — project weather by city</a> · <a href="cost.html">Atlas Cost — fair quote check</a></p></footer>
 </div>
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "Life Calculations suggestion: <topic>". */
+   Subject is "Blackgnoll Atlas suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -189,7 +192,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'Life Calculations suggestion: ' + topic;
+    var subject = 'Blackgnoll Atlas suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');
@@ -229,5 +232,6 @@
 </script>
 <script src="calculators.js"></script>
 <script src="search.js"></script>
+<div class="ba-footer"><div class="ba-mark"><em>BLACKGNOLL</em> ATLAS</div><div class="ba-destiny">Pages of Destiny</div><p>He holds the sky; we read it.<br />by Thaneblackgnoll</p><nav aria-label="Chapters"><a href="weather.html">Atlas Weather</a><a href="index.html">Atlas Calculators</a><a href="cost.html">Atlas Cost</a><a href="permit.html">Atlas Permit</a></nav></div>
 </body>
 </html>

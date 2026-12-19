@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
 <!-- ========================================================================
-  Life Calculations — base page template (v1)
+  Blackgnoll Atlas — base page template (v1)
   Copy this file to start a new calculator page, then replace everything
   marked Concrete Calculator and the <!-- CALCULATOR --> block. See README.md.
 
-  Brand: Life Calculations. Do NOT use the old brand name — it is dead.
+  Brand: Blackgnoll Atlas. Do NOT use the old brand name — it is dead.
   AdSense publisher (already in the head below).
   Keep the stylesheet link; all shared styling lives in moneymilestudio.css.
   ======================================================================== -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>Concrete Calculator | Life Calculations</title>
+<title>Concrete Calculator | Blackgnoll Atlas</title>
 <meta name="description" content="Free concrete calculator: volume in cubic feet and yards, plus 80/60/40-lb bags, for a slab, footing or column. With waste allowance.">
-<meta property="og:title" content="Concrete Calculator | Life Calculations">
-<meta property="og:site_name" content="Life Calculations">
+<meta property="og:title" content="Concrete Calculator | Blackgnoll Atlas">
+<meta property="og:site_name" content="Blackgnoll Atlas">
 <meta property="og:description" content="Free concrete calculator: volume in cubic feet and yards, plus 80/60/40-lb bags, for a slab, footing or column. With waste allowance.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/concrete-calculator.html">
@@ -32,18 +32,21 @@
 <!-- Shared design system — one file for all pages -->
 <link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Concrete Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free concrete calculator: volume in cubic feet and yards, plus 80/60/40-lb bags, for a slab, footing or column. With waste allowance.","publisher":{"@type":"Organization","name":"Life Calculations"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Concrete Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free concrete calculator: volume in cubic feet and yards, plus 80/60/40-lb bags, for a slab, footing or column. With waste allowance.","publisher":{"@type":"Organization","name":"Blackgnoll Atlas"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many bags of concrete for a 10\u00d712 slab at 4 inches?", "acceptedAnswer": {"@type": "Answer", "text": "74 eighty-pound bags with the standard 10% waste allowance (67 without it). The volume is 40 cubic feet, or 1.63 cubic yards with waste."}}, {"@type": "Question", "name": "How many cubic yards in a 10\u00d710 slab at 4 inches?", "acceptedAnswer": {"@type": "Answer", "text": "About 1.23 cubic yards before waste: 10 \u00d7 10 \u00d7 (4/12) = 33.3 cu ft, divided by 27. With 10% waste that is 1.36 cubic yards \u2014 most suppliers have a 1 cubic yard minimum."}}, {"@type": "Question", "name": "Should I order ready-mix or bags?", "acceptedAnswer": {"@type": "Answer", "text": "Bags make sense up to about 1 cubic yard. Above that, ready-mix by the truck is usually cheaper and far less work \u2014 a standard truck carries up to about 10 cubic yards."}}]}
 </script>
-<meta name="theme-color" content="#141B33"><meta property="og:image" content="https://thaneblackgnoll.github.io/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Concrete Calculator | Life Calculations"><meta name="twitter:description" content="Free concrete calculator: volume in cubic feet and yards, plus 80/60/40-lb bags, for a slab, footing or column. With waste allowance."></head>
+<meta name="theme-color" content="#141B33"><meta property="og:image" content="https://thaneblackgnoll.github.io/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Concrete Calculator | Blackgnoll Atlas"><meta name="twitter:description" content="Free concrete calculator: volume in cubic feet and yards, plus 80/60/40-lb bags, for a slab, footing or column. With waste allowance."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="blackgnoll-atlas.css">
+</head>
 <body>
+<div class="ba-topbar"><a class="ba-brand" href="index.html" aria-label="Blackgnoll Atlas — Pages of Destiny, home"><em>BLACKGNOLL</em> ATLAS</a><span class="ba-sub">Pages of Destiny</span><nav aria-label="Chapters"><a href="weather.html">Atlas Weather</a><a href="index.html">Atlas Calculators</a><a href="cost.html">Atlas Cost</a><a href="permit.html">Atlas Permit</a></nav></div>
+
 
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> Life Calculations</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> Blackgnoll Atlas</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -67,7 +70,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">Life Calculations · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">Blackgnoll Atlas · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>How much concrete do you <em>actually</em> need?</h1>
     <p class="lede">Length, width and thickness in — cubic yards and bag counts out. For slabs, footings and columns, with a waste allowance so you don't run short mid-pour.</p>
     <div class="trust"><span>Slab, footing & column</span><span>80/60/40-lb bag counts</span><span>100% free, forever</span></div>
@@ -181,15 +184,15 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>Life Calculations — Concrete Calculator calculators, free forever.</span>
+    <span>Blackgnoll Atlas — Concrete Calculator calculators, free forever.</span>
     <span>Sources: Standard concrete volume formulas; bag yields (0.60/0.45/0.30 cu ft)..</span>
     <span>Last updated: 2026-12-11</span>
-  <p class="atlas-links"><a href="weather.html">Atlas Weather — project weather by city</a> · <a href="cost.html">Cost Atlas — fair quote check</a></p></footer>
+  <p class="atlas-links"><a href="weather.html">Atlas Weather — project weather by city</a> · <a href="cost.html">Atlas Cost — fair quote check</a></p></footer>
 </div>
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "Life Calculations suggestion: <topic>". */
+   Subject is "Blackgnoll Atlas suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -199,7 +202,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'Life Calculations suggestion: ' + topic;
+    var subject = 'Blackgnoll Atlas suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');
@@ -281,5 +284,6 @@ function concreteFromCuFt(cuFt, wastePct){
 </script>
 <script src="calculators.js"></script>
 <script src="search.js"></script>
-<script>(function(){var q=new URLSearchParams(location.search),size=q.get('size')||'';var m=size.match(/(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)/i);if(m){var L=document.getElementById('length'),W=document.getElementById('width');if(L&&W){L.value=m[2];W.value=m[1];L.dispatchEvent(new Event('input',{bubbles:true}));W.dispatchEvent(new Event('input',{bubbles:true}));}}})();</script></body>
+<script>(function(){var q=new URLSearchParams(location.search),size=q.get('size')||'';var m=size.match(/(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)/i);if(m){var L=document.getElementById('length'),W=document.getElementById('width');if(L&&W){L.value=m[2];W.value=m[1];L.dispatchEvent(new Event('input',{bubbles:true}));W.dispatchEvent(new Event('input',{bubbles:true}));}}})();</script><div class="ba-footer"><div class="ba-mark"><em>BLACKGNOLL</em> ATLAS</div><div class="ba-destiny">Pages of Destiny</div><p>He holds the sky; we read it.<br />by Thaneblackgnoll</p><nav aria-label="Chapters"><a href="weather.html">Atlas Weather</a><a href="index.html">Atlas Calculators</a><a href="cost.html">Atlas Cost</a><a href="permit.html">Atlas Permit</a></nav></div>
+</body>
 </html>
