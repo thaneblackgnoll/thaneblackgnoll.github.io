@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
 <!-- ========================================================================
-  Life Calculations — base page template (v1)
+  Blackgnoll Atlas — base page template (v1)
   Copy this file to start a new calculator page, then replace everything
   marked in the template and the <!-- CALCULATOR --> block. See README.md.
 
-  Brand: Life Calculations. Do NOT use the old brand name — it is dead.
+  Brand: Blackgnoll Atlas. Do NOT use the old brand name — it is dead.
   Keep the stylesheet link; all shared styling lives in moneymilestudio.css.
   ======================================================================== -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>Refinance Calculator | Life Calculations</title>
+<title>Refinance Calculator | Blackgnoll Atlas</title>
 <meta name="description" content="Refinance calculator: compare your current mortgage payment with a new one, see the monthly saving and the break-even month.">
-<meta property="og:title" content="Refinance Calculator | Life Calculations">
-<meta property="og:site_name" content="Life Calculations">
+<meta property="og:title" content="Refinance Calculator | Blackgnoll Atlas">
+<meta property="og:site_name" content="Blackgnoll Atlas">
 <meta property="og:description" content="Refinance calculator: compare your current mortgage payment with a new one, see the monthly saving and the break-even month.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/refinance-calculator.html">
@@ -31,18 +31,21 @@
 <!-- Shared design system — one file for all pages -->
 <link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Refinance Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Refinance calculator: compare your current mortgage payment with a new one, see the monthly saving and the break-even month.","publisher":{"@type":"Organization","name":"Life Calculations"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Refinance Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Refinance calculator: compare your current mortgage payment with a new one, see the monthly saving and the break-even month.","publisher":{"@type":"Organization","name":"Blackgnoll Atlas"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much would I save refinancing $300,000 from 7.5% to 5.5%?", "acceptedAnswer": {"@type": "Answer", "text": "$513.61 a month: the payment falls from $2,216.97 (25 years left) to $1,703.37 (new 30-year term). With $6,000 of closing costs the break-even is 11.7 months."}}, {"@type": "Question", "name": "What is the break-even point on a refinance?", "acceptedAnswer": {"@type": "Answer", "text": "Closing costs divided by the monthly saving. If costs are $6,000 and you save $513.61 a month, break-even is 11.7 months \u2014 after that, every month is pure saving."}}, {"@type": "Question", "name": "Does a longer new term always save money?", "acceptedAnswer": {"@type": "Answer", "text": "No. A longer term cuts the monthly payment but stretches the interest: compare total interest as well as the monthly figure. In the example the new loan still wins on total interest ($313,212 vs $365,092), but that is not guaranteed."}}]}
 </script>
-<meta name="theme-color" content="#141B33"><meta property="og:image" content="https://thaneblackgnoll.github.io/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Refinance Calculator | Life Calculations"><meta name="twitter:description" content="Refinance calculator: compare your current mortgage payment with a new one, see the monthly saving and the break-even month."></head>
+<meta name="theme-color" content="#141B33"><meta property="og:image" content="https://thaneblackgnoll.github.io/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Refinance Calculator | Blackgnoll Atlas"><meta name="twitter:description" content="Refinance calculator: compare your current mortgage payment with a new one, see the monthly saving and the break-even month."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="blackgnoll-atlas.css">
+</head>
 <body>
+<div class="ba-topbar"><a class="ba-brand" href="index.html" aria-label="Blackgnoll Atlas — Pages of Destiny, home"><em>BLACKGNOLL</em> ATLAS</a><span class="ba-sub">Pages of Destiny</span><nav aria-label="Chapters"><a href="weather.html">Atlas Weather</a><a href="index.html">Atlas Calculators</a><a href="cost.html">Atlas Cost</a><a href="permit.html">Atlas Permit</a></nav></div>
+
 
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> Life Calculations</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> Blackgnoll Atlas</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -65,7 +68,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">Life Calculations · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">Blackgnoll Atlas · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>Is refinancing <em>worth it</em>?</h1>
     <p class="lede">Enter your current loan and the new rate you have been offered. See the new payment, how much you save each month, and how many months it takes for the savings to cover the closing costs.</p>
     <div class="trust"><span>New payment vs old</span><span>Break-even month shown</span><span>100% free, forever</span></div>
@@ -182,15 +185,15 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>Life Calculations — Refinance Calculator calculators, free forever.</span>
+    <span>Blackgnoll Atlas — Refinance Calculator calculators, free forever.</span>
     <span>Sources: Standard mortgage payment formula M = P·r(1+r)^n/((1+r)^n−1)..</span>
     <span>Last updated: 2026-12-11</span>
-  <p class="atlas-links"><a href="weather.html">Atlas Weather — project weather by city</a> · <a href="cost.html">Cost Atlas — fair quote check</a></p></footer>
+  <p class="atlas-links"><a href="weather.html">Atlas Weather — project weather by city</a> · <a href="cost.html">Atlas Cost — fair quote check</a></p></footer>
 </div>
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "Life Calculations suggestion: <topic>". */
+   Subject is "Blackgnoll Atlas suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -200,7 +203,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'Life Calculations suggestion: ' + topic;
+    var subject = 'Blackgnoll Atlas suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');
@@ -264,5 +267,6 @@ function setNote(t){$('resultsNote').textContent=t;}
 </script>
 <script src="calculators.js"></script>
 <script src="search.js"></script>
+<div class="ba-footer"><div class="ba-mark"><em>BLACKGNOLL</em> ATLAS</div><div class="ba-destiny">Pages of Destiny</div><p>He holds the sky; we read it.<br />by Thaneblackgnoll</p><nav aria-label="Chapters"><a href="weather.html">Atlas Weather</a><a href="index.html">Atlas Calculators</a><a href="cost.html">Atlas Cost</a><a href="permit.html">Atlas Permit</a></nav></div>
 </body>
 </html>

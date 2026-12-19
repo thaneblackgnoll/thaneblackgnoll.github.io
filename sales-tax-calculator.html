@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en" data-page="salestax">
 <!-- ========================================================================
-  Life Calculations — base page template (v1)
+  Blackgnoll Atlas — base page template (v1)
   Copy this file to start a new calculator page, then replace everything
   marked in the template and the <!-- CALCULATOR --> block. See README.md.
 
-  Brand: Life Calculations. Do NOT use the old brand name — it is dead.
+  Brand: Blackgnoll Atlas. Do NOT use the old brand name — it is dead.
   Keep the stylesheet link; all shared styling lives in moneymilestudio.css.
   ======================================================================== -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>Sales Tax Calculator — Total Price with Tax | Life Calculations</title>
+<title>Sales Tax Calculator — Total Price with Tax | Blackgnoll Atlas</title>
 <meta name="description" content="Sales tax calculator: add tax to a price, or work out the pre-tax price and the tax hidden inside a total, at any tax rate.">
-<meta property="og:title" content="Sales Tax Calculator | Life Calculations">
-<meta property="og:site_name" content="Life Calculations">
+<meta property="og:title" content="Sales Tax Calculator | Blackgnoll Atlas">
+<meta property="og:site_name" content="Blackgnoll Atlas">
 <meta property="og:description" content="Sales tax calculator: add tax to a price, or work out the pre-tax price and the tax hidden inside a total, at any tax rate.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/sales-tax-calculator.html">
@@ -31,18 +31,21 @@
 <!-- Shared design system — one file for all pages -->
 <link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Sales Tax Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Sales tax calculator: add tax to a price, or work out the pre-tax price and the tax hidden inside a total, at any tax rate.","publisher":{"@type":"Organization","name":"Life Calculations"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sales Tax Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Sales tax calculator: add tax to a price, or work out the pre-tax price and the tax hidden inside a total, at any tax rate.","publisher":{"@type":"Organization","name":"Blackgnoll Atlas"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate sales tax on $100?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply by the rate as a decimal. At 8.25%, $100 \u00d7 0.0825 = $8.25 of tax, for a $108.25 total."}}, {"@type": "Question", "name": "How do I find the price before tax?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the total by (1 + rate). A $108.25 total at 8.25% tax is $108.25 \u00f7 1.0825 = $100.00 before tax."}}, {"@type": "Question", "name": "Why is the total different in another state?", "acceptedAnswer": {"@type": "Answer", "text": "U.S. sales tax is set locally: each state, county and city can add its own rate, so combined rates run from 0% to over 10%. Enter your local combined rate above."}}]}
 </script>
-<meta name="theme-color" content="#141B33"><meta property="og:image" content="https://thaneblackgnoll.github.io/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Sales Tax Calculator — Total Price with Tax | Life Calculations"><meta name="twitter:description" content="Sales tax calculator: add tax to a price, or work out the pre-tax price and the tax hidden inside a total, at any tax rate."></head>
+<meta name="theme-color" content="#141B33"><meta property="og:image" content="https://thaneblackgnoll.github.io/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Sales Tax Calculator — Total Price with Tax | Blackgnoll Atlas"><meta name="twitter:description" content="Sales tax calculator: add tax to a price, or work out the pre-tax price and the tax hidden inside a total, at any tax rate."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="blackgnoll-atlas.css">
+</head>
 <body>
+<div class="ba-topbar"><a class="ba-brand" href="index.html" aria-label="Blackgnoll Atlas — Pages of Destiny, home"><em>BLACKGNOLL</em> ATLAS</a><span class="ba-sub">Pages of Destiny</span><nav aria-label="Chapters"><a href="weather.html">Atlas Weather</a><a href="index.html">Atlas Calculators</a><a href="cost.html">Atlas Cost</a><a href="permit.html">Atlas Permit</a></nav></div>
+
 
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> Life Calculations</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> Blackgnoll Atlas</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -65,7 +68,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">Life Calculations · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">Blackgnoll Atlas · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>What is the <em>total</em> with sales tax?</h1>
     <p class="lede">Enter a price and a tax rate to see the tax and the total at the till — or enter a total that already includes tax and pull the tax back out.</p>
     <div class="trust"><span>Tax added or extracted</span><span>Any rate, any state</span><span>100% free, forever</span></div>
@@ -173,15 +176,15 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>Life Calculations — Sales Tax Calculator calculators, free forever.</span>
+    <span>Blackgnoll Atlas — Sales Tax Calculator calculators, free forever.</span>
     <span>Sources: Standard percentage arithmetic; U.S. sales tax is set at state and local level..</span>
     <span>Last updated: 2026-12-11</span>
-  <p class="atlas-links"><a href="weather.html">Atlas Weather — project weather by city</a> · <a href="cost.html">Cost Atlas — fair quote check</a></p></footer>
+  <p class="atlas-links"><a href="weather.html">Atlas Weather — project weather by city</a> · <a href="cost.html">Atlas Cost — fair quote check</a></p></footer>
 </div>
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "Life Calculations suggestion: <topic>". */
+   Subject is "Blackgnoll Atlas suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -191,7 +194,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'Life Calculations suggestion: ' + topic;
+    var subject = 'Blackgnoll Atlas suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');
@@ -248,5 +251,6 @@ function setNote(t){$('resultsNote').textContent=t;}
 </script>
 <script src="calculators.js"></script>
 <script src="search.js"></script>
+<div class="ba-footer"><div class="ba-mark"><em>BLACKGNOLL</em> ATLAS</div><div class="ba-destiny">Pages of Destiny</div><p>He holds the sky; we read it.<br />by Thaneblackgnoll</p><nav aria-label="Chapters"><a href="weather.html">Atlas Weather</a><a href="index.html">Atlas Calculators</a><a href="cost.html">Atlas Cost</a><a href="permit.html">Atlas Permit</a></nav></div>
 </body>
 </html>
