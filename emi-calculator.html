@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
 <!-- ========================================================================
-  Life Calculations — base page template (v1)
+  Blackgnoll Atlas — base page template (v1)
   Copy this file to start a new calculator page, then replace everything
   marked EMI Calculator and the <!-- CALCULATOR --> block. See README.md.
 
-  Brand: Life Calculations. Do NOT use the old brand name — it is dead.
+  Brand: Blackgnoll Atlas. Do NOT use the old brand name — it is dead.
   AdSense publisher (already in the head below).
   Keep the stylesheet link; all shared styling lives in moneymilestudio.css.
   ======================================================================== -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>EMI Calculator | Life Calculations</title>
+<title>EMI Calculator | Blackgnoll Atlas</title>
 <meta name="description" content="Free EMI calculator: equated monthly instalment, total paid and total interest on any loan, from amount, rate and tenure. Instant.">
-<meta property="og:title" content="EMI Calculator | Life Calculations">
-<meta property="og:site_name" content="Life Calculations">
+<meta property="og:title" content="EMI Calculator | Blackgnoll Atlas">
+<meta property="og:site_name" content="Blackgnoll Atlas">
 <meta property="og:description" content="Free EMI calculator: equated monthly instalment, total paid and total interest on any loan, from amount, rate and tenure. Instant.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/emi-calculator.html">
@@ -32,18 +32,21 @@
 <!-- Shared design system — one file for all pages -->
 <link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"EMI Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free EMI calculator: equated monthly instalment, total paid and total interest on any loan, from amount, rate and tenure. Instant.","publisher":{"@type":"Organization","name":"Life Calculations"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"EMI Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free EMI calculator: equated monthly instalment, total paid and total interest on any loan, from amount, rate and tenure. Instant.","publisher":{"@type":"Organization","name":"Blackgnoll Atlas"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the EMI on a $200,000 loan at 8% for 20 years?", "acceptedAnswer": {"@type": "Answer", "text": "$1,672.88 a month. The total paid is $401,491.23, so the interest over the loan is $201,491.23 \u2014 slightly more than the amount borrowed."}}, {"@type": "Question", "name": "Is EMI the same as a monthly loan payment?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. EMI is the term used in India and the UK; a US mortgage or auto-loan payment uses the identical formula. This page and the loan calculators on this site agree exactly."}}, {"@type": "Question", "name": "Does a longer tenure always cost more?", "acceptedAnswer": {"@type": "Answer", "text": "The EMI falls, but the total interest rises \u2014 you pay interest for more months. On the example loan, 30 years instead of 20 would cut the EMI to about $1,467.53 but raise total interest to about $328,310."}}]}
 </script>
-<meta name="theme-color" content="#141B33"><meta property="og:image" content="https://thaneblackgnoll.github.io/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="EMI Calculator | Life Calculations"><meta name="twitter:description" content="Free EMI calculator: equated monthly instalment, total paid and total interest on any loan, from amount, rate and tenure. Instant."></head>
+<meta name="theme-color" content="#141B33"><meta property="og:image" content="https://thaneblackgnoll.github.io/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="EMI Calculator | Blackgnoll Atlas"><meta name="twitter:description" content="Free EMI calculator: equated monthly instalment, total paid and total interest on any loan, from amount, rate and tenure. Instant."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="blackgnoll-atlas.css">
+</head>
 <body>
+<div class="ba-topbar"><a class="ba-brand" href="index.html" aria-label="Blackgnoll Atlas — Pages of Destiny, home"><em>BLACKGNOLL</em> ATLAS</a><span class="ba-sub">Pages of Destiny</span><nav aria-label="Chapters"><a href="weather.html">Atlas Weather</a><a href="index.html">Atlas Calculators</a><a href="cost.html">Atlas Cost</a><a href="permit.html">Atlas Permit</a></nav></div>
+
 
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> Life Calculations</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> Blackgnoll Atlas</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -67,7 +70,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">Life Calculations · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">Blackgnoll Atlas · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>What is your EMI <em>each month?</em></h1>
     <p class="lede">Enter the loan amount, interest rate and tenure. Get your fixed monthly instalment, the total you will pay, and how much of it is interest.</p>
     <div class="trust"><span>Standard EMI formula</span><span>Total interest shown</span><span>100% free, forever</span></div>
@@ -169,15 +172,15 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>Life Calculations — EMI Calculator calculators, free forever.</span>
+    <span>Blackgnoll Atlas — EMI Calculator calculators, free forever.</span>
     <span>Sources: Standard fixed-rate amortisation (EMI) formula..</span>
     <span>Last updated: 2026-12-11</span>
-  <p class="atlas-links"><a href="weather.html">Atlas Weather — project weather by city</a> · <a href="cost.html">Cost Atlas — fair quote check</a></p></footer>
+  <p class="atlas-links"><a href="weather.html">Atlas Weather — project weather by city</a> · <a href="cost.html">Atlas Cost — fair quote check</a></p></footer>
 </div>
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "Life Calculations suggestion: <topic>". */
+   Subject is "Blackgnoll Atlas suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -187,7 +190,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'Life Calculations suggestion: ' + topic;
+    var subject = 'Blackgnoll Atlas suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');
@@ -256,5 +259,6 @@ function calcLoanTotals(principal, annualRatePct, months){
 </script>
 <script src="calculators.js"></script>
 <script src="search.js"></script>
+<div class="ba-footer"><div class="ba-mark"><em>BLACKGNOLL</em> ATLAS</div><div class="ba-destiny">Pages of Destiny</div><p>He holds the sky; we read it.<br />by Thaneblackgnoll</p><nav aria-label="Chapters"><a href="weather.html">Atlas Weather</a><a href="index.html">Atlas Calculators</a><a href="cost.html">Atlas Cost</a><a href="permit.html">Atlas Permit</a></nav></div>
 </body>
 </html>

@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en" data-page="asphalt">
 <!-- ========================================================================
-  Life Calculations — Gravel Calculator (v1 design system)
-  Brand: Life Calculations. AdSense publisher ID is in the head below (meta + script).
+  Blackgnoll Atlas — Gravel Calculator (v1 design system)
+  Brand: Blackgnoll Atlas. AdSense publisher ID is in the head below (meta + script).
   Built 2026-12-11 from templates/lifecalculations/base.html + moneymilestudio.css.
   The shared stylesheet is inlined below so this file is standalone;
   on GitHub publish it may link moneymilestudio.css instead.
@@ -17,12 +17,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>Gravel Calculator — Yards, Tons &amp; Bags | Life Calculations</title>
+<title>Gravel Calculator — Yards, Tons &amp; Bags | Blackgnoll Atlas</title>
 <meta name="description" content="How much gravel do you need? Enter length, width and depth, pick crushed stone, pea gravel, river rock or road base, and get cubic yards, tons, 0.5 cu ft">>
-<meta property="og:title" content="Gravel Calculator — Cubic Yards, Tons &amp; Bags | Life Calculations">
-<meta property="og:site_name" content="Life Calculations">
+<meta property="og:title" content="Gravel Calculator — Cubic Yards, Tons &amp; Bags | Blackgnoll Atlas">
+<meta property="og:site_name" content="Blackgnoll Atlas">
 <meta property="og:description" content="How much gravel for a driveway, path, shed base or French drain? Cubic yards, tons, bags and cost — with the depth each job needs.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/gravel-calculator.html">
@@ -36,11 +36,13 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
-   Life Calculations — shared design system (v1)
+   Blackgnoll Atlas — shared design system (v1)
    One stylesheet for every calculator page on thaneblackgnoll.github.io.
    Usage: <link rel="stylesheet" href="moneymilestudio.css">
    Per-page accent: set data-page="sleep" | "asphalt" | "shift" on <html>
-   (or <body>). Defaults to the sleep/navy accent.
+   (or <body>
+<div class="ba-topbar"><a class="ba-brand" href="index.html" aria-label="Blackgnoll Atlas — Pages of Destiny, home"><em>BLACKGNOLL</em> ATLAS</a><span class="ba-sub">Pages of Destiny</span><nav aria-label="Chapters"><a href="weather.html">Atlas Weather</a><a href="index.html">Atlas Calculators</a><a href="cost.html">Atlas Cost</a><a href="permit.html">Atlas Permit</a></nav></div>
+). Defaults to the sleep/navy accent.
    No frameworks, no images, no JS required for the styling itself.
    ========================================================================== */
 
@@ -472,18 +474,19 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .checklist li b{color:var(--ink)}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Gravel Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"How much gravel do you need? Cubic yards, tons, 0.5 cu ft bags and cost for a driveway, path, shed base or French drain.","publisher":{"@type":"Organization","name":"Life Calculations"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Gravel Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"How much gravel do you need? Cubic yards, tons, 0.5 cu ft bags and cost for a driveway, path, shed base or French drain.","publisher":{"@type":"Organization","name":"Blackgnoll Atlas"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many tons is a cubic yard of gravel?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the stone: crushed stone is about 1.35 tons per cubic yard (2,700 lb), pea gravel about 1.30 tons (2,600 lb), river rock about 1.40 tons (2,800 lb) and road base about 1.50 tons (3,000 lb). So \"about 1.4 tons\" is a fair rough answer, but use the stone type in the calculator for the real number."}}, {"@type": "Question", "name": "How much gravel for a 10 \u00d7 10 ft area at 3 inches deep?", "acceptedAnswer": {"@type": "Answer", "text": "10 \u00d7 10 \u00d7 (3 \u00f7 12) = 25 cu ft, which is 25 \u00f7 27 = 0.93 cu yd. In crushed stone that is about 1.25 tons; in pea gravel about 1.20 tons. Round up to 1 cubic yard when ordering \u2014 and 50 half-cubic-foot bags would cover the same area."}}, {"@type": "Question", "name": "How deep should gravel be for a driveway?", "acceptedAnswer": {"@type": "Answer", "text": "4 inches of gravel over a 4\u20136 inch compacted road-base layer, so 8\u201310 inches of stone in total. Gravel alone at 4 inches over bare soil will rut under car tyres; the compacted base is what carries the weight."}}, {"@type": "Question", "name": "How many 0.5 cu ft bags are in a cubic yard?", "acceptedAnswer": {"@type": "Answer", "text": "54 \u2014 one cubic yard is 27 cubic feet, and 27 \u00f7 0.5 = 54. A 20 \u00d7 12 ft driveway at 4 inches deep needs 160 bags before any waste allowance, which is why bulk delivery is far cheaper for anything bigger than a path."}}, {"@type": "Question", "name": "Is bulk gravel cheaper than bags?", "acceptedAnswer": {"@type": "Answer", "text": "Almost always, once you need more than about a cubic yard. Bulk crushed stone is typically $30\u2013$60 per ton delivered, while bagged stone works out at several times that per ton. Bags win only for small jobs under a yard, where delivery minimums and fees eat the saving."}}, {"@type": "Question", "name": "What is the difference between crushed stone and road base?", "acceptedAnswer": {"@type": "Answer", "text": "Crushed stone is clean, angular stone in one size \u2014 it drains well and locks together, so it is the top layer you walk and drive on. Road base (crusher run) is the same crushed stone mixed with stone dust and fines, which fill the gaps and let it compact into a hard, almost concrete-like layer \u2014 that is the base underneath. Use road base for the base and crushed stone for the surface."}}, {"@type": "Question", "name": "How much does a cubic yard of gravel cover?", "acceptedAnswer": {"@type": "Answer", "text": "One cubic yard (27 cu ft) covers 324 sq ft at 1 inch deep, 108 sq ft at 3 inches and 81 sq ft at 4 inches. So a single yard does a 10 \u00d7 10 ft path at 3 inches with a little to spare, but only about an 9 \u00d7 9 ft patch of driveway at 4 inches."}}]}
 </script>
-<meta name="theme-color" content="#141B33"><meta property="og:image" content="https://thaneblackgnoll.github.io/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Gravel Calculator — Yards, Tons &amp; Bags | Life Calculations"><meta name="twitter:description" content="How much gravel do you need? Enter length, width and depth, pick crushed stone, pea gravel, river rock or road base, and get cubic yards, tons, 0.5 cu ft"></head>
+<meta name="theme-color" content="#141B33"><meta property="og:image" content="https://thaneblackgnoll.github.io/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Gravel Calculator — Yards, Tons &amp; Bags | Blackgnoll Atlas"><meta name="twitter:description" content="How much gravel do you need? Enter length, width and depth, pick crushed stone, pea gravel, river rock or road base, and get cubic yards, tons, 0.5 cu ft"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="blackgnoll-atlas.css">
+</head>
 <body>
 
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> Life Calculations</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> Blackgnoll Atlas</a>
     <nav class="site-nav" aria-label="Sections">
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
       <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
@@ -501,7 +504,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">Life Calculations · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">Blackgnoll Atlas · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>How much gravel for <em>your project?</em></h1>
     <p class="lede">Enter the length, width and depth, pick your stone, and get cubic yards to order, the weight in tons, how many 0.5&nbsp;cu&nbsp;ft bags that would be, and what it should cost. Built for driveways, paths, shed bases and French drains.</p>
     <div class="trust"><span>Cubic yards &amp; tons</span><span>Driveway · path · shed base · French drain</span><span>100% free, forever</span></div>
@@ -683,7 +686,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
       <a href="https://thaneblackgnoll.github.io/cubic-yard.html"><strong>Cubic Yard Calculator</strong><span>Volume for any material — mulch, topsoil, concrete — in cubic yards, feet and metres.</span><em>Open →</em></a>
       <a href="https://thaneblackgnoll.github.io/tile-calculator.html"><strong>Tile Calculator</strong><span>Tiles, boxes, grout and thinset for a floor or backsplash, with layout waste.</span><em>Open →</em></a>
       <a href="https://thaneblackgnoll.github.io/asphalt.html"><strong>Asphalt Calculator</strong><span>Tons of hot-mix asphalt for a driveway, with depth and cost.</span><em>Open →</em></a>
-      <a href="https://thaneblackgnoll.github.io/"><strong>All calculators</strong><span>Sleep, GPA, coffee and every tool on Life Calculations, on the home page.</span><em>Open →</em></a>
+      <a href="https://thaneblackgnoll.github.io/"><strong>All calculators</strong><span>Sleep, GPA, coffee and every tool on Blackgnoll Atlas, on the home page.</span><em>Open →</em></a>
     </div>
   </section>
 
@@ -723,15 +726,15 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>Life Calculations — <a href="https://thaneblackgnoll.github.io/">Sleep · GPA · Coffee · Asphalt · Tile · Cubic Yard · Gravel</a> calculators, free forever.</span>
+    <span>Blackgnoll Atlas — <a href="https://thaneblackgnoll.github.io/">Sleep · GPA · Coffee · Asphalt · Tile · Cubic Yard · Gravel</a> calculators, free forever.</span>
     <span>Sources: typical bulk densities — crushed stone 2,700 lb/cu yd, pea gravel 2,600, river rock 2,800, road base 3,000; 27 cu ft = 1 cu yd. Densities vary by supplier and moisture — confirm with your supplier. Prices shown are examples, not quotes.</span>
     <span>Last updated: 2026-12-11</span>
-  <p class="atlas-links"><a href="weather.html">Atlas Weather — project weather by city</a> · <a href="cost.html">Cost Atlas — fair quote check</a></p></footer>
+  <p class="atlas-links"><a href="weather.html">Atlas Weather — project weather by city</a> · <a href="cost.html">Atlas Cost — fair quote check</a></p></footer>
 </div>
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "Life Calculations suggestion: <topic>". */
+   Subject is "Blackgnoll Atlas suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(form){
@@ -741,7 +744,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
       var message = document.getElementById('suggestMessage').value.trim();
       var name = document.getElementById('suggestName').value.trim();
       if(!message) return;
-      var subject = 'Life Calculations suggestion: ' + topic;
+      var subject = 'Blackgnoll Atlas suggestion: ' + topic;
       var body = message + (name ? '\n\n— ' + name : '');
       document.getElementById('suggestThanks').classList.add('show');
       var a = document.createElement('a');
@@ -896,5 +899,6 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   render();
 })();
 </script>
+<div class="ba-footer"><div class="ba-mark"><em>BLACKGNOLL</em> ATLAS</div><div class="ba-destiny">Pages of Destiny</div><p>He holds the sky; we read it.<br />by Thaneblackgnoll</p><nav aria-label="Chapters"><a href="weather.html">Atlas Weather</a><a href="index.html">Atlas Calculators</a><a href="cost.html">Atlas Cost</a><a href="permit.html">Atlas Permit</a></nav></div>
 </body>
 </html>

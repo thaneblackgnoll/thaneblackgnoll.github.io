@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
 <!-- ========================================================================
-  Life Calculations — base page template (v1)
+  Blackgnoll Atlas — base page template (v1)
   Copy this file to start a new calculator page, then replace everything
   marked placeholders and the <!-- CALCULATOR --> block. See README.md.
 
-  Brand: Life Calculations. Do NOT use the old brand name — it is dead.
+  Brand: Blackgnoll Atlas. Do NOT use the old brand name — it is dead.
   Keep the stylesheet link; all shared styling lives in moneymilestudio.css.
   ======================================================================== -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>Days Between Dates Calculator | Life Calculations</title>
+<title>Days Between Dates Calculator | Blackgnoll Atlas</title>
 <meta name="description" content="Days between dates calculator: exact days, weeks and calendar months between two dates. Free, instant, no sign-up. Pick any two dates and get the exact gap">>
-<meta property="og:title" content="Days Between Dates Calculator | Life Calculations">
-<meta property="og:site_name" content="Life Calculations">
+<meta property="og:title" content="Days Between Dates Calculator | Blackgnoll Atlas">
+<meta property="og:site_name" content="Blackgnoll Atlas">
 <meta property="og:description" content="Days between dates calculator: exact days, weeks and calendar months between two dates. Free, instant, no sign-up.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/days-between-dates-calculator.html">
@@ -31,18 +31,21 @@
 <!-- Shared design system — one file for all pages -->
 <link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Days between dates calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Days between dates calculator: exact days, weeks and calendar months between two dates. Free, instant, no sign-up.","publisher":{"@type":"Organization","name":"Life Calculations"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Days between dates calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Days between dates calculator: exact days, weeks and calendar months between two dates. Free, instant, no sign-up.","publisher":{"@type":"Organization","name":"Blackgnoll Atlas"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many days are there between two dates?", "acceptedAnswer": {"@type": "Answer", "text": "Subtract the earlier date from the later one at midnight UTC. From 1 January 2026 to 11 December 2026 that is 344 days \u2014 use the calculator above for any other pair."}}, {"@type": "Question", "name": "How do I count weeks between dates?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the day count by 7. 344 days is 49 weeks and 1 day. The calculator shows both the week count and the leftover days."}}, {"@type": "Question", "name": "Is the start date included in the count?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 this calculator counts the days between the two dates, so the same date twice is 0 days, and consecutive days are 1 day apart. If you need both endpoints counted, add 1 to the result."}}]}
 </script>
-<meta name="theme-color" content="#141B33"><meta property="og:image" content="https://thaneblackgnoll.github.io/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Days Between Dates Calculator | Life Calculations"><meta name="twitter:description" content="Days between dates calculator: exact days, weeks and calendar months between two dates. Free, instant, no sign-up. Pick any two dates and get the exact gap"></head>
+<meta name="theme-color" content="#141B33"><meta property="og:image" content="https://thaneblackgnoll.github.io/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Days Between Dates Calculator | Blackgnoll Atlas"><meta name="twitter:description" content="Days between dates calculator: exact days, weeks and calendar months between two dates. Free, instant, no sign-up. Pick any two dates and get the exact gap"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="blackgnoll-atlas.css">
+</head>
 <body>
+<div class="ba-topbar"><a class="ba-brand" href="index.html" aria-label="Blackgnoll Atlas — Pages of Destiny, home"><em>BLACKGNOLL</em> ATLAS</a><span class="ba-sub">Pages of Destiny</span><nav aria-label="Chapters"><a href="weather.html">Atlas Weather</a><a href="index.html">Atlas Calculators</a><a href="cost.html">Atlas Cost</a><a href="permit.html">Atlas Permit</a></nav></div>
+
 
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> Life Calculations</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> Blackgnoll Atlas</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -64,7 +67,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">Life Calculations · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">Blackgnoll Atlas · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>How many <em>days</em> between two dates?</h1>
     <p class="lede">Pick any two dates and get the exact gap in days, weeks, and calendar months — computed in UTC, so timezones never shift the answer.</p>
     <div class="trust"><span>UTC dates — no timezone drift</span><span>Exact days, weeks and months</span><span>100% free, forever</span></div>
@@ -157,15 +160,15 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>Life Calculations — Days between dates calculator calculators, free forever.</span>
+    <span>Blackgnoll Atlas — Days between dates calculator calculators, free forever.</span>
     <span>Sources: Gregorian calendar arithmetic (UTC dates).</span>
     <span>Last updated: 2026-12-11</span>
-  <p class="atlas-links"><a href="weather.html">Atlas Weather — project weather by city</a> · <a href="cost.html">Cost Atlas — fair quote check</a></p></footer>
+  <p class="atlas-links"><a href="weather.html">Atlas Weather — project weather by city</a> · <a href="cost.html">Atlas Cost — fair quote check</a></p></footer>
 </div>
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "Life Calculations suggestion: <topic>". */
+   Subject is "Blackgnoll Atlas suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -175,7 +178,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'Life Calculations suggestion: ' + topic;
+    var subject = 'Blackgnoll Atlas suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');
@@ -228,5 +231,6 @@ function calcDaysBetween(startISO, endISO){
 </script>
   <script src="calculators.js"></script>
   <script src="search.js"></script>
+<div class="ba-footer"><div class="ba-mark"><em>BLACKGNOLL</em> ATLAS</div><div class="ba-destiny">Pages of Destiny</div><p>He holds the sky; we read it.<br />by Thaneblackgnoll</p><nav aria-label="Chapters"><a href="weather.html">Atlas Weather</a><a href="index.html">Atlas Calculators</a><a href="cost.html">Atlas Cost</a><a href="permit.html">Atlas Permit</a></nav></div>
 </body>
 </html>

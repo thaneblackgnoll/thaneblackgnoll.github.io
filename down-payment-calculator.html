@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en" data-page="sleep">
-<!-- Life Calculations calculator page — see BUILDER_SPEC.md for the build rules. -->
+<!-- Blackgnoll Atlas calculator page — see BUILDER_SPEC.md for the build rules. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
-<title>Down Payment Calculator | Life Calculations</title>
+<title>Down Payment Calculator | Blackgnoll Atlas</title>
 <meta name="description" content="Free down payment calculator: down payment and loan amount from a home price and %, plus the monthly payment. Enter the home price and the down-payment">>
-<meta property="og:title" content="Down Payment Calculator | Life Calculations">
-<meta property="og:site_name" content="Life Calculations">
+<meta property="og:title" content="Down Payment Calculator | Blackgnoll Atlas">
+<meta property="og:site_name" content="Blackgnoll Atlas">
 <meta property="og:description" content="Free down payment calculator: down payment and loan amount from a home price and %, plus the monthly payment.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/down-payment-calculator.html">
@@ -24,18 +24,21 @@
 <!-- Shared design system — one file for all pages -->
 <link rel="stylesheet" href="moneymilestudio.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Down payment calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free down payment calculator: down payment and loan amount from a home price and %, plus the monthly payment.","publisher":{"@type":"Organization","name":"Life Calculations"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Down payment calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free down payment calculator: down payment and loan amount from a home price and %, plus the monthly payment.","publisher":{"@type":"Organization","name":"Blackgnoll Atlas"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is a 20% down payment on a $400,000 house?", "acceptedAnswer": {"@type": "Answer", "text": "$80,000, leaving a $320,000 loan. At 6.5% over 30 years the principal-and-interest payment is $2,022.62 a month, before taxes, insurance and any HOA fees."}}, {"@type": "Question", "name": "Is 20% down always required?", "acceptedAnswer": {"@type": "Answer", "text": "No. Conventional loans allow as little as 3% down and FHA loans 3.5%, but under 20% you usually pay PMI, and a smaller down payment means a bigger loan and a bigger monthly payment."}}, {"@type": "Question", "name": "Does the down payment include closing costs?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 closing costs are separate and usually run 2\u20135% of the price on top. Budget for both: down payment plus closing costs is the cash you need to close."}}]}
 </script>
-<meta name="theme-color" content="#141B33"><meta property="og:image" content="https://thaneblackgnoll.github.io/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Down Payment Calculator | Life Calculations"><meta name="twitter:description" content="Free down payment calculator: down payment and loan amount from a home price and %, plus the monthly payment. Enter the home price and the down-payment"></head>
+<meta name="theme-color" content="#141B33"><meta property="og:image" content="https://thaneblackgnoll.github.io/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Down Payment Calculator | Blackgnoll Atlas"><meta name="twitter:description" content="Free down payment calculator: down payment and loan amount from a home price and %, plus the monthly payment. Enter the home price and the down-payment"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="blackgnoll-atlas.css">
+</head>
 <body>
+<div class="ba-topbar"><a class="ba-brand" href="index.html" aria-label="Blackgnoll Atlas — Pages of Destiny, home"><em>BLACKGNOLL</em> ATLAS</a><span class="ba-sub">Pages of Destiny</span><nav aria-label="Chapters"><a href="weather.html">Atlas Weather</a><a href="index.html">Atlas Calculators</a><a href="cost.html">Atlas Cost</a><a href="permit.html">Atlas Permit</a></nav></div>
+
 
 <!-- ================= HEADER (same on every page) ================= -->
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> Life Calculations</a>
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> Blackgnoll Atlas</a>
     <nav class="site-nav" aria-label="Sections">
       <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
       <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
@@ -58,7 +61,7 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="eyebrow">Life Calculations · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <span class="eyebrow">Blackgnoll Atlas · <b>Free tools</b> · No sign-up · Works instantly</span>
     <h1>Your down payment, <em>worked out</em></h1>
     <p class="lede">Enter the home price and the down-payment percentage to see how much cash you need up front, how much you'll borrow, and the monthly payment on the rest.</p>
     <div class="trust"><span>Down payment + loan amount</span><span>Monthly payment included</span><span>100% free, forever</span></div>
@@ -162,15 +165,15 @@
 
   <!-- ================= FOOTER (same on every page) ================= -->
   <footer class="site-footer">
-    <span>Life Calculations — Down payment calculator, free forever.</span>
+    <span>Blackgnoll Atlas — Down payment calculator, free forever.</span>
     <span>Sources: Standard amortisation formula; CFPB guidance on down payments and PMI.</span>
     <span>Last updated: 2026-12-11</span>
-  <p class="atlas-links"><a href="weather.html">Atlas Weather — project weather by city</a> · <a href="cost.html">Cost Atlas — fair quote check</a></p></footer>
+  <p class="atlas-links"><a href="weather.html">Atlas Weather — project weather by city</a> · <a href="cost.html">Atlas Cost — fair quote check</a></p></footer>
 </div>
 
 <script>
 /* Suggestion box — mailto, no backend. Keep as-is on every page.
-   Subject is "Life Calculations suggestion: <topic>". */
+   Subject is "Blackgnoll Atlas suggestion: <topic>". */
 (function(){
   var form = document.getElementById('suggestForm');
   if(!form) return;
@@ -180,7 +183,7 @@
     var message = document.getElementById('suggestMessage').value.trim();
     var name = document.getElementById('suggestName').value.trim();
     if(!message) return;
-    var subject = 'Life Calculations suggestion: ' + topic;
+    var subject = 'Blackgnoll Atlas suggestion: ' + topic;
     var body = message + (name ? '\n\n— ' + name : '');
     document.getElementById('suggestThanks').classList.add('show');
     var a = document.createElement('a');
@@ -223,5 +226,6 @@ function calcDownPayment(price, pct, aprPct, years){
 </script>
 <script src="calculators.js"></script>
 <script src="search.js"></script>
+<div class="ba-footer"><div class="ba-mark"><em>BLACKGNOLL</em> ATLAS</div><div class="ba-destiny">Pages of Destiny</div><p>He holds the sky; we read it.<br />by Thaneblackgnoll</p><nav aria-label="Chapters"><a href="weather.html">Atlas Weather</a><a href="index.html">Atlas Calculators</a><a href="cost.html">Atlas Cost</a><a href="permit.html">Atlas Permit</a></nav></div>
 </body>
 </html>
