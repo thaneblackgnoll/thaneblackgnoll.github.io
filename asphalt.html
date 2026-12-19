@@ -824,7 +824,7 @@
            target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
       <div class="suggest-thanks" id="suggestThanks" hidden>Thanks for the suggestion! Your email app should open with it
         ready to send — just press send there. If nothing opens, email
-        <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a> directly.</div>
+        <a href="mailto:thaneblackgnoll@muse.ai">thaneblackgnoll@muse.ai</a> directly.</div>
     </div>
   </section>
 
@@ -1269,8 +1269,8 @@
     var body = "Topic: " + topic + "\n\n" + message + (name ? "\n\nFrom: " + name : "");
     $("suggestThanks").hidden = false;
     var mail = document.createElement("a");
-    mail.href = "mailto:thaneblackgnoll@gmail.com?subject=" +
-      encodeURIComponent("Blackgnoll Atlas — Asphalt Calculator suggestion: " + topic) +
+    mail.href = "mailto:thaneblackgnoll@muse.ai?subject=" +
+      encodeURIComponent("Blackgnoll Atlas suggestion: " + topic) +
       "&body=" + encodeURIComponent(body);
     document.body.appendChild(mail);
     mail.click();
