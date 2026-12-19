@@ -1,4 +1,4 @@
-/* Life Calculations city weather extension. Layered AFTER moneymilestudio.css;
+/* Blackgnoll Atlas city weather extension. Layered AFTER moneymilestudio.css;
    every rule is scoped to body.wx so calculator pages are untouched. */
 body.wx{--navy:#070d22;--navy2:#0b1226;--gold:#f5b301;--gold2:#ffd34d;--ink:#f2f5fc;
  --muted:#bcc7e2;--card:#141f47;--line:#33457e;--good:#3ddc84;--ok:#ffd34d;--bad:#ff8a7a;
