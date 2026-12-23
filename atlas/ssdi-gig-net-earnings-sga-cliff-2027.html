@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSDI + Gig Work: Gross Pay Is Not the SGA Number (2026–2027) | Blackgnoll Atlas</title><meta name="description" content="$3,200 gig gross minus $1,400 expenses is $1,662.30 in net earnings from self-employment, $1,562.30 after $100 IRWE — under 2027 SGA ($1,770) but still a trial-work month. Convert gross to countable income before judging the cliff."><link rel="canonical" href="https://thaneblackgnoll.github.io/atlas/ssdi-gig-net-earnings-sga-cliff-2027.html">
+<meta property="og:title" content="SSDI + Gig Work: Gross Pay Is Not the SGA Number (2026–2027)"><meta property="og:description" content="Convert gig gross to NESE and countable income, then test trial-work and SGA lines for 2026 and 2027."><meta property="og:type" content="website"><meta property="og:url" content="https://thaneblackgnoll.github.io/atlas/ssdi-gig-net-earnings-sga-cliff-2027.html"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SSDI + Gig Work: Gross Pay Is Not the SGA Number (2026–2027)","url":"https://thaneblackgnoll.github.io/atlas/ssdi-gig-net-earnings-sga-cliff-2027.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does SSDI count my gross gig payouts toward SGA?","acceptedAnswer":{"@type":"Answer","text":"For self-employment SSA starts from net earnings from self-employment: gross receipts minus ordinary and necessary business expenses, multiplied by 0.9235, then subtracts unpaid help, impairment-related work expenses and unincurred business expenses to get countable income."}},{"@type":"Question","name":"Can a month be a trial-work month but not SGA?","acceptedAnswer":{"@type":"Answer","text":"Yes. In 2027 a month over $1,270 in net earnings (or over 80 self-employment hours) uses a trial-work month, while SGA is $1,770 for a non-blind beneficiary."}}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0;color:#14202e;background:#f7f5ef;line-height:1.55}main{max-width:760px;margin:auto;padding:20px}header,footer{background:#10233c;color:#f5c542;padding:14px 20px}a{color:#8a5a00}header a,footer a{color:#f5c542}.card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:16px;margin:14px 0}label{display:block;margin-top:10px;font-weight:600}input,select{width:100%;box-sizing:border-box;padding:12px;min-height:44px;font-size:16px}pre{white-space:pre-wrap;background:#10233c;color:#fff;padding:14px;border-radius:10px;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:.95em}td,th{border:1px solid #ccc;padding:8px;text-align:left}.answer{font-size:1.15em;font-weight:700}.wrap{overflow-x:auto}@media print{header,footer{display:none}body{background:#fff}.card{border:none}}.table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}table{max-width:none}td,th{overflow-wrap:anywhere}pre{overflow-x:auto;max-width:100%}img{max-width:100%;height:auto}html,body{max-width:100%}*{box-sizing:border-box}</style><style>select,textarea,input{max-width:100%}body{overflow-x:hidden}a{overflow-wrap:anywhere;word-break:break-all}*{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><header><a href="index.html">Blackgnoll Atlas</a></header>
+<main><h1>SSDI + Gig Work: Gross Pay Is Not the SGA Number</h1>
+<p class="answer">Example: $3,200/month gig gross and $1,400 of business expenses looks like nearly double the 2027 SGA line. It is not. Net earnings from self-employment (NESE) are ($3,200 − $1,400) × 0.9235 = $1,662.30; after $100 of impairment-related work expenses, countable income is $1,562.30 — under 2027 SGA ($1,770), but still over the $1,270 trial-work line, so the month still burns one of your nine trial-work months.</p>
+<section class="card"><h2>Calculator — gross → NESE → countable income</h2>
+<p>For self-employment, SSA compares <em>countable income</em> to SGA: NESE minus significant unpaid help, impairment-related work expenses (IRWE, if not already a business expense), and unincurred business expenses (POMS DI 10510.012). NESE = (gross receipts − ordinary/necessary expenses) × 0.9235. Average over the period worked if income fluctuates — SSA may average, and may split periods when work patterns change.</p>
+<form id="calc">
+<label>Year</label><select id="year"><option value="2026">2026 — SGA $1,690 / trial $1,210</option><option value="2027" selected>2027 — SGA $1,770 / trial $1,270</option></select>
+<label>Statutorily blind? (SSDI SGA $2,830 in 2026, $2,950 in 2027)</label><select id="blind"><option value="0" selected>No</option><option value="1">Yes</option></select>
+<label>Average gross gig receipts ($/month)</label><input id="gross" type="number" step="any" min="0" value="3200">
+<label>Business expenses ($/month: mileage at the IRS rate or actual vehicle costs, fees, phone share — Schedule C style)</label><input id="exp" type="number" step="any" min="0" value="1400">
+<label>IRWE you pay out of pocket ($/month, not reimbursed, not already in expenses)</label><input id="irwe" type="number" step="any" min="0" value="100">
+<label>Unpaid help + unincurred business expenses ($/month value)</label><input id="ube" type="number" step="any" min="0" value="0">
+<label>Self-employment hours this month</label><input id="hours" type="number" step="any" min="0" value="70">
+<label>Trial-work months already used (of 9, rolling 60 months)</label><input id="used" type="number" step="1" min="0" max="9" value="3">
+<label>Your SSDI benefit ($/month, for the cliff comparison)</label><input id="benefit" type="number" step="any" min="0" value="1500">
+</form><pre id="out" aria-live="polite"></pre></section>
+<section class="card"><h2>The two lines are different jobs</h2><div class="wrap"><div class="table-wrap"><table>
+<tr><th></th><th>2026</th><th>2027</th><th>What crossing does</th></tr>
+<tr><td>Trial-work month</td><td>NESE over $1,210, or over 80 hours self-employed</td><td>NESE over $1,270, or over 80 hours</td><td>Uses 1 of 9 months (rolling 60). Benefit still paid in full, however much you earn.</td></tr>
+<tr><td>SGA (non-blind)</td><td>Countable over $1,690</td><td>Countable over $1,770</td><td>After the trial period: cessation month + 2 grace months paid, then suspended in SGA months during the 36-month extended period of eligibility; paid again in months at/under SGA.</td></tr>
+<tr><td>SGA (blind, SSDI)</td><td>$2,830</td><td>$2,950</td><td>Same structure, higher line.</td></tr></table></div></div>
+<p>Earning between the lines all year is the quiet trap: every month burns a trial-work month, none costs a payment — until the trial period is gone and the same earnings sit much closer to the cliff.</p></section>
+<section class="card"><h2>Traps</h2><ul>
+<li><strong>Hours burn months at $0 profit.</strong> Over 80 self-employment hours in a month is a trial-work month even if the business earned nothing. Building a business full-time can spend all nine before the first sale.</li>
+<li><strong>Countable-income test is not the only test.</strong> Early in entitlement (and on new claims) SSA can apply the three self-employment tests — significant services + substantial income, comparability, worth of work — where hours and duties matter, not just dollars (20 CFR 404.1575; POMS DI 10510.010). This page models the countable-income comparison only.</li>
+<li><strong>Averaging cuts both ways.</strong> A single big month averaged over a work period may land under SGA; a pattern change can make SSA split the period. Do not assume one month decides, and do not assume averaging saves you.</li>
+<li><strong>SSI is a different program.</strong> No trial period, no SGA cliff for payment — the benefit shrinks gradually ($65 + half of remaining earned income ignored) and resources are capped. Advice for one program harms the other.</li>
+<li><strong>Report work and hours.</strong> SSA decides on its own review; keep monthly gross, expenses, mileage logs, IRWE receipts and hours. Overpayments from unreported SGA months are collectible.</li>
+</ul></section>
+<section class="card"><h2>Sources (accessed 2026-12-20)</h2><ul>
+<li>SSA, Cost-of-Living Increase and Other Determinations for 2027, 91 FR 67380 (Oct 26, 2026): SGA $1,770 / $2,950 blind; trial-work threshold $1,270. 2026 figures $1,690 / $2,830 / $1,210 per SSA 2027 COLA fact sheet table.</li>
+<li>SSA POMS DI 10510.012 (countable income deductions), DI 10510.010 (three tests / averaging); NESE = (gross − expenses) × 0.9235 (RS 01803.002).</li>
+<li>General information, not benefits advice. A benefits counselor (WIPA) or SSA can apply your actual record. Verify the 80-hour boundary wording against current SSA guidance before relying on an exactly-80-hour month.</li>
+</ul><p>Related calculators: <a href="gig-benefits-three-clocks-2026.html">gig benefits three clocks</a> · <a href="calfresh-gig-actual-vs-40-percent-2027.html">CalFresh gig actual vs 40%</a></p></section>
+</main><footer>Blackgnoll Atlas</footer>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){const y=+$('year').value,blind=+$('blind').value,g=+$('gross').value||0,e=+$('exp').value||0,irwe=+$('irwe').value||0,ube=+$('ube').value||0,h=+$('hours').value||0,used=Math.min(9,Math.max(0,+$('used').value||0)),ben=+$('benefit').value||0;
+const sga=y===2027?(blind?2950:1770):(blind?2830:1690),twp=y===2027?1270:1210;
+const net=Math.max(0,g-e),nese=net*0.9235,countable=Math.max(0,nese-irwe-ube);
+const isTwp=nese>twp||h>80,isSga=countable>sga;
+const breakGross=e+(sga+irwe+ube)/0.9235;
+$('out').textContent=
+`Schedule-C-style net: ${fmt(net)}/mo\nNESE (net x 0.9235): ${fmt(nese)}/mo\nCountable income (NESE - IRWE - unpaid help/UBE): ${fmt(countable)}/mo\n\n`+
+`Trial-work line ${y}: NESE over ${fmt(twp)} or over 80 hours -> this month ${isTwp?'COUNTS as a trial-work month':'does not count'} (${used} used before${isTwp&&used<9?', '+(used+1)+' after':''} of 9).\n`+
+`SGA line ${y}: countable over ${fmt(sga)} -> this month is ${isSga?'OVER SGA':'at/under SGA'} by ${fmt(Math.abs(countable-sga))}.\n`+
+`Gross receipts at the SGA edge (same expenses/IRWE): about ${fmt(breakGross)}/mo — ${fmt(Math.abs(breakGross-g))} ${breakGross>=g?'of gross headroom':'over the edge'}.\n\n`+
+(isSga?`Cliff, once trial + grace months are used: an SGA month can suspend the whole ${fmt(ben)} benefit, not just the excess. Earning $1 over the line and $500 over it cost the same month.`:`Under SGA this month — but ${isTwp?'it still spends a trial-work month. Watch the count, not just the dollars.':'neither line is crossed at these inputs.'}`)+
+`\nSSA makes the final call on your record; this is an estimate from the published formulas.`;}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));calc();
+</script></body></html>
