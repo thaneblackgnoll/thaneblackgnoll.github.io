@@ -115,3 +115,21 @@
     if (!ev.target.closest('.mms-search')) hide();
   });
 })();
+
+/* Blackgnoll Atlas house ad: The Four Planes ebook. Small footer card,
+   injected before the site footer on every page loading search.js. */
+(function () {
+  if (document.getElementById('baBookAd')) return;
+  var ad = document.createElement('aside');
+  ad.id = 'baBookAd';
+  ad.setAttribute('aria-label', 'The Four Planes book');
+  ad.style.cssText = 'max-width:760px;margin:28px auto 8px;padding:16px 20px;border:1px solid rgba(212,175,55,.45);border-radius:14px;background:rgba(10,16,32,.92);color:#f3e9cf;text-align:center;font-family:inherit;box-sizing:border-box';
+  ad.innerHTML = '<div style="font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#d4af37;margin-bottom:6px">From the maker of Blackgnoll Atlas</div>'
+    + '<div style="font-size:1.15rem;font-weight:700;margin-bottom:4px">The Four Planes</div>'
+    + '<div style="font-size:.92rem;opacity:.88;margin-bottom:10px">How flat sheets fit inside a curved shape — a picture-first geometry book.</div>'
+    + '<a href="https://www.amazon.com/dp/B0HXR9DB1Q" target="_blank" rel="noopener sponsored" style="display:inline-block;padding:9px 18px;border-radius:999px;background:#d4af37;color:#10182e;font-weight:700;text-decoration:none">Ebook $9.99 on Kindle</a>'
+    + '<div style="font-size:.8rem;opacity:.7;margin-top:8px">Also paperback $30 · hardcover $50 on Amazon</div>';
+  var footer = document.querySelector('.ba-footer');
+  if (footer && footer.parentNode) footer.parentNode.insertBefore(ad, footer);
+  else document.body.appendChild(ad);
+})();
