@@ -7,11 +7,11 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <title>Blackgnoll Atlas — Pages of Destiny | Weather, Calculators, Cost &amp; Permit</title>
-<meta name="description" content="111 free calculators — mortgage, BMI, calorie, asphalt, roofing — plus Atlas Weather forecasts and Atlas Cost quote checks. No sign-up, instant results." />
+<meta name="description" content="112 free calculators — mortgage, BMI, calorie, asphalt, roofing — plus Atlas Weather forecasts and Atlas Cost quote checks. No sign-up, instant results." />
 <meta name="keywords" content="free calculators, mortgage calculator, bmi calculator, calorie calculator, asphalt calculator, roofing calculator, weather today, roof replacement cost" />
 <meta property="og:title" content="Blackgnoll Atlas — Pages of Destiny | Weather, Calculators, Cost &amp; Permit" />
 <meta property="og:site_name" content="Blackgnoll Atlas — Pages of Destiny" />
-<meta property="og:description" content="111 free calculators plus Atlas Weather and Atlas Cost. No sign-up, instant results." />
+<meta property="og:description" content="112 free calculators plus Atlas Weather and Atlas Cost. No sign-up, instant results." />
 <meta property="og:type" content="website" />
 <link rel="canonical" href="https://thaneblackgnoll.github.io/" />
 <meta property="og:url" content="https://thaneblackgnoll.github.io/" />
@@ -312,6 +312,19 @@
   .mms-search-name{font-weight:600}
   .mms-search-cat{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
   .mms-search-empty{padding:12px 14px;color:var(--muted);font-size:14.5px}
+  /* front door (2026-12-26) */
+  .front-door{margin:22px auto 0;max-width:860px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-sm)}
+  .front-door .fd-identity{margin:0;font-size:17px;line-height:1.45;color:var(--ink)}
+  .front-door .fd-identity strong{color:var(--accent-text)}
+  .front-door .mms-search{margin:14px 0 0;max-width:none}
+  .fd-label{margin:16px 0 8px;font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .fd-links{display:flex;flex-wrap:wrap;gap:8px}
+  .fd-links a{display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--bg-2);color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px}
+  .fd-links a:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .fd-chips a{font-weight:600;color:var(--muted)}
+  .fd-chips a:hover{color:var(--ink)}
+  #calcDirectory section[id]{scroll-margin-top:84px}
+  @media(max-width:560px){.front-door{padding:16px}.front-door .fd-identity{font-size:16px}.fd-links a{flex:1 1 42%;justify-content:center;text-align:center}}
 
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
@@ -381,10 +394,39 @@ a{ text-decoration-color:rgba(245,179,1,.6)}
 
 <div class="wrap" id="top">
 
-  <div class="mms-search" role="search">
-    <label for="mmsSearch">Find a calculator</label>
-    <input id="mmsSearch" type="search" placeholder="Search all 111 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
-    <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+  <section class="front-door" aria-label="Start here">
+    <p class="fd-identity"><strong>Blackgnoll Atlas</strong> — 112 free calculators and guides for money, health, home, weather, cost and permits. No sign-up. Works instantly.</p>
+    <div class="mms-search" role="search">
+      <label for="mmsSearch">Find a calculator</label>
+      <input id="mmsSearch" type="search" placeholder="Search all 112 calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+      <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+    </div>
+    <p class="fd-label">Popular calculators</p>
+    <nav class="fd-links" aria-label="Popular calculators">
+      <a href="mortgage-calculator.html">Mortgage</a>
+      <a href="compound-interest-calculator.html">Compound interest</a>
+      <a href="bmi-calculator.html">BMI</a>
+      <a href="percentage-calculator.html">Percentage</a>
+      <a href="asphalt.html">Asphalt</a>
+      <a href="tile.html">Tile</a>
+      <a href="income-tax-calculator.html">Income tax</a>
+      <a href="#calculator">Sleep</a>
+    </nav>
+    <p class="fd-label">Browse by topic</p>
+    <nav class="fd-links fd-chips" aria-label="Calculator categories">
+      <a href="#cat-finance">Finance &amp; money</a>
+      <a href="#cat-health">Health &amp; fitness</a>
+      <a href="#cat-math">Math</a>
+      <a href="#cat-construction">Construction &amp; home</a>
+      <a href="#cat-time">Time &amp; date</a>
+      <a href="#cat-education">Education</a>
+      <a href="#cat-food">Food &amp; cooking</a>
+      <a href="#cat-everyday">Everyday &amp; conversion</a>
+      <a href="weather.html">Atlas Weather</a>
+      <a href="cost.html">Atlas Cost</a>
+      <a href="permit.html">Atlas Permit</a>
+    </nav>
+  </section>
 
   <!-- HERO -->
   <div class="hero">
@@ -618,10 +660,10 @@ a{ text-decoration-color:rgba(245,179,1,.6)}
   <section class="block" id="directory">
     <p class="kicker">Browse all calculators</p>
     <h2 class="sec">Every calculator on the site</h2>
-    <p class="sec-lede">111 calculators, grouped by topic. Use the search box above to filter the list, or scroll to your category. Plus <a href="atlas/">24 gig-pay, tax and benefits checkers</a>.</p>
+    <p class="sec-lede">112 calculators, grouped by topic. Use the search box above to filter the list, or scroll to your category. Plus <a href="atlas/">24 gig-pay, tax and benefits checkers</a>.</p>
     <p id="calcDirectoryEmpty" hidden>No calculator matches that search — try “mortgage”, “BMI” or “paint”.</p>
     <div id="calcDirectory">
-      <section data-category-group>
+      <section data-category-group id="cat-finance">
         <h2>Finance &amp; money</h2>
         <div class="hub">
       <a href="mortgage-calculator.html" data-search-name="Mortgage calculator Finance &amp; money mortgage"><strong>Mortgage calculator</strong><span>Monthly mortgage payment (principal + interest, plus tax/insurance/PMI) and total interest.</span></a>
@@ -664,7 +706,7 @@ a{ text-decoration-color:rgba(245,179,1,.6)}
       <a href="mortgage-payoff-calculator.html" data-search-name="Mortgage payoff calculator Finance &amp; money mortgage payoff"><strong>Mortgage payoff calculator</strong><span>Interest/time saved by extra mortgage payments.</span></a>
         </div>
       </section>
-      <section data-category-group>
+      <section data-category-group id="cat-health">
         <h2>Health &amp; fitness</h2>
         <div class="hub">
       <a href="bmi-calculator.html" data-search-name="BMI calculator Health &amp; fitness bmi"><strong>BMI calculator</strong><span>Body mass index from height and weight, with weight category and healthy range.</span></a>
@@ -690,7 +732,7 @@ a{ text-decoration-color:rgba(245,179,1,.6)}
       <a href="pregnancy-weight-gain-calculator.html" data-search-name="Pregnancy weight gain calculator Health &amp; fitness pregnancy weight gain"><strong>Pregnancy weight gain calculator</strong><span>Recommended weight gain by pre-pregnancy BMI and week.</span></a>
         </div>
       </section>
-      <section data-category-group>
+      <section data-category-group id="cat-math">
         <h2>Math</h2>
         <div class="hub">
       <a href="ratio-calculator.html" data-search-name="Ratio calculator Math ratio"><strong>Ratio calculator</strong><span>Missing term in a proportion A:B = C:D.</span></a>
@@ -714,7 +756,7 @@ a{ text-decoration-color:rgba(245,179,1,.6)}
       <a href="percentage-change-calculator.html" data-search-name="Percentage increase/decrease calculator Math percentage increase/decrease"><strong>Percentage increase/decrease calculator</strong><span>% change between two values, or a value raised/lowered by a %.</span></a>
         </div>
       </section>
-      <section data-category-group>
+      <section data-category-group id="cat-construction">
         <h2>Construction &amp; home</h2>
         <div class="hub">
       <a href="concrete-calculator.html" data-search-name="Concrete calculator Construction &amp; home concrete"><strong>Concrete calculator</strong><span>Concrete volume (and bags) for a slab, footing or column.</span></a>
@@ -729,7 +771,7 @@ a{ text-decoration-color:rgba(245,179,1,.6)}
       <a href="brick-calculator.html" data-search-name="Brick calculator Construction &amp; home brick"><strong>Brick calculator</strong><span>Bricks (and mortar) needed for a wall.</span></a>
         </div>
       </section>
-      <section data-category-group>
+      <section data-category-group id="cat-time">
         <h2>Time &amp; date</h2>
         <div class="hub">
       <a href="age-calculator.html" data-search-name="Age calculator Time &amp; date age"><strong>Age calculator</strong><span>Exact age in years, months and days from a date of birth.</span></a>
@@ -740,14 +782,14 @@ a{ text-decoration-color:rgba(245,179,1,.6)}
       <a href="time-card-calculator.html" data-search-name="Time card calculator Time &amp; date time card"><strong>Time card calculator</strong><span>Weekly work hours, overtime and gross pay from clock-in/out times.</span></a>
         </div>
       </section>
-      <section data-category-group>
+      <section data-category-group id="cat-education">
         <h2>Education</h2>
         <div class="hub">
       <a href="final-grade-calculator.html" data-search-name="Final grade calculator Education final grade"><strong>Final grade calculator</strong><span>Score needed on a final exam to reach a target course grade.</span></a>
       <a href="test-grade-calculator.html" data-search-name="Test grade calculator Education test grade"><strong>Test grade calculator</strong><span>Test score as a % / letter grade from points earned and total.</span></a>
         </div>
       </section>
-      <section data-category-group>
+      <section data-category-group id="cat-food">
         <h2>Food &amp; cooking</h2>
         <div class="hub">
       <a href="recipe-scaler.html" data-search-name="Recipe scaler Food &amp; cooking recipe scaler"><strong>Recipe scaler</strong><span>Every ingredient rescaled to a new serving count.</span></a>
@@ -755,7 +797,7 @@ a{ text-decoration-color:rgba(245,179,1,.6)}
       <a href="cooking-unit-converter.html" data-search-name="Cooking unit converter (cups to grams) Food &amp; cooking cooking unit  (cups to grams)"><strong>Cooking unit converter (cups to grams)</strong><span>Cups/tablespoons to grams/ounces for a chosen ingredient.</span></a>
         </div>
       </section>
-      <section data-category-group>
+      <section data-category-group id="cat-everyday">
         <h2>Everyday &amp; conversion</h2>
         <div class="hub">
       <a href="tip-calculator.html" data-search-name="Tip calculator Everyday &amp; conversion tip"><strong>Tip calculator</strong><span>Tip amount, total bill and each person&#x27;s share.</span></a>
@@ -868,7 +910,7 @@ a{ text-decoration-color:rgba(245,179,1,.6)}
     <p class="kicker">About this site</p>
     <h2 class="sec">About, privacy &amp; contact</h2>
     <div class="cards3">
-      <div class="card"><h3>About Blackgnoll Atlas</h3><p>Blackgnoll Atlas makes free, no-sign-up calculators — sleep cycles, GPA, coffee ratio, asphalt, tile and cubic yards, plus a full directory of 111 calculators — and original guides. Everything runs in your browser. Built to answer one question instantly and well, with no account and no paywall.</p></div>
+      <div class="card"><h3>About Blackgnoll Atlas</h3><p>Blackgnoll Atlas makes free, no-sign-up calculators — sleep cycles, GPA, coffee ratio, asphalt, tile and cubic yards, plus a full directory of 112 calculators — and original guides. Everything runs in your browser. Built to answer one question instantly and well, with no account and no paywall.</p></div>
       <div class="card"><h3>Privacy</h3><p>These calculators collect nothing. Your times, grades and coffee amounts never leave your device — there is no server and no database behind the tools themselves. This site uses Google AdSense, which may use cookies to serve personalised ads based on your visits to this and other sites. You can opt out of personalised advertising at <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>.</p></div>
       <div class="card"><h3>Contact &amp; corrections</h3><p>Spotted a wrong time, grade scale, or ratio? Sleep guidance follows CDC &amp; National Sleep Foundation recommendations; GPA uses the standard US 4.0 scale (your school may vary — check its handbook). Corrections are welcome — email <a href="mailto:thaneblackgnoll@gmail.com">thaneblackgnoll@gmail.com</a>, use the <a href="#suggest">suggestion box</a> below, or see the site’s public code on <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io" target="_blank" rel="noopener">GitHub</a>.</p></div>
     </div>
@@ -934,7 +976,7 @@ a{ text-decoration-color:rgba(245,179,1,.6)}
   </section>
 
   <footer class="site-footer">
-    <span>Blackgnoll Atlas — Sleep · GPA · Coffee · Asphalt · Tile · Cubic Yard and 111 calculators in all, free forever. Educational tools, not medical advice.</span>
+    <span>Blackgnoll Atlas — Sleep · GPA · Coffee · Asphalt · Tile · Cubic Yard and 112 calculators in all, free forever. Educational tools, not medical advice.</span>
     <span>Sources: CDC &amp; National Sleep Foundation (sleep) · Standard US 4.0 scale (GPA) · 1:16 golden ratio (coffee).</span>
     <span>By Everett Joseph Blacknall, Blackgnoll Atlas.</span>
     <span>Last updated: December 26, 2026</span>
