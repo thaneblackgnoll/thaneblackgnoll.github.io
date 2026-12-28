@@ -133,3 +133,20 @@
   if (footer && footer.parentNode) footer.parentNode.insertBefore(ad, footer);
   else document.body.appendChild(ad);
 })();
+
+/* Blackgnoll Atlas maker line: one honest support line under calculator
+   results. Book + Etsy only; no hire link until gigs are published. */
+(function () {
+  if (document.getElementById('baMakerLine')) return;
+  var path = window.location.pathname;
+  if (path === '/' || /\/index\.html$/.test(path)) return;
+  var results = document.querySelector('.results');
+  if (!results || !results.parentNode) return;
+  var line = document.createElement('p');
+  line.id = 'baMakerLine';
+  line.style.cssText = 'max-width:760px;margin:18px auto 4px;padding:0 16px;text-align:center;font-size:.92rem;opacity:.92;box-sizing:border-box';
+  line.innerHTML = 'Made by Blackgnoll Atlas — free tools, no sign-up. Support the maker: '
+    + '<a href="https://www.amazon.com/dp/B0HXR9DB1Q" target="_blank" rel="noopener sponsored">The Four Planes book</a>'
+    + ' · <a href="https://www.etsy.com/shop/BlackgnollAtlas" target="_blank" rel="noopener sponsored">Etsy shop</a>';
+  results.parentNode.insertBefore(line, results.nextSibling);
+})();
