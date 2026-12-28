@@ -1,4 +1,4 @@
-/* Blackgnoll Atlas weather engine — shared by hub + 100 city pages.
+/* Blackgnoll Atlas weather engine — shared by hub + city pages.
    Free Open-Meteo only, no key. Logic functions are exported for Node QA. */
 (function (root) {
   "use strict";
@@ -486,7 +486,7 @@
   if(dq){dq.addEventListener("input",function(){var v=dq.value.trim().toLowerCase(),shown=0;
     Array.prototype.forEach.call(document.querySelectorAll(".directory a"),function(a){
       var hit=!v||a.textContent.toLowerCase().indexOf(v)>-1;a.hidden=!hit;if(hit)shown++;});
-    var n=$("directory-count");if(n)n.textContent=shown+" of 100 cities";});}
+    var n=$("directory-count");if(n)n.textContent=shown+" of cities";});}
 
   if(new URLSearchParams(location.search).get("wxfail")==="1"){
     showError("Simulated failure for QA (wxfail=1).");
