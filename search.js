@@ -150,3 +150,54 @@
     + ' · <a href="https://www.etsy.com/shop/BlackgnollAtlas" target="_blank" rel="noopener sponsored">Etsy shop</a>';
   results.parentNode.insertBefore(line, results.nextSibling);
 })();
+
+/* Blackgnoll Atlas result share/copy: user-initiated only, no tracking.
+   Copies the visible result text plus this page link so a useful answer
+   can travel with its source. */
+(function () {
+  if (document.getElementById('baShareResult')) return;
+  var path = window.location.pathname;
+  if (path === '/' || /\/index\.html$/.test(path)) return;
+  var results = document.querySelector('.results');
+  if (!results || !results.parentNode) return;
+  var row = document.createElement('p');
+  row.id = 'baShareResult';
+  row.style.cssText = 'max-width:760px;margin:14px auto 4px;padding:0 16px;text-align:center;font-size:.92rem;box-sizing:border-box';
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = 'Copy / share result';
+  btn.style.cssText = 'font:inherit;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid rgba(212,175,55,.65);background:transparent;color:inherit;cursor:pointer';
+  var note = document.createElement('span');
+  note.setAttribute('aria-live', 'polite');
+  note.style.cssText = 'display:block;margin-top:6px;font-size:.85rem;opacity:.85';
+  function payload() {
+    var text = (results.innerText || results.textContent || '').replace(/\s+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    if (text.length > 900) text = text.slice(0, 900).trim() + '…';
+    var title = (document.title || 'Blackgnoll Atlas').replace(/\s*\|\s*Blackgnoll Atlas\s*$/, '');
+    return title + (text ? '\n' + text : '') + '\nFree calculator, no sign-up: ' + window.location.href;
+  }
+  btn.addEventListener('click', function () {
+    var text = payload();
+    function copied() { note.textContent = 'Copied — paste it anywhere.'; }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); copied(); }
+      catch (e) { note.textContent = text; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: text, url: window.location.href })
+        .then(function () { note.textContent = 'Shared.'; })
+        .catch(function (err) { if (!err || err.name !== 'AbortError') fallback(); });
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(copied).catch(fallback);
+    } else fallback();
+  });
+  row.appendChild(btn); row.appendChild(note);
+  var maker = document.getElementById('baMakerLine');
+  if (maker && maker.parentNode === results.parentNode) results.parentNode.insertBefore(row, maker);
+  else results.parentNode.insertBefore(row, results.nextSibling);
+})();
