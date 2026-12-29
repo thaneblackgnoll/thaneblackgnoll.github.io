@@ -68,7 +68,7 @@
   <!-- ================= CALCULATOR ================= -->
 <div class="calc" id="calculator">
     <h2>Taxi fare calculator</h2>
-    <p class="sub">Tap a trip or type miles and slow minutes. Total updates as you go.</p>
+    <p class="sub">Tap a trip or type miles and slow minutes. Total updates as you go. Drivers: leave it open and add each trip — the day adds itself up.</p>
     <style>
       .taxi-presets{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0 4px}
       .taxi-presets button,.taxi-tips button{min-height:56px;font-size:17px;font-weight:800;border-radius:14px;border:1px solid rgba(212,175,55,.65);background:transparent;color:inherit;cursor:pointer;padding:10px 6px}
@@ -116,6 +116,17 @@
       <div class="note" id="resultsNote">Estimate only — the meter, traffic and local surcharges decide the final fare.</div>
     </div>
     <div class="taxi-total" aria-live="polite"><span><strong>Total with tip</strong><br><small id="taxiTotalSub">6 mi · 10 slow min</small></span><span class="amt" id="taxiTotalAmt">$31.80</span></div>
+    <button type="button" id="addTripBtn" style="width:100%;min-height:64px;margin-top:12px;font-size:20px;font-weight:900;border-radius:16px;border:0;background:#d4af37;color:#141B33;cursor:pointer">＋ Add trip to shift</button>
+    <div class="results" id="shiftBox" aria-live="polite" style="margin-top:14px">
+      <div class="results-head"><h3>Driver shift — today</h3><span id="shiftHint">Leave this page open. Tap Add trip after each ride; it adds up for the day.</span></div>
+      <div class="grid" id="shiftGrid"></div>
+      <div class="note" id="shiftNote">Saved on this phone only — closing the page keeps your shift. Nothing is sent anywhere.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px">
+        <button type="button" id="undoTripBtn" style="min-height:56px;font-size:16px;font-weight:800;border-radius:14px;border:1px solid rgba(212,175,55,.65);background:transparent;color:inherit;cursor:pointer">Undo last</button>
+        <button type="button" id="copyShiftBtn" style="min-height:56px;font-size:16px;font-weight:800;border-radius:14px;border:1px solid rgba(212,175,55,.65);background:transparent;color:inherit;cursor:pointer">Copy day summary</button>
+        <button type="button" id="clearShiftBtn" style="min-height:56px;font-size:16px;font-weight:800;border-radius:14px;border:1px solid rgba(255,120,120,.7);background:transparent;color:inherit;cursor:pointer">Clear shift</button>
+      </div>
+    </div>
   </div>
   <!-- ================= CONTENT SECTIONS ================= -->
   <section class="block" id="how">
@@ -241,6 +252,42 @@
   document.querySelectorAll('.taxi-presets button').forEach(function(b){ b.addEventListener('click',function(){ document.getElementById('miles').value=b.dataset.mi; document.getElementById('slowMin').value=b.dataset.min; runTaxi(); }); });
   document.querySelectorAll('.taxi-tips button').forEach(function(b){ b.addEventListener('click',function(){ tipPct=parseFloat(b.dataset.tip); document.querySelectorAll('.taxi-tips button').forEach(function(x){x.removeAttribute('aria-pressed');}); b.setAttribute('aria-pressed','true'); runTaxi(); }); });
   runTaxi();
+
+  /* Driver shift mode — localStorage only, no tracking */
+  var SHIFT_KEY='ba-taxi-shift-v1';
+  function loadShift(){ try{ var s=JSON.parse(localStorage.getItem(SHIFT_KEY)||'null'); if(s&&Array.isArray(s.trips)) return s; }catch(e){} return {started:new Date().toISOString(),trips:[]}; }
+  function saveShift(s){ try{ localStorage.setItem(SHIFT_KEY,JSON.stringify(s)); }catch(e){} }
+  var shift=loadShift();
+  function shiftTotals(){ var t={trips:shift.trips.length,fares:0,tips:0,total:0,miles:0,slowMin:0};
+    shift.trips.forEach(function(x){t.fares+=x.fare;t.tips+=x.tip;t.total+=x.total;t.miles+=x.miles;t.slowMin+=x.slowMin;}); return t; }
+  function renderShift(){ var t=shiftTotals(), grid=document.getElementById('shiftGrid');
+    if(!t.trips){ grid.innerHTML='<div class="rcard"><span class="badge">Shift</span><div class="result-big">$0.00</div><p>No trips yet today. Add the first ride above.</p></div>'; return; }
+    grid.innerHTML='<div class="rcard best"><span class="badge gold">Day total</span><div class="result-big">'+money(t.total)+'</div><p>'+t.trips+' trip'+(t.trips===1?'':'s')+' · avg '+money(t.total/t.trips)+' a trip.</p></div>'
+      +'<div class="rcard"><span class="badge">Fares + tips</span><div class="result-big">'+money(t.fares)+'</div><p>Fares, plus '+money(t.tips)+' in tips.</p></div>'
+      +'<div class="rcard"><span class="badge">Distance + time</span><div class="result-big">'+t.miles.toFixed(1)+' mi</div><p>'+t.slowMin.toFixed(0)+' slow minutes across the shift.</p></div>';
+  }
+  document.getElementById('addTripBtn').addEventListener('click',function(){
+    var g=function(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:NaN;};
+    var miles=g('miles'),slowMin=g('slowMin'),base=g('baseFare'),perMile=g('perMile'),perMin=g('perMin'),extras=g('extras');
+    if([miles,slowMin,base,perMile,perMin,extras].some(function(v){return !isFinite(v)||v<0;})) return;
+    var r=calcTaxi(base,miles,perMile,slowMin,perMin,extras,tipPct);
+    shift.trips.push({miles:miles,slowMin:slowMin,fare:r.fare,tip:r.tip,total:r.total,at:new Date().toISOString()});
+    saveShift(shift); renderShift();
+    document.getElementById('shiftHint').textContent='Trip '+shift.trips.length+' added — '+money(r.total)+'. Ready for the next ride.';
+  });
+  document.getElementById('undoTripBtn').addEventListener('click',function(){ shift.trips.pop(); saveShift(shift); renderShift(); });
+  document.getElementById('clearShiftBtn').addEventListener('click',function(){
+    if(!shift.trips.length) return;
+    if(window.confirm('Clear this shift and start a new day?')){ shift={started:new Date().toISOString(),trips:[]}; saveShift(shift); renderShift(); document.getElementById('shiftHint').textContent='New shift started. Tap Add trip after each ride.'; }
+  });
+  document.getElementById('copyShiftBtn').addEventListener('click',function(){
+    var t=shiftTotals();
+    var text='Taxi shift summary — '+new Date().toLocaleDateString()+'\nTrips: '+t.trips+'\nFares: '+money(t.fares)+'\nTips: '+money(t.tips)+'\nDay total: '+money(t.total)+'\nDistance: '+t.miles.toFixed(1)+' mi · Slow time: '+t.slowMin.toFixed(0)+' min\nFree calculator: '+window.location.href;
+    function done(){ document.getElementById('shiftHint').textContent='Day summary copied — paste it anywhere.'; }
+    if(navigator.share){ navigator.share({title:'Taxi shift summary',text:text}).then(done).catch(function(){}); }
+    else if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done); }
+  });
+  renderShift();
 
 })();
 </script>
