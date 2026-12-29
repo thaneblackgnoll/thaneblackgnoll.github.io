@@ -4,14 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="taxi-icon.svg">
-<link rel="manifest" href="taxi.webmanifest">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Taxi Fare">
-<title>Taxi Fare Calculator — Distance + Time | Blackgnoll Atlas</title>
-<meta name="description" content="Free taxi fare calculator and driver shift log for on the go: distance + slow-traffic time, tip, day totals, workday billing, saved history and CSV export — big buttons, no sign-up, works offline once installed.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><title>Taxi Fare Calculator — Distance + Time | Blackgnoll Atlas</title>
+<meta name="description" content="Free taxi fare calculator for on the go: distance + slow-traffic time, tip and driver shift day total — big buttons, no sign-up. Download the app for history and workday billing.">
 <meta property="og:title" content="Taxi Fare Calculator — Distance + Time | Blackgnoll Atlas">
 <meta property="og:site_name" content="Blackgnoll Atlas">
-<meta property="og:description" content="Free taxi fare calculator and driver shift log for on the go: distance + slow-traffic time, tip, day totals, workday billing, saved history and CSV export — big buttons, no sign-up, works offline once installed.">
+<meta property="og:description" content="Free taxi fare calculator for on the go: distance + slow-traffic time, tip and driver shift day total — big buttons, no sign-up. Download the app for history and workday billing.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://thaneblackgnoll.github.io/taxi-fare-calculator.html">
 <meta property="og:url" content="https://thaneblackgnoll.github.io/taxi-fare-calculator.html">
@@ -30,7 +27,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is a taxi fare calculated?","acceptedAnswer":{"@type":"Answer","text":"Fare = base fare + (miles x per-mile rate) + (waiting or slow-traffic minutes x per-minute rate) + extras or tolls. Tip is added on top. Example: $3.50 base + 6 miles at $3.00 + 10 slow minutes at $0.50 = $26.50 before tip; with a 20% tip the total is $31.80."}},{"@type":"Question","name":"Does taxi fare charge for time or distance?","acceptedAnswer":{"@type":"Answer","text":"Both. Meters usually charge by distance while moving and by time while stopped or crawling in traffic, so this calculator takes miles and slow-traffic minutes together."}},{"@type":"Question","name":"How much should I tip a taxi driver?","acceptedAnswer":{"@type":"Answer","text":"15-20% is standard in the US. On a $26.50 fare, a 20% tip is $5.30 and the total is $31.80."}}]}
 </script>
-<meta name="theme-color" content="#141B33"><meta property="og:image" content="https://thaneblackgnoll.github.io/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Taxi Fare Calculator — Distance + Time | Blackgnoll Atlas"><meta name="twitter:description" content="Free taxi fare calculator and driver shift log for on the go: distance + slow-traffic time, tip, day totals, workday billing, saved history and CSV export — big buttons, no sign-up, works offline once installed."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="blackgnoll-atlas.css">
+<meta name="theme-color" content="#141B33"><meta property="og:image" content="https://thaneblackgnoll.github.io/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Taxi Fare Calculator — Distance + Time | Blackgnoll Atlas"><meta name="twitter:description" content="Free taxi fare calculator for on the go: distance + slow-traffic time, tip and driver shift day total — big buttons, no sign-up. Download the app for history and workday billing."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="blackgnoll-atlas.css">
 </head>
 <body>
 <div class="ba-topbar"><a class="ba-brand" href="index.html" aria-label="Blackgnoll Atlas — Pages of Destiny, home"><em>BLACKGNOLL</em> ATLAS</a><span class="ba-sub">Pages of Destiny</span><nav aria-label="Chapters"><a href="weather.html">Atlas Weather</a><a href="index.html">Atlas Calculators</a><a href="cost.html">Atlas Cost</a><a href="permit.html">Atlas Permit</a></nav></div>
@@ -84,17 +81,7 @@
       .taxi-rates summary{min-height:52px;display:flex;align-items:center;font-size:17px;font-weight:800;cursor:pointer}
       .taxi-rates .controls input{min-height:52px;font-size:18px}
       .taxi-total{position:sticky;bottom:10px;z-index:5;margin-top:16px;padding:14px 16px;border-radius:16px;background:#141B33;border:1px solid rgba(212,175,55,.8);display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 8px 28px rgba(0,0,0,.45)}
-      .taxi-total .amt{font-size:38px;font-weight:900;line-height:1}
-
-      .taxi-btn{min-height:56px;font-size:16px;font-weight:800;border-radius:14px;border:1px solid rgba(212,175,55,.65);background:transparent;color:inherit;cursor:pointer;padding:10px 8px;width:100%}
-      .taxi-btn.primary{background:#d4af37;color:#141B33;border:0}
-      .taxi-btn.danger{border-color:rgba(255,120,120,.7)}
-      .taxi-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-      .taxi-grid2 input,.taxi-grid2 textarea{width:100%;box-sizing:border-box;min-height:56px;font-size:20px;font-weight:700;text-align:center;border-radius:14px}
-      .taxi-grid2 textarea{text-align:left;font-size:16px;min-height:52px}
-      .hist-record{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(212,175,55,.25);align-items:center}
-      .hist-record small{opacity:.75}
-      @media print{header,.site-header,.ba-topbar,.ba-footer,.mms-search,.hero,#calculator,#how,#example,#faq,#more,#suggest,footer,nav,.no-print{display:none!important}body{background:#fff;color:#000}#historyBox{border:0;box-shadow:none}}
+      .taxi-total .amt{font-size:38px;font-weight:900;line-height:1}body{background:#fff;color:#000}#historyBox{border:0;box-shadow:none}}
       @media(max-width:480px){.taxi-presets{grid-template-columns:1fr 1fr 1fr}.taxi-presets button{font-size:15px;padding:8px 2px}}
     </style>
     <div class="taxi-presets" role="group" aria-label="Common trips">
@@ -136,65 +123,13 @@
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
         <button type="button" id="undoTripBtn" style="min-height:56px;font-size:16px;font-weight:800;border-radius:14px;border:1px solid rgba(212,175,55,.65);background:transparent;color:inherit;cursor:pointer">Undo last</button>
         <button type="button" id="copyShiftBtn" style="min-height:56px;font-size:16px;font-weight:800;border-radius:14px;border:1px solid rgba(212,175,55,.65);background:transparent;color:inherit;cursor:pointer">Copy day summary</button>
-        <button type="button" id="saveShiftBtn" style="min-height:56px;font-size:16px;font-weight:800;border-radius:14px;border:1px solid rgba(212,175,55,.65);background:transparent;color:inherit;cursor:pointer">Save shift to history</button>
         <button type="button" id="clearShiftBtn" style="min-height:56px;font-size:16px;font-weight:800;border-radius:14px;border:1px solid rgba(255,120,120,.7);background:transparent;color:inherit;cursor:pointer">Clear shift</button>
       </div>
     </div>
+    <a href="taxi-app.html" download="taxi-app.html" style="display:flex;align-items:center;justify-content:center;min-height:64px;margin-top:16px;font-size:20px;font-weight:900;border-radius:16px;border:1px solid rgba(212,175,55,.85);color:inherit;text-decoration:none">⬇ Download the app</a>
+    <p class="note" style="text-align:center;margin-top:8px">One file, works offline — shift day total, saved history and workday billing live in the app.</p>
   </div>
 
-  <section class="block" id="billing">
-    <p class="kicker">Workday billing</p>
-    <h2 class="sec">Labor + vehicle + waiting</h2>
-    <p class="sec-lede">For subcontractor-style days: bill your time and vehicle instead of (or alongside) meter fares. Rates save on this phone. Vehicle fee is the greater of miles × rate or the daily minimum; waiting is added separately — only enter waiting that is not already in labor hours.</p>
-    <div class="calc" style="margin-top:14px">
-      <div class="taxi-grid2">
-        <div class="field" style="margin-top:0"><label class="flabel" for="billDate">Work date</label><input class="input-dark input-mono" type="date" id="billDate"></div>
-        <div class="field" style="margin-top:0"><label class="flabel" for="billTrips">Trips</label><input class="input-dark input-mono" type="number" id="billTrips" value="3" min="0" step="1" inputmode="numeric"></div>
-        <div class="field" style="margin-top:0"><label class="flabel" for="billMiles">Billable miles</label><input class="input-dark input-mono" type="number" id="billMiles" value="7" min="0" step="any" inputmode="decimal"></div>
-        <div class="field" style="margin-top:0"><label class="flabel" for="billHours">Labor hours</label><input class="input-dark input-mono" type="number" id="billHours" value="1.5" min="0" step="any" inputmode="decimal"></div>
-        <div class="field" style="margin-top:0"><label class="flabel" for="billWaiting">Waiting hours (extra)</label><input class="input-dark input-mono" type="number" id="billWaiting" value="0" min="0" step="any" inputmode="decimal"></div>
-        <div class="field" style="margin-top:0"><label class="flabel" for="billExtra">Parking / tolls / other ($)</label><input class="input-dark input-mono" type="number" id="billExtra" value="0" min="0" step="any" inputmode="decimal"></div>
-      </div>
-      <div class="field" style="margin-top:12px"><label class="flabel" for="billNotes">Notes (optional)</label><textarea class="input-dark" id="billNotes" rows="2" placeholder="Client, route, job details…"></textarea></div>
-      <details class="taxi-rates">
-        <summary>Billing rates — tap to change (saved on this phone)</summary>
-        <div class="controls" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px">
-          <div class="field" style="margin-top:0"><label class="flabel" for="rateLabor">Labor ($ / hour)</label><input class="input-dark input-mono" type="number" id="rateLabor" value="20" min="0" step="any" inputmode="decimal"></div>
-          <div class="field" style="margin-top:0"><label class="flabel" for="rateMile">Vehicle ($ / mile)</label><input class="input-dark input-mono" type="number" id="rateMile" value="1" min="0" step="any" inputmode="decimal"></div>
-          <div class="field" style="margin-top:0"><label class="flabel" for="rateMin">Daily vehicle minimum ($)</label><input class="input-dark input-mono" type="number" id="rateMin" value="10" min="0" step="any" inputmode="decimal"></div>
-          <div class="field" style="margin-top:0"><label class="flabel" for="rateWait">Waiting ($ / hour)</label><input class="input-dark input-mono" type="number" id="rateWait" value="20" min="0" step="any" inputmode="decimal"></div>
-        </div>
-        <p class="note">Changing rates affects new calculations. Saved days keep their original amounts.</p>
-      </details>
-      <div class="results" aria-live="polite">
-        <div class="results-head"><h3>Workday total</h3><span id="billHint"></span></div>
-        <div class="grid" id="billGrid"></div>
-        <div class="note">Example at default rates: 1.5 labor hrs × $20 = $30.00, vehicle max($10 minimum, 7 mi × $1) = $10.00, total $40.00.</div>
-      </div>
-      <div class="taxi-grid2 no-print">
-        <button type="button" class="taxi-btn" id="fillFromShiftBtn">Fill from today’s shift</button>
-        <button type="button" class="taxi-btn primary" id="saveDayBtn">Save workday to history</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="history">
-    <p class="kicker">Saved days</p>
-    <h2 class="sec">History — on this phone only</h2>
-    <p class="sec-lede">Saved shifts and workdays live in this browser. Nothing is sent anywhere. Export a CSV backup now and then — clearing browser data erases history.</p>
-    <div class="results" id="historyBox" aria-live="polite" style="margin-top:14px">
-      <div class="results-head"><h3>Saved days</h3><span id="historyHint"></span></div>
-      <div class="grid" id="historyGrid"></div>
-      <div id="historyList" style="margin-top:8px"></div>
-      <div id="historyDetail" style="margin-top:12px"></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px" class="no-print">
-        <button type="button" class="taxi-btn" id="exportCsvBtn">Export CSV</button>
-        <button type="button" class="taxi-btn" id="printHistoryBtn">Print history</button>
-        <button type="button" class="taxi-btn danger" id="clearHistoryBtn">Delete all</button>
-      </div>
-    </div>
-    <p class="note" style="margin-top:12px">Install as an app: open this page, browser menu → <strong>Add to Home screen / Install</strong>. The icon opens straight to the calculator and it works offline; your shift keeps adding through the day.</p>
-  </section>
   <!-- ================= CONTENT SECTIONS ================= -->
   <section class="block" id="how">
     <p class="kicker">The maths</p>
@@ -219,8 +154,6 @@
     <p class="sec-lede">The searches that bring people here, answered plainly.</p>
     <details class="faq"><summary>How is a taxi fare calculated?<span>+</span></summary><div class="a">Base fare plus miles times the per-mile rate, plus slow-traffic minutes times the per-minute rate, plus extras and tip. Example: $3.50 + $18.00 + $5.00 = $26.50 before tip, $31.80 with a 20% tip.</div></details>
     <details class="faq"><summary>Does a taxi charge for time or distance?<span>+</span></summary><div class="a">Both — distance while moving, time while stopped or crawling. That is why this calculator asks for miles and slow minutes together.</div></details>
-    <details class="faq"><summary>Can I save each day and export it?<span>+</span></summary><div class="a">Yes — Save shift to history after a meter shift, or save a workday in the labor + vehicle + waiting billing section. Saved days stay on your phone only; export CSV or print from History.</div></details>
-    <details class="faq"><summary>How do I install it as an app?<span>+</span></summary><div class="a">Open this page, then browser menu → Add to Home screen / Install. The icon opens straight to the calculator and it works offline.</div></details>
     <details class="faq"><summary>How much should I tip a taxi driver?<span>+</span></summary><div class="a">15–20% is standard in the US. On a $26.50 fare, 20% is $5.30, for a $31.80 total.</div></details>
   </section>
 
@@ -361,133 +294,6 @@
 })();
 </script>
 
-<script>
-/* Taxi app merge: saved rates, workday billing, saved-days history, CSV/print — localStorage only */
-(function(){
-  var $=function(id){return document.getElementById(id);};
-  var money=function(n){return '$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});};
-  var num=function(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0;};
-  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
-  function todayLocal(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-
-  /* Saved meter rates */
-  var METER_KEY='ba-taxi-meter-rates-v1';
-  try{var mr=JSON.parse(localStorage.getItem(METER_KEY)||'null');
-    if(mr){['baseFare','perMile','perMin','extras'].forEach(function(id){if(isFinite(mr[id]))$(id).value=mr[id];});
-      if(isFinite(mr.tipPct)){var b=document.querySelector('.taxi-tips button[data-tip="'+mr.tipPct+'"]');if(b)b.click();}}
-  }catch(e){}
-  function saveMeter(){try{var o={};['baseFare','perMile','perMin','extras'].forEach(function(id){o[id]=parseFloat($(id).value)||0;});
-    var p=document.querySelector('.taxi-tips button[aria-pressed="true"]');o.tipPct=p?parseFloat(p.dataset.tip):20;
-    localStorage.setItem(METER_KEY,JSON.stringify(o));}catch(e){}}
-  ['baseFare','perMile','perMin','extras'].forEach(function(id){$(id).addEventListener('input',saveMeter);});
-  document.querySelectorAll('.taxi-tips button').forEach(function(b){b.addEventListener('click',function(){setTimeout(saveMeter,0);});});
-  $('miles').dispatchEvent(new Event('input',{bubbles:true}));
-
-  /* Billing rates saved */
-  var BILL_RATES_KEY='ba-taxi-billing-rates-v1';
-  var rateIds={labor:'rateLabor',mile:'rateMile',min:'rateMin',wait:'rateWait'};
-  try{var br=JSON.parse(localStorage.getItem(BILL_RATES_KEY)||'null');
-    if(br)Object.keys(rateIds).forEach(function(k){if(isFinite(br[k]))$(rateIds[k]).value=br[k];});}catch(e){}
-  function rates(){return {labor:num('rateLabor'),mile:num('rateMile'),min:num('rateMin'),wait:num('rateWait')};}
-  function saveBillRates(){try{localStorage.setItem(BILL_RATES_KEY,JSON.stringify(rates()));}catch(e){}}
-
-  /* CALC-LOGIC-START */
-  function calcBilling(hours,laborRate,miles,mileRate,dailyMin,waitingHours,waitRate,extra){
-    var labor=hours*laborRate, vehicle=Math.max(dailyMin,miles*mileRate), waiting=waitingHours*waitRate;
-    return {labor:labor,vehicle:vehicle,waiting:waiting,extra:extra,total:labor+vehicle+waiting+extra};
-  }
-  /* CALC-LOGIC-END */
-  function runBilling(){
-    var r=rates(), c=calcBilling(num('billHours'),r.labor,num('billMiles'),r.mile,r.min,num('billWaiting'),r.wait,num('billExtra'));
-    $('billGrid').innerHTML='<div class="rcard best"><span class="badge gold">Daily total</span><div class="result-big">'+money(c.total)+'</div><p>'+num('billTrips')+' trips · '+num('billMiles')+' mi · '+num('billHours')+' labor hrs.</p></div>'
-      +'<div class="rcard"><span class="badge">Labor + waiting</span><div class="result-big">'+money(c.labor+c.waiting)+'</div><p>Labor '+money(c.labor)+' + waiting '+money(c.waiting)+'.</p></div>'
-      +'<div class="rcard"><span class="badge">Vehicle + extras</span><div class="result-big">'+money(c.vehicle+c.extra)+'</div><p>Vehicle '+money(c.vehicle)+(c.extra?' + extras '+money(c.extra):'')+'.</p></div>';
-    return c;
-  }
-  ['billTrips','billMiles','billHours','billWaiting','billExtra','rateLabor','rateMile','rateMin','rateWait'].forEach(function(id){
-    $(id).addEventListener('input',function(){saveBillRates();runBilling();});});
-  $('billDate').value=todayLocal(); runBilling();
-
-  /* History */
-  var HIST_KEY='ba-taxi-history-v1';
-  function loadHist(){try{var a=JSON.parse(localStorage.getItem(HIST_KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}}
-  function saveHist(a){try{localStorage.setItem(HIST_KEY,JSON.stringify(a));}catch(e){}}
-  var hist=loadHist();
-  function renderHist(){
-    var total=hist.reduce(function(s,r){return s+(r.total||0);},0);
-    $('historyGrid').innerHTML='<div class="rcard best"><span class="badge gold">Total saved</span><div class="result-big">'+money(total)+'</div><p>Across '+hist.length+' saved day'+(hist.length===1?'':'s')+'.</p></div>'
-      +'<div class="rcard"><span class="badge">Saved days</span><div class="result-big">'+hist.length+'</div><p>Shifts and workdays, this phone only.</p></div>';
-    var host=$('historyList'); host.innerHTML='';
-    if(!hist.length){host.innerHTML='<p class="note">No saved days yet. Save a shift or a workday above.</p>';return;}
-    hist.slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))||b.id-a.id;}).forEach(function(r){
-      var row=document.createElement('div');row.className='hist-record';
-      var left=document.createElement('div');
-      left.innerHTML='<strong>'+esc(r.date)+' · '+esc(r.trips)+' trips</strong><br><small>'+(r.type==='shift'?'Meter shift':'Workday billing')+' · '+esc(r.miles)+' mi'+(r.hours?' · '+esc(r.hours)+' labor hrs':'')+'</small>';
-      var right=document.createElement('div');right.style.textAlign='right';
-      var val=document.createElement('strong');val.textContent=money(r.total);
-      var btn=document.createElement('button');btn.type='button';btn.className='taxi-btn no-print';btn.style.cssText='min-height:44px;font-size:14px;margin-top:5px;padding:6px 10px';btn.textContent='Details';
-      btn.addEventListener('click',function(){showDetail(r.id);});
-      right.appendChild(val);right.appendChild(document.createElement('br'));right.appendChild(btn);
-      row.appendChild(left);row.appendChild(right);host.appendChild(row);
-    });
-  }
-  function showDetail(id){
-    var r=hist.find(function(x){return x.id===id;});if(!r)return;
-    var rows=[['Date',r.date],['Type',r.type==='shift'?'Meter shift':'Workday billing'],['Trips',r.trips],['Miles',r.miles]];
-    if(r.type==='shift'){rows.push(['Fares',money(r.fares)],['Tips',money(r.tips)],['Slow minutes',r.slowMin]);}
-    else{rows.push(['Labor hours',r.hours],['Labor',money(r.labor)],['Vehicle fee',money(r.vehicle)],['Waiting',money(r.waiting)],['Expenses',money(r.extra)]);}
-    rows.push(['Total',money(r.total)]);
-    $('historyDetail').innerHTML='<h3>Day details</h3>'+rows.map(function(x){return '<div class="hist-record"><span>'+esc(x[0])+'</span><strong>'+esc(x[1])+'</strong></div>';}).join('')
-      +'<p class="note">'+esc(r.notes||'No notes.')+'</p>'
-      +'<div class="taxi-grid2 no-print"><button type="button" class="taxi-btn" id="printDayBtn">Print day</button><button type="button" class="taxi-btn danger" id="deleteDayBtn">Delete day</button></div>';
-    $('printDayBtn').addEventListener('click',function(){window.print();});
-    $('deleteDayBtn').addEventListener('click',function(){
-      if(!window.confirm('Delete this saved day?'))return;
-      hist=hist.filter(function(x){return x.id!==id;});saveHist(hist);$('historyDetail').innerHTML='';renderHist();});
-    $('historyDetail').scrollIntoView({behavior:'smooth',block:'start'});
-  }
-  $('saveDayBtn').addEventListener('click',function(){
-    var date=$('billDate').value||todayLocal(), c=runBilling();
-    hist.push({id:Date.now(),type:'billing',date:date,trips:num('billTrips'),miles:num('billMiles'),hours:num('billHours'),
-      waitingHours:num('billWaiting'),extra:num('billExtra'),notes:$('billNotes').value.trim(),
-      labor:c.labor,vehicle:c.vehicle,waiting:c.waiting,total:c.total,rates:rates()});
-    saveHist(hist);renderHist();$('historyHint').textContent='Workday saved — '+money(c.total)+'.';
-    document.getElementById('history').scrollIntoView({behavior:'smooth',block:'start'});
-  });
-  function shiftData(){try{var s=JSON.parse(localStorage.getItem('ba-taxi-shift-v1')||'null');return s&&Array.isArray(s.trips)?s.trips:[];}catch(e){return[];}}
-  $('fillFromShiftBtn').addEventListener('click',function(){
-    var t=shiftData(), miles=0, slow=0;
-    t.forEach(function(x){miles+=x.miles||0;slow+=x.slowMin||0;});
-    $('billDate').value=todayLocal();$('billTrips').value=t.length;$('billMiles').value=miles.toFixed(1);
-    $('billWaiting').value=(slow/60).toFixed(2);runBilling();
-    $('billHint').textContent=t.length?('Filled from shift: '+t.length+' trips, '+miles.toFixed(1)+' mi. Add labor hours.'):'No shift trips yet today.';
-  });
-  $('saveShiftBtn').addEventListener('click',function(){
-    var t=shiftData();if(!t.length){$('shiftHint').textContent='No trips to save yet — add a ride first.';return;}
-    var fares=0,tips=0,total=0,miles=0,slow=0;
-    t.forEach(function(x){fares+=x.fare||0;tips+=x.tip||0;total+=x.total||0;miles+=x.miles||0;slow+=x.slowMin||0;});
-    hist.push({id:Date.now(),type:'shift',date:todayLocal(),trips:t.length,miles:Number(miles.toFixed(1)),
-      slowMin:Math.round(slow),fares:fares,tips:tips,total:total,notes:''});
-    saveHist(hist);renderHist();
-    $('shiftHint').textContent='Shift saved to history — '+money(total)+'. Clear shift when ready for a new day.';
-  });
-  $('exportCsvBtn').addEventListener('click',function(){
-    var rows=[['Date','Type','Trips','Miles','Labor hours','Labor fee','Vehicle fee','Waiting fee','Fares','Tips','Other expenses','Total','Notes']];
-    hist.forEach(function(r){rows.push([r.date,r.type,r.trips,r.miles,r.hours||'',(r.labor||0).toFixed(2),(r.vehicle||0).toFixed(2),
-      (r.waiting||0).toFixed(2),(r.fares||0).toFixed(2),(r.tips||0).toFixed(2),(r.extra||0).toFixed(2),(r.total||0).toFixed(2),r.notes||'']);});
-    var csv=rows.map(function(row){return row.map(function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}).join(',');}).join('\r\n');
-    var blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-    a.href=url;a.download='taxi-saved-days.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
-  });
-  $('printHistoryBtn').addEventListener('click',function(){window.print();});
-  $('clearHistoryBtn').addEventListener('click',function(){
-    if(!hist.length)return;
-    if(!window.confirm('Permanently delete all saved days from this browser? Export CSV first if you need a backup.'))return;
-    hist=[];saveHist(hist);$('historyDetail').innerHTML='';renderHist();});
-  renderHist();
-})();
-</script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('taxi-sw.js').catch(function(){});});}</script>
 <script src="calculators.js"></script>
 <script src="search.js"></script>
 <div class="ba-footer"><div class="ba-mark"><em>BLACKGNOLL</em> ATLAS</div><div class="ba-destiny">Pages of Destiny</div><p>He holds the sky; we read it.<br />by Thaneblackgnoll</p><nav aria-label="Chapters"><a href="weather.html">Atlas Weather</a><a href="index.html">Atlas Calculators</a><a href="cost.html">Atlas Cost</a><a href="permit.html">Atlas Permit</a></nav></div>

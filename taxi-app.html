@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141B33">
+<title>Taxi App — Fare, Shift &amp; Workday Tracker | Blackgnoll Atlas</title>
+<meta name="description" content="Standalone taxi app file: fare calculator, driver shift day total, workday billing and saved history. Works offline, data stays on your phone.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#141B33;color:#f5efe0}
+  header{padding:20px 16px 6px;text-align:center}
+  header h1{margin:0;font-size:28px;letter-spacing:.04em}
+  header h1 em{color:#d4af37;font-style:normal}
+  header p{margin:6px 0 0;opacity:.8;font-size:15px}
+  main{max-width:640px;margin:auto;padding:14px 14px 40px}
+  nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
+  nav button{min-height:56px;font-size:17px;font-weight:800;border-radius:14px;border:1px solid rgba(212,175,55,.65);background:transparent;color:inherit;cursor:pointer}
+  nav button.active{background:#d4af37;color:#141B33;border:0}
+  .card{background:rgba(255,255,255,.05);border:1px solid rgba(212,175,55,.35);border-radius:16px;padding:16px;margin-bottom:14px}
+  h2{margin:0 0 12px;font-size:20px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  label{display:block;font-size:15px;font-weight:700;margin-bottom:6px;opacity:.9}
+  input,textarea{width:100%;min-height:60px;font-size:24px;font-weight:800;text-align:center;border-radius:14px;border:1px solid rgba(212,175,55,.5);background:#0e1428;color:#f5efe0;padding:8px}
+  textarea{font-size:16px;font-weight:600;text-align:left;min-height:52px}
+  input[type="date"]{font-size:18px}
+  .presets,.tips{display:grid;gap:10px;margin:12px 0}
+  .presets{grid-template-columns:1fr 1fr 1fr}.tips{grid-template-columns:1fr 1fr 1fr 1fr}
+  .presets button,.tips button{min-height:56px;font-size:16px;font-weight:800;border-radius:14px;border:1px solid rgba(212,175,55,.65);background:transparent;color:inherit;cursor:pointer;padding:8px 4px}
+  .tips button[aria-pressed="true"]{background:rgba(212,175,55,.3)}
+  details{margin-top:14px}summary{min-height:52px;display:flex;align-items:center;font-size:17px;font-weight:800;cursor:pointer}
+  .total{position:sticky;bottom:10px;z-index:5;margin-top:16px;padding:14px 16px;border-radius:16px;background:#0e1428;border:1px solid rgba(212,175,55,.85);display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+  .total .amt{font-size:38px;font-weight:900;line-height:1}
+  .bigbtn{width:100%;min-height:64px;margin-top:12px;font-size:20px;font-weight:900;border-radius:16px;border:0;background:#d4af37;color:#141B33;cursor:pointer}
+  .btn{min-height:56px;font-size:16px;font-weight:800;border-radius:14px;border:1px solid rgba(212,175,55,.65);background:transparent;color:inherit;cursor:pointer;padding:10px 8px;width:100%}
+  .btn.danger{border-color:rgba(255,120,120,.7)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+  .metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+  .metric{background:rgba(212,175,55,.1);border-radius:12px;padding:12px;text-align:center}
+  .metric small{display:block;opacity:.75;font-size:13px}
+  .metric strong{font-size:22px}
+  .note{font-size:14px;opacity:.75;line-height:1.45}
+  .record{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(212,175,55,.25);align-items:center}
+  .record small{opacity:.75}
+  .hidden{display:none!important}
+  footer{text-align:center;opacity:.65;font-size:14px;padding:0 16px 30px}
+  footer a{color:#d4af37}
+  @media print{header,nav,.no-print,footer{display:none!important}body{background:#fff;color:#000}.card{border:0;background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <h1>TAXI <em>APP</em></h1>
+  <p>Fare · shift day total · workday billing · history — on this phone only</p>
+</header>
+<main>
+  <nav class="no-print" aria-label="App sections">
+    <button type="button" id="tabFare" class="active">Fare + shift</button>
+    <button type="button" id="tabWork">Workday</button>
+    <button type="button" id="tabHist">History</button>
+  </nav>
+
+  <section id="secFare">
+    <div class="card">
+      <h2>Taxi fare</h2>
+      <div class="presets" role="group" aria-label="Common trips">
+        <button type="button" data-mi="2" data-min="3">Short hop<br>2 mi</button>
+        <button type="button" data-mi="6" data-min="10">Across town<br>6 mi</button>
+        <button type="button" data-mi="15" data-min="8">Airport<br>15 mi</button>
+      </div>
+      <div class="grid2">
+        <div><label for="miles">Distance (miles)</label><input type="number" id="miles" value="6" min="0" step="any" inputmode="decimal"></div>
+        <div><label for="slowMin">Slow / waiting (min)</label><input type="number" id="slowMin" value="10" min="0" step="any" inputmode="decimal"></div>
+      </div>
+      <div class="tips" role="group" aria-label="Tip percentage">
+        <button type="button" data-tip="0">No tip</button>
+        <button type="button" data-tip="15">Tip 15%</button>
+        <button type="button" data-tip="20" aria-pressed="true">Tip 20%</button>
+        <button type="button" data-tip="25">Tip 25%</button>
+      </div>
+      <details>
+        <summary>Meter rates &amp; extras — tap to change</summary>
+        <div class="grid2" style="margin-top:10px">
+          <div><label for="baseFare">Base fare ($)</label><input type="number" id="baseFare" value="3.50" min="0" step="any" inputmode="decimal"></div>
+          <div><label for="perMile">Per mile ($)</label><input type="number" id="perMile" value="3.00" min="0" step="any" inputmode="decimal"></div>
+          <div><label for="perMin">Per slow minute ($)</label><input type="number" id="perMin" value="0.50" min="0" step="any" inputmode="decimal"></div>
+          <div><label for="extras">Extras / tolls ($)</label><input type="number" id="extras" value="0" min="0" step="any" inputmode="decimal"></div>
+        </div>
+        <p class="note">Meter rates and tip save on this phone. Defaults are typical US rates — check the rate card on the cab door.</p>
+      </details>
+      <div class="metrics" aria-live="polite">
+        <div class="metric"><small>Fare</small><strong id="fareOut">$26.50</strong></div>
+        <div class="metric"><small>Tip</small><strong id="tipOut">$5.30</strong></div>
+        <div class="metric"><small>Distance / time</small><strong id="splitOut">$18.00 / $5.00</strong></div>
+      </div>
+      <div class="total" aria-live="polite"><span><strong>Total with tip</strong><br><small id="totalSub">6 mi · 10 slow min</small></span><span class="amt" id="totalAmt">$31.80</span></div>
+      <button type="button" class="bigbtn" id="addTripBtn">＋ Add trip to shift</button>
+    </div>
+
+    <div class="card" aria-live="polite">
+      <h2>Driver shift — today</h2>
+      <p class="note" id="shiftHint" style="margin-top:0">Leave the app open. Tap Add trip after each ride; the day adds itself up.</p>
+      <div class="metrics">
+        <div class="metric"><small>Day total</small><strong id="shiftTotal">$0.00</strong></div>
+        <div class="metric"><small>Trips</small><strong id="shiftTrips">0</strong></div>
+        <div class="metric"><small>Fares + tips</small><strong id="shiftSplit">$0.00 + $0.00</strong></div>
+        <div class="metric"><small>Distance</small><strong id="shiftMiles">0.0 mi</strong></div>
+        <div class="metric"><small>Slow time</small><strong id="shiftSlow">0 min</strong></div>
+        <div class="metric"><small>Avg / trip</small><strong id="shiftAvg">$0.00</strong></div>
+      </div>
+      <div class="row2 no-print">
+        <button type="button" class="btn" id="undoTripBtn">Undo last</button>
+        <button type="button" class="btn" id="copyShiftBtn">Copy day summary</button>
+        <button type="button" class="btn" id="saveShiftBtn">Save shift to history</button>
+        <button type="button" class="btn danger" id="clearShiftBtn">Clear shift</button>
+      </div>
+      <p class="note">Saved on this phone only — closing the app keeps your shift. Nothing is sent anywhere.</p>
+    </div>
+  </section>
+
+  <section id="secWork" class="hidden">
+    <div class="card">
+      <h2>Workday billing — labor + vehicle + waiting</h2>
+      <div class="grid2">
+        <div><label for="billDate">Work date</label><input type="date" id="billDate"></div>
+        <div><label for="billTrips">Trips</label><input type="number" id="billTrips" value="3" min="0" step="1" inputmode="numeric"></div>
+        <div><label for="billMiles">Billable miles</label><input type="number" id="billMiles" value="7" min="0" step="any" inputmode="decimal"></div>
+        <div><label for="billHours">Labor hours</label><input type="number" id="billHours" value="1.5" min="0" step="any" inputmode="decimal"></div>
+        <div><label for="billWaiting">Waiting hours (extra)</label><input type="number" id="billWaiting" value="0" min="0" step="any" inputmode="decimal"></div>
+        <div><label for="billExtra">Parking / tolls / other ($)</label><input type="number" id="billExtra" value="0" min="0" step="any" inputmode="decimal"></div>
+      </div>
+      <div style="margin-top:12px"><label for="billNotes">Notes (optional)</label><textarea id="billNotes" rows="2" placeholder="Client, route, job details…"></textarea></div>
+      <details>
+        <summary>Billing rates — tap to change (saved)</summary>
+        <div class="grid2" style="margin-top:10px">
+          <div><label for="rateLabor">Labor ($ / hour)</label><input type="number" id="rateLabor" value="20" min="0" step="any" inputmode="decimal"></div>
+          <div><label for="rateMile">Vehicle ($ / mile)</label><input type="number" id="rateMile" value="1" min="0" step="any" inputmode="decimal"></div>
+          <div><label for="rateMin">Daily vehicle minimum ($)</label><input type="number" id="rateMin" value="10" min="0" step="any" inputmode="decimal"></div>
+          <div><label for="rateWait">Waiting ($ / hour)</label><input type="number" id="rateWait" value="20" min="0" step="any" inputmode="decimal"></div>
+        </div>
+        <p class="note">Vehicle fee is the greater of miles × rate or the daily minimum. Only enter waiting that is not already in labor hours. Saved days keep their original amounts.</p>
+      </details>
+      <div class="metrics" aria-live="polite">
+        <div class="metric"><small>Labor</small><strong id="billLaborOut">$30.00</strong></div>
+        <div class="metric"><small>Vehicle</small><strong id="billVehicleOut">$10.00</strong></div>
+        <div class="metric"><small>Waiting + extras</small><strong id="billWaitOut">$0.00</strong></div>
+      </div>
+      <div class="total" aria-live="polite"><span><strong>Workday total</strong></span><span class="amt" id="billTotalAmt">$40.00</span></div>
+      <div class="row2 no-print">
+        <button type="button" class="btn" id="fillFromShiftBtn">Fill from today's shift</button>
+        <button type="button" class="btn" id="saveDayBtn">Save workday to history</button>
+      </div>
+      <p class="note" id="billHint">Example at default rates: 1.5 hrs × $20 + $10 vehicle minimum = $40.00.</p>
+    </div>
+  </section>
+
+  <section id="secHist" class="hidden">
+    <div class="card">
+      <h2>History — on this phone only</h2>
+      <div class="metrics">
+        <div class="metric"><small>Total saved</small><strong id="histTotal">$0.00</strong></div>
+        <div class="metric"><small>Saved days</small><strong id="histCount">0</strong></div>
+        <div class="metric"><small>Trips saved</small><strong id="histTrips">0</strong></div>
+      </div>
+      <div id="historyList" style="margin-top:8px"></div>
+      <div id="historyDetail" style="margin-top:12px"></div>
+      <div class="row3 no-print">
+        <button type="button" class="btn" id="exportCsvBtn">Export CSV</button>
+        <button type="button" class="btn" id="printHistoryBtn">Print</button>
+        <button type="button" class="btn danger" id="clearHistoryBtn">Delete all</button>
+      </div>
+      <p class="note">Export a CSV backup now and then — clearing browser data erases history.</p>
+    </div>
+  </section>
+</main>
+<footer>Blackgnoll Atlas taxi app — free, offline, no sign-up.<br>
+<a href="https://thaneblackgnoll.github.io/taxi-fare-calculator.html">Taxi fare calculator on the web</a></footer>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id);};
+  function money(n){return '$'+(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function num(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0;}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function todayLocal(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function load(k,f){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?f:v;}catch(e){return f;}}
+
+  /* Tabs */
+  var tabs=[['tabFare','secFare'],['tabWork','secWork'],['tabHist','secHist']];
+  tabs.forEach(function(t){$(t[0]).addEventListener('click',function(){
+    tabs.forEach(function(x){$(x[0]).classList.toggle('active',x===t);$(x[1]).classList.toggle('hidden',x!==t);});
+  });});
+
+  /* Fare */
+  var METER_KEY='ba-taxi-meter-v1';
+  var meter=load(METER_KEY,null);
+  if(meter){['baseFare','perMile','perMin'].forEach(function(id){if(meter[id]!=null)$(id).value=meter[id];});}
+  var tipPct=meter&&meter.tipPct!=null?meter.tipPct:20;
+  function saveMeter(){store(METER_KEY,{baseFare:num('baseFare'),perMile:num('perMile'),perMin:num('perMin'),tipPct:tipPct});}
+  function calcFare(){
+    var miles=num('miles'),slowMin=num('slowMin');
+    var distance=miles*num('perMile'),time=slowMin*num('perMin');
+    var fare=num('baseFare')+distance+time+num('extras');
+    var tip=fare*tipPct/100;
+    return{miles:miles,slowMin:slowMin,distance:distance,time:time,fare:fare,tip:tip,total:fare+tip};
+  }
+  function runFare(){
+    var r=calcFare();
+    $('fareOut').textContent=money(r.fare);
+    $('tipOut').textContent=money(r.tip);
+    $('splitOut').textContent=money(r.distance)+' / '+money(r.time);
+    $('totalAmt').textContent=money(r.total);
+    $('totalSub').textContent=r.miles+' mi · '+r.slowMin+' slow min · tip '+tipPct+'%';
+    saveMeter();
+  }
+  ['miles','slowMin','baseFare','perMile','perMin','extras'].forEach(function(id){$(id).addEventListener('input',runFare);});
+  document.querySelectorAll('.presets button').forEach(function(b){b.addEventListener('click',function(){$('miles').value=b.dataset.mi;$('slowMin').value=b.dataset.min;runFare();});});
+  function paintTips(){document.querySelectorAll('.tips button').forEach(function(x){if(parseFloat(x.dataset.tip)===tipPct)x.setAttribute('aria-pressed','true');else x.removeAttribute('aria-pressed');});}
+  document.querySelectorAll('.tips button').forEach(function(b){b.addEventListener('click',function(){tipPct=parseFloat(b.dataset.tip);paintTips();runFare();});});
+  paintTips();runFare();
+
+  /* Shift */
+  var SHIFT_KEY='ba-taxi-shift-v1';
+  var shift=load(SHIFT_KEY,null);
+  if(!shift||!Array.isArray(shift.trips))shift={started:new Date().toISOString(),trips:[]};
+  function shiftTotals(){var t={trips:shift.trips.length,fares:0,tips:0,total:0,miles:0,slowMin:0};
+    shift.trips.forEach(function(x){t.fares+=x.fare;t.tips+=x.tip;t.total+=x.total;t.miles+=x.miles;t.slowMin+=x.slowMin;});return t;}
+  function renderShift(){
+    var t=shiftTotals();
+    $('shiftTotal').textContent=money(t.total);
+    $('shiftTrips').textContent=t.trips;
+    $('shiftSplit').textContent=money(t.fares)+' + '+money(t.tips);
+    $('shiftMiles').textContent=t.miles.toFixed(1)+' mi';
+    $('shiftSlow').textContent=t.slowMin.toFixed(0)+' min';
+    $('shiftAvg').textContent=money(t.trips?t.total/t.trips:0);
+  }
+  $('addTripBtn').addEventListener('click',function(){
+    var r=calcFare();
+    shift.trips.push({miles:r.miles,slowMin:r.slowMin,fare:r.fare,tip:r.tip,total:r.total,at:new Date().toISOString()});
+    store(SHIFT_KEY,shift);renderShift();
+    $('shiftHint').textContent='Trip '+shift.trips.length+' added — '+money(r.total)+'. Day total '+money(shiftTotals().total)+'. Ready for the next ride.';
+  });
+  $('undoTripBtn').addEventListener('click',function(){shift.trips.pop();store(SHIFT_KEY,shift);renderShift();});
+  $('clearShiftBtn').addEventListener('click',function(){
+    if(!shift.trips.length)return;
+    if(window.confirm('Clear this shift and start a new day?')){shift={started:new Date().toISOString(),trips:[]};store(SHIFT_KEY,shift);renderShift();$('shiftHint').textContent='New shift started. Tap Add trip after each ride.';}
+  });
+  $('copyShiftBtn').addEventListener('click',function(){
+    var t=shiftTotals();
+    var text='Taxi shift summary — '+new Date().toLocaleDateString()+'\nTrips: '+t.trips+'\nFares: '+money(t.fares)+'\nTips: '+money(t.tips)+'\nDay total: '+money(t.total)+'\nDistance: '+t.miles.toFixed(1)+' mi · Slow time: '+t.slowMin.toFixed(0)+' min';
+    function done(){$('shiftHint').textContent='Day summary copied — paste it anywhere.';}
+    if(navigator.share){navigator.share({title:'Taxi shift summary',text:text}).then(done).catch(function(){});}
+    else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done);}
+  });
+  renderShift();
+
+  /* History */
+  var HIST_KEY='ba-taxi-history-v1';
+  var hist=load(HIST_KEY,[]);
+  if(!Array.isArray(hist))hist=[];
+  function saveHist(){store(HIST_KEY,hist);renderHist();}
+  function renderHist(){
+    var total=0,trips=0;
+    hist.forEach(function(r){total+=Number(r.total)||0;trips+=Number(r.trips)||0;});
+    $('histTotal').textContent=money(total);
+    $('histCount').textContent=hist.length;
+    $('histTrips').textContent=trips;
+    var host=$('historyList');host.innerHTML='';
+    if(!hist.length){host.innerHTML='<p class="note">No saved days yet. Save a shift or a workday.</p>';$('historyDetail').innerHTML='';return;}
+    hist.slice().reverse().forEach(function(r){
+      var idx=hist.indexOf(r);
+      var row=document.createElement('div');row.className='record';
+      row.innerHTML='<span><strong>'+esc(r.date)+' · '+esc(r.trips)+' trips</strong><br><small>'+(r.type==='shift'?'Meter shift':'Workday billing')+' · '+esc(r.miles)+' mi'+(r.hours?' · '+esc(r.hours)+' labor hrs':'')+'</small></span><strong>'+money(r.total)+'</strong>';
+      var btn=document.createElement('button');btn.type='button';btn.className='btn';btn.style.width='auto';btn.textContent='Details';
+      btn.addEventListener('click',function(){showDetail(idx);});
+      row.appendChild(btn);host.appendChild(row);
+    });
+  }
+  function showDetail(idx){
+    var r=hist[idx];if(!r)return;
+    var rows=[['Date',r.date],['Type',r.type==='shift'?'Meter shift':'Workday billing'],['Trips',r.trips],['Miles',r.miles]];
+    if(r.type==='shift'){rows.push(['Fares',money(r.fares)],['Tips',money(r.tips)],['Slow minutes',r.slowMin]);}
+    else{rows.push(['Labor hours',r.hours],['Labor',money(r.labor)],['Vehicle',money(r.vehicle)],['Waiting hours',r.waiting],['Waiting',money(r.waitingFee)],['Extras',money(r.extra)]);if(r.notes)rows.push(['Notes',r.notes]);}
+    rows.push(['Total',money(r.total)]);
+    $('historyDetail').innerHTML='<h2>Day details</h2>'+rows.map(function(x){return '<div class="record"><span>'+esc(x[0])+'</span><strong>'+esc(x[1])+'</strong></div>';}).join('')
+      +'<div class="row2 no-print"><button type="button" class="btn" id="printDayBtn">Print</button><button type="button" class="btn danger" id="deleteDayBtn">Delete day</button></div>';
+    $('printDayBtn').addEventListener('click',function(){window.print();});
+    $('deleteDayBtn').addEventListener('click',function(){if(window.confirm('Delete this saved day?')){hist.splice(idx,1);$('historyDetail').innerHTML='';saveHist();}});
+  }
+  $('saveShiftBtn').addEventListener('click',function(){
+    var t=shiftTotals();
+    if(!t.trips){$('shiftHint').textContent='No trips yet — add a ride first.';return;}
+    hist.push({type:'shift',date:todayLocal(),trips:t.trips,miles:+t.miles.toFixed(1),slowMin:Math.round(t.slowMin),fares:+t.fares.toFixed(2),tips:+t.tips.toFixed(2),total:+t.total.toFixed(2),savedAt:new Date().toISOString()});
+    saveHist();
+    $('shiftHint').textContent='Shift saved to history — day total '+money(t.total)+'. Clear shift to start a new day.';
+  });
+  $('exportCsvBtn').addEventListener('click',function(){
+    var head=['date','type','trips','miles','slow_minutes','fares','tips','labor_hours','labor','vehicle','waiting_hours','waiting_fee','extras','notes','total'];
+    var lines=[head.join(',')];
+    hist.forEach(function(r){
+      var vals=[r.date,r.type,r.trips,r.miles,r.slowMin||'',r.fares||'',r.tips||'',r.hours||'',r.labor||'',r.vehicle||'',r.waiting||'',r.waitingFee||'',r.extra||'',r.notes||'',r.total];
+      lines.push(vals.map(function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(','));
+    });
+    var blob=new Blob([lines.join('\n')],{type:'text/csv'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='taxi-history.csv';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  });
+  $('printHistoryBtn').addEventListener('click',function(){window.print();});
+  $('clearHistoryBtn').addEventListener('click',function(){
+    if(!hist.length)return;
+    if(window.confirm('Delete all saved history?')){hist=[];$('historyDetail').innerHTML='';saveHist();}
+  });
+  renderHist();
+
+  /* Workday billing */
+  var RATES_KEY='ba-taxi-billing-rates-v1';
+  var rates=load(RATES_KEY,null);
+  if(rates){if(rates.labor!=null)$('rateLabor').value=rates.labor;if(rates.mile!=null)$('rateMile').value=rates.mile;if(rates.min!=null)$('rateMin').value=rates.min;if(rates.wait!=null)$('rateWait').value=rates.wait;}
+  function calcBilling(){
+    var labor=num('billHours')*num('rateLabor');
+    var vehicle=Math.max(num('billMiles')*num('rateMile'),num('rateMin'));
+    var waitingFee=num('billWaiting')*num('rateWait');
+    var extra=num('billExtra');
+    return{labor:labor,vehicle:vehicle,waitingFee:waitingFee,extra:extra,total:labor+vehicle+waitingFee+extra};
+  }
+  function runBilling(){
+    var c=calcBilling();
+    $('billLaborOut').textContent=money(c.labor);
+    $('billVehicleOut').textContent=money(c.vehicle);
+    $('billWaitOut').textContent=money(c.waitingFee+c.extra);
+    $('billTotalAmt').textContent=money(c.total);
+    store(RATES_KEY,{labor:num('rateLabor'),mile:num('rateMile'),min:num('rateMin'),wait:num('rateWait')});
+  }
+  ['billTrips','billMiles','billHours','billWaiting','billExtra','rateLabor','rateMile','rateMin','rateWait'].forEach(function(id){$(id).addEventListener('input',runBilling);});
+  $('billDate').value=todayLocal();
+  runBilling();
+  $('fillFromShiftBtn').addEventListener('click',function(){
+    var t=shiftTotals();
+    $('billDate').value=todayLocal();
+    $('billTrips').value=t.trips;
+    $('billMiles').value=t.miles.toFixed(1);
+    $('billWaiting').value=(t.slowMin/60).toFixed(2);
+    runBilling();
+    $('billHint').textContent='Filled from today\u2019s shift: '+t.trips+' trips, '+t.miles.toFixed(1)+' mi, '+t.slowMin.toFixed(0)+' slow minutes. Add labor hours, then save.';
+  });
+  $('saveDayBtn').addEventListener('click',function(){
+    var c=calcBilling();
+    hist.push({type:'workday',date:$('billDate').value||todayLocal(),trips:num('billTrips'),miles:num('billMiles'),hours:num('billHours'),labor:+c.labor.toFixed(2),vehicle:+c.vehicle.toFixed(2),waiting:num('billWaiting'),waitingFee:+c.waitingFee.toFixed(2),extra:c.extra,notes:$('billNotes').value.trim(),total:+c.total.toFixed(2),savedAt:new Date().toISOString()});
+    saveHist();
+    $('billHint').textContent='Workday saved to history — total '+money(c.total)+'.';
+  });
+})();
+</script>
+</body>
+</html>
