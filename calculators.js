@@ -62,6 +62,12 @@ window.MMS_CALCULATORS = [
     "keywords": "tip"
   },
   {
+    "name": "Taxi fare calculator",
+    "file": "taxi-fare-calculator.html",
+    "category": "everyday",
+    "keywords": "taxi fare cab ride distance time tip"
+  },
+  {
     "name": "Ratio calculator",
     "file": "ratio-calculator.html",
     "category": "math",

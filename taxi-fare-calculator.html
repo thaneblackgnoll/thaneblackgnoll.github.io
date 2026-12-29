@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" data-page="sleep">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">
+<title>Taxi Fare Calculator — Distance + Time | Blackgnoll Atlas</title>
+<meta name="description" content="Free taxi fare calculator for on the go: enter distance and time in slow traffic, get the fare, tip and total instantly — big buttons, no sign-up.">
+<meta property="og:title" content="Taxi Fare Calculator — Distance + Time | Blackgnoll Atlas">
+<meta property="og:site_name" content="Blackgnoll Atlas">
+<meta property="og:description" content="Free taxi fare calculator for on the go: enter distance and time in slow traffic, get the fare, tip and total instantly — big buttons, no sign-up.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thaneblackgnoll.github.io/taxi-fare-calculator.html">
+<meta property="og:url" content="https://thaneblackgnoll.github.io/taxi-fare-calculator.html">
+<!-- AdSense verification — keep on every page, do not remove -->
+<meta name="google-adsense-account" content="ca-pub-3449285275476727">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3449285275476727" crossorigin="anonymous"></script>
+<!-- Shared type: DM Serif Display (headings) + DM Sans (body) + JetBrains Mono (numbers) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Shared design system — one file for all pages -->
+<link rel="stylesheet" href="moneymilestudio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Taxi fare calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free taxi fare calculator for on the go: enter distance and time in slow traffic, get the fare, tip and total instantly — big buttons, no sign-up.","publisher":{"@type":"Organization","name":"Blackgnoll Atlas"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is a taxi fare calculated?","acceptedAnswer":{"@type":"Answer","text":"Fare = base fare + (miles x per-mile rate) + (waiting or slow-traffic minutes x per-minute rate) + extras or tolls. Tip is added on top. Example: $3.50 base + 6 miles at $3.00 + 10 slow minutes at $0.50 = $26.50 before tip; with a 20% tip the total is $31.80."}},{"@type":"Question","name":"Does taxi fare charge for time or distance?","acceptedAnswer":{"@type":"Answer","text":"Both. Meters usually charge by distance while moving and by time while stopped or crawling in traffic, so this calculator takes miles and slow-traffic minutes together."}},{"@type":"Question","name":"How much should I tip a taxi driver?","acceptedAnswer":{"@type":"Answer","text":"15-20% is standard in the US. On a $26.50 fare, a 20% tip is $5.30 and the total is $31.80."}}]}
+</script>
+<meta name="theme-color" content="#141B33"><meta property="og:image" content="https://thaneblackgnoll.github.io/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Taxi Fare Calculator — Distance + Time | Blackgnoll Atlas"><meta name="twitter:description" content="Free taxi fare calculator for on the go: enter distance and time in slow traffic, get the fare, tip and total instantly — big buttons, no sign-up."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="blackgnoll-atlas.css">
+</head>
+<body>
+<div class="ba-topbar"><a class="ba-brand" href="index.html" aria-label="Blackgnoll Atlas — Pages of Destiny, home"><em>BLACKGNOLL</em> ATLAS</a><span class="ba-sub">Pages of Destiny</span><nav aria-label="Chapters"><a href="weather.html">Atlas Weather</a><a href="index.html">Atlas Calculators</a><a href="cost.html">Atlas Cost</a><a href="permit.html">Atlas Permit</a></nav></div>
+
+
+<!-- ================= HEADER (same on every page) ================= -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="https://thaneblackgnoll.github.io/"><span class="brand-mark" aria-hidden="true"></span> Blackgnoll Atlas</a>
+    <nav class="site-nav" aria-label="Sections">
+      <!-- Keep this list in sync across pages. aria-current="page" on this page's link. -->
+      <a href="https://thaneblackgnoll.github.io/#calculator">Sleep</a>
+      <a href="https://thaneblackgnoll.github.io/#gpa">GPA</a>
+      <a href="https://thaneblackgnoll.github.io/#coffee">Coffee</a>
+      <a href="https://thaneblackgnoll.github.io/asphalt.html">Asphalt Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suggest">Suggest</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="mms-search" role="search">
+     <label for="mmsSearch">Find a calculator</label>
+     <input id="mmsSearch" type="search" placeholder="Search calculators — try “mortgage”…" autocomplete="off" aria-label="Search calculators">
+     <div id="mmsSearchResults" class="mms-search-results" hidden></div>
+   </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="eyebrow">Blackgnoll Atlas · <b>Free tools</b> · No sign-up · Works instantly</span>
+    <h1>Taxi fare, <em>before</em> you ride</h1>
+    <p class="lede">Miles plus slow-traffic minutes — both count on a meter. Big buttons, live total, made for one thumb on the go.</p>
+    <div class="trust"><span>Distance + time</span><span>Tip included</span><span>100% free, forever</span></div>
+  </div>
+
+  <!-- ================= CALCULATOR ================= -->
+<div class="calc" id="calculator">
+    <h2>Taxi fare calculator</h2>
+    <p class="sub">Tap a trip or type miles and slow minutes. Total updates as you go.</p>
+    <style>
+      .taxi-presets{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0 4px}
+      .taxi-presets button,.taxi-tips button{min-height:56px;font-size:17px;font-weight:800;border-radius:14px;border:1px solid rgba(212,175,55,.65);background:transparent;color:inherit;cursor:pointer;padding:10px 6px}
+      .taxi-presets button:active,.taxi-tips button:active{transform:scale(.98)}
+      .taxi-big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+      .taxi-big input{width:100%;box-sizing:border-box;min-height:64px;font-size:26px;font-weight:800;text-align:center;border-radius:14px}
+      .taxi-big .flabel{font-size:16px}
+      .taxi-tips{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:12px}
+      .taxi-tips button[aria-pressed="true"]{background:rgba(212,175,55,.28)}
+      .taxi-rates{margin-top:16px}
+      .taxi-rates summary{min-height:52px;display:flex;align-items:center;font-size:17px;font-weight:800;cursor:pointer}
+      .taxi-rates .controls input{min-height:52px;font-size:18px}
+      .taxi-total{position:sticky;bottom:10px;z-index:5;margin-top:16px;padding:14px 16px;border-radius:16px;background:#141B33;border:1px solid rgba(212,175,55,.8);display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+      .taxi-total .amt{font-size:38px;font-weight:900;line-height:1}
+      @media(max-width:480px){.taxi-presets{grid-template-columns:1fr 1fr 1fr}.taxi-presets button{font-size:15px;padding:8px 2px}}
+    </style>
+    <div class="taxi-presets" role="group" aria-label="Common trips">
+      <button type="button" data-mi="2" data-min="3">Short hop<br>2 mi</button>
+      <button type="button" data-mi="6" data-min="10">Across town<br>6 mi</button>
+      <button type="button" data-mi="15" data-min="8">Airport<br>15 mi</button>
+    </div>
+    <div class="taxi-big">
+      <div class="field" style="margin-top:0"><label class="flabel" for="miles">Distance (miles)</label><input class="input-dark input-mono" type="number" id="miles" value="6" min="0" step="any" inputmode="decimal"></div>
+      <div class="field" style="margin-top:0"><label class="flabel" for="slowMin">Slow / waiting (min)</label><input class="input-dark input-mono" type="number" id="slowMin" value="10" min="0" step="any" inputmode="decimal"></div>
+    </div>
+    <div class="taxi-tips" role="group" aria-label="Tip percentage">
+      <button type="button" data-tip="0">No tip</button>
+      <button type="button" data-tip="15">Tip 15%</button>
+      <button type="button" data-tip="20" aria-pressed="true">Tip 20%</button>
+      <button type="button" data-tip="25">Tip 25%</button>
+    </div>
+    <details class="taxi-rates">
+      <summary>Meter rates &amp; extras — tap to change</summary>
+      <div class="controls" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px">
+        <div class="field" style="margin-top:0"><label class="flabel" for="baseFare">Base fare ($)</label><input class="input-dark input-mono" type="number" id="baseFare" value="3.50" min="0" step="any" inputmode="decimal"></div>
+        <div class="field" style="margin-top:0"><label class="flabel" for="perMile">Per mile ($)</label><input class="input-dark input-mono" type="number" id="perMile" value="3.00" min="0" step="any" inputmode="decimal"></div>
+        <div class="field" style="margin-top:0"><label class="flabel" for="perMin">Per slow minute ($)</label><input class="input-dark input-mono" type="number" id="perMin" value="0.50" min="0" step="any" inputmode="decimal"></div>
+        <div class="field" style="margin-top:0"><label class="flabel" for="extras">Extras / tolls ($)</label><input class="input-dark input-mono" type="number" id="extras" value="0" min="0" step="any" inputmode="decimal"></div>
+      </div>
+      <p class="note">Defaults are typical US meter rates — your city may differ. Check the rate card on the cab door and adjust.</p>
+    </details>
+    <div class="results" aria-live="polite">
+      <div class="results-head"><h3>Your fare</h3><span id="resultsHint"></span></div>
+      <div class="grid" id="resultsGrid"></div>
+      <div class="note" id="resultsNote">Estimate only — the meter, traffic and local surcharges decide the final fare.</div>
+    </div>
+    <div class="taxi-total" aria-live="polite"><span><strong>Total with tip</strong><br><small id="taxiTotalSub">6 mi · 10 slow min</small></span><span class="amt" id="taxiTotalAmt">$31.80</span></div>
+  </div>
+  <!-- ================= CONTENT SECTIONS ================= -->
+  <section class="block" id="how">
+    <p class="kicker">The maths</p>
+    <h2 class="sec">How a taxi fare is worked out</h2>
+    <p class="sec-lede">Fare = base fare + (miles × per-mile rate) + (slow minutes × per-minute rate) + extras. Tip goes on top. Time and distance both count.</p>
+    <div class="cards3">
+      <div class="card"><span class="num">01</span><h3>Distance while moving</h3><p>The meter ticks by distance on open road. Enter the trip miles — a map app estimate is close enough.</p></div>
+      <div class="card"><span class="num">02</span><h3>Time while crawling</h3><p>Stopped or slow in traffic, the meter switches to time. Enter those slow minutes separately so traffic does not surprise you.</p></div>
+      <div class="card"><span class="num">03</span><h3>Tip and extras</h3><p>15–20% tip is standard in the US. Tolls, airport and extra-passenger fees go in extras.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="example">
+    <p class="kicker">Worked examples</p>
+    <h2 class="sec">Worked example: 6 miles, 10 slow minutes</h2>
+    <div class="formula"><p><strong>Across town.</strong> Base $3.50 + 6 mi × $3.00 ($18.00) + 10 min × $0.50 ($5.00) = <strong>$26.50</strong> fare. Tip 20% = $5.30. <strong>Total $31.80.</strong></p>
+    <p><strong>Short hop:</strong> $3.50 + 2 mi × $3.00 + 3 min × $0.50 = $11.00 fare, $13.20 with 20% tip. <strong>Airport:</strong> $3.50 + 15 mi × $3.00 + 8 min × $0.50 = $52.50 fare, $63.00 with 20% tip, before any airport fee.</p></div>
+  </section>
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2 class="sec">Frequently asked questions</h2>
+    <p class="sec-lede">The searches that bring people here, answered plainly.</p>
+    <details class="faq"><summary>How is a taxi fare calculated?<span>+</span></summary><div class="a">Base fare plus miles times the per-mile rate, plus slow-traffic minutes times the per-minute rate, plus extras and tip. Example: $3.50 + $18.00 + $5.00 = $26.50 before tip, $31.80 with a 20% tip.</div></details>
+    <details class="faq"><summary>Does a taxi charge for time or distance?<span>+</span></summary><div class="a">Both — distance while moving, time while stopped or crawling. That is why this calculator asks for miles and slow minutes together.</div></details>
+    <details class="faq"><summary>How much should I tip a taxi driver?<span>+</span></summary><div class="a">15–20% is standard in the US. On a $26.50 fare, 20% is $5.30, for a $31.80 total.</div></details>
+  </section>
+
+  <section class="block" id="more">
+    <p class="kicker">Keep going</p>
+    <h2 class="sec">More calculators</h2>
+    <p>Related: <a href="tip-calculator.html">Tip calculator</a> · <a href="atlas/rideshare-true-hourly-pay-2026.html">Rideshare true hourly pay</a> · <a href="atlas/gig-mileage-deduction-2026-split-rate.html">Gig mileage deduction</a> · <a href="fuel-cost-calculator.html">Fuel cost calculator</a></p>
+  </section>
+
+  <!-- ================= SUGGESTION BOX (same on every page) ================= -->
+  <section class="block" id="suggest">
+    <p class="kicker">Suggestion box</p>
+    <h2 class="sec">Suggest an improvement</h2>
+    <p class="sec-lede">Want a new calculator, spotted a wrong number, or have a guide request? Send it over — submitting opens your email app with the message ready to send.</p>
+    <div class="toolbox">
+      <form class="suggest-form" id="suggestForm">
+        <div>
+          <label for="suggestTopic">Topic</label>
+          <select id="suggestTopic" name="topic">
+            <option>New calculator idea</option>
+            <option>Bug or wrong result</option>
+            <option>Guide request</option>
+            <option>Correction</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="suggestName">Your name <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label for="suggestMessage">Your suggestion</label>
+          <textarea id="suggestMessage" name="message" required placeholder="Tell us what would make this site more useful…"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn teal" type="submit">Send suggestion →</button>
+        </div>
+        <div class="suggest-thanks full" id="suggestThanks" role="status">Thank you! Your email app should have opened with your suggestion ready to send — just press send there and we’ll read it. If nothing opened, email <a href="mailto:thaneblackgnoll@muse.ai">thaneblackgnoll@muse.ai</a> directly.</div>
+      </form>
+      <p style="color:var(--muted);font-size:14.5px;margin:16px 0 0">Prefer GitHub? You can also <a href="https://github.com/thaneblackgnoll/thaneblackgnoll.github.io/issues/new" target="_blank" rel="noopener">file an issue on the public GitHub repo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer class="site-footer">
+    <span>Blackgnoll Atlas — Taxi fare calculator, free forever.</span>
+    <span>Sources: typical US taxi meter structure (base + distance + waiting time); local rates vary.</span>
+    <span>By Everett Joseph Blacknall, Blackgnoll Atlas.</span>
+    <span>Last updated: December 29, 2026</span>
+  <p class="atlas-links"><a href="weather.html">Atlas Weather — project weather by city</a> · <a href="cost.html">Atlas Cost — fair quote check</a></p></footer>
+</div>
+
+<script>
+/* Suggestion box — mailto, no backend. Keep as-is on every page.
+   Subject is "Blackgnoll Atlas suggestion: <topic>". */
+(function(){
+  var form = document.getElementById('suggestForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var topic = document.getElementById('suggestTopic').value;
+    var message = document.getElementById('suggestMessage').value.trim();
+    var name = document.getElementById('suggestName').value.trim();
+    if(!message) return;
+    var subject = 'Blackgnoll Atlas suggestion: ' + topic;
+    var body = message + (name ? '\n\n— ' + name : '');
+    document.getElementById('suggestThanks').classList.add('show');
+    var a = document.createElement('a');
+    a.href = 'mailto:thaneblackgnoll@muse.ai?subject=' + encodeURIComponent(subject)
+           + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+<!-- VERIFIED-EXAMPLE: base 3.50 + 6mi*3.00 + 10min*0.50 = 26.50 fare, 20% tip 5.30, total 31.80 -->
+  /* CALC-LOGIC-START */
+  function calcTaxi(base, miles, perMile, slowMin, perMin, extras, tipPct){
+    var distance = miles * perMile, time = slowMin * perMin;
+    var fare = base + distance + time + extras;
+    var tip = fare * tipPct / 100;
+    return { distance: distance, time: time, fare: fare, tip: tip, total: fare + tip };
+  }
+  /* CALC-LOGIC-END */
+  function money(n){ return '$' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  var tipPct = 20;
+  function runTaxi(){
+    var g = function(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : NaN; };
+    var miles=g('miles'), slowMin=g('slowMin'), base=g('baseFare'), perMile=g('perMile'), perMin=g('perMin'), extras=g('extras');
+    var grid=document.getElementById('resultsGrid'), hint=document.getElementById('resultsHint');
+    if([miles,slowMin,base,perMile,perMin,extras].some(function(v){return !isFinite(v)||v<0;})){ hint.textContent='Enter 0 or more in each box.'; grid.innerHTML=''; document.getElementById('taxiTotalAmt').textContent='—'; return; }
+    var r=calcTaxi(base,miles,perMile,slowMin,perMin,extras,tipPct);
+    hint.textContent='';
+    grid.innerHTML='<div class="rcard best"><span class="badge gold">Total with tip</span><div class="result-big">'+money(r.total)+'</div><p>Fare '+money(r.fare)+' + tip '+money(r.tip)+' ('+tipPct+'%).</p></div>'
+      +'<div class="rcard"><span class="badge">Distance</span><div class="result-big">'+money(r.distance)+'</div><p>'+miles+' mi × '+money(perMile)+' + base '+money(base)+'.</p></div>'
+      +'<div class="rcard"><span class="badge">Slow time</span><div class="result-big">'+money(r.time)+'</div><p>'+slowMin+' min × '+money(perMin)+(extras?' + extras '+money(extras):'')+'.</p></div>';
+    document.getElementById('taxiTotalAmt').textContent=money(r.total);
+    document.getElementById('taxiTotalSub').textContent=miles+' mi · '+slowMin+' slow min · tip '+tipPct+'%';
+  }
+  ['miles','slowMin','baseFare','perMile','perMin','extras'].forEach(function(id){ document.getElementById(id).addEventListener('input',runTaxi); document.getElementById(id).addEventListener('change',runTaxi); });
+  document.querySelectorAll('.taxi-presets button').forEach(function(b){ b.addEventListener('click',function(){ document.getElementById('miles').value=b.dataset.mi; document.getElementById('slowMin').value=b.dataset.min; runTaxi(); }); });
+  document.querySelectorAll('.taxi-tips button').forEach(function(b){ b.addEventListener('click',function(){ tipPct=parseFloat(b.dataset.tip); document.querySelectorAll('.taxi-tips button').forEach(function(x){x.removeAttribute('aria-pressed');}); b.setAttribute('aria-pressed','true'); runTaxi(); }); });
+  runTaxi();
+
+})();
+</script>
+<script src="calculators.js"></script>
+<script src="search.js"></script>
+<div class="ba-footer"><div class="ba-mark"><em>BLACKGNOLL</em> ATLAS</div><div class="ba-destiny">Pages of Destiny</div><p>He holds the sky; we read it.<br />by Thaneblackgnoll</p><nav aria-label="Chapters"><a href="weather.html">Atlas Weather</a><a href="index.html">Atlas Calculators</a><a href="cost.html">Atlas Cost</a><a href="permit.html">Atlas Permit</a></nav></div>
+<nav style="text-align:center;padding:16px;font-size:.9rem"><a href="privacy.html">Privacy</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="terms.html">Terms</a> · <a href="https://www.etsy.com/shop/BlackgnollAtlas" target="_blank" rel="noopener">Etsy shop</a></nav></body>
+</html>
