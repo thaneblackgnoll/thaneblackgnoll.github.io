@@ -1,0 +1,1 @@
+{"name": "Taxi Fare Calculator \u2014 Blackgnoll Atlas", "short_name": "Taxi Fare", "start_url": "/taxi-fare-calculator.html", "scope": "/", "display": "standalone", "background_color": "#141B33", "theme_color": "#141B33", "icons": [{"src": "/taxi-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}
