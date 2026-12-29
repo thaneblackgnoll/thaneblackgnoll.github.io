@@ -67,7 +67,7 @@
   <!-- ================= CALCULATOR ================= -->
 <div class="calc" id="calculator">
     <h2>Taxi fare calculator</h2>
-    <p class="sub">Tap a trip or type miles and slow minutes. Total updates as you go. Drivers: leave it open and add each trip — the day adds itself up.</p>
+    <p class="sub">Tap Start trip at pickup, Stop at drop-off, enter miles. Total updates as you go. Drivers: leave it open and add each trip — the day adds itself up.</p>
     <style>
       .taxi-presets{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0 4px}
       .taxi-presets button,.taxi-tips button{min-height:56px;font-size:17px;font-weight:800;border-radius:14px;border:1px solid rgba(212,175,55,.65);background:transparent;color:inherit;cursor:pointer;padding:10px 6px}
@@ -88,6 +88,15 @@
       <button type="button" data-mi="2" data-min="3">Short hop<br>2 mi</button>
       <button type="button" data-mi="6" data-min="10">Across town<br>6 mi</button>
       <button type="button" data-mi="15" data-min="8">Airport<br>15 mi</button>
+    </div>
+    <div class="taxi-timer" aria-label="Trip stopwatch" style="margin-top:16px;padding:14px;border-radius:16px;border:1px solid rgba(212,175,55,.65);text-align:center">
+      <div style="font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Trip timer</div>
+      <div id="tripTimerDisplay" aria-live="off" style="font-size:52px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums">00:00</div>
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:10px">
+        <button type="button" id="startStopBtn" style="min-height:68px;font-size:21px;font-weight:900;border-radius:16px;border:0;background:#d4af37;color:#141B33;cursor:pointer">▶ Start trip</button>
+        <button type="button" id="newFareBtn" style="min-height:68px;font-size:19px;font-weight:900;border-radius:16px;border:1px solid rgba(212,175,55,.85);background:transparent;color:inherit;cursor:pointer">New fare</button>
+      </div>
+      <p class="note" id="timerHint" style="margin:10px 0 0">Start at pickup. Stop fills Slow / waiting minutes — adjust it if needed. New fare keeps your shift total.</p>
     </div>
     <div class="taxi-big">
       <div class="field" style="margin-top:0"><label class="flabel" for="miles">Distance (miles)</label><input class="input-dark input-mono" type="number" id="miles" value="6" min="0" step="any" inputmode="decimal"></div>
@@ -253,6 +262,51 @@
   ['miles','slowMin','baseFare','perMile','perMin','extras'].forEach(function(id){ document.getElementById(id).addEventListener('input',runTaxi); document.getElementById(id).addEventListener('change',runTaxi); });
   document.querySelectorAll('.taxi-presets button').forEach(function(b){ b.addEventListener('click',function(){ document.getElementById('miles').value=b.dataset.mi; document.getElementById('slowMin').value=b.dataset.min; runTaxi(); }); });
   document.querySelectorAll('.taxi-tips button').forEach(function(b){ b.addEventListener('click',function(){ tipPct=parseFloat(b.dataset.tip); document.querySelectorAll('.taxi-tips button').forEach(function(x){x.removeAttribute('aria-pressed');}); b.setAttribute('aria-pressed','true'); runTaxi(); }); });
+
+  /* Trip stopwatch — persists on this phone; Stop fills slow/waiting minutes */
+  var TIMER_KEY='ba-taxi-timer-v1';
+  var timerState={running:false,startedAt:0,elapsedMs:0};
+  try{ var savedTimer=JSON.parse(localStorage.getItem(TIMER_KEY)||'null'); if(savedTimer&&isFinite(savedTimer.elapsedMs)) timerState=savedTimer; }catch(e){}
+  var timerInterval=null;
+  function timerElapsedMs(){ return timerState.elapsedMs + (timerState.running ? Math.max(0,Date.now()-timerState.startedAt) : 0); }
+  function saveTimer(){ try{ localStorage.setItem(TIMER_KEY,JSON.stringify(timerState)); }catch(e){} }
+  function formatTimer(ms){ var s=Math.floor(ms/1000), h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=s%60;
+    function pad(n){return String(n).padStart(2,'0');}
+    return h>0 ? h+':'+pad(m)+':'+pad(sec) : pad(m)+':'+pad(sec); }
+  function renderTimer(){
+    document.getElementById('tripTimerDisplay').textContent=formatTimer(timerElapsedMs());
+    document.getElementById('startStopBtn').textContent=timerState.running ? '■ Stop trip' : (timerState.elapsedMs>0 ? '▶ Resume' : '▶ Start trip');
+  }
+  function stopTimer(fillSlow){
+    if(timerState.running){ timerState.elapsedMs=timerElapsedMs(); timerState.running=false; timerState.startedAt=0; }
+    if(timerInterval){ clearInterval(timerInterval); timerInterval=null; }
+    if(fillSlow && timerState.elapsedMs>0){
+      var mins=Math.round((timerState.elapsedMs/60000)*10)/10;
+      document.getElementById('slowMin').value=mins;
+      document.getElementById('timerHint').textContent='Stopped at '+formatTimer(timerState.elapsedMs)+' — Slow / waiting set to '+mins+' min. Adjust it if needed, then add the trip.';
+      runTaxi();
+    }
+    saveTimer(); renderTimer();
+  }
+  function startTimer(){
+    if(timerState.running) return;
+    timerState.running=true; timerState.startedAt=Date.now(); saveTimer(); renderTimer();
+    document.getElementById('timerHint').textContent='Timer running — tap Stop trip at drop-off.';
+    if(timerInterval) clearInterval(timerInterval);
+    timerInterval=setInterval(renderTimer,250);
+  }
+  document.getElementById('startStopBtn').addEventListener('click',function(){ timerState.running ? stopTimer(true) : startTimer(); });
+  document.getElementById('newFareBtn').addEventListener('click',function(){
+    if(timerInterval){ clearInterval(timerInterval); timerInterval=null; }
+    timerState={running:false,startedAt:0,elapsedMs:0}; saveTimer();
+    document.getElementById('miles').value=0;
+    document.getElementById('slowMin').value=0;
+    document.getElementById('extras').value=0;
+    document.getElementById('timerHint').textContent='New fare ready — shift day total kept. Tap Start trip at pickup.';
+    renderTimer(); runTaxi();
+  });
+  if(timerState.running) timerInterval=setInterval(renderTimer,250);
+  renderTimer();
   runTaxi();
 
   /* Driver shift mode — localStorage only, no tracking */
@@ -269,6 +323,7 @@
       +'<div class="rcard"><span class="badge">Distance + time</span><div class="result-big">'+t.miles.toFixed(1)+' mi</div><p>'+t.slowMin.toFixed(0)+' slow minutes across the shift.</p></div>';
   }
   document.getElementById('addTripBtn').addEventListener('click',function(){
+    if(timerState.running) stopTimer(true);
     var g=function(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:NaN;};
     var miles=g('miles'),slowMin=g('slowMin'),base=g('baseFare'),perMile=g('perMile'),perMin=g('perMin'),extras=g('extras');
     if([miles,slowMin,base,perMile,perMin,extras].some(function(v){return !isFinite(v)||v<0;})) return;
